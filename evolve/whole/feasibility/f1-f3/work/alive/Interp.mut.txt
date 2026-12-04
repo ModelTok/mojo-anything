@@ -1,0 +1,24 @@
+
+----------------------------------------
+define double @ep_Interp(double noundef %#0, double noundef %#1, double noundef %#2) {
+#3:
+  %#4 = fsub double noundef %#1, noundef %#0
+  %#5 = fmul double noundef %#2, %#4
+  %#6 = fadd double noundef %#0, %#5
+  ret double %#6
+}
+=>
+define double @ep_Interp(double noundef %#0, double noundef %#1, double noundef %#2) {
+#3:
+  %#4 = fsub double noundef %#1, noundef %#0
+  %#5 = fmul double noundef %#2, %#4
+  %#6 = fsub double noundef %#0, %#5
+  ret double %#6
+}
+ERROR: Timeout
+
+Summary:
+  0 correct transformations
+  0 incorrect transformations
+  1 failed-to-prove transformations
+  0 Alive2 errors

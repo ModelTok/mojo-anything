@@ -1,0 +1,39 @@
+{
+ "name": "csv_parser",
+ "role": "train",
+ "sources": [
+  {
+   "path": "src/EnergyPlus/InputProcessing/CsvParser.cc"
+  }
+ ],
+ "headers": [
+  "src/EnergyPlus/InputProcessing/CsvParser.hh"
+ ],
+ "functions": [
+  "CsvParser::errors",
+  "CsvParser::hasErrors",
+  "CsvParser::warnings",
+  "CsvParser::hasWarnings",
+  "CsvParser::decode",
+  "CsvParser::skip_rows",
+  "CsvParser::find_number_columns",
+  "CsvParser::parse_csv",
+  "CsvParser::parse_header",
+  "CsvParser::parse_line",
+  "CsvParser::parse_value",
+  "CsvParser::look_ahead",
+  "CsvParser::next_token",
+  "CsvParser::rtrim",
+  "CsvParser::increment_both_index",
+  "CsvParser::decrement_both_index",
+  "CsvParser::eat_whitespace"
+ ],
+ "entry": [
+  "CsvParser::decode"
+ ],
+ "cxxflags": [],
+ "types": [
+  "CsvParser::Token",
+  "CsvParser"
+ ]
+}

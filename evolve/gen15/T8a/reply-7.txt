@@ -1,0 +1,12 @@
+#### FILE gray_code.mojo
+def gray_code(n: Int) -> Int:
+    return n ^ (n >> 1)
+#### FILE int_pow.mojo
+def int_pow(base: Int, exp: Int) -> Int:
+    if exp == 0:
+        return 1
+    var half = int_pow(base, exp // 2)
+    return half * half if exp % 2 == 0 else half * half * base
+#### FILE matrix_determinant_3x3.mojo
+def det3x3(m: List[List[Float64]]) -> Float64:
+    return m[0][0] * (m[1][1] * m[2][2] - m[1][2] * m[2][1]) - m[0][1] * (m[1][0] * m[2][2] - m[1][2] * m[2][0]) + m[0][2

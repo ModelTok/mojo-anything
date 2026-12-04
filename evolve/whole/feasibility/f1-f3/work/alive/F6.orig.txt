@@ -1,0 +1,38 @@
+
+----------------------------------------
+define double @ep_F6(double noundef %#0, double noundef %#1, double noundef %#2, double noundef %#3, double noundef %#4, double noundef %#5, double noundef %#6) {
+#7:
+  %#8 = fmul double noundef %#0, noundef %#6
+  %#9 = fadd double noundef %#5, %#8
+  %#10 = fmul double noundef %#0, %#9
+  %#11 = fadd double noundef %#4, %#10
+  %#12 = fmul double noundef %#0, %#11
+  %#13 = fadd double noundef %#3, %#12
+  %#14 = fmul double noundef %#0, %#13
+  %#15 = fadd double noundef %#2, %#14
+  %#16 = fmul double noundef %#0, %#15
+  %#17 = fadd double noundef %#1, %#16
+  ret double %#17
+}
+=>
+define double @ep_F6(double noundef %#0, double noundef %#1, double noundef %#2, double noundef %#3, double noundef %#4, double noundef %#5, double noundef %#6) {
+#7:
+  %#8 = fmul double noundef %#0, noundef %#6
+  %#9 = fadd double noundef %#5, %#8
+  %#10 = fmul double noundef %#0, %#9
+  %#11 = fadd double noundef %#4, %#10
+  %#12 = fmul double noundef %#0, %#11
+  %#13 = fadd double noundef %#3, %#12
+  %#14 = fmul double noundef %#0, %#13
+  %#15 = fadd double noundef %#2, %#14
+  %#16 = fmul double noundef %#0, %#15
+  %#17 = fadd double noundef %#1, %#16
+  ret double %#17
+}
+Transformation seems to be correct! (syntactically equal)
+
+Summary:
+  1 correct transformations
+  0 incorrect transformations
+  0 failed-to-prove transformations
+  0 Alive2 errors

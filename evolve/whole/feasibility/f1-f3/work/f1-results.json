@@ -1,0 +1,582 @@
+[
+ {
+  "name": "InterpSw",
+  "id": "F6358",
+  "sig_cpp": [
+   "double",
+   [
+    "double",
+    "double",
+    "double"
+   ],
+   false
+  ],
+  "sig_mojo": [
+   "double",
+   [
+    "double",
+    "double",
+    "double"
+   ],
+   false
+  ],
+  "intrinsics_cpp": [],
+  "intrinsics_mojo": [],
+  "decl_raises": true,
+  "issues": [],
+  "comparable": true
+ },
+ {
+  "name": "CalcTransMTActualEnthalpyChange",
+  "id": "F5162",
+  "sig_cpp": [
+   "double",
+   [
+    "double",
+    "double",
+    "double"
+   ],
+   false
+  ],
+  "sig_mojo": [
+   "double",
+   [
+    "double",
+    "double",
+    "double"
+   ],
+   false
+  ],
+  "intrinsics_cpp": [],
+  "intrinsics_mojo": [],
+  "decl_raises": true,
+  "issues": [],
+  "comparable": true
+ },
+ {
+  "name": "air_dynamic_viscosity",
+  "id": "F3163",
+  "sig_cpp": [
+   "double",
+   [
+    "double"
+   ],
+   false
+  ],
+  "sig_mojo": [
+   "double",
+   [
+    "double"
+   ],
+   false
+  ],
+  "intrinsics_cpp": [],
+  "intrinsics_mojo": [],
+  "decl_raises": true,
+  "issues": [],
+  "comparable": true
+ },
+ {
+  "name": "Fahrenheit2Celsius",
+  "id": "F4965",
+  "sig_cpp": [
+   "double",
+   [
+    "double"
+   ],
+   false
+  ],
+  "sig_mojo": [
+   "double",
+   [
+    "double"
+   ],
+   false
+  ],
+  "intrinsics_cpp": [],
+  "intrinsics_mojo": [],
+  "decl_raises": true,
+  "issues": [],
+  "comparable": true
+ },
+ {
+  "name": "FRA",
+  "id": "F6255",
+  "sig_cpp": [
+   "double",
+   [
+    "double",
+    "double",
+    "double",
+    "double",
+    "double",
+    "double",
+    "double",
+    "double",
+    "double",
+    "double",
+    "double",
+    "double",
+    "double"
+   ],
+   false
+  ],
+  "sig_mojo": [
+   "double",
+   [
+    "double",
+    "double",
+    "double",
+    "double",
+    "double",
+    "double",
+    "double",
+    "double",
+    "double",
+    "double",
+    "double",
+    "double",
+    "double"
+   ],
+   false
+  ],
+  "intrinsics_cpp": [],
+  "intrinsics_mojo": [],
+  "decl_raises": true,
+  "issues": [],
+  "comparable": true
+ },
+ {
+  "name": "MakeUpWaterVolFunct",
+  "id": "F5678",
+  "sig_cpp": [
+   "double",
+   [
+    "double",
+    "double"
+   ],
+   false
+  ],
+  "sig_mojo": [
+   "double",
+   [
+    "double",
+    "double"
+   ],
+   false
+  ],
+  "intrinsics_cpp": [],
+  "intrinsics_mojo": [],
+  "decl_raises": true,
+  "issues": [],
+  "comparable": true
+ },
+ {
+  "name": "VB_SLAT_RADIUS_RATIO",
+  "id": "F6246",
+  "sig_cpp": [
+   "double",
+   [
+    "double",
+    "double"
+   ],
+   false
+  ],
+  "sig_mojo": [
+   "double",
+   [
+    "double",
+    "double"
+   ],
+   false
+  ],
+  "intrinsics_cpp": [],
+  "intrinsics_mojo": [],
+  "decl_raises": true,
+  "issues": [],
+  "comparable": true
+ },
+ {
+  "name": "WaterConversionFunct",
+  "id": "F4721",
+  "sig_cpp": [
+   "double",
+   [
+    "double",
+    "double"
+   ],
+   false
+  ],
+  "sig_mojo": [
+   "double",
+   [
+    "double",
+    "double"
+   ],
+   false
+  ],
+  "intrinsics_cpp": [],
+  "intrinsics_mojo": [],
+  "decl_raises": true,
+  "issues": [],
+  "comparable": true
+ },
+ {
+  "name": "interpSetPoint",
+  "id": "F5348",
+  "sig_cpp": [
+   "double",
+   [
+    "double",
+    "double",
+    "double",
+    "double",
+    "double"
+   ],
+   false
+  ],
+  "sig_mojo": [
+   "double",
+   [
+    "double",
+    "double",
+    "double",
+    "double",
+    "double"
+   ],
+   false
+  ],
+  "intrinsics_cpp": [],
+  "intrinsics_mojo": [],
+  "decl_raises": true,
+  "issues": [],
+  "comparable": true
+ },
+ {
+  "name": "Interp",
+  "id": "F3978",
+  "sig_cpp": [
+   "double",
+   [
+    "double",
+    "double",
+    "double"
+   ],
+   false
+  ],
+  "sig_mojo": [
+   "double",
+   [
+    "double",
+    "double",
+    "double"
+   ],
+   false
+  ],
+  "intrinsics_cpp": [],
+  "intrinsics_mojo": [],
+  "decl_raises": true,
+  "issues": [],
+  "comparable": true
+ },
+ {
+  "name": "PsyHFnTdbW_fast",
+  "id": "F5097",
+  "sig_cpp": [
+   "double",
+   [
+    "double",
+    "double"
+   ],
+   false
+  ],
+  "sig_mojo": [
+   "double",
+   [
+    "double",
+    "double"
+   ],
+   false
+  ],
+  "intrinsics_cpp": [],
+  "intrinsics_mojo": [],
+  "decl_raises": true,
+  "issues": [],
+  "comparable": true
+ },
+ {
+  "name": "F7",
+  "id": "F5120",
+  "sig_cpp": [
+   "double",
+   [
+    "double",
+    "double",
+    "double",
+    "double",
+    "double",
+    "double",
+    "double",
+    "double"
+   ],
+   false
+  ],
+  "sig_mojo": [
+   "double",
+   [
+    "double",
+    "double",
+    "double",
+    "double",
+    "double",
+    "double",
+    "double",
+    "double"
+   ],
+   false
+  ],
+  "intrinsics_cpp": [],
+  "intrinsics_mojo": [],
+  "decl_raises": true,
+  "issues": [],
+  "comparable": true
+ },
+ {
+  "name": "InterpolateBetweenFourValues",
+  "id": "F6340",
+  "sig_cpp": [
+   "double",
+   [
+    "double",
+    "double",
+    "double",
+    "double",
+    "double",
+    "double",
+    "double",
+    "double",
+    "double",
+    "double"
+   ],
+   false
+  ],
+  "sig_mojo": [
+   "double",
+   [
+    "double",
+    "double",
+    "double",
+    "double",
+    "double",
+    "double",
+    "double",
+    "double",
+    "double",
+    "double"
+   ],
+   false
+  ],
+  "intrinsics_cpp": [],
+  "intrinsics_mojo": [],
+  "decl_raises": true,
+  "issues": [],
+  "comparable": true
+ },
+ {
+  "name": "InterpolateBetweenTwoValues",
+  "id": "F6339",
+  "sig_cpp": [
+   "double",
+   [
+    "double",
+    "double",
+    "double",
+    "double",
+    "double"
+   ],
+   false
+  ],
+  "sig_mojo": [
+   "double",
+   [
+    "double",
+    "double",
+    "double",
+    "double",
+    "double"
+   ],
+   false
+  ],
+  "intrinsics_cpp": [],
+  "intrinsics_mojo": [],
+  "decl_raises": true,
+  "issues": [],
+  "comparable": true
+ },
+ {
+  "name": "F6",
+  "id": "F5119",
+  "sig_cpp": [
+   "double",
+   [
+    "double",
+    "double",
+    "double",
+    "double",
+    "double",
+    "double",
+    "double"
+   ],
+   false
+  ],
+  "sig_mojo": [
+   "double",
+   [
+    "double",
+    "double",
+    "double",
+    "double",
+    "double",
+    "double",
+    "double"
+   ],
+   false
+  ],
+  "intrinsics_cpp": [],
+  "intrinsics_mojo": [],
+  "decl_raises": true,
+  "issues": [],
+  "comparable": true
+ },
+ {
+  "name": "CalcMitchell",
+  "id": "F3343",
+  "sig_cpp": [
+   "double",
+   [
+    "double",
+    "double"
+   ],
+   false
+  ],
+  "sig_mojo": [
+   "double",
+   [
+    "double",
+    "double"
+   ],
+   false
+  ],
+  "intrinsics_cpp": [],
+  "intrinsics_mojo": [],
+  "decl_raises": true,
+  "issues": [],
+  "comparable": true
+ },
+ {
+  "name": "neq",
+  "id": "F5460",
+  "sig_cpp": [
+   "i1",
+   [
+    "double",
+    "double"
+   ],
+   true
+  ],
+  "sig_mojo": [
+   "i1",
+   [
+    "double",
+    "double"
+   ],
+   false
+  ],
+  "intrinsics_cpp": [
+   "llvm.fabs.f64"
+  ],
+  "intrinsics_mojo": [
+   "llvm.fabs.f64"
+  ],
+  "decl_raises": true,
+  "issues": [],
+  "comparable": true
+ },
+ {
+  "name": "epexp",
+  "id": "F3977",
+  "sig_cpp": [
+   "double",
+   [
+    "double",
+    "double"
+   ],
+   false
+  ],
+  "sig_mojo": [
+   "double",
+   [
+    "double",
+    "double"
+   ],
+   false
+  ],
+  "intrinsics_cpp": [],
+  "intrinsics_mojo": [],
+  "decl_raises": true,
+  "issues": [],
+  "comparable": true
+ },
+ {
+  "name": "CalcSatVapPressFromTempTorr",
+  "id": "F5781",
+  "sig_cpp": [
+   "double",
+   [
+    "double"
+   ],
+   false
+  ],
+  "sig_mojo": [
+   "double",
+   [
+    "double"
+   ],
+   false
+  ],
+  "intrinsics_cpp": [],
+  "intrinsics_mojo": [],
+  "decl_raises": true,
+  "issues": [],
+  "comparable": true
+ },
+ {
+  "name": "SafeDivide",
+  "id": "F3965",
+  "sig_cpp": [
+   "double",
+   [
+    "double",
+    "double"
+   ],
+   false
+  ],
+  "sig_mojo": [
+   "double",
+   [
+    "double",
+    "double"
+   ],
+   false
+  ],
+  "intrinsics_cpp": [
+   "llvm.fabs.f64"
+  ],
+  "intrinsics_mojo": [
+   "llvm.fabs.f64"
+  ],
+  "decl_raises": true,
+  "issues": [],
+  "comparable": true
+ }
+]

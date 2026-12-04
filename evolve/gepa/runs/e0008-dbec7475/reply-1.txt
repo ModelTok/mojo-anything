@@ -1,0 +1,36 @@
+#### FILE power_rec.mojo
+def power_rec(base: Int, exp: Int) -> Int:
+    if exp == 0:
+        return 1
+    return base * power_rec(base, exp - 1)
+
+#### FILE range_sum.mojo
+def range_sum(v: List[Int], lo: Int, hi: Int) -> Int:
+    var s = 0
+    for i in range(lo, hi + 1):
+        s += v[i]
+    return s
+
+#### FILE Interval2.mojo
+@fieldwise_init
+struct Interval2(Copyable, Movable):
+    var lo: Float64
+    var hi: Float64
+
+    def __add__(self, o: Interval2) -> Interval2:
+        return Interval2(self.lo + o.lo, self.hi + o.hi)
+
+    def __mul__(self, s: Float64) -> Interval2:
+        return Interval2(self.lo * s, self.hi * s)
+
+    def __eq__(self, o: Interval2) -> Bool:
+        return self.lo == o.lo and self.hi == o.hi
+
+    def width(self) -> Float64:
+        return self.hi - self.lo
+
+    def contains(self, x: Float64) -> Bool:
+        return x >= self.lo and x <= self.hi
+
+    def overlaps(self, o: Interval2) -> Bool:
+        return self.lo <= o.hi and o.lo <= self.hi

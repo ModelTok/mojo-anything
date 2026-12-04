@@ -1,0 +1,1 @@
+"def max_of3[T: Copyable & Movable & Comparable](a: T, b: T, c: T) -> T:\n    var m = a\n    if m < b:\n        m = b\n    if m < c:\n        m = c\n    return m\n"

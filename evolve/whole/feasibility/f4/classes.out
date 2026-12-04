@@ -1,0 +1,33 @@
+keyed 5965, key errors 0, not reached 191, usr mismatches 0
+## all functions: 5965 functions, 5143 classes, 971 in classes of 2+ (16.3%), beyond-first duplicates 822
+size distribution (classes): {'1': 4994, '2': 85, '3-4': 43, '5-9': 15, '10-49': 5, '50+': 1}
+## <= 80 lines (the anon.py population): 4369 functions, 3548 classes, 969 in classes of 2+ (22.2%), beyond-first duplicates 821
+size distribution (classes): {'1': 3400, '2': 84, '3-4': 43, '5-9': 15, '10-49': 5, '50+': 1}
+## bodies of more than 12 AST items (excluding empty and one-statement bodies): 5383 functions, 5108 classes, 409 in classes of 2+ (7.6%), beyond-first duplicates 275
+size distribution (classes): {'1': 4974, '2': 84, '3-4': 37, '5-9': 10, '10-49': 3}
+
+## 20 largest classes (all functions)
+| size | lines | example | C++ (first lines) |
+|---|---|---|---|
+| 481 | 3 | F896 `EnergyPlus::ElectPwrSvcMgrData::init_constant_state` | `void init_constant_state([[maybe_unused]] EnergyPlusData &state) override { }` |
+| 21 | 12 | F6552 `todayWeatherOutDryBulbAtTime` | `Real64 todayWeatherOutDryBulbAtTime(EnergyPlusState state, int hour, int timeStepNum) { auto *thisState = stat` |
+| 17 | 5 | F6631 `callbackBeginNewEnvironment` | `void callbackBeginNewEnvironment(EnergyPlusState state, std::function<void(EnergyPlusState)> const &f) { auto ` |
+| 17 | 5 | F6632 `callbackBeginNewEnvironment` | `void callbackBeginNewEnvironment(EnergyPlusState state, void (*f)(EnergyPlusState)) { auto *thisState = reinte` |
+| 12 | 4 | F2278 `EnergyPlus::ResultsFramework::MeterVariable::accumulative` | `bool MeterVariable::accumulative() const { return acc; }` |
+| 11 | 4 | F593 `EnergyPlus::DCtoACInverter::pvWattsInverterEfficiency` | `Real64 DCtoACInverter::pvWattsInverterEfficiency() { return pvWattsInverterEfficiency_; }` |
+| 9 | 4 | F595 `EnergyPlus::DCtoACInverter::aCPowerOut` | `Real64 DCtoACInverter::aCPowerOut() const { return aCPowerOut_; }` |
+| 8 | 4 | F538 `EnergyPlus::CoolingAirFlowSizer::clearState` | `void CoolingAirFlowSizer::clearState() { BaseSizerWithScalableInputs::clearState(); }` |
+| 8 | 4 | F869 `EnergyPlus::EMSManagerData::init_state` | `void init_state([[maybe_unused]] EnergyPlusData &state) override { EMSManager::CheckIfAnyEMS(state); }` |
+| 8 | 5 | F6527 `year` | `int year(EnergyPlusState state) { const auto *thisState = static_cast<EnergyPlus::EnergyPlusData *>(state); re` |
+| 7 | 4 | F1706 `EnergyPlus::Material::MaterialShade::can_instantiate` | `bool can_instantiate() override { return true; } // Allows this class to be instantiated` |
+| 7 | 6 | F5184 `EnergyPlus::ReportCoilSelection::setCoilEntAirHumRat` | `void setCoilEntAirHumRat(EnergyPlusData &state, int const coilNum, Real64 const entAirHumrat) { assert(coilNum` |
+| 7 | 4 | F2310 `EnergyPlus::ResultsFramework::SimInfo::setProgramVersion` | `void SimInfo::setProgramVersion(const std::string &programVersion) { ProgramVersion = programVersion; }` |
+| 7 | 8 | F6604 `psyTwbFnTdbWPb` | `Real64 psyTwbFnTdbWPb(EnergyPlusState state, Real64 const Tdb, Real64 const W, Real64 const Pb) { // dry-bulb ` |
+| 6 | 23 | F3296 `EnergyPlus::Convect::CalcKhalifaEq3WallAwayFromHeat` | `Real64 CalcKhalifaEq3WallAwayFromHeat(Real64 const DeltaTemp) // [C] temperature difference between surface an` |
+| 6 | 9 | F1492 `EnergyPlus::HybridEvapCoolingModel::CMode::InitializeOutdoorAirHumidityRatioConstraints` | `void CMode::InitializeOutdoorAirHumidityRatioConstraints(Real64 min, Real64 max) { // minimum 0.00 maximum 0.1` |
+| 5 | 4 | F893 `EnergyPlus::ElectPowerLoadCenter::generatorListName` | `std::string const &ElectPowerLoadCenter::generatorListName() const { return generatorListName_; }` |
+| 5 | 5 | F590 `EnergyPlus::DCtoACInverter::reinitZoneGainsAtBeginEnvironment` | `void DCtoACInverter::reinitZoneGainsAtBeginEnvironment() { qdotConvZone_ = 0.0; qdotRadZone_ = 0.0; }` |
+| 5 | 18 | F2451 `EnergyPlus::SQLite::NominalElectricEquipment::insertIntoSQLite` | `bool SQLite::NominalElectricEquipment::insertIntoSQLite(sqlite3_stmt *insertStmt) { sqliteBindInteger(insertSt` |
+| 5 | 4 | F2486 `EnergyPlus::Sched::DaySchedule::can_instantiate` | `void can_instantiate() override { assert(false); } // makes class concrete, but don't call this` |
+
+wrote 30 pairs to pairs.md

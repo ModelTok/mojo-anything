@@ -1,0 +1,52 @@
+from emberjson import Array, Object, Value
+from std.collections import List
+from std.string import String
+from std.sys import Error
+from std.builtin import Int, UInt8, Bool, Float64
+
+def q35(mut self, q24: String, mut q28: Int) raises -> Value:
+    self.q43(q24, q28)
+    var save_i = q28
+    while True:
+        if save_i == self.q14:
+            break
+        var c = String(q24[byte=save_i:save_i + 1])
+        if c == String(self.q15) or c == "\n" or c == "\r":
+            break
+        save_i += 1
+    var diff = save_i - q28
+    var q2 = String(q24[byte=q28:save_i])
+    self.q12 += diff
+    q28 = save_i
+    var plus_sign = 0
+    if q2.byte_length() > 0 and String(q2[byte=0:1]) == "+":
+        plus_sign = 1
+    var val: Float64
+    try:
+        val = Float64(String(q2[byte=plus_sign:]))
+    except:
+        return self.q38(q2)
+    var value_end = q2.byte_length()
+    var result_ptr = value_end
+    var i = plus_sign
+    var parsed = False
+    try:
+        val = Float64(String(q2[byte=plus_sign:]))
+        parsed = True
+    except:
+        parsed = False
+    if not parsed:
+        return self.q38(q2)
+    result_ptr = value_end
+    if result_ptr != value_end:
+        var initial_ptr = result_ptr
+        while self.q15 != 32 and result_ptr != value_end:
+            if String(q2[byte=result_ptr:result_ptr + 1]) != " ":
+                break
+            result_ptr += 1
+        if result_ptr == value_end:
+            q28 -= (value_end - initial_ptr)
+            self.q12 -= (value_end - initial_ptr)
+            return val
+        return self.q38(q2)
+    return val

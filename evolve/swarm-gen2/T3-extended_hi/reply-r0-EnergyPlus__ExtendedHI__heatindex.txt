@@ -1,0 +1,12 @@
+from std.math import sqrt
+
+def q46(mut state: q15, q28: Float64, q37: Float64) raises -> Float64:
+    var rootAlgoBackup = state.q16.q14
+    state.q16.q14 = q1.q9
+    var q44 = q17.q3
+    var eqvar_value = q41(state, q28, q37, q44)
+    var q25 = q43(state, q44, eqvar_value)
+    if q28 == 0.0:
+        q25 = 0.0
+    state.q16.q14 = rootAlgoBackup
+    return q25

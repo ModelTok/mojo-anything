@@ -1,0 +1,28 @@
+#!/usr/bin/env bash
+# Rough counts (regex, not a parser) of C++ features in EnergyPlus src that have no direct Mojo 1.2 form.
+S=~/github/EnergyPlus/src/EnergyPlus
+c() { printf '%-34s %6s\n' "$1" "$(grep -rhoE "$2" $S --include=*.cc --include=*.hh | wc -l)"; }
+c "virtual (methods)" '\bvirtual\b'
+c "override" '\boverride\b'
+c "class/struct with base (: public)" '(class|struct)\s+\w+\s*(final\s*)?:\s*(public|protected|private)?\s*[A-Z]'
+c "template<" '\btemplate\s*<'
+c "goto" '\bgoto\b'
+c "union" '\bunion\b'
+c "dynamic_cast" 'dynamic_cast'
+c "static_cast<...*>" 'static_cast<[^>]*\*>'
+c "raw pointer member/param (T *x)" '\b[A-Z]\w*\s*\*\s*\w+\s*[;,)=]'
+c "std::shared_ptr" 'std::shared_ptr'
+c "std::unique_ptr" 'std::unique_ptr'
+c "std::function" 'std::function'
+c "lambda [&] or [=]" '\[[&=][^]]*\]\s*\('
+c "static local variables" '^\s+static\s+(thread_local\s+)?[A-Za-z_:<>]+\s+\w+\s*(=|;|\{)'
+c "thread_local" '\bthread_local\b'
+c "std::thread/async/atomic/mutex" 'std::(thread|async|atomic|mutex)'
+c "operator overloads" '\boperator\s*(\(\)|\[\]|[-+*/=<>!&|^%]+)\s*\('
+c "#ifdef / #if" '^\s*#\s*if'
+c "Array1D<" 'Array1D<'
+c "EPVector<" 'EPVector<'
+c "fmt::format/print" 'fmt::(format|print)'
+c "std::map/unordered_map" 'std::(unordered_)?map<'
+c "try/catch" '\bcatch\s*\('
+c "throw" '\bthrow\b'

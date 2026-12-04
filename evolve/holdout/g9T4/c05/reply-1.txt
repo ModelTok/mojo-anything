@@ -1,0 +1,38 @@
+#### FILE transpose.mojo
+def transpose(m: List[List[Float64]]) -> List[List[Float64]]:
+    var rows = len(m)
+    var cols = len(m[0])
+    var t = List[List[Float64]]()
+    for j in range(cols):
+        var row = List[Float64](length=rows, fill=0.0)
+        t.append(row^)
+    for i in range(rows):
+        for j in range(cols):
+            t[j][i] = m[i][j]
+    return t^
+
+#### FILE identity_build.mojo
+def identity_build(n: Int) -> List[List[Float64]]:
+    var m = List[List[Float64]]()
+    for i in range(n):
+        var row = List[Float64](length=n, fill=0.0)
+        row[i] = 1.0
+        m.append(row^)
+    return m^
+
+#### FILE Matrix2.mojo
+@fieldwise_init
+struct Mat2(Copyable, Movable):
+    var a: Float64
+    var b: Float64
+    var c: Float64
+    var d: Float64
+
+    def __add__(self, o: Mat2) -> Mat2:
+        return Mat2(self.a + o.a, self.b + o.b, self.c + o.c, self.d + o.d)
+
+    def __mul__(self, o: Mat2) -> Mat2:
+        return Mat2(self.a * o.a + self.b * o.c, self.a * o.b + self.b * o.d, self.c * o.a + self.d * o.c, self.c * o.b + self.d * o.d)
+
+    def det(self) -> Float64:
+        return self.a * self.d - self.b * self.c

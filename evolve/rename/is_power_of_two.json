@@ -1,0 +1,11 @@
+{
+ "source": "bool A(long B){ return B>0 && (B&(B-1))==0; }",
+ "exports": "def A(B: Int) -> Bool",
+ "notes": "Match the C++ exactly.",
+ "map": {
+  "A": "is_pow2",
+  "B": "n"
+ },
+ "parse_errors": [],
+ "unit": "is_power_of_two"
+}

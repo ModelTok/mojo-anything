@@ -1,0 +1,6 @@
+def clamp_int(x: Int, lo: Int, hi: Int) -> Int:
+    if x < lo:
+        return lo
+    if x > hi:
+        return hi
+    return x

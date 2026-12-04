@@ -1,0 +1,62 @@
+
+----------------------------------------
+define double @ep_InterpolateBetweenFourValues(double noundef %#0, double noundef %#1, double noundef %#2, double noundef %#3, double noundef %#4, double noundef %#5, double noundef %#6, double noundef %#7, double noundef %#8, double noundef %#9) {
+#10:
+  %#11 = fsub double noundef %#3, noundef %#2
+  %#12 = fsub double noundef %#5, noundef %#4
+  %#13 = fmul double %#11, %#12
+  %#14 = fdiv double noundef %#6, %#13
+  %#15 = fsub double noundef %#3, noundef %#0
+  %#16 = fmul double %#14, %#15
+  %#17 = fsub double noundef %#5, noundef %#1
+  %#18 = fmul double %#16, %#17
+  %#19 = fdiv double noundef %#8, %#13
+  %#20 = fsub double noundef %#0, noundef %#2
+  %#21 = fmul double %#19, %#20
+  %#22 = fmul double %#21, %#17
+  %#23 = fadd double %#18, %#22
+  %#24 = fdiv double noundef %#7, %#13
+  %#25 = fmul double %#24, %#15
+  %#26 = fsub double noundef %#1, noundef %#4
+  %#27 = fmul double %#25, %#26
+  %#28 = fadd double %#23, %#27
+  %#29 = fdiv double noundef %#9, %#13
+  %#30 = fmul double %#29, %#20
+  %#31 = fmul double %#30, %#26
+  %#32 = fadd double %#28, %#31
+  ret double %#32
+}
+=>
+define double @ep_InterpolateBetweenFourValues(double noundef %#0, double noundef %#1, double noundef %#2, double noundef %#3, double noundef %#4, double noundef %#5, double noundef %#6, double noundef %#7, double noundef %#8, double noundef %#9) {
+#10:
+  %#11 = fsub double noundef %#3, noundef %#2
+  %#12 = fsub double noundef %#5, noundef %#4
+  %#13 = fmul double %#11, %#12
+  %#14 = fdiv double noundef %#6, %#13
+  %#15 = fsub double noundef %#3, noundef %#0
+  %#16 = fmul double %#14, %#15
+  %#17 = fsub double noundef %#5, noundef %#1
+  %#18 = fmul double %#16, %#17
+  %#19 = fdiv double noundef %#8, %#13
+  %#20 = fsub double noundef %#0, noundef %#2
+  %#21 = fmul double %#19, %#20
+  %#22 = fmul double %#21, %#17
+  %#23 = fadd double %#18, %#22
+  %#24 = fdiv double noundef %#7, %#13
+  %#25 = fmul double %#24, %#15
+  %#26 = fsub double noundef %#1, noundef %#4
+  %#27 = fmul double %#25, %#26
+  %#28 = fadd double %#23, %#27
+  %#29 = fdiv double noundef %#9, %#13
+  %#30 = fmul double %#29, %#20
+  %#31 = fmul double %#30, %#26
+  %#32 = fadd double %#28, %#31
+  ret double %#32
+}
+Transformation seems to be correct! (syntactically equal)
+
+Summary:
+  1 correct transformations
+  0 incorrect transformations
+  0 failed-to-prove transformations
+  0 Alive2 errors

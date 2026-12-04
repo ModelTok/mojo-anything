@@ -1,0 +1,20 @@
+{
+ "source": "struct A {\n    double B; double D; double E; double F;\n    A(double G, double H, double I, double J) : B(G), D(H), E(I), F(J) {}\n    A operator+(const A& K) const { return A(B+K.B, D+K.D, E+K.E, F+K.F); }\n    A operator*(const A& K) const { return A(B*K.B + D*K.E, B*K.D + D*K.F, E*K.B + F*K.E, E*K.D + F*K.F); }\n    double L() const { return B*F - D*E; }\n};",
+ "exports": "struct A(Copyable, Movable)\nvar B: Float64\nvar D: Float64\nvar E: Float64\nvar F: Float64\ndef __add__(self, K: A) -> A\ndef __mul__(self, K: A) -> A\ndef L(self) -> Float64",
+ "notes": "Match the C++ exactly.",
+ "map": {
+  "A": "Mat2",
+  "B": "a",
+  "D": "b",
+  "E": "c",
+  "F": "d",
+  "G": "a_",
+  "H": "b_",
+  "I": "c_",
+  "J": "d_",
+  "K": "o",
+  "L": "det"
+ },
+ "parse_errors": [],
+ "unit": "Matrix2"
+}

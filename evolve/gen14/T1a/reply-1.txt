@@ -1,0 +1,132 @@
+#### FILE mcp_prompts.mojo
+from mojo_anything.json import Value, parse_json
+from mojo_anything.json_text import write_string
+from mojo_anything.skill_files import skill_file_text
+
+def list() raises -> String:
+    return "{\"prompts\":[{\"name\":\"port_unit\",\"title\":" + write_string("Port one unit to Mojo") + ",\"description\":" + write_string("Port one unit of a repository to Mojo: analyze, bridge, record, port it in port.mojo, build, diff, shadow, gate.") + ",\"arguments\":[{\"name\":\"path\",\"description\":" + write_string("Repository root.") + ",\"required\":true},{\"name\":\"unit\",\"description\":" + write_string("Unit id from analyze; the best first port from `start_here` when omitted.") + ",\"required\":false}]},{\"name\":\"port_whole_app\",\"title\":" + write_string("Port a whole app to Mojo") + ",\"description\":" + write_string("Rewrite a whole app (CLI, server or library) as a pure Mojo app: grill the decisions, record the app, put a Mojo front door in mojo/app, port every unit, lift.") + ",\"arguments\":[{\"name\":\"path\",\"description\":" + write_string("Repository root.") + ",\"required\":true}]}]}"
+
+def arg(d: Dict[String, Value], key: String) -> String:
+    if key not in d:
+        return ""
+    var item = d[key]
+    if not item.is_string():
+        return ""
+    var s = item.string()
+    if String(s.strip()) == "":
+        return ""
+    return s
+
+def body(markdown: String) -> String:
+    if markdown.startswith("---\n"):
+        var rest = markdown[byte=4:]
+        var i = rest.find("\n---\n")
+        if i >= 0:
+            return String(rest[byte=i + 5:].strip())
+    return String(markdown.strip())
+
+def get(name: String, arguments_json: String) raises -> String:
+    var v = parse_json(arguments_json)
+    if not v.is_object():
+        raise Error("prompt `" + name + "` needs the `path` argument")
+    var d = v.object()
+    var path = arg(d.copy(), "path")
+    if path == "":
+        raise Error("prompt `" + name + "` needs the `path` argument")
+    var description = ""
+    var text = ""
+    if name == "port_unit":
+        description = "Port one unit to Mojo"
+        var unit = arg(d.copy(), "unit")
+        var target = ""
+        if unit != "":
+            target = "Port the unit `" + unit + "` of the repository at " + path + " to Mojo with mojo-anything."
+        else:
+            target = "Port one unit of the repository at " + path + " to Mojo with mojo-anything: run analyze on it first and take the best first port from `start_here`."
+        text = body(skill_file_text("SKILL.md")) + "\n\n---\n\nFollow the guide above. " + target + " Call the port done only when gate passes."
+    elif name == "port_whole_app":
+        description = "Port a whole app to Mojo"
+        text = body(skill_file_text("whole-app.md")) + "\n\n---\n\nEach unit goes through the per-unit loop:\n\n" + body(skill_file_text("SKILL.md")) + "\n\n---\n\nFollow the guides above. Rewrite the app at " + path + " as a pure Mojo app with mojo-anything, keeping the original only as reference."
+    else:
+        raise Error("unknown prompt `" + name + "`")
+    return "{\"description\":" + write_string(description) + ",\"messages\":[{\"role\":\"user\",\"content\":{\"type\":\"text\",\"text\":" + write_string(text) + "}}]}"
+
+#### FILE codegen_py.mojo
+def rust_literal(default: String) -> Optional[String]:
+    var d = String(default.strip())
+    if d == "True" or d == "true":
+        return "true"
+    if d == "False" or d == "false":
+        return "false"
+    if d == "None":
+        return None
+    var digits = d.replace("_", "")
+    var idigits = digits
+    if idigits.startswith("+"):
+        idigits = idigits[byte=1:]
+    try:
+        _ = Int(idigits)
+        return digits
+    except:
+        pass
+    if digits.find(".") >= 0 or digits.find("e") >= 0:
+        var ok = True
+        try:
+            _ = Float(digits)
+        except:
+            ok = False
+        if not ok:
+            var alt = digits
+            if alt.startswith("+"):
+                alt = alt[byte=1:]
+            if alt.endswith("."):
+                alt = alt + "0"
+            if alt.find(".e") >= 0:
+                alt = alt.replace(".e", ".0e")
+            if alt.startswith("."):
+                alt = "0" + alt
+            try:
+                _ = Float(alt)
+                ok = True
+            except:
+                ok = False
+        if ok:
+            if digits.find(".") >= 0:
+                return digits
+            return digits + "_f64"
+    if d.byte_length() < 2:
+        return None
+    var q = d.as_bytes()[0]
+    if q != 34 and q != 39:
+        return None
+    var inner = d[byte=1:d.byte_length() - 1]
+    if inner.find("\\") >= 0 or inner.find("\"") >= 0 or inner.find("'") >= 0:
+        return None
+    return "String::from(\"" + inner + "\")"
+
+#### FILE codegen_batch.mojo
+@fieldwise_init
+struct Batch(Copyable, Movable):
+    function: String
+    param: String
+
+def parse_batch(spec: String) -> Optional[Batch]:
+    var i = spec.find(":")
+    if i < 0:
+        return None
+    var function = String(spec[byte=0:i].strip())
+    var param = String(spec[byte=i + 1:].strip())
+    return Batch(function, param)
+
+def pascal(name: String) -> String:
+    var out = ""
+    var up = True
+    for c in name.codepoints():
+        if c == 95 or c == 45:
+            up = True
+        elif up:
+            out += String(c).upper()
+            up = False
+        else:
+            out += String(c)
+    return out

@@ -1,0 +1,20 @@
+{
+ "source": "struct A { int B; int D; int E; };\nbool F(int G) {\n    return (G % 4 == 0 && G % 100 != 0) || (G % 400 == 0);\n}\nint H(A I) {\n    int J[12] = {31,28,31,30,31,30,31,31,30,31,30,31};\n    int K = I.E;\n    for (int L = 0; L < I.D - 1; ++L) K += J[L];\n    if (I.D > 2 && F(I.B)) K += 1;\n    return K;\n}",
+ "exports": "struct A(Copyable, Movable)\nvar B: Int\nvar D: Int\nvar E: Int\ndef F(G: Int) -> Bool\ndef H(I: A) -> Int\nvar J: List[Int] = [31,28,31,30,31,30,31,31,30,31,30,31]\nvar K = I.E",
+ "notes": "Match the C++ exactly.",
+ "map": {
+  "A": "Date",
+  "B": "year",
+  "D": "month",
+  "E": "day",
+  "F": "is_leap",
+  "G": "y",
+  "H": "day_of_year",
+  "I": "d",
+  "J": "days",
+  "K": "total",
+  "L": "i"
+ },
+ "parse_errors": [],
+ "unit": "Date"
+}

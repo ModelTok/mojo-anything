@@ -1,0 +1,17 @@
+{
+ "source": "int A(const std::vector<std::string>& B, const std::vector<int>& D, const std::vector<std::string>& E, const std::vector<int>& F, const std::string& G){\n    std::map<std::string,int> H;\n    for (size_t I = 0; I < B.size(); ++I) H[B[I]] += D[I];\n    for (size_t I = 0; I < E.size(); ++I) H[E[I]] += F[I];\n    return H[G];\n}",
+ "exports": "def A(B: List[String], D: List[Int], E: List[String], F: List[Int], G: String) raises -> Int",
+ "notes": "Match the C++ exactly.",
+ "map": {
+  "A": "merge_sum",
+  "B": "k1",
+  "D": "v1",
+  "E": "k2",
+  "F": "v2",
+  "G": "target",
+  "H": "m",
+  "I": "i"
+ },
+ "parse_errors": [],
+ "unit": "merge_sum"
+}

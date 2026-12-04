@@ -1,0 +1,243 @@
+{
+  "units": [
+    "merge_sum",
+    "Triple",
+    "TimeSpan",
+    "binary_search",
+    "int_pow",
+    "gray_code",
+    "reverse_in_place",
+    "range_sum",
+    "Calculator",
+    "Thermostat",
+    "parse_bool_checked",
+    "checked_log2",
+    "lookup_default",
+    "min_value_key",
+    "matrix_determinant_3x3",
+    "transpose",
+    "identity_build",
+    "Matrix2",
+    "Interval2",
+    "run_length_encode",
+    "count_chars",
+    "Date",
+    "Box3",
+    "Maybe_generic",
+    "mutual_recursion_even_odd",
+    "power_rec",
+    "reverse_number_rec",
+    "is_power_of_two",
+    "bitwise_abs",
+    "fraction_reduce_num",
+    "factorial_iter",
+    "clamp_int",
+    "dispatch_op",
+    "collatz_steps_capped",
+    "running_apply",
+    "scale_then_offset",
+    "clamp_functor",
+    "bump_counter",
+    "swap_refs",
+    "lookup_grows",
+    "stock_after",
+    "split_minutes",
+    "bucket_index",
+    "Pair_generic",
+    "max_of3",
+    "Stack_generic"
+  ],
+  "spent_usd": 0.03753,
+  "skipped_chunks": 0,
+  "setups": [
+    {
+      "setup": "g11T6",
+      "params": {
+        "model": "deepseek/deepseek-v4.1-flash",
+        "effort_deepseek": "none",
+        "pack_core": true,
+        "pack_lang": false,
+        "short": true,
+        "repair": 1,
+        "mode": "batch",
+        "sort": "price"
+      },
+      "search": {
+        "efficiency": 18.77,
+        "usd_per_1k": 0.0005
+      },
+      "holdout": {
+        "all": {
+          "units": 46,
+          "units_all_pass": 35,
+          "cases_passed": 162,
+          "cases": 243
+        },
+        "clean": {
+          "units": 46,
+          "units_all_pass": 35,
+          "cases_passed": 162,
+          "cases": 243
+        },
+        "efficiency": 6.29,
+        "usd_per_1k": 0.00179,
+        "cost_usd": 0.00512,
+        "chunks_run": 16,
+        "of": 16
+      },
+      "clean_set": "all held-out units"
+    },
+    {
+      "setup": "g12T2",
+      "params": {
+        "model": "deepseek/deepseek-v4.1-flash",
+        "effort_deepseek": "none",
+        "pack_core": true,
+        "pack_lang": true,
+        "short": false,
+        "repair": 1,
+        "mode": "batch",
+        "sort": "price",
+        "cpp_pack": "v1"
+      },
+      "search": {
+        "efficiency": 12.37,
+        "usd_per_1k": 0.0006
+      },
+      "holdout": {
+        "all": {
+          "units": 46,
+          "units_all_pass": 34,
+          "cases_passed": 182,
+          "cases": 243
+        },
+        "clean": {
+          "units": 46,
+          "units_all_pass": 34,
+          "cases_passed": 182,
+          "cases": 243
+        },
+        "efficiency": 4.45,
+        "usd_per_1k": 0.00183,
+        "cost_usd": 0.00524,
+        "chunks_run": 16,
+        "of": 16
+      },
+      "clean_set": "all held-out units"
+    },
+    {
+      "setup": "g10T5",
+      "params": {
+        "model": "minimax/minimax-m3.1-flash",
+        "effort_minimax": "low",
+        "pack_core": true,
+        "pack_lang": true,
+        "short": true,
+        "repair": 1,
+        "mode": "batch",
+        "sort": "price",
+        "cpp_pack": "v1"
+      },
+      "search": {
+        "efficiency": 12.06,
+        "usd_per_1k": 0.0017
+      },
+      "holdout": {
+        "all": {
+          "units": 46,
+          "units_all_pass": 35,
+          "cases_passed": 157,
+          "cases": 243
+        },
+        "clean": {
+          "units": 46,
+          "units_all_pass": 35,
+          "cases_passed": 157,
+          "cases": 243
+        },
+        "efficiency": 2.88,
+        "usd_per_1k": 0.00405,
+        "cost_usd": 0.01158,
+        "chunks_run": 16,
+        "of": 16
+      },
+      "clean_set": "all held-out units"
+    },
+    {
+      "setup": "g11T10",
+      "params": {
+        "model": "deepseek/deepseek-v4.1-flash",
+        "effort_deepseek": "low",
+        "pack_core": true,
+        "pack_lang": true,
+        "short": false,
+        "repair": 1,
+        "mode": "batch",
+        "sort": "price",
+        "cpp_pack": "v1"
+      },
+      "search": {
+        "efficiency": 11.7,
+        "usd_per_1k": 0.0013
+      },
+      "holdout": {
+        "all": {
+          "units": 46,
+          "units_all_pass": 40,
+          "cases_passed": 211,
+          "cases": 243
+        },
+        "clean": {
+          "units": 46,
+          "units_all_pass": 40,
+          "cases_passed": 211,
+          "cases": 243
+        },
+        "efficiency": 3.93,
+        "usd_per_1k": 0.005,
+        "cost_usd": 0.0143,
+        "chunks_run": 16,
+        "of": 16
+      },
+      "clean_set": "all held-out units"
+    },
+    {
+      "setup": "g9T4",
+      "params": {
+        "model": "deepseek/deepseek-v4.1-flash",
+        "effort_deepseek": "low",
+        "pack_core": true,
+        "pack_lang": true,
+        "short": true,
+        "repair": 2,
+        "mode": "batch",
+        "sort": "price",
+        "cpp_pack": "v2"
+      },
+      "search": {
+        "efficiency": 11.06,
+        "usd_per_1k": 0.0013
+      },
+      "holdout": {
+        "all": {
+          "units": 46,
+          "units_all_pass": 41,
+          "cases_passed": 213,
+          "cases": 243
+        },
+        "clean": {
+          "units": 3,
+          "units_all_pass": 2,
+          "cases_passed": 45,
+          "cases": 53
+        },
+        "efficiency": 3.01,
+        "usd_per_1k": 0.00587,
+        "cost_usd": 0.0168,
+        "chunks_run": 16,
+        "of": 16
+      },
+      "clean_set": "GEPA test units only (pack v2 trained on the rest)"
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+from std.math import exp, pow
+
+def pvstar(T: Float64) raises -> Float64:
+    if T == 0.0:
+        return 0.0
+    if T < 273.16:
+        return 611.65 * pow(T / 273.16, (1879.0 - 1861.0) / 461.0) * exp((2.3740e6 + 0.3337e6 - (1418.0 - 1861.0) * 273.16) / 461.0 * (1.0 / 273.16 - 1.0 / T))
+    return 611.65 * pow(T / 273.16, (1879.0 - 4119.0) / 461.0) * exp((2.3740e6 - (1418.0 - 4119.0) * 273.16) / 461.0 * (1.0 / 273.16 - 1.0 / T))
+
+def Le(T: Float64) raises -> Float64:
+    return 2.3740e6 + (1418.0 - 4119.0) * (T - 273.16) + 461.0 * T
+
+def Qv(Ta: Float64, Pa: Float64) raises -> Float64:
+    var Pc = 0.9 * pvstar(310.0)
+    var L = Le(310.0)
+    return 1.43e-6 * 180.0 * (1006.04 * (310.0 - Ta) + L * 287.04 / (1.013e5 * 461.0) * (Pc - Pa))

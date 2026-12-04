@@ -1,0 +1,27 @@
+{
+ "source": "struct A {\n    double B, D, E, F, G, H;\n    A(double I, double J, double K, double L, double M, double N)\n        : B(I), D(J), E(K), F(L), G(M), H(N) {}\n    double O() const { return (F-B)*(G-D)*(H-E); }\n    bool P(double Q, double R, double S) const {\n        return Q >= B && Q <= F && R >= D && R <= G && S >= E && S <= H;\n    }\n};",
+ "exports": "struct A(Copyable, Movable)\nvar B: Float64\nvar D: Float64\nvar E: Float64\nvar F: Float64\nvar G: Float64\nvar H: Float64\ndef O(self) -> Float64\ndef P(self, Q: Float64, R: Float64, S: Float64) -> Bool",
+ "notes": "Match the C++ exactly.",
+ "map": {
+  "A": "Box3",
+  "B": "lx",
+  "D": "ly",
+  "E": "lz",
+  "F": "ux",
+  "G": "uy",
+  "H": "uz",
+  "I": "lx_",
+  "J": "ly_",
+  "K": "lz_",
+  "L": "ux_",
+  "M": "uy_",
+  "N": "uz_",
+  "O": "volume",
+  "P": "contains",
+  "Q": "x",
+  "R": "y",
+  "S": "z"
+ },
+ "parse_errors": [],
+ "unit": "Box3"
+}

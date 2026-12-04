@@ -1,0 +1,12 @@
+from emberjson import Array, Object, Value
+
+def q36(mut self, q24: String, q28: Int) raises -> q1:
+    var save_index = q28
+    var save_line_num = self.q11
+    var save_line_index = self.q12
+    var save_beginning_of_line_index = self.q13
+    var token = self.q37(q24, save_index)
+    self.q11 = save_line_num
+    self.q12 = save_line_index
+    self.q13 = save_beginning_of_line_index
+    return token^

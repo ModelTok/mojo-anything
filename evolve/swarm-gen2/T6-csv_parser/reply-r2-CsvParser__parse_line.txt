@@ -1,0 +1,57 @@
+from emberjson import Array, Object, Value
+
+def q33(mut self, q24: String, mut q28: Int, mut q34: Value) raises:
+    var token: q1
+    var column_num = 0
+    var parsed_values = 0
+    var num_columns = len(q34)
+    var has_extra_columns = False
+    var this_cur_line_num = self.q11
+    var this_beginning_of_line_index = self.q13
+
+    def getCurrentLine() -> String:
+        var found_index = q24.find("\r\n", this_beginning_of_line_index)
+        if found_index != -1:
+            return String(q24[byte=this_beginning_of_line_index:found_index])
+        return String()
+
+    while True:
+        token = self.q36(q24, q28)
+        if token == q1.q6 or token == q1.q4:
+            if has_extra_columns:
+                self.q18.append(("q9 - Line " + String(this_cur_line_num) + " - Expected " + String(num_columns) + " q34, got " + String(parsed_values) + ". Ignored extra q34. Error in following line.", False))
+                self.q18.append((getCurrentLine(), True))
+            elif parsed_values != num_columns:
+                var found_index = q24.find("\r\n", this_beginning_of_line_index)
+                var line: String
+                if found_index != -1:
+                    line = String(q24[byte=this_beginning_of_line_index:found_index])
+                var last_line = False
+                if token == q1.q4 or (found_index + 1 == self.q14) or (found_index + 2 == self.q14):
+                    last_line = True
+                if line.byte_length() != 0 or not last_line:
+                    self.q10 = False
+                    self.q17.append(("q9 - Line " + String(this_cur_line_num) + " - Expected " + String(num_columns) + " q34, got " + String(parsed_values) + ". Error in following line.", False))
+                    self.q17.append((line, True))
+            _ = self.q37(q24, q28)
+            return
+        if token == q1.q5:
+            _ = self.q37(q24, q28)
+            token = self.q36(q24, q28)
+            if token == q1.q5:
+                var next_col = column_num + 1
+                if next_col < num_columns:
+                    q34[next_col].append(Value())
+                    self.q18.append(("q9 - Line " + String(this_cur_line_num) + " Column " + String(next_col + 1) + " - Blank q2 found, setting to null. Error in following line.", False))
+                    self.q18.append((getCurrentLine(), True))
+                else:
+                    has_extra_columns = True
+                parsed_values += 1
+            column_num += 1
+        else:
+            if column_num < num_columns:
+                q34[column_num].append(self.q35(q24, q28))
+            else:
+                _ = self.q35(q24, q28)
+                has_extra_columns = True
+            parsed_values += 1

@@ -1,0 +1,1 @@
+int main(){ printf("%ld\n", dispatch_op(0,6,4)); printf("%ld\n", dispatch_op(1,6,4)); printf("%ld\n", dispatch_op(2,6,4)); printf("%ld\n", dispatch_op(3,12,4)); printf("%ld\n", dispatch_op(3,5,0)); printf("%ld\n", dispatch_op(9,1,1)); return 0; }

@@ -1,0 +1,280 @@
+{
+  "generation": 15,
+  "spent_usd": 0.07565,
+  "trials": [
+    {
+      "trial": "T8",
+      "params": {
+        "model": "deepseek/deepseek-v4.1-flash",
+        "effort_deepseek": "low",
+        "pack_core": true,
+        "pack_lang": false,
+        "short": true,
+        "repair": 1,
+        "mode": "batch",
+        "sort": "price"
+      },
+      "estimate_usd": 0.0165,
+      "values": [
+        5.1702,
+        0.0052,
+        100.0
+      ],
+      "failed_share": 0.0,
+      "length": 0.116,
+      "cost_usd": 0.00169,
+      "samples": 1
+    },
+    {
+      "trial": "T5",
+      "params": {
+        "model": "minimax/minimax-m3.1-flash",
+        "effort_minimax": "low",
+        "pack_core": false,
+        "pack_lang": true,
+        "short": false,
+        "repair": 2,
+        "mode": "batch",
+        "sort": "default",
+        "cpp_pack": "v1"
+      },
+      "estimate_usd": 0.0401,
+      "values": [
+        8.2192,
+        0.0082,
+        63.1579
+      ],
+      "failed_share": 0.3684,
+      "length": 0.326,
+      "cost_usd": 0.00519,
+      "samples": 1
+    },
+    {
+      "trial": "T9",
+      "params": {
+        "model": "minimax/minimax-m3.1-flash",
+        "effort_minimax": "low",
+        "pack_core": true,
+        "pack_lang": false,
+        "short": true,
+        "repair": 2,
+        "mode": "batch",
+        "sort": "default"
+      },
+      "estimate_usd": 0.0401,
+      "values": [
+        2.8263,
+        0.0191,
+        24.6753
+      ],
+      "failed_share": 0.7532,
+      "length": 0.195,
+      "cost_usd": 0.00722,
+      "samples": 1
+    },
+    {
+      "trial": "T7",
+      "params": {
+        "model": "minimax/minimax-m3.1-flash",
+        "effort_minimax": "low",
+        "pack_core": false,
+        "pack_lang": false,
+        "short": true,
+        "repair": 1,
+        "mode": "single",
+        "sort": "price"
+      },
+      "estimate_usd": 0.051,
+      "values": [
+        1.1845,
+        0.0352,
+        12.6761
+      ],
+      "failed_share": 0.8732,
+      "length": 0.378,
+      "cost_usd": 0.0057,
+      "samples": 1
+    },
+    {
+      "trial": "T3",
+      "params": {
+        "model": "deepseek/deepseek-v4.1-flash",
+        "effort_deepseek": "none",
+        "pack_core": true,
+        "pack_lang": false,
+        "short": false,
+        "repair": 1,
+        "mode": "batch",
+        "sort": "price"
+      },
+      "estimate_usd": 0.0165,
+      "values": [
+        39.8178,
+        0.0008,
+        77.4648
+      ],
+      "failed_share": 0.2254,
+      "length": 1.435,
+      "cost_usd": 0.00185,
+      "samples": 1
+    },
+    {
+      "trial": "T2",
+      "params": {
+        "model": "minimax/minimax-m3.1-flash",
+        "effort_minimax": "low",
+        "pack_core": true,
+        "pack_lang": true,
+        "short": false,
+        "repair": 2,
+        "mode": "single",
+        "sort": "default",
+        "cpp_pack": "v2"
+      },
+      "estimate_usd": 0.051,
+      "values": [
+        8.1715,
+        0.0084,
+        43.1925
+      ],
+      "failed_share": 0.5681,
+      "length": 0.494,
+      "cost_usd": 0.01098,
+      "samples": 1
+    },
+    {
+      "trial": "T4",
+      "params": {
+        "model": "minimax/minimax-m3.1-flash",
+        "effort_minimax": "low",
+        "pack_core": false,
+        "pack_lang": true,
+        "short": true,
+        "repair": 2,
+        "mode": "single",
+        "sort": "default",
+        "cpp_pack": "v1"
+      },
+      "estimate_usd": 0.051,
+      "values": [
+        5.3858,
+        0.0121,
+        33.3333
+      ],
+      "failed_share": 0.6667,
+      "length": 0.642,
+      "cost_usd": 0.01024,
+      "samples": 1
+    },
+    {
+      "trial": "T6",
+      "params": {
+        "model": "minimax/minimax-m3.1-flash",
+        "effort_minimax": "low",
+        "pack_core": true,
+        "pack_lang": false,
+        "short": true,
+        "repair": 2,
+        "mode": "single",
+        "sort": "price"
+      },
+      "estimate_usd": 0.051,
+      "values": [
+        2.2076,
+        0.019,
+        15.0235
+      ],
+      "failed_share": 0.8498,
+      "length": 0.345,
+      "cost_usd": 0.00817,
+      "samples": 1
+    },
+    {
+      "trial": "T1",
+      "params": {
+        "model": "deepseek/deepseek-v4.1-flash",
+        "effort_deepseek": "none",
+        "pack_core": false,
+        "pack_lang": false,
+        "short": true,
+        "repair": 2,
+        "mode": "batch",
+        "sort": "default"
+      },
+      "estimate_usd": 0.0165,
+      "values": [
+        15.2586,
+        0.0075,
+        63.8498
+      ],
+      "failed_share": 0.3615,
+      "length": 1.268,
+      "cost_usd": 0.0104,
+      "samples": 1
+    },
+    {
+      "trial": "T10",
+      "params": {
+        "model": "tencent/hy4",
+        "effort_hy4": "low",
+        "pack_core": false,
+        "pack_lang": true,
+        "short": false,
+        "repair": 2,
+        "mode": "batch",
+        "sort": "price",
+        "cpp_pack": "v1"
+      },
+      "estimate_usd": 0.3,
+      "values": [
+        0.0,
+        14.2017,
+        0.0
+      ],
+      "failed_share": 1.0,
+      "length": 0.0,
+      "cost_usd": 0.0142,
+      "samples": 1
+    }
+  ],
+  "pareto_front": [
+    {
+      "gen": 15,
+      "id": "T3",
+      "params": {
+        "model": "deepseek/deepseek-v4.1-flash",
+        "effort_deepseek": "none",
+        "pack_core": true,
+        "pack_lang": false,
+        "short": false,
+        "repair": 1,
+        "mode": "batch",
+        "sort": "price"
+      },
+      "values": [
+        39.81782693558881,
+        0.0007574571715686275,
+        77.46478873239437
+      ]
+    },
+    {
+      "gen": 15,
+      "id": "T8",
+      "params": {
+        "model": "deepseek/deepseek-v4.1-flash",
+        "effort_deepseek": "low",
+        "pack_core": true,
+        "pack_lang": false,
+        "short": true,
+        "repair": 1,
+        "mode": "batch",
+        "sort": "price"
+      },
+      "values": [
+        5.170219535475661,
+        0.005198100959999999,
+        100.0
+      ]
+    }
+  ]
+}

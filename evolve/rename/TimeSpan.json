@@ -1,0 +1,20 @@
+{
+ "source": "struct A {\n    long B;\n    A(long D, long E, long F) : B(D*3600 + E*60 + F) {}\n    A operator+(const A& G) const { A H(0,0,0); H.B = B + G.B; return H; }\n    A operator-(const A& G) const { A H(0,0,0); H.B = B - G.B; return H; }\n    A operator*(long I) const { A H(0,0,0); H.B = B * I; return H; }\n    bool operator<(const A& G) const { return B < G.B; }\n    bool operator==(const A& G) const { return B == G.B; }\n    long J() const { return B / 3600; }\n    long K() const { return (B / 60) % 60; }\n    long L() const { return B % 60; }\n};",
+ "exports": "struct A(Copyable, Movable), built as A(D, E, F) from three Int values, with field B: Int, operators + and - (A), * (Int), < and == (Bool), and methods J(self), K(self), L(self) -> Int",
+ "notes": "Match the C++ exactly, including negative spans (long is 64-bit).",
+ "map": {
+  "A": "TimeSpan",
+  "B": "secs",
+  "D": "h",
+  "E": "m",
+  "F": "s",
+  "G": "o",
+  "H": "r",
+  "I": "n",
+  "J": "hours",
+  "K": "minutes",
+  "L": "seconds"
+ },
+ "parse_errors": [],
+ "unit": "TimeSpan"
+}

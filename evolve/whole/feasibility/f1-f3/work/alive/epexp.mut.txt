@@ -1,0 +1,42 @@
+
+----------------------------------------
+declare double @exp(noundef double)
+
+define double @ep_epexp(double noundef %#0, double noundef %#1) {
+#2:
+  %#5 = fcmp oeq double noundef %#1, 0e+00
+  br i1 %#5, label %#4, label %#3
+
+#3:
+  %#6 = fdiv double noundef %#0, noundef %#1
+  %#7 = call double @exp(noundef double %#6)
+  br label %#4
+
+#4:
+  %.0 = phi double [ %#7, %#3 ], [ 0e+00, %#2 ]
+  ret double %.0
+}
+=>
+declare double @exp(double)
+
+define double @ep_epexp(double noundef %#0, double noundef %#1) {
+#2:
+  %#5 = fcmp oeq double noundef %#1, 0e+00
+  br i1 %#5, label %#4, label %#3
+
+#3:
+  %#6 = fsub double noundef %#0, noundef %#1
+  %#7 = call double @exp(double %#6)
+  br label %#4
+
+#4:
+  %#8 = phi double [ %#7, %#3 ], [ 0e+00, %#2 ]
+  ret double %#8
+}
+ERROR: Timeout
+
+Summary:
+  0 correct transformations
+  0 incorrect transformations
+  1 failed-to-prove transformations
+  0 Alive2 errors

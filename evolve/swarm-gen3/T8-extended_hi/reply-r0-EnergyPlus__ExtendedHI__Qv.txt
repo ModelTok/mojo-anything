@@ -1,0 +1,15 @@
+from std.math import pow, exp
+
+def q27(q28: Float64, q29: Float64) raises -> Float64:
+    var Q = 180.0
+    var phi_salt = 0.9
+    var Tc = 310.0
+    var Pc = phi_salt * q24(Tc)
+    var eta = 1.43e-6
+    var L = q26(310.0)
+    var p = 1.013e5
+    var rgasa = 287.04
+    var rgasv = 461.0
+    var cva = 719.0
+    var cpa = cva + rgasa
+    return eta * Q * (cpa * (Tc - q28) + L * rgasa / (p * rgasv) * (Pc - q29))

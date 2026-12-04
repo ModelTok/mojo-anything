@@ -1,0 +1,22 @@
+#### FILE u25.mojo
+def A(B: Int) -> Int:
+    var D = B // 60
+    if B % 60 != 0 and B < 0:
+        D += 1
+    var E = B - D * 60
+    return D * 1000 + E
+
+#### FILE u26.mojo
+def A(B: List[String], D: List[Int], E: List[String]) raises -> Int:
+    var F = Dict[String, Int]()
+    for G in range(len(B)):
+        F[B[G]] = D[G]
+    var H = 0
+    for I in E:
+        if I not in F:
+            F[I] = 0
+        if F[I] == 0:
+            H += 1
+        else:
+            F[I] -= 1
+    return H * 1000 + len(F)

@@ -1,0 +1,1 @@
+"def lookup_default(m: Dict[String, Int], key: String, dflt: Int) -> Int:\n    if key not in m:\n        return dflt\n    return m[key]\n"

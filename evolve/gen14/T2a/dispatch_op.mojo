@@ -1,0 +1,15 @@
+def dispatch_op(op: Int, a: Int, b: Int) -> Int:
+    if op == 0:
+        return a + b
+    if op == 1:
+        return a - b
+    if op == 2:
+        return a * b
+    if op == 3:
+        if b == 0:
+            return 0
+        var q = a // b
+        if a % b != 0 and ((a < 0) != (b < 0)):
+            q += 1
+        return q
+    return -1

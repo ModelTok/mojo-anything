@@ -1,0 +1,232 @@
+#### FUNCTION CsvParser.parse_csv
+def parse_csv(mut self, csv: String, mut index: Int) raises -> Value:
+    var root = Object()
+    var header = Array()
+    var columns = Array()
+    root["header"] = header
+    root["values"] = columns
+    var check_first_row = True
+    var has_header = self.rows_to_skip == 1
+    if self.csv_size > 3:
+        if csv[byte=0] == 0xEF and csv[byte=1] == 0xBB and csv[byte=2] == 0xBF:
+            index += 3
+            self.index_into_cur_line += 3
+    if self.rows_to_skip > 1:
+        self.skip_rows(csv, index)
+    while True:
+        if index == self.csv_size:
+            break
+        if check_first_row:
+            if has_header:
+                self.parse_header(csv, index, root["header"])
+            var num_columns = self.find_number_columns(csv, index)
+            check_first_row = False
+            for _ in range(num_columns):
+                root["values"].append(Array())
+            continue
+        self.parse_line(csv, index, root["values"])
+        if not self.success:
+            break
+    return root
+
+#### FUNCTION CsvParser.parse_header
+def parse_header(mut self, csv: String, mut index: Int, mut header: Value) raises:
+    while True:
+        var token = self.look_ahead(csv, index)
+        if token == Token.LINE_END or token == Token.FILE_END:
+            _ = self.next_token(csv, index)
+            return
+        if token == Token.DELIMITER:
+            _ = self.next_token(csv, index)
+        else:
+            header.append(self.parse_value(csv, index))
+
+#### FUNCTION CsvParser.parse_line
+def parse_line(mut self, csv: String, mut index: Int, mut columns: Value) raises:
+    var token: Token
+    var column_num = 0
+    var parsed_values = 0
+    var num_columns = len(columns)
+    var has_extra_columns = False
+    var this_cur_line_num = self.cur_line_num
+    var this_beginning_of_line_index = self.beginning_of_line_index
+    while True:
+        token = self.look_ahead(csv, index)
+        if token == Token.LINE_END or token == Token.FILE_END:
+            if has_extra_columns:
+                self.warnings_.append(("CsvParser - Line " + String(this_cur_line_num) + " - Expected " + String(num_columns) + " columns, got " + String(parsed_values) + ". Ignored extra columns. Error in following line.", False))
+                var found_index0 = csv.find("\r\n", this_beginning_of_line_index)
+                var line0: String
+                if found_index0 != -1:
+                    line0 = String(csv[byte=this_beginning_of_line_index:found_index0])
+                self.warnings_.append((line0, True))
+            elif parsed_values != num_columns:
+                var found_index = csv.find("\r\n", this_beginning_of_line_index)
+                var line: String
+                if found_index != -1:
+                    line = String(csv[byte=this_beginning_of_line_index:found_index])
+                var last_line = False
+                if token == Token.FILE_END or (found_index + 1 == self.csv_size) or (found_index + 2 == self.csv_size):
+                    last_line = True
+                if line.byte_length() != 0 or not last_line:
+                    self.success = False
+                    self.errors_.append(("CsvParser - Line " + String(this_cur_line_num) + " - Expected " + String(num_columns) + " columns, got " + String(parsed_values) + ". Error in following line.", False))
+                    self.errors_.append((line, True))
+            _ = self.next_token(csv, index)
+            return
+        if token == Token.DELIMITER:
+            _ = self.next_token(csv, index)
+            token = self.look_ahead(csv, index)
+            if token == Token.DELIMITER:
+                var next_col = column_num + 1
+                if next_col < num_columns:
+                    columns[next_col].append(Value())
+                    self.warnings_.append(("CsvParser - Line " + String(this_cur_line_num) + " Column " + String(next_col + 1) + " - Blank value found, setting to null. Error in following line.", False))
+                    var found_index1 = csv.find("\r\n", this_beginning_of_line_index)
+                    var line1: String
+                    if found_index1 != -1:
+                        line1 = String(csv[byte=this_beginning_of_line_index:found_index1])
+                    self.warnings_.append((line1, True))
+                else:
+                    has_extra_columns = True
+                parsed_values += 1
+            column_num += 1
+        else:
+            if column_num < num_columns:
+                columns[column_num].append(self.parse_value(csv, index))
+            else:
+                _ = self.parse_value(csv, index)
+                has_extra_columns = True
+            parsed_values += 1
+
+#### FUNCTION CsvParser.parse_value
+def parse_value(mut self, csv: String, mut index: Int) raises -> Value:
+    self.eat_whitespace(csv, index)
+    var save_i = index
+    while True:
+        if save_i == self.csv_size:
+            break
+        var c = csv[byte=save_i]
+        if c == self.delimiter or c == 10 or c == 13:
+            break
+        save_i += 1
+    var diff = save_i - index
+    var value = String(csv[byte=index:save_i])
+    self.index_into_cur_line += diff
+    index = save_i
+    var plus_sign = 0
+    if value.byte_length() > 0 and value[byte=0] == 43:
+        plus_sign = 1
+    var value_end = value.byte_length()
+    var val: Float64
+    var result_ptr = plus_sign
+    var result_ec = 0
+    var i = plus_sign
+    var seen_digit = False
+    var seen_dot = False
+    var seen_exp = False
+    var exp_sign = 1
+    var exp_val = 0
+    var mantissa = 0.0
+    var frac_div = 1.0
+    var neg = False
+    if i < value_end and (value[byte=i] == 45 or value[byte=i] == 43):
+        neg = value[byte=i] == 45
+        i += 1
+    while i < value_end:
+        var d = value[byte=i]
+        if d >= 48 and d <= 57:
+            seen_digit = True
+            if seen_exp:
+                exp_val = exp_val * 10 + Int(d - 48)
+            elif seen_dot:
+                frac_div *= 10.0
+                mantissa += Float64(d - 48) / frac_div
+            else:
+                mantissa = mantissa * 10.0 + Float64(d - 48)
+            i += 1
+        elif d == 46 and not seen_dot and not seen_exp:
+            seen_dot = True
+            i += 1
+        elif (d == 101 or d == 69) and seen_digit and not seen_exp:
+            seen_exp = True
+            i += 1
+            if i < value_end and (value[byte=i] == 45 or value[byte=i] == 43):
+                if value[byte=i] == 45:
+                    exp_sign = -1
+                i += 1
+        else:
+            break
+    if not seen_digit:
+        result_ec = 1
+    else:
+        result_ptr = i
+        var total_exp = exp_sign * exp_val
+        var scale = 1.0
+        var k = 0
+        while k < (total_exp if total_exp >= 0 else -total_exp):
+            scale *= 10.0
+            k += 1
+        if total_exp >= 0:
+            val = mantissa * scale
+        else:
+            val = mantissa / scale
+        if neg:
+            val = -val
+    if result_ec == 1 or result_ec == 2:
+        return Value(CsvParser.rtrim(value))
+    if result_ptr != value_end:
+        var initial_ptr = result_ptr
+        while self.delimiter != 32 and result_ptr != value_end:
+            if value[byte=result_ptr] != 32:
+                break
+            result_ptr += 1
+        if result_ptr == value_end:
+            index -= (value_end - initial_ptr)
+            self.index_into_cur_line -= (value_end - initial_ptr)
+            return Value(val)
+        return Value(CsvParser.rtrim(value))
+    return Value(val)
+
+#### FUNCTION CsvParser.next_token
+def next_token(mut self, csv: String, mut index: Int) raises -> Token:
+    self.eat_whitespace(csv, index)
+    if index == self.csv_size:
+        return Token.FILE_END
+    var c = csv[byte=index]
+    if c == self.delimiter:
+        CsvParser.increment_both_index(index, self.index_into_cur_line)
+        return Token.DELIMITER
+    if c == 10:
+        CsvParser.increment_both_index(index, self.cur_line_num)
+        self.beginning_of_line_index = index
+        self.index_into_cur_line = 0
+        return Token.LINE_END
+    CsvParser.increment_both_index(index, self.index_into_cur_line)
+    return Token.VALUE
+
+#### FUNCTION CsvParser.rtrim
+@staticmethod
+def rtrim(str: String) raises -> String:
+    if str.byte_length() == 0:
+        return str
+    var index = str.byte_length() - 1
+    while index >= 0:
+        var c = str[byte=index]
+        if c != 32 and c != 9:
+            break
+        index -= 1
+    if index < 0:
+        return String()
+    if index + 1 < str.byte_length():
+        return String(str[byte=0:index + 1])
+    return str
+
+#### FUNCTION CsvParser.eat_whitespace
+def eat_whitespace(mut self, csv: String, mut index: Int) raises:
+    while index < self.csv_size:
+        var c = csv[byte=index]
+        if (self.delimiter != 32 and c == 32) or (self.delimiter != 9 and c == 9) or c == 13:
+            CsvParser.increment_both_index(index, self.index_into_cur_line)
+            continue
+        return

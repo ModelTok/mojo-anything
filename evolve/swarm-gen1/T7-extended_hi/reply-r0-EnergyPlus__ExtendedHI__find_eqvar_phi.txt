@@ -1,0 +1,22 @@
+from std.math import abs
+
+def q36(mut state: q15, q28: Float64, q37: Float64) raises -> Float64:
+    var Q = 180.0
+    var phi_salt = 0.9
+    var Tc = 310.0
+    var Pc = phi_salt * q24(Tc)
+    var Za = 60.6 / 17.4
+    var phi = 0.84
+    var q29 = q37 * q24(q28)
+    var q20 = 0.0387
+    var ZsRs = q30(q20)
+    var m = (Pc - q29) / (ZsRs + Za)
+    var q32: Float64
+    var SolFla: Int
+    var lo = max(0.0, min(Tc, q28) - q20 * abs(m))
+    var hi = max(Tc, q28) + q20 * abs(m)
+    q47(state, q22, q23, SolFla, q32, lambda x: (x - q28) / q31(x, q28) + (Pc - q29) / (ZsRs + Za) - (Tc - x) / q20, lo, hi)
+    var flux1 = Q - q27(q28, q29) - (1.0 - phi) * (Tc - q32) / q20
+    if flux1 <= 0.0:
+        phi = 1.0 - (Q - q27(q28, q29)) * q20 / (Tc - q32)
+    return phi

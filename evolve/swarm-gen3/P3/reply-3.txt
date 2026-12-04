@@ -1,0 +1,4 @@
+#### FILE Box3.mojo
+@fieldwise_init
+struct Box3(Copyable, Movable):
+    var lx:

@@ -1,0 +1,10 @@
+#### FILE u4.mojo
+def A(B: String, D: String) -> Int:
+    var E = B.byte_length()
+    var F = D.byte_length()
+    var G = List[Int]()
+    var H = List[Int]()
+    for i in range(F + 1):
+        G.append(i)
+        H.append(0)
+    for J in range(1,

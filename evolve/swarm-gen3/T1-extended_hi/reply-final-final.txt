@@ -1,0 +1,259 @@
+#### FUNCTION pvstar
+def pvstar(T: Float64) -> Float64:
+    comptime Ttrip = 273.16
+    comptime ptrip = 611.65
+    comptime E0v = 2.3740e6
+    comptime E0s = 0.3337e6
+    comptime rgasv = 461.0
+    comptime cvv = 1418.0
+    comptime cvl = 4119.0
+    comptime cvs = 1861.0
+    comptime cpv = cvv + rgasv
+    if T == 0.0:
+        return 0.0
+    if T < Ttrip:
+        return ptrip * pow((T / Ttrip), ((cpv - cvs) / rgasv)) * exp((E0v + E0s - (cvv - cvs) * Ttrip) / rgasv * (1.0 / Ttrip - 1.0 / T))
+    return ptrip * pow((T / Ttrip), ((cpv - cvl) / rgasv)) * exp((E0v - (cvv - cvl) * Ttrip) / rgasv * (1.0 / Ttrip - 1.0 / T))
+
+#### FUNCTION Zs
+def Zs(Rs: Float64) -> Float64:
+    return 52.1 if Rs == 0.0387 else 6.0e8 * pow(Rs, 5.0)
+
+#### FUNCTION Ra_bar
+def Ra_bar(Tf: Float64, Ta: Float64) -> Float64:
+    comptime sigma = 5.67e-8
+    comptime epsilon = 0.97
+    comptime hc = 11.6
+    comptime phi_rad = 0.79
+    var hr = epsilon * phi_rad * sigma * (pow(Tf, 2.0) + pow(Ta, 2.0)) * (Tf + Ta)
+    return 1.0 / (hc + hr)
+
+#### FUNCTION find_eqvar_phi
+def find_eqvar_phi(mut state: EnergyPlusData, Ta: Float64, RH: Float64) raises -> Float64:
+    comptime Q = 180.0
+    comptime phi_salt = 0.9
+    comptime Tc = 310.0
+    var Pc = phi_salt * pvstar(Tc)
+    comptime Za = 60.6 / 17.4
+    var phi = 0.84
+    var Pa = RH * pvstar(Ta)
+    comptime Rs = 0.0387
+    var ZsRs = Zs(Rs)
+    var m = (Pc - Pa) / (ZsRs + Za)
+    var Ts: Float64 = 0.0
+    var SolFla: Int = 0
+    var lo = max(0.0, min(Tc, Ta) - Rs * abs(m))
+    var hi = max(Tc, Ta) + Rs * abs(m)
+    var f = lambda(Ts: Float64) -> Float64: (Ts - Ta) / Ra(Ts, Ta) + (Pc - Pa) / (ZsRs + Za) - (Tc - Ts) / Rs
+    SolveRoot(state, tol, maxIter, SolFla, Ts, f, lo, hi)
+    var flux1 = Q - Qv(Ta, Pa) - (1.0 - phi) * (Tc - Ts) / Rs
+    if flux1 <= 0.0:
+        phi = 1.0 - (Q - Qv(Ta, Pa)) * Rs / (Tc - Ts)
+    return phi
+
+#### FUNCTION find_eqvar_Rf
+def find_eqvar_Rf(mut state: EnergyPlusData, Ta: Float64, RH: Float64) raises -> Float64:
+    comptime Q = 180.0
+    comptime phi_salt = 0.9
+    comptime Tc = 310.0
+    var Pc = phi_salt * pvstar(Tc)
+    comptime r = 124.0
+    comptime Za = 60.6 / 17.4
+    comptime Za_bar = 60.6 / 11.6
+    var Pa = RH * pvstar(Ta)
+    comptime Rs = 0.0387
+    comptime phi = 0.84
+    var ZsRs = Zs(Rs)
+    var m_bar = (Pc - Pa) / (ZsRs + Za_bar)
+    var m = (Pc - Pa) / (ZsRs + Za)
+    var Ts: Float64 = 0.0
+    var SolFla: Int = 0
+    var f1 = lambda(Ts: Float64) -> Float64: (Ts - Ta) / Ra(Ts, Ta) + (Pc - Pa) / (ZsRs + Za) - (Tc - Ts) / Rs
+    SolveRoot(state, tol, maxIter, SolFla, Ts, f1, max(0.0, min(Tc, Ta) - Rs * abs(m)), max(Tc, Ta) + Rs * abs(m))
+    var Tf: Float64 = 0.0
+    var f2 = lambda(Tf: Float64) -> Float64: (Tf - Ta) / Ra_bar(Tf, Ta) + (Pc - Pa) / (ZsRs + Za_bar) - (Tc - Tf) / Rs
+    SolveRoot(state, tol, maxIter, SolFla, Tf, f2, max(0.0, min(Tc, Ta) - Rs * abs(m_bar)), max(Tc, Ta) + Rs * abs(m_bar))
+    var flux1 = Q - Qv(Ta, Pa) - (1.0 - phi) * (Tc - Ts) / Rs
+    var flux2 = Q - Qv(Ta, Pa) - (1.0 - phi) * (Tc - Ts) / Rs - phi * (Tc - Tf) / Rs
+    var Rf: Float64
+    if flux1 <= 0.0:
+        Rf = inf
+    elif flux2 <= 0.0:
+        var Ts_bar = Tc - (Q - Qv(Ta, Pa)) * Rs / phi + (1.0 / phi - 1.0) * (Tc - Ts)
+        var f3 = lambda(Tf: Float64) -> Float64: (Tf - Ta) / Ra_bar(Tf, Ta) + (Pc - Pa) * (Tf - Ta) / ((ZsRs + Za_bar) * (Tf - Ta) + r * Ra_bar(Tf, Ta) * (Ts_bar - Tf)) - (Tc - Ts_bar) / Rs
+        SolveRoot(state, tol, maxIter, SolFla, Tf, f3, Ta, Ts_bar)
+        Rf = Ra_bar(Tf, Ta) * (Ts_bar - Tf) / (Tf - Ta)
+    else:
+        Rf = 0.0
+    return Rf
+
+#### FUNCTION find_eqvar_rs
+def find_eqvar_rs(mut state: EnergyPlusData, Ta: Float64, RH: Float64) raises -> Float64:
+    comptime Q = 180.0
+    comptime phi_salt = 0.9
+    comptime Tc = 310.0
+    var Pc = phi_salt * pvstar(Tc)
+    comptime Za = 60.6 / 17.4
+    comptime Za_bar = 60.6 / 11.6
+    comptime Za_un = 60.6 / 12.3
+    var Pa = RH * pvstar(Ta)
+    comptime phi = 0.84
+    var Rs = 0.0387
+    var ZsRs = Zs(Rs)
+    var m = (Pc - Pa) / (ZsRs + Za)
+    var m_bar = (Pc - Pa) / (ZsRs + Za_bar)
+    var Ts: Float64 = 0.0
+    var SolFla: Int = 0
+    var f1 = lambda(Ts: Float64) -> Float64: (Ts - Ta) / Ra(Ts, Ta) + (Pc - Pa) / (ZsRs + Za) - (Tc - Ts) / Rs
+    SolveRoot(state, tol, maxIter, SolFla, Ts, f1, max(0.0, min(Tc, Ta) - Rs * abs(m)), max(Tc, Ta) + Rs * abs(m))
+    var Tf: Float64 = 0.0
+    var f2 = lambda(Tf: Float64) -> Float64: (Tf - Ta) / Ra_bar(Tf, Ta) + (Pc - Pa) / (ZsRs + Za_bar) - (Tc - Tf) / Rs
+    SolveRoot(state, tol, maxIter, SolFla, Tf, f2, max(0.0, min(Tc, Ta) - Rs * abs(m_bar)), max(Tc, Ta) + Rs * abs(m_bar))
+    var flux1 = Q - Qv(Ta, Pa) - (1.0 - phi) * (Tc - Ts) / Rs
+    var flux2 = Q - Qv(Ta, Pa) - (1.0 - phi) * (Tc - Ts) / Rs - phi * (Tc - Tf) / Rs
+    var flux3 = Q - Qv(Ta, Pa) - (Tc - Ta) / Ra_un(Tc, Ta) - (phi_salt * pvstar(Tc) - Pa) / Za_un
+    if flux1 > 0 and flux2 > 0:
+        if flux3 < 0.0:
+            var f3 = lambda(Ts: Float64) -> Float64: (Ts - Ta) / Ra_un(Ts, Ta) + (Pc - Pa) / (Zs((Tc - Ts) / (Q - Qv(Ta, Pa))) + Za_un) - (Q - Qv(Ta, Pa))
+            SolveRoot(state, tol, maxIter, SolFla, Ts, f3, 0.0, Tc)
+            Rs = (Tc - Ts) / (Q - Qv(Ta, Pa))
+            ZsRs = Zs(Rs)
+            var Ps = Pc - (Pc - Pa) * ZsRs / (ZsRs + Za_un)
+            if Ps > phi_salt * pvstar(Ts):
+                var f4 = lambda(Ts: Float64) -> Float64: (Ts - Ta) / Ra_un(Ts, Ta) + (phi_salt * pvstar(Ts) - Pa) / Za_un - (Q - Qv(Ta, Pa))
+                SolveRoot(state, tol, maxIter, SolFla, Ts, f4, 0.0, Tc)
+                Rs = (Tc - Ts) / (Q - Qv(Ta, Pa))
+        else:
+            Rs = 0.0
+    return Rs
+
+#### FUNCTION find_eqvar_dTcdt
+def find_eqvar_dTcdt(mut state: EnergyPlusData, Ta: Float64, RH: Float64) raises -> Float64:
+    comptime M = 83.6
+    comptime H = 1.69
+    var A = 0.202 * pow(M, 0.425) * pow(H, 0.725)
+    comptime cpc = 3492.0
+    var C = M * cpc / A
+    comptime Q = 180.0
+    comptime phi_salt = 0.9
+    comptime Tc = 310.0
+    var Pc = phi_salt * pvstar(Tc)
+    comptime Za = 60.6 / 17.4
+    comptime Za_bar = 60.6 / 11.6
+    comptime Za_un = 60.6 / 12.3
+    var dTcdt = 0.0
+    var Pa = RH * pvstar(Ta)
+    comptime Rs = 0.0387
+    var ZsRs = Zs(Rs)
+    comptime phi = 0.84
+    var m = (Pc - Pa) / (ZsRs + Za)
+    var m_bar = (Pc - Pa) / (ZsRs + Za_bar)
+    var Ts: Float64 = 0.0
+    var SolFla: Int = 0
+    var f1 = lambda(Ts: Float64) -> Float64: (Ts - Ta) / Ra(Ts, Ta) + (Pc - Pa) / (ZsRs + Za) - (Tc - Ts) / Rs
+    SolveRoot(state, tol, maxIter, SolFla, Ts, f1, max(0.0, min(Tc, Ta) - Rs * abs(m)), max(Tc, Ta) + Rs * abs(m))
+    var Tf: Float64 = 0.0
+    var f2 = lambda(Tf: Float64) -> Float64: (Tf - Ta) / Ra_bar(Tf, Ta) + (Pc - Pa) / (ZsRs + Za_bar) - (Tc - Tf) / Rs
+    SolveRoot(state, tol, maxIter, SolFla, Tf, f2, max(0.0, min(Tc, Ta) - Rs * abs(m_bar)), max(Tc, Ta) + Rs * abs(m_bar))
+    var flux1 = Q - Qv(Ta, Pa) - (1.0 - phi) * (Tc - Ts) / Rs
+    var flux2 = Q - Qv(Ta, Pa) - (1.0 - phi) * (Tc - Ts) / Rs - phi * (Tc - Tf) / Rs
+    var flux3 = Q - Qv(Ta, Pa) - (Tc - Ta) / Ra_un(Tc, Ta) - (phi_salt * pvstar(Tc) - Pa) / Za_un
+    if flux1 > 0.0 and flux2 > 0.0 and flux3 >= 0.0:
+        dTcdt = (1.0 / C) * flux3
+    return dTcdt
+
+#### FUNCTION find_eqvar_name_and_value
+def find_eqvar_name_and_value(mut state: EnergyPlusData, Ta: Float64, RH: Float64, mut varname: EqvarName) raises -> Float64:
+    comptime M = 83.6
+    comptime H = 1.69
+    var A = 0.202 * pow(M, 0.425) * pow(H, 0.725)
+    comptime cpc = 3492.0
+    var C = M * cpc / A
+    comptime Q = 180.0
+    comptime phi_salt = 0.9
+    comptime Tc = 310.0
+    var Pc = phi_salt * pvstar(Tc)
+    comptime r = 124.0
+    comptime Za = 60.6 / 17.4
+    comptime Za_bar = 60.6 / 11.6
+    comptime Za_un = 60.6 / 12.3
+    var Pa = RH * pvstar(Ta)
+    var Rs = 0.0387
+    var phi = 0.84
+    var dTcdt = 0.0
+    var ZsRs = Zs(Rs)
+    var m = (Pc - Pa) / (ZsRs + Za)
+    var m_bar = (Pc - Pa) / (ZsRs + Za_bar)
+    var SolFla = 0
+    var Ts = 0.0
+    var lo1 = max(0.0, min(Tc, Ta) - Rs * abs(m))
+    var hi1 = max(Tc, Ta) + Rs * abs(m)
+    var f1 = lambda(Ts: Float64) -> Float64: (Ts - Ta) / Ra(Ts, Ta) + (Pc - Pa) / (ZsRs + Za) - (Tc - Ts) / Rs
+    SolveRoot(state, tol, maxIter, SolFla, Ts, f1, lo1, hi1)
+    var Tf = 0.0
+    var lo2 = max(0.0, min(Tc, Ta) - Rs * abs(m_bar))
+    var hi2 = max(Tc, Ta) + Rs * abs(m_bar)
+    var f2 = lambda(Tf: Float64) -> Float64: (Tf - Ta) / Ra_bar(Tf, Ta) + (Pc - Pa) / (ZsRs + Za_bar) - (Tc - Tf) / Rs
+    SolveRoot(state, tol, maxIter, SolFla, Tf, f2, lo2, hi2)
+    var flux1 = Q - Qv(Ta, Pa) - (1.0 - phi) * (Tc - Ts) / Rs
+    var flux2 = Q - Qv(Ta, Pa) - (1.0 - phi) * (Tc - Ts) / Rs - phi * (Tc - Tf) / Rs
+    var Rf = 0.0
+    if flux1 <= 0.0:
+        varname = EqvarName.Phi
+        phi = 1.0 - (Q - Qv(Ta, Pa)) * Rs / (Tc - Ts)
+        return phi
+    if flux2 <= 0.0:
+        varname = EqvarName.Rf
+        var Ts_bar = Tc - (Q - Qv(Ta, Pa)) * Rs / phi + (1.0 / phi - 1.0) * (Tc - Ts)
+        var f3 = lambda(Tf: Float64) -> Float64: (Tf - Ta) / Ra_bar(Tf, Ta) + (Pc - Pa) * (Tf - Ta) / ((ZsRs + Za_bar) * (Tf - Ta) + r * Ra_bar(Tf, Ta) * (Ts_bar - Tf)) - (Tc - Ts_bar) / Rs
+        SolveRoot(state, tol, maxIter, SolFla, Tf, f3, Ta, Ts_bar)
+        Rf = Ra_bar(Tf, Ta) * (Ts_bar - Tf) / (Tf - Ta)
+        return Rf
+    var flux3 = Q - Qv(Ta, Pa) - (Tc - Ta) / Ra_un(Tc, Ta) - (phi_salt * pvstar(Tc) - Pa) / Za_un
+    if flux3 < 0.0:
+        varname = EqvarName.Rs
+        var f4 = lambda(Ts: Float64) -> Float64: (Ts - Ta) / Ra_un(Ts, Ta) + (Pc - Pa) / (Zs((Tc - Ts) / (Q - Qv(Ta, Pa))) + Za_un) - (Q - Qv(Ta, Pa))
+        SolveRoot(state, tol, maxIter, SolFla, Ts, f4, 0.0, Tc)
+        Rs = (Tc - Ts) / (Q - Qv(Ta, Pa))
+        ZsRs = Zs(Rs)
+        var Ps = Pc - (Pc - Pa) * ZsRs / (ZsRs + Za_un)
+        if Ps > phi_salt * pvstar(Ts):
+            var f5 = lambda(Ts: Float64) -> Float64: (Ts - Ta) / Ra_un(Ts, Ta) + (phi_salt * pvstar(Ts) - Pa) / Za_un - (Q - Qv(Ta, Pa))
+            SolveRoot(state, tol, maxIter, SolFla, Ts, f5, 0.0, Tc)
+            Rs = (Tc - Ts) / (Q - Qv(Ta, Pa))
+        return Rs
+    varname = EqvarName.DTcdt
+    Rs = 0.0
+    dTcdt = (1.0 / C) * flux3
+    return dTcdt
+
+#### FUNCTION find_T
+def find_T(mut state: EnergyPlusData, eqvar_name: EqvarName, eqvar: Float64) raises -> Float64:
+    var T: Float64 = 0.0
+    var SolFla: Int = 0
+    comptime Pa0: Float64 = 1.6e3
+    if eqvar_name == EqvarName.Phi:
+        var f = lambda(T: Float64) -> Float64: find_eqvar_phi(state, T, 1.0) - eqvar
+        SolveRoot(state, tol, maxIter, SolFla, T, f, 0.0, 240.0)
+    elif eqvar_name == EqvarName.Rf:
+        var f = lambda(T: Float64) -> Float64: find_eqvar_Rf(state, T, min(1.0, Pa0 / pvstar(T))) - eqvar
+        SolveRoot(state, tol, maxIter, SolFla, T, f, 230.0, 300.0)
+    elif eqvar_name == EqvarName.Rs:
+        var f = lambda(T: Float64) -> Float64: find_eqvar_rs(state, T, Pa0 / pvstar(T)) - eqvar
+        SolveRoot(state, tol, maxIter, SolFla, T, f, 295.0, 350.0)
+    else:
+        var f = lambda(T: Float64) -> Float64: find_eqvar_dTcdt(state, T, Pa0 / pvstar(T)) - eqvar
+        SolveRoot(state, tol, maxIter, SolFla, T, f, 340.0, 1000.0)
+    return T
+
+#### FUNCTION heatindex
+def heatindex(mut state: EnergyPlusData, Ta: Float64, RH: Float64) raises -> Float64:
+    var rootAlgoBackup = state.dataRootFinder.rootAlgo
+    state.dataRootFinder.rootAlgo = RootAlgo.ShortBisectionThenRegulaFalsi
+    var eqvar_name = EqvarName.Invalid
+    var eqvar_value = find_eqvar_name_and_value(state, Ta, RH, eqvar_name)
+    var T = find_T(state, eqvar_name, eqvar_value)
+    if Ta == 0.0:
+        T = 0.0
+    state.dataRootFinder.rootAlgo = rootAlgoBackup
+    return T

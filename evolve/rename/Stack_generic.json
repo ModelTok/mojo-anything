@@ -1,0 +1,17 @@
+{
+ "source": "template <typename A>\nstruct B {\n    std::vector<A> D;\n    void E(A F) { D.push_back(F); }\n    A G() { if (D.empty()) throw std::runtime_error(\"empty\"); A F = D.back(); D.pop_back(); return F; }\n    A H() const { if (D.empty()) throw std::runtime_error(\"empty\"); return D.back(); }\n    int I() const { return (int)D.size(); }\n};",
+ "exports": "struct B[A: ...](Copyable, Movable), built as B[Int]() and B[String](), with mut methods E(F: A) and G() raises -> A, and I(self) -> Int, H(self) raises -> A",
+ "notes": "Match the C++ exactly.",
+ "map": {
+  "A": "T",
+  "B": "Stack",
+  "D": "items",
+  "E": "push",
+  "F": "x",
+  "G": "pop",
+  "H": "top",
+  "I": "size"
+ },
+ "parse_errors": [],
+ "unit": "Stack_generic"
+}

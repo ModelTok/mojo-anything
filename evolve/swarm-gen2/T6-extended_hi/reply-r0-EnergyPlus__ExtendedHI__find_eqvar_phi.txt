@@ -1,0 +1,63 @@
+from std.math import pow, exp, abs, max, min
+
+def q36(mut state: q15, q28: Float64, q37: Float64) raises -> Float64:
+    comptime Q = 180.0
+    comptime phi_salt = 0.9
+    comptime Tc = 310.0
+    var Pc = phi_salt * q24(Tc)
+    comptime Za = 60.6 / 17.4
+    var phi = 0.84
+    var q29 = q37 * q24(q28)
+    comptime q20 = 0.0387
+    var ZsRs = q30(q20)
+    var m = (Pc - q29) / (ZsRs + Za)
+    var q32: Float64 = 0.0
+    var SolFla: Int = 0
+    comptime SMALL = 1.0e-10
+    var X0 = max(0.0, min(Tc, q28) - q20 * abs(m))
+    var X1 = max(Tc, q28) + q20 * abs(m)
+    var XTemp = X0
+    var NIte = 0
+    var AltIte = 0
+    var Y0 = (X0 - q28) / q31(X0, q28) + (Pc - q29) / (ZsRs + Za) - (Tc - X0) / q20
+    var Y1 = (X1 - q28) / q31(X1, q28) + (Pc - q29) / (ZsRs + Za) - (Tc - X1) / q20
+    if Y0 * Y1 > 0:
+        SolFla = -2
+        q32 = X0
+    else:
+        q32 = XTemp
+        while True:
+            var DY = Y0 - Y1
+            if abs(DY) < SMALL:
+                DY = SMALL
+            if abs(X1 - X0) < SMALL:
+                break
+            if state.q16.q14 == q1.q4:
+                XTemp = (Y0 * X1 - Y1 * X0) / DY
+            elif state.q16.q14 == q1.q5:
+                XTemp = (X1 + X0) / 2.0
+            elif state.q16.q14 == q1.q6:
+                if NIte > state.q16.q13:
+                    XTemp = (X1 + X0) / 2.0
+                else:
+                    XTemp = (Y0 * X1 - Y1 * X0) / DY
+            elif state.q16.q14 == q1.q7:
+                if NIte <= state.q16.q13:
+                    XTemp = (X1 + X0) / 2.0
+                else:
+                    XTemp = (Y0 * X1 - Y1 * X0) / DY
+            elif state.q16.q14 == q1.q8:
+                if AltIte > state.q16.q13:
+                    XTemp = (X1 + X0) / 2.0
+                    if AltIte >= 2 * state.q16.q13:
+                        AltIte = 0
+                else:
+                    XTemp = (Y0 * X1 - Y1 * X0) / DY
+            elif state.q16.q14 == q1.q9:
+                if NIte < 3:
+                    XTemp = (X1 + X0) / 2.0
+                else:
+                    XTemp = (Y0 * X1 - Y1 * X0) / DY
+            else:
+                XTemp = (Y0 * X1 - Y1 * X0) / DY
+            var YTemp = (XTemp - q28) / q31(XTemp, q28) + (Pc - q29) / (ZsRs

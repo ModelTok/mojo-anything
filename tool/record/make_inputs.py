@@ -308,6 +308,87 @@ def mcp_runs():
         case(f"mcp-call-{tool}-python", ["mcp"], stdin=session(init, call), files=mini)
 
 
+# Real work (issue 11, step 1): each language's whole loop on a unit with a Mojo port, so the
+# recording reaches the core of bridge, record, refresh, build, diff, gate, fuzz and bench and
+# not only their help and error paths. Each step's case starts from the folder the earlier
+# steps left (pre-run here by the fallback): (tag, fixture, unit, port, bridge arguments). A
+# port named `port-body.mojo` is a body that goes after the stubs' header, as the Rust tests
+# write it.
+LOOPS = [
+    ("go", "tests/fixtures/go-mojo-ports/textkit", "textkit.go", "tests/fixtures/go-mojo-ports/textkit.mojo", []),
+    ("ruby", "tests/fixtures/ruby-mojo-ports/textkit", "lib/textkit.rb", "tests/fixtures/ruby-mojo-ports/textkit.mojo", []),
+    ("python", "tests/fixtures/python-mojo", "src/mathkit/", "tests/fixtures/python-mojo-port/port.mojo", []),
+    ("ts-node", "tests/fixtures/mini", "packages/a/src/util.ts", "tests/fixtures/mini-mojo-port/port.mojo", ["--kind", "node"]),
+    ("ts-wasm", "tests/fixtures/wasm-floats", "src/floats.ts", "tests/fixtures/wasm-floats-port/port.mojo", ["--kind", "wasm"]),
+    ("java", "tests/fixtures/java", "src/main/java/com/example/text/", "tests/fixtures/java-mojo-port/port.mojo", []),
+    ("kotlin", "tests/fixtures/kotlin", "src/main/kotlin/com/example/text/", "tests/fixtures/kotlin-mojo-port/port.mojo", []),
+    ("c", "tests/fixtures/c-mojo-loop", "src/edge.c", "tests/fixtures/c-mojo-loop/port-body.mojo", []),
+    ("cpp", "tests/fixtures/cpp", "src/kit.cpp", "tests/fixtures/cpp-mojo-loop/port-body.mojo", []),
+]
+# Built artefacts and environments are not case files; every case that needs them builds.
+NOT_SNAPSHOT = {".pixi", ".mojo-anything", "node_modules", "build", "__pycache__"}
+
+
+def snapshot(tmp):
+    files = {}
+    for root, dirs, names in os.walk(tmp):
+        dirs[:] = sorted(d for d in dirs if d not in NOT_SNAPSHOT)
+        for n in names:
+            full = os.path.join(root, n)
+            if os.path.islink(full):
+                continue
+            try:
+                files[os.path.relpath(full, tmp)] = open(full, encoding="utf-8").read()
+            except UnicodeDecodeError:
+                pass
+    return files
+
+
+def splice(port_mojo, port):
+    body = open(os.path.join(REPO, port), encoding="utf-8").read()
+    if not port.endswith("port-body.mojo"):
+        return body
+    stubs = open(port_mojo, encoding="utf-8").read()
+    head = stubs.split("\n\n# Port of")[0].split("from std.math import sqrt")[0]
+    return head.replace("from std.os import abort\n", "") + "\n" + body
+
+
+def loop_runs(fallback):
+    for tag, root, unit, port, extra in LOOPS:
+        tmp = tempfile.mkdtemp(prefix="mojo-anything-loop-")
+        try:
+            for rel, text in fixture(root, under="src/").items():
+                os.makedirs(os.path.dirname(os.path.join(tmp, rel)), exist_ok=True)
+                open(os.path.join(tmp, rel), "w", encoding="utf-8").write(text)
+            given = os.path.join(REPO, os.path.dirname(port), "inputs.jsonl")
+            if not os.path.isfile(given):
+                given = os.path.join(tmp, "src", "inputs.jsonl")
+            record = ["record", "port", "--count", "20"]
+            if os.path.isfile(given):
+                shutil.copy(given, os.path.join(tmp, "inputs.jsonl"))
+                record += ["--inputs", "inputs.jsonl"]
+
+            def step(name, args, then=True):
+                case(f"loop-{tag}-{name}", args, files=snapshot(tmp))
+                if then:
+                    done = subprocess.run([fallback] + args, cwd=tmp, capture_output=True,
+                                          stdin=subprocess.DEVNULL, timeout=600)
+                    if done.returncode != 0:
+                        sys.exit(f"loop {tag}: {' '.join(args)} failed:\n{done.stderr.decode()}")
+
+            step("bridge", ["bridge", "src", unit, "--out", "port"] + extra)
+            step("record", record)
+            port_mojo = os.path.join(tmp, "port", "port.mojo")
+            text = splice(port_mojo, port)
+            open(port_mojo, "w", encoding="utf-8").write(text)
+            step("refresh", ["refresh", "port"])
+            step("build", ["build", "port"], then=False)
+            step("gate", ["gate", "port"], then=False)
+            step("gate-json", ["gate", "port", "--json"], then=False)
+        finally:
+            shutil.rmtree(tmp, ignore_errors=True)
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--fallback", default=os.path.join(REPO, "tool", "fallback", "mojo-anything"))
@@ -321,6 +402,7 @@ def main():
     app_runs(fallback)
     setup_runs()
     mcp_runs()
+    loop_runs(fallback)
     names = [c["name"] for c in cases]
     dupes = sorted({n for n in names if names.count(n) > 1})
     if dupes:

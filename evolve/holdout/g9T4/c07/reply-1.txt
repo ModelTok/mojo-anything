@@ -1,0 +1,53 @@
+#### FILE Date.mojo
+@fieldwise_init
+struct Date(Copyable, Movable):
+    var year: Int
+    var month: Int
+    var day: Int
+
+def is_leap(y: Int) -> Bool:
+    return (y % 4 == 0 and y % 100 != 0) or (y % 400 == 0)
+
+def day_of_year(d: Date) -> Int:
+    var days: List[Int] = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31]
+    var total = d.day
+    for i in range(d.month - 1):
+        total += days[i]
+    if d.month > 2 and is_leap(d.year):
+        total += 1
+    return total
+
+#### FILE Box3.mojo
+@fieldwise_init
+struct Box3(Copyable, Movable):
+    var lx: Float64
+    var ly: Float64
+    var lz: Float64
+    var ux: Float64
+    var uy: Float64
+    var uz: Float64
+
+    def volume(self) -> Float64:
+        return (self.ux - self.lx) * (self.uy - self.ly) * (self.uz - self.lz)
+
+    def contains(self, x: Float64, y: Float64, z: Float64) -> Bool:
+        return x >= self.lx and x <= self.ux and y >= self.ly and y <= self.uy and z >= self.lz and z <= self.uz
+
+#### FILE Maybe_generic.mojo
+struct Maybe[dt: DType](Copyable, Movable):
+    var present: Bool
+    var value: Scalar[Self.dt]
+
+    def __init__(out self):
+        self.present = False
+        self.value = Scalar[Self.dt](0)
+
+    def __init__(out self, v: Scalar[Self.dt]):
+        self.present = True
+        self.value = v
+
+    def get_or(self, fallback: Scalar[Self.dt]) -> Scalar[Self.dt]:
+        return self.value if self.present else fallback
+
+    def has(self) -> Bool:
+        return self.present

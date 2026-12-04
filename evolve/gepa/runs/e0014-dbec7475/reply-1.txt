@@ -1,0 +1,31 @@
+#### FILE mutual_recursion_even_odd.mojo
+def is_odd(n: Int) -> Bool:
+    if n == 0:
+        return False
+    return is_even(n - 1)
+
+
+def is_even(n: Int) -> Bool:
+    if n == 0:
+        return True
+    return is_odd(n - 1)
+#### FILE scale_then_offset.mojo
+trait FloatFn(Copyable, Movable):
+    def call(self, x: Float64) -> Float64:
+        ...
+
+
+@fieldwise_init
+struct ScaleOffset(FloatFn, Copyable, Movable):
+    var s: Float64
+    var o: Float64
+
+    def call(self, x: Float64) -> Float64:
+        return x * self.s + self.o
+
+
+def scale_then_offset(s: Float64, o: Float64) -> ScaleOffset:
+    return ScaleOffset(s, o)
+#### FILE is_power_of_two.mojo
+def is_pow2(n: Int) -> Bool:
+    return n > 0 and (n & (n - 1)) == 0

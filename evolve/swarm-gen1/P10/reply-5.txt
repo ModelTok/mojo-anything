@@ -1,0 +1,2 @@
+#### FILE bucket_index.mojo
+def bucket_index(x: Int, width: Int

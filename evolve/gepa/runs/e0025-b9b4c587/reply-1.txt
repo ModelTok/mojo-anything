@@ -1,0 +1,43 @@
+#### FILE scale_then_offset.mojo
+trait FloatFn(Copyable, Movable):
+    def call(self, x: Float64) -> Float64:
+        ...
+
+struct ScaleOffset(FloatFn, Copyable, Movable):
+    var s: Float64
+    var o: Float64
+
+    def __init__(out self, s: Float64, o: Float64):
+        self.s = s
+        self.o = o
+
+    def call(self, x: Float64) -> Float64:
+        return x * self.s + self.o
+
+def scale_then_offset(s: Float64, o: Float64) -> ScaleOffset:
+    return ScaleOffset(s, o)
+
+#### FILE int_pow.mojo
+def int_pow(base: Int, exp: Int) -> Int:
+    if exp == 0:
+        return 1
+    var half = int_pow(base, exp // 2)
+    if exp % 2 == 0:
+        return half * half
+    return half * half * base
+
+#### FILE run_length_encode.mojo
+def run_length_encode(s: String) -> String:
+    var n = s.byte_length()
+    var result = String("")
+    var i = 0
+    var bs = s.as_bytes()
+    while i < n:
+        var c = bs[i]
+        var run = 1
+        while i + run < n and bs[i + run] == c:
+            run += 1
+        result += String(s[byte=i:i + 1])
+        result += String(run)
+        i += run
+    return result

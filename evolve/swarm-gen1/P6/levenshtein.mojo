@@ -1,0 +1,24 @@
+def levenshtein(a: String, b: String) -> Int:
+    var n = a.byte_length()
+    var m = b.byte_length()
+    var prev = List[Int]()
+    for i in range(m + 1):
+        prev.append(i)
+    var cur = List[Int]()
+    for j in range(1, n + 1):
+        cur = List[Int]()
+        cur.append(j)
+        for i in range(1, m + 1):
+            var cost = 0 if a.as_bytes()[j - 1] == b.as_bytes()[i - 1] else 1
+            var d = prev[i] + 1
+            var ins = cur[i - 1] + 1
+            var sub = prev[i - 1] + cost
+            var mn = d
+            if ins < mn:
+                mn = ins
+            if sub < mn:
+                mn = sub
+            cur.append(mn)
+        for i in range(m + 1):
+            prev[i] = cur[i]
+    return prev[m]

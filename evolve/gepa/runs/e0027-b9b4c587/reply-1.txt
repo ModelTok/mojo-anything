@@ -1,0 +1,32 @@
+#### FILE power_rec.mojo
+def power_rec(base: Int, exp: Int) -> Int:
+    if exp == 0:
+        return 1
+    return base * power_rec(base, exp - 1)
+
+#### FILE binary_search.mojo
+def binary_search(arr: List[Int], target: Int) -> Int:
+    var lo = 0
+    var hi = len(arr) - 1
+    while lo <= hi:
+        var mid = lo + (hi - lo) // 2
+        if arr[mid] == target:
+            return mid
+        elif arr[mid] < target:
+            lo = mid + 1
+        else:
+            hi = mid - 1
+    return -1
+
+#### FILE min_value_key.mojo
+def min_value_key(keys: List[Int], vals: List[Int]) raises -> Int:
+    var m = Dict[Int, Int]()
+    for i in range(len(keys)):
+        m[keys[i]] = vals[i]
+    var best_key = keys[0]
+    var best_val = m[keys[0]]
+    for i in range(len(keys)):
+        if m[keys[i]] < best_val:
+            best_val = m[keys[i]]
+            best_key = keys[i]
+    return best_key

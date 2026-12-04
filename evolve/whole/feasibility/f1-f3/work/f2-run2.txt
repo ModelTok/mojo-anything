@@ -1,0 +1,12 @@
+neq orig proven
+neq mut refuted
+SafeDivide orig timeout
+SafeDivide mut timeout
+InterpSw orig timeout
+InterpSw mut timeout
+VB_SLAT_RADIUS_RATIO orig timeout
+VB_SLAT_RADIUS_RATIO mut timeout
+
+real	11m3.603s
+user	10m59.371s
+sys	0m4.253s

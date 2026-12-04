@@ -1,0 +1,17 @@
+{
+ "source": "template <typename A>\nstruct B {\n    A D; A E;\n    B(A F, A G) : D(F), E(G) {}\n    A H() const { return E < D ? E : D; }\n    B<A> I() const { return B<A>(E, D); }\n};",
+ "exports": "struct B[A: ...](Copyable, Movable), built as B[Int](3, 1), B[Float64](...), B[String](\"G\", \"F\"), with methods H(self) -> A and I(self) -> B[A]; fields D and E",
+ "notes": "Match the C++ exactly.",
+ "map": {
+  "A": "T",
+  "B": "Pair",
+  "D": "first",
+  "E": "second",
+  "F": "a",
+  "G": "b",
+  "H": "smaller",
+  "I": "swapped"
+ },
+ "parse_errors": [],
+ "unit": "Pair_generic"
+}

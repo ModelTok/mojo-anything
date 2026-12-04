@@ -1,0 +1,6 @@
+from std.math import exp
+
+def q27(q28: Float64, q29: Float64) raises -> Float64:
+    var Pc = 0.9 * q24(310.0)
+    var L = q26(310.0)
+    return 1.43e-6 * 180.0 * (1437.04 * (310.0 - q28) + L * 287.04 / (1.013e5 * 461.0) * (Pc - q29))

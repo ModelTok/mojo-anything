@@ -1,0 +1,17 @@
+{
+ "source": "int A(const std::vector<std::string>& B, const std::vector<int>& D, const std::vector<std::string>& E){\n    std::map<std::string,int> F;\n    for (size_t G = 0; G < B.size(); ++G) F[B[G]] = D[G];\n    int H = 0;\n    for (auto& I : E) { if (F[I] == 0) H++; else F[I] -= 1; }\n    return H * 1000 + (int)F.size();\n}",
+ "exports": "def A(B: List[String], D: List[Int], E: List[String]) raises -> Int",
+ "notes": "Match the C++ exactly.",
+ "map": {
+  "A": "stock_after",
+  "B": "items",
+  "D": "counts",
+  "E": "ask",
+  "F": "stock",
+  "G": "i",
+  "H": "missing",
+  "I": "a"
+ },
+ "parse_errors": [],
+ "unit": "stock_after"
+}

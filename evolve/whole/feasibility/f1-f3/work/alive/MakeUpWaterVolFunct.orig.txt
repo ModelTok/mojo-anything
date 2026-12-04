@@ -1,0 +1,20 @@
+
+----------------------------------------
+define double @ep_MakeUpWaterVolFunct(double noundef %#0, double noundef %#1) {
+#2:
+  %#3 = fdiv double noundef %#0, noundef %#1
+  ret double %#3
+}
+=>
+define double @ep_MakeUpWaterVolFunct(double noundef %#0, double noundef %#1) {
+#2:
+  %#3 = fdiv double noundef %#0, noundef %#1
+  ret double %#3
+}
+Transformation seems to be correct! (syntactically equal)
+
+Summary:
+  1 correct transformations
+  0 incorrect transformations
+  0 failed-to-prove transformations
+  0 Alive2 errors

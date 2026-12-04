@@ -1,0 +1,44 @@
+#### FILE Pair_generic.mojo
+struct Pair[T: Copyable & Movable & Comparable](Copyable, Movable):
+    var first: T
+    var second: T
+
+    @fieldwise_init
+    def __init__(out self, first: T, second: T):
+        self.first = first
+        self.second = second
+
+    def smaller(self) -> T:
+        return self.second if self.second < self.first else self.first
+
+    def swapped(self) -> Pair[T]:
+        return Pair[T](self.second, self.first)
+
+#### FILE Stack_generic.mojo
+struct Stack[T: Copyable & Movable](Copyable, Movable):
+    var items: List[T]
+
+    @fieldwise_init
+    def __init__(out self):
+        self.items = List[T]()
+
+    def push(mut self, x: T):
+        self.items.append(x)
+
+    def pop(mut self) raises -> T:
+        if not self.items:
+            raise Error("empty")
+        return self.items.pop()
+
+    def top(self) raises -> T:
+        if not self.items:
+            raise Error("empty")
+        return self.items[len(self.items) - 1]
+
+    def size(self) -> Int:
+        return len(self.items)
+
+#### FILE bitwise_abs.mojo
+def bitwise_abs(n: Int) -> Int:
+    var mask = n >> 63
+    return (n + mask) ^ mask

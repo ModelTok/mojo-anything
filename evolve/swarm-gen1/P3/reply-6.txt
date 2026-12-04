@@ -1,0 +1,21 @@
+#### FILE u16.mojo
+def A(B: Int, D: Int, E: Int) -> Int:
+    return D if B < D else (E if B > E else B)
+
+#### FILE u17.mojo
+def A(B: Int, D: Int, E: Int) -> Int:
+    if B == 0:
+        return D + E
+    elif B == 1:
+        return D - E
+    elif B == 2:
+        return D * E
+    elif B == 3:
+        return D // E if E != 0 else 0
+    else:
+        return -1
+
+#### FILE u18.mojo
+def A(B: Int, D: Int) -> Int:
+    while D != 0:
+       

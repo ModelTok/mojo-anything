@@ -1,0 +1,25 @@
+def Pair[T: Copyable & Movable](first: T, second: T) raises -> Pair[T]:
+    var p = Pair[T]()
+    p.first = first
+    p.second = second
+    return p^
+
+@fieldwise_init
+struct Pair[T: Copyable & Movable](Copyable, Movable):
+    var first: T
+    var second: T
+
+    def __init__(out self, first: T, second: T):
+        self.first = first
+        self.second = second
+
+    def smaller(self) -> T:
+        if self.second < self.first:
+            return self.second
+        return self.first
+
+    def swapped(self) -> Pair[T]:
+        return Pair[T](self.second, self.first)^
+
+# Examples of usage (not required by prompt but for context):
+# var p

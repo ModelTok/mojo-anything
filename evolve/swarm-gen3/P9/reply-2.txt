@@ -1,0 +1,53 @@
+#### FILE u4.mojo
+def A(B: String, D: String) -> Int:
+    var E = B.byte_length()
+    var F = D.byte_length()
+    var G = List[Int](length=F + 1, fill=0)
+    var H = List[Int](length=F + 1, fill=0)
+    for I in range(F + 1):
+        G[I] = I
+    for J in range(1, E + 1):
+        H[0] = J
+        for I in range(1, F + 1):
+            var K = 0 if B.as_bytes()[J - 1] == D.as_bytes()[I - 1] else 1
+            var L = G[I] + 1
+            var M = H[I - 1] + 1
+            var N = G[I - 1] + K
+            var O = L
+            if M < O:
+                O = M
+            if N < O:
+                O = N
+            H[I] = O
+        for I in range(F + 1):
+            G[I] = H[I]
+    return G[F]
+
+#### FILE u5.mojo
+@fieldwise_init
+struct A(Copyable, Movable):
+    var B: Float64
+    var D: Float64
+    var E: Float64
+    var F: Float64
+    var G: Float64
+    var H: Float64
+
+    def O(self) -> Float64:
+        var P = (self.E - self.B) * (self.H - self.D) - (self.G - self.B) * (self.F - self.D)
+        return (-P if P < 0.0 else P) * 0.5
+
+    def Q(self) -> Float64:
+        var R = sqrt((self.E - self.B) * (self.E - self.B) + (self.F - self.D) * (self.F - self.D))
+        var S = sqrt((self.G - self.E) * (self.G - self.E) + (self.H - self.F) * (self.H - self.F))
+        var T = sqrt((self.B - self.G) * (self.B - self.G) + (self.D - self.H) * (self.D - self.H))
+        return R + S + T
+
+#### FILE u6.mojo
+def A(B: Int) raises -> Int:
+    if B <= 0:
+        raise Error("must be positive")
+    var D = 0
+    for E in range(1, B + 1):
+        D += E
+    return D

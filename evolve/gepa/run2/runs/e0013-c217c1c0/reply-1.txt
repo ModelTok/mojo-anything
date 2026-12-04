@@ -1,0 +1,23 @@
+#### FILE Pair_generic.mojo
+@fieldwise_init
+struct Pair[T: Copyable & Comparable](Copyable):
+    var first: Self.T
+    var second: Self.T
+
+    def smaller(self) -> Self.T:
+        return self.second if self.second < self.first else self.first
+
+    def swapped(self) -> Pair[Self.T]:
+        return Pair[Self.T](self.second, self.first)
+
+#### FILE range_sum.mojo
+def range_sum(v: List[Int], lo: Int, hi: Int) -> Int:
+    var s = 0
+    for i in range(lo, hi + 1):
+        s += v[i]
+    return s
+
+#### FILE bump_counter.mojo
+def bump_counter(mut counter: Int, times: Int):
+    for _ in range(times):
+        counter += 1

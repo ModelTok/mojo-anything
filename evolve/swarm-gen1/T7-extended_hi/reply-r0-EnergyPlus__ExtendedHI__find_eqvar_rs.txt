@@ -1,0 +1,33 @@
+from std.math import pow, abs
+
+def q39(mut state: q15, q28: Float64, q37: Float64) raises -> Float64:
+    var Pc = 0.9 * q24(310.0)
+    var q29 = q37 * q24(q28)
+    var q20 = 0.0387
+    var ZsRs = q30(q20)
+    var m = (Pc - q29) / (ZsRs + 60.6 / 17.4)
+    var m_bar = (Pc - q29) / (ZsRs + 60.6 / 11.6)
+    var q32 = 0.0
+    var SolFla = 0
+    var f1 = lambda(x: Float64) raises -> Float64: return (x - q28) / q31(x, q28) + (Pc - q29) / (ZsRs + 60.6 / 17.4) - (310.0 - x) / q20
+    q47(state, q22, q23, SolFla, q32, f1, max(0.0, min(310.0, q28) - q20 * abs(m)), max(310.0, q28) + q20 * abs(m))
+    var q34 = 0.0
+    var f2 = lambda(x: Float64) raises -> Float64: return (x - q28) / q33(x, q28) + (Pc - q29) / (ZsRs + 60.6 / 11.6) - (310.0 - x) / q20
+    q47(state, q22, q23, SolFla, q34, f2, max(0.0, min(310.0, q28) - q20 * abs(m_bar)), max(310.0, q28) + q20 * abs(m_bar))
+    var flux1 = 180.0 - q27(q28, q29) - (1.0 - 0.84) * (310.0 - q32) / q20
+    var flux2 = 180.0 - q27(q28, q29) - (1.0 - 0.84) * (310.0 - q32) / q20 - 0.84 * (310.0 - q34) / q20
+    var flux3 = 180.0 - q27(q28, q29) - (310.0 - q28) / q35(310.0, q28) - (0.9 * q24(310.0) - q29) / (60.6 / 12.3)
+    if flux1 > 0 and flux2 > 0:
+        if flux3 < 0.0:
+            var f3 = lambda(x: Float64) raises -> Float64: return (x - q28) / q35(x, q28) + (Pc - q29) / (q30((310.0 - x) / (180.0 - q27(q28, q29))) + 60.6 / 12.3) - (180.0 - q27(q28, q29))
+            q47(state, q22, q23, SolFla, q32, f3, 0.0, 310.0)
+            q20 = (310.0 - q32) / (180.0 - q27(q28, q29))
+            ZsRs = q30(q20)
+            var Ps = Pc - (Pc - q29) * ZsRs / (ZsRs + 60.6 / 12.3)
+            if Ps > 0.9 * q24(q32):
+                var f4 = lambda(x: Float64) raises -> Float64: return (x - q28) / q35(x, q28) + (0.9 * q24(x) - q29) / (60.6 / 12.3) - (180.0 - q27(q28, q29))
+                q47(state, q22, q23, SolFla, q32, f4, 0.0, 310.0)
+                q20 = (310.0 - q32) / (180.0 - q27(q28, q29))
+        else:
+            q20 = 0.0
+    return q20

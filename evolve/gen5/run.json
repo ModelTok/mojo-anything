@@ -1,0 +1,2596 @@
+{
+  "individuals": [
+    {
+      "generation": 5,
+      "id": "P1",
+      "unit": "codegen_batch",
+      "genome": {
+        "agent": "openrouter",
+        "model": "openai/gpt-6.2-sol",
+        "context": "inline",
+        "verify": "external",
+        "channel": "reply",
+        "style": "short",
+        "batch": 1,
+        "rules_in_brief": false,
+        "rules": false,
+        "effort": "low",
+        "repair": 0,
+        "max_tokens": 6000,
+        "structured": false,
+        "budget_usd": 0.03,
+        "settings_sent": {},
+        "settings_ignored": [],
+        "provider": {
+          "max_price": null,
+          "sort": null
+        }
+      },
+      "brief": {
+        "system": "You translate Rust to Mojo 1.2. Reply with the code only: no prose, no markdown fence, no comments, no docstrings, and no note after the code.",
+        "user": [
+          "Port this Rust to one Mojo file, `mojo_anything/codegen_batch.mojo`.\n\nExports:\nstruct Batch(Copyable, Movable) with fields function: String, param: String\ndef parse_batch(spec: String) -> Optional[Batch]  (Rust's Batch::parse)\ndef pascal(name: String) -> String\n\nRust:\nuse serde::{Deserialize, Serialize};\n#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]\npub struct Batch {\n    pub function: String,\n    pub param: String,\n}\nimpl Batch {\n    pub fn parse(spec: &str) -> Option<Self> {\n        let (function, param) = spec.split_once(':')?;\n        Some(Self {\n            function: function.trim().into(),\n            param: param.trim().into(),\n        })\n    }\n}\npub fn pascal(name: &str) -> String {\n    let mut out = String::new();\n    let mut up = true;\n    for c in name.chars() {\n        if c == '_' || c == '-' {\n            up = true;\n        } else if up {\n            out.extend(c.to_uppercase());\n            up = false;\n        } else {\n            out.push(c);\n        }\n    }\n    out\n}"
+        ]
+      },
+      "runs": [
+        {
+          "agent_tokens": 476,
+          "tool_calls": 0,
+          "seconds": 3.5,
+          "build": "fail",
+          "stop_reason": "stop",
+          "usage": {
+            "prompt": 302,
+            "completion": 174,
+            "cached": 0,
+            "cache_write": 0,
+            "reasoning": 0,
+            "cost_usd": 0.002344,
+            "provider": "OpenAI",
+            "model": "openai/gpt-6.2-sol"
+          },
+          "units": [
+            "codegen_batch"
+          ]
+        }
+      ],
+      "candidate": [
+        "evolve/gen5/P1/codegen_batch.mojo"
+      ],
+      "cases_passed": 0,
+      "notes": "Messages API, no harness",
+      "results": {
+        "codegen_batch": {
+          "candidate": "evolve/gen5/P1/codegen_batch.mojo",
+          "code_lines": 24,
+          "code_tokens": 191,
+          "compiles": false,
+          "build_error": "/tmp/evolve-051ugb13/src/mojo_anything/codegen_batch.mojo:12:26: error: String does not support direct positional slicing like `s[a:b]` because Mojo strings are UTF-8 encoded, and the same range can mean different things. Use `s[byte=a:b]` to slice by raw UTF-8 byte positions, or `s[codepoint=a:b]` to slice by Unicode code points.\n/tmp/evolve-051ugb13/src/mojo_anything/codegen_batch.mojo:12:56: error: String does not support direct positional slicing like `s[a:b]` because Mojo strings are UTF-8 encoded, and the same range can mean different things. Use `s[byte=a:b]` to slice by raw UTF-8 byte positions, or `s[codepoint=a:b]` to slice by Unicode code points.\n/home/bart/github/mojo-anything/.pixi/envs/default/bin/mojo: error: failed to parse the provided Mojo source module",
+          "passed": 0,
+          "total": 21,
+          "fails": [],
+          "agent_tokens": 476
+        }
+      },
+      "stopped": null,
+      "kpis": {
+        "agent_tokens": 476,
+        "tool_calls": 0,
+        "repair_rounds": 0,
+        "first_try_build": false,
+        "quality_pass": false,
+        "code_tokens": 191,
+        "rust_tokens": 213,
+        "length_vs_rust": 0.897,
+        "efficiency_rust_ported_pct": 44.748,
+        "usage": {
+          "prompt": 302,
+          "completion": 174,
+          "cached": 0,
+          "cache_write": 0,
+          "reasoning": 0,
+          "cost_usd": 0.002344
+        }
+      }
+    },
+    {
+      "generation": 5,
+      "id": "P2",
+      "unit": "codegen_batch",
+      "genome": {
+        "agent": "openrouter",
+        "model": "google/gemini-4-hydrogen",
+        "context": "inline",
+        "verify": "external",
+        "channel": "reply",
+        "style": "short",
+        "batch": 1,
+        "rules_in_brief": false,
+        "rules": false,
+        "effort": "low",
+        "repair": 0,
+        "max_tokens": 6000,
+        "structured": false,
+        "budget_usd": 0.03,
+        "settings_sent": {},
+        "settings_ignored": [],
+        "provider": {
+          "max_price": null,
+          "sort": null
+        }
+      },
+      "brief": {
+        "system": "You translate Rust to Mojo 1.2. Reply with the code only: no prose, no markdown fence, no comments, no docstrings, and no note after the code.",
+        "user": [
+          "Port this Rust to one Mojo file, `mojo_anything/codegen_batch.mojo`.\n\nExports:\nstruct Batch(Copyable, Movable) with fields function: String, param: String\ndef parse_batch(spec: String) -> Optional[Batch]  (Rust's Batch::parse)\ndef pascal(name: String) -> String\n\nRust:\nuse serde::{Deserialize, Serialize};\n#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]\npub struct Batch {\n    pub function: String,\n    pub param: String,\n}\nimpl Batch {\n    pub fn parse(spec: &str) -> Option<Self> {\n        let (function, param) = spec.split_once(':')?;\n        Some(Self {\n            function: function.trim().into(),\n            param: param.trim().into(),\n        })\n    }\n}\npub fn pascal(name: &str) -> String {\n    let mut out = String::new();\n    let mut up = true;\n    for c in name.chars() {\n        if c == '_' || c == '-' {\n            up = true;\n        } else if up {\n            out.extend(c.to_uppercase());\n            up = false;\n        } else {\n            out.push(c);\n        }\n    }\n    out\n}"
+        ]
+      },
+      "runs": [
+        {
+          "agent_tokens": 1556,
+          "tool_calls": 0,
+          "seconds": 8.6,
+          "build": "fail",
+          "stop_reason": "stop",
+          "usage": {
+            "prompt": 375,
+            "completion": 1181,
+            "cached": 0,
+            "cache_write": 0,
+            "reasoning": 964,
+            "cost_usd": 0.00942,
+            "provider": "Google",
+            "model": "google/gemini-4-hydrogen"
+          },
+          "units": [
+            "codegen_batch"
+          ]
+        }
+      ],
+      "candidate": [
+        "evolve/gen5/P2/codegen_batch.mojo"
+      ],
+      "cases_passed": 0,
+      "notes": "Messages API, no harness",
+      "results": {
+        "codegen_batch": {
+          "candidate": "evolve/gen5/P2/codegen_batch.mojo",
+          "code_lines": 26,
+          "code_tokens": 219,
+          "compiles": false,
+          "build_error": "/tmp/evolve-z5q9om6x/src/mojo_anything/codegen_batch.mojo:1:6: error: unable to locate module 'collections'\n/home/bart/github/mojo-anything/.pixi/envs/default/bin/mojo: error: failed to parse the provided Mojo source module",
+          "passed": 0,
+          "total": 21,
+          "fails": [],
+          "agent_tokens": 1556
+        }
+      },
+      "stopped": null,
+      "kpis": {
+        "agent_tokens": 1556,
+        "tool_calls": 0,
+        "repair_rounds": 0,
+        "first_try_build": false,
+        "quality_pass": false,
+        "code_tokens": 219,
+        "rust_tokens": 213,
+        "length_vs_rust": 1.028,
+        "efficiency_rust_ported_pct": 13.689,
+        "usage": {
+          "prompt": 375,
+          "completion": 1181,
+          "cached": 0,
+          "cache_write": 0,
+          "reasoning": 964,
+          "cost_usd": 0.00942
+        }
+      }
+    },
+    {
+      "generation": 5,
+      "id": "P3",
+      "unit": "codegen_batch",
+      "genome": {
+        "agent": "openrouter",
+        "model": "qwen/qwen4-max",
+        "context": "inline",
+        "verify": "external",
+        "channel": "reply",
+        "style": "short",
+        "batch": 1,
+        "rules_in_brief": false,
+        "rules": false,
+        "effort": "none",
+        "repair": 0,
+        "max_tokens": 6000,
+        "structured": false,
+        "budget_usd": 0.03,
+        "settings_sent": {},
+        "settings_ignored": [],
+        "provider": {
+          "max_price": null,
+          "sort": null
+        }
+      },
+      "brief": {
+        "system": "You translate Rust to Mojo 1.2. Reply with the code only: no prose, no markdown fence, no comments, no docstrings, and no note after the code.",
+        "user": [
+          "Port this Rust to one Mojo file, `mojo_anything/codegen_batch.mojo`.\n\nExports:\nstruct Batch(Copyable, Movable) with fields function: String, param: String\ndef parse_batch(spec: String) -> Optional[Batch]  (Rust's Batch::parse)\ndef pascal(name: String) -> String\n\nRust:\nuse serde::{Deserialize, Serialize};\n#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]\npub struct Batch {\n    pub function: String,\n    pub param: String,\n}\nimpl Batch {\n    pub fn parse(spec: &str) -> Option<Self> {\n        let (function, param) = spec.split_once(':')?;\n        Some(Self {\n            function: function.trim().into(),\n            param: param.trim().into(),\n        })\n    }\n}\npub fn pascal(name: &str) -> String {\n    let mut out = String::new();\n    let mut up = true;\n    for c in name.chars() {\n        if c == '_' || c == '-' {\n            up = true;\n        } else if up {\n            out.extend(c.to_uppercase());\n            up = false;\n        } else {\n            out.push(c);\n        }\n    }\n    out\n}"
+        ]
+      },
+      "runs": [
+        {
+          "agent_tokens": 628,
+          "tool_calls": 0,
+          "seconds": 3.6,
+          "build": "fail",
+          "stop_reason": "stop",
+          "usage": {
+            "prompt": 353,
+            "completion": 275,
+            "cached": 256,
+            "cache_write": 0,
+            "reasoning": 0,
+            "cost_usd": 0.00133209,
+            "provider": "Alibaba",
+            "model": "qwen/qwen4-max"
+          },
+          "units": [
+            "codegen_batch"
+          ]
+        }
+      ],
+      "candidate": [
+        "evolve/gen5/P3/codegen_batch.mojo"
+      ],
+      "cases_passed": 0,
+      "notes": "Messages API, no harness",
+      "results": {
+        "codegen_batch": {
+          "candidate": "evolve/gen5/P3/codegen_batch.mojo",
+          "code_lines": 34,
+          "code_tokens": 299,
+          "compiles": false,
+          "build_error": "/tmp/evolve-4wyo3sar/src/mojo_anything/codegen_batch.mojo:1:10: error: unable to locate module 'string'\n/tmp/evolve-4wyo3sar/src/mojo_anything/codegen_batch.mojo:8:5: error: 'fn' has been removed; use 'def' instead\n/home/bart/github/mojo-anything/.pixi/envs/default/bin/mojo: error: failed to parse the provided Mojo source module",
+          "passed": 0,
+          "total": 21,
+          "fails": [],
+          "agent_tokens": 628
+        }
+      },
+      "stopped": null,
+      "kpis": {
+        "agent_tokens": 628,
+        "tool_calls": 0,
+        "repair_rounds": 0,
+        "first_try_build": false,
+        "quality_pass": false,
+        "code_tokens": 299,
+        "rust_tokens": 213,
+        "length_vs_rust": 1.404,
+        "efficiency_rust_ported_pct": 33.917,
+        "usage": {
+          "prompt": 353,
+          "completion": 275,
+          "cached": 256,
+          "cache_write": 0,
+          "reasoning": 0,
+          "cost_usd": 0.00133209
+        }
+      }
+    },
+    {
+      "generation": 5,
+      "id": "P4",
+      "unit": "codegen_batch",
+      "genome": {
+        "agent": "openrouter",
+        "model": "x-ai/grok-4.7",
+        "context": "inline",
+        "verify": "external",
+        "channel": "reply",
+        "style": "short",
+        "batch": 1,
+        "rules_in_brief": false,
+        "rules": false,
+        "effort": "low",
+        "repair": 0,
+        "max_tokens": 6000,
+        "structured": false,
+        "budget_usd": 0.03,
+        "settings_sent": {},
+        "settings_ignored": [],
+        "provider": {
+          "max_price": null,
+          "sort": null
+        }
+      },
+      "brief": {
+        "system": "You translate Rust to Mojo 1.2. Reply with the code only: no prose, no markdown fence, no comments, no docstrings, and no note after the code.",
+        "user": [
+          "Port this Rust to one Mojo file, `mojo_anything/codegen_batch.mojo`.\n\nExports:\nstruct Batch(Copyable, Movable) with fields function: String, param: String\ndef parse_batch(spec: String) -> Optional[Batch]  (Rust's Batch::parse)\ndef pascal(name: String) -> String\n\nRust:\nuse serde::{Deserialize, Serialize};\n#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]\npub struct Batch {\n    pub function: String,\n    pub param: String,\n}\nimpl Batch {\n    pub fn parse(spec: &str) -> Option<Self> {\n        let (function, param) = spec.split_once(':')?;\n        Some(Self {\n            function: function.trim().into(),\n            param: param.trim().into(),\n        })\n    }\n}\npub fn pascal(name: &str) -> String {\n    let mut out = String::new();\n    let mut up = true;\n    for c in name.chars() {\n        if c == '_' || c == '-' {\n            up = true;\n        } else if up {\n            out.extend(c.to_uppercase());\n            up = false;\n        } else {\n            out.push(c);\n        }\n    }\n    out\n}"
+        ]
+      },
+      "runs": [
+        {
+          "agent_tokens": 4517,
+          "tool_calls": 0,
+          "seconds": 36.1,
+          "build": "fail",
+          "stop_reason": "stop",
+          "usage": {
+            "prompt": 1560,
+            "completion": 2957,
+            "cached": 1536,
+            "cache_write": 0,
+            "reasoning": 2616,
+            "cost_usd": 0.018558,
+            "provider": "xAI",
+            "model": "x-ai/grok-4.7"
+          },
+          "units": [
+            "codegen_batch"
+          ]
+        }
+      ],
+      "candidate": [
+        "evolve/gen5/P4/codegen_batch.mojo"
+      ],
+      "cases_passed": 0,
+      "notes": "Messages API, no harness",
+      "results": {
+        "codegen_batch": {
+          "candidate": "evolve/gen5/P4/codegen_batch.mojo",
+          "code_lines": 40,
+          "code_tokens": 329,
+          "compiles": false,
+          "build_error": "/tmp/evolve-qq0xzfid/src/mojo_anything/codegen_batch.mojo:5:5: error: 'fn' has been removed; use 'def' instead\n/home/bart/github/mojo-anything/.pixi/envs/default/bin/mojo: error: failed to parse the provided Mojo source module",
+          "passed": 0,
+          "total": 21,
+          "fails": [],
+          "agent_tokens": 4517
+        }
+      },
+      "stopped": null,
+      "kpis": {
+        "agent_tokens": 4517,
+        "tool_calls": 0,
+        "repair_rounds": 0,
+        "first_try_build": false,
+        "quality_pass": false,
+        "code_tokens": 329,
+        "rust_tokens": 213,
+        "length_vs_rust": 1.545,
+        "efficiency_rust_ported_pct": 4.716,
+        "usage": {
+          "prompt": 1560,
+          "completion": 2957,
+          "cached": 1536,
+          "cache_write": 0,
+          "reasoning": 2616,
+          "cost_usd": 0.018558
+        }
+      }
+    },
+    {
+      "generation": 5,
+      "id": "P6",
+      "unit": "codegen_batch",
+      "genome": {
+        "agent": "openrouter",
+        "model": "moonshotai/kimi-k3.1-pro",
+        "context": "inline",
+        "verify": "external",
+        "channel": "reply",
+        "style": "short",
+        "batch": 1,
+        "rules_in_brief": false,
+        "rules": false,
+        "effort": "none",
+        "repair": 0,
+        "max_tokens": 6000,
+        "structured": false,
+        "budget_usd": 0.03,
+        "settings_sent": {},
+        "settings_ignored": [],
+        "provider": {
+          "max_price": null,
+          "sort": null
+        }
+      },
+      "brief": {
+        "system": "You translate Rust to Mojo 1.2. Reply with the code only: no prose, no markdown fence, no comments, no docstrings, and no note after the code.",
+        "user": [
+          "Port this Rust to one Mojo file, `mojo_anything/codegen_batch.mojo`.\n\nExports:\nstruct Batch(Copyable, Movable) with fields function: String, param: String\ndef parse_batch(spec: String) -> Optional[Batch]  (Rust's Batch::parse)\ndef pascal(name: String) -> String\n\nRust:\nuse serde::{Deserialize, Serialize};\n#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]\npub struct Batch {\n    pub function: String,\n    pub param: String,\n}\nimpl Batch {\n    pub fn parse(spec: &str) -> Option<Self> {\n        let (function, param) = spec.split_once(':')?;\n        Some(Self {\n            function: function.trim().into(),\n            param: param.trim().into(),\n        })\n    }\n}\npub fn pascal(name: &str) -> String {\n    let mut out = String::new();\n    let mut up = true;\n    for c in name.chars() {\n        if c == '_' || c == '-' {\n            up = true;\n        } else if up {\n            out.extend(c.to_uppercase());\n            up = false;\n        } else {\n            out.push(c);\n        }\n    }\n    out\n}"
+        ]
+      },
+      "runs": [
+        {
+          "agent_tokens": 569,
+          "tool_calls": 0,
+          "seconds": 1.4,
+          "build": "fail",
+          "stop_reason": "stop",
+          "usage": {
+            "prompt": 323,
+            "completion": 246,
+            "cached": 0,
+            "cache_write": 0,
+            "reasoning": 0,
+            "cost_usd": 0.003106,
+            "provider": "Modal",
+            "model": "moonshotai/kimi-k3.1-pro"
+          },
+          "units": [
+            "codegen_batch"
+          ]
+        }
+      ],
+      "candidate": [
+        "evolve/gen5/P6/codegen_batch.mojo"
+      ],
+      "cases_passed": 0,
+      "notes": "Messages API, no harness",
+      "results": {
+        "codegen_batch": {
+          "candidate": "evolve/gen5/P6/codegen_batch.mojo",
+          "code_lines": 30,
+          "code_tokens": 275,
+          "compiles": false,
+          "build_error": "/tmp/evolve-z7uloyiz/src/mojo_anything/codegen_batch.mojo:24:26: error: no matching function in initialization\n/home/bart/github/mojo-anything/.pixi/envs/default/bin/mojo: error: failed to parse the provided Mojo source module",
+          "passed": 0,
+          "total": 21,
+          "fails": [],
+          "agent_tokens": 569
+        }
+      },
+      "stopped": null,
+      "kpis": {
+        "agent_tokens": 569,
+        "tool_calls": 0,
+        "repair_rounds": 0,
+        "first_try_build": false,
+        "quality_pass": false,
+        "code_tokens": 275,
+        "rust_tokens": 213,
+        "length_vs_rust": 1.291,
+        "efficiency_rust_ported_pct": 37.434,
+        "usage": {
+          "prompt": 323,
+          "completion": 246,
+          "cached": 0,
+          "cache_write": 0,
+          "reasoning": 0,
+          "cost_usd": 0.003106
+        }
+      }
+    },
+    {
+      "generation": 5,
+      "id": "P7",
+      "unit": "codegen_batch",
+      "genome": {
+        "agent": "openrouter",
+        "model": "xiaomi/mimo-v2.6-flash",
+        "context": "inline",
+        "verify": "external",
+        "channel": "reply",
+        "style": "short",
+        "batch": 1,
+        "rules_in_brief": false,
+        "rules": false,
+        "effort": null,
+        "repair": 0,
+        "max_tokens": 6000,
+        "structured": false,
+        "budget_usd": 0.03,
+        "settings_sent": {},
+        "settings_ignored": [],
+        "provider": {
+          "max_price": null,
+          "sort": null
+        }
+      },
+      "brief": {
+        "system": "You translate Rust to Mojo 1.2. Reply with the code only: no prose, no markdown fence, no comments, no docstrings, and no note after the code.",
+        "user": [
+          "Port this Rust to one Mojo file, `mojo_anything/codegen_batch.mojo`.\n\nExports:\nstruct Batch(Copyable, Movable) with fields function: String, param: String\ndef parse_batch(spec: String) -> Optional[Batch]  (Rust's Batch::parse)\ndef pascal(name: String) -> String\n\nRust:\nuse serde::{Deserialize, Serialize};\n#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]\npub struct Batch {\n    pub function: String,\n    pub param: String,\n}\nimpl Batch {\n    pub fn parse(spec: &str) -> Option<Self> {\n        let (function, param) = spec.split_once(':')?;\n        Some(Self {\n            function: function.trim().into(),\n            param: param.trim().into(),\n        })\n    }\n}\npub fn pascal(name: &str) -> String {\n    let mut out = String::new();\n    let mut up = true;\n    for c in name.chars() {\n        if c == '_' || c == '-' {\n            up = true;\n        } else if up {\n            out.extend(c.to_uppercase());\n            up = false;\n        } else {\n            out.push(c);\n        }\n    }\n    out\n}"
+        ]
+      },
+      "runs": [
+        {
+          "agent_tokens": 6303,
+          "tool_calls": 0,
+          "seconds": 54.8,
+          "build": "fail",
+          "stop_reason": "length",
+          "usage": {
+            "prompt": 303,
+            "completion": 6000,
+            "cached": 288,
+            "cache_write": 0,
+            "reasoning": 5999,
+            "cost_usd": 0.0016829064,
+            "provider": "Venice",
+            "model": "xiaomi/mimo-v2.6-flash"
+          },
+          "units": [
+            "codegen_batch"
+          ]
+        }
+      ],
+      "candidate": [
+        "evolve/gen5/P7/codegen_batch.mojo"
+      ],
+      "cases_passed": 0,
+      "notes": "Messages API, no harness",
+      "results": {
+        "codegen_batch": {
+          "candidate": "evolve/gen5/P7/codegen_batch.mojo",
+          "code_lines": 0,
+          "code_tokens": 0,
+          "compiles": false,
+          "build_error": "/tmp/evolve-b0_svis1/drv.mojo:3:41: error: module 'codegen_batch' does not contain 'pascal'\n/tmp/evolve-b0_svis1/drv.mojo:3:49: error: module 'codegen_batch' does not contain 'parse_batch'\n/home/bart/github/mojo-anything/.pixi/envs/default/bin/mojo: error: failed to parse the provided Mojo source module",
+          "passed": 0,
+          "total": 21,
+          "fails": [],
+          "agent_tokens": 6303
+        }
+      },
+      "stopped": null,
+      "kpis": {
+        "agent_tokens": 6303,
+        "tool_calls": 0,
+        "repair_rounds": 0,
+        "first_try_build": false,
+        "quality_pass": false,
+        "code_tokens": 0,
+        "rust_tokens": 213,
+        "length_vs_rust": 0.0,
+        "efficiency_rust_ported_pct": 3.379,
+        "usage": {
+          "prompt": 303,
+          "completion": 6000,
+          "cached": 288,
+          "cache_write": 0,
+          "reasoning": 5999,
+          "cost_usd": 0.0016829064
+        }
+      }
+    },
+    {
+      "generation": 5,
+      "id": "P8",
+      "unit": "codegen_batch",
+      "genome": {
+        "agent": "openrouter",
+        "model": "openai/gpt-6-luna",
+        "context": "inline",
+        "verify": "external",
+        "channel": "reply",
+        "style": "short",
+        "batch": 1,
+        "rules_in_brief": false,
+        "rules": false,
+        "effort": "none",
+        "repair": 0,
+        "max_tokens": 6000,
+        "structured": false,
+        "budget_usd": 0.03,
+        "settings_sent": {},
+        "settings_ignored": [],
+        "provider": {
+          "max_price": null,
+          "sort": null
+        }
+      },
+      "brief": {
+        "system": "You translate Rust to Mojo 1.2. Reply with the code only: no prose, no markdown fence, no comments, no docstrings, and no note after the code.",
+        "user": [
+          "Port this Rust to one Mojo file, `mojo_anything/codegen_batch.mojo`.\n\nExports:\nstruct Batch(Copyable, Movable) with fields function: String, param: String\ndef parse_batch(spec: String) -> Optional[Batch]  (Rust's Batch::parse)\ndef pascal(name: String) -> String\n\nRust:\nuse serde::{Deserialize, Serialize};\n#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]\npub struct Batch {\n    pub function: String,\n    pub param: String,\n}\nimpl Batch {\n    pub fn parse(spec: &str) -> Option<Self> {\n        let (function, param) = spec.split_once(':')?;\n        Some(Self {\n            function: function.trim().into(),\n            param: param.trim().into(),\n        })\n    }\n}\npub fn pascal(name: &str) -> String {\n    let mut out = String::new();\n    let mut up = true;\n    for c in name.chars() {\n        if c == '_' || c == '-' {\n            up = true;\n        } else if up {\n            out.extend(c.to_uppercase());\n            up = false;\n        } else {\n            out.push(c);\n        }\n    }\n    out\n}"
+        ]
+      },
+      "runs": [
+        {
+          "agent_tokens": 478,
+          "tool_calls": 0,
+          "seconds": 1.8,
+          "build": "fail",
+          "stop_reason": "stop",
+          "usage": {
+            "prompt": 302,
+            "completion": 176,
+            "cached": 0,
+            "cache_write": 0,
+            "reasoning": 0,
+            "cost_usd": 0.0001182,
+            "provider": "OpenAI",
+            "model": "openai/gpt-6-luna"
+          },
+          "units": [
+            "codegen_batch"
+          ]
+        }
+      ],
+      "candidate": [
+        "evolve/gen5/P8/codegen_batch.mojo"
+      ],
+      "cases_passed": 0,
+      "notes": "Messages API, no harness",
+      "results": {
+        "codegen_batch": {
+          "candidate": "evolve/gen5/P8/codegen_batch.mojo",
+          "code_lines": 23,
+          "code_tokens": 190,
+          "compiles": false,
+          "build_error": "/tmp/evolve-n7opsy0e/src/mojo_anything/codegen_batch.mojo:11:21: error: no matching method in call to 'split'\n/home/bart/github/mojo-anything/.pixi/envs/default/bin/mojo: error: failed to parse the provided Mojo source module",
+          "passed": 0,
+          "total": 21,
+          "fails": [],
+          "agent_tokens": 478
+        }
+      },
+      "stopped": null,
+      "kpis": {
+        "agent_tokens": 478,
+        "tool_calls": 0,
+        "repair_rounds": 0,
+        "first_try_build": false,
+        "quality_pass": false,
+        "code_tokens": 190,
+        "rust_tokens": 213,
+        "length_vs_rust": 0.892,
+        "efficiency_rust_ported_pct": 44.561,
+        "usage": {
+          "prompt": 302,
+          "completion": 176,
+          "cached": 0,
+          "cache_write": 0,
+          "reasoning": 0,
+          "cost_usd": 0.0001182
+        }
+      }
+    },
+    {
+      "generation": 5,
+      "id": "P9",
+      "unit": "codegen_batch",
+      "genome": {
+        "agent": "openrouter",
+        "model": "tencent/hy4",
+        "context": "inline",
+        "verify": "external",
+        "channel": "reply",
+        "style": "short",
+        "batch": 1,
+        "rules_in_brief": false,
+        "rules": false,
+        "effort": "none",
+        "repair": 0,
+        "max_tokens": 6000,
+        "structured": false,
+        "budget_usd": 0.03,
+        "settings_sent": {},
+        "settings_ignored": [],
+        "provider": {
+          "max_price": null,
+          "sort": null
+        }
+      },
+      "brief": {
+        "system": "You translate Rust to Mojo 1.2. Reply with the code only: no prose, no markdown fence, no comments, no docstrings, and no note after the code.",
+        "user": [
+          "Port this Rust to one Mojo file, `mojo_anything/codegen_batch.mojo`.\n\nExports:\nstruct Batch(Copyable, Movable) with fields function: String, param: String\ndef parse_batch(spec: String) -> Optional[Batch]  (Rust's Batch::parse)\ndef pascal(name: String) -> String\n\nRust:\nuse serde::{Deserialize, Serialize};\n#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]\npub struct Batch {\n    pub function: String,\n    pub param: String,\n}\nimpl Batch {\n    pub fn parse(spec: &str) -> Option<Self> {\n        let (function, param) = spec.split_once(':')?;\n        Some(Self {\n            function: function.trim().into(),\n            param: param.trim().into(),\n        })\n    }\n}\npub fn pascal(name: &str) -> String {\n    let mut out = String::new();\n    let mut up = true;\n    for c in name.chars() {\n        if c == '_' || c == '-' {\n            up = true;\n        } else if up {\n            out.extend(c.to_uppercase());\n            up = false;\n        } else {\n            out.push(c);\n        }\n    }\n    out\n}"
+        ]
+      },
+      "runs": [
+        {
+          "agent_tokens": 643,
+          "tool_calls": 0,
+          "seconds": 5.2,
+          "build": "fail",
+          "stop_reason": "stop",
+          "usage": {
+            "prompt": 334,
+            "completion": 309,
+            "cached": 256,
+            "cache_write": 0,
+            "reasoning": 0,
+            "cost_usd": 0.0004243065,
+            "provider": "Tencent",
+            "model": "tencent/hy4"
+          },
+          "units": [
+            "codegen_batch"
+          ]
+        }
+      ],
+      "candidate": [
+        "evolve/gen5/P9/codegen_batch.mojo"
+      ],
+      "cases_passed": 0,
+      "notes": "Messages API, no harness",
+      "results": {
+        "codegen_batch": {
+          "candidate": "evolve/gen5/P9/codegen_batch.mojo",
+          "code_lines": 38,
+          "code_tokens": 334,
+          "compiles": false,
+          "build_error": "/tmp/evolve-h3gxbyrs/src/mojo_anything/codegen_batch.mojo:32:1: error: 'fn' has been removed; use 'def' instead\n/tmp/evolve-h3gxbyrs/src/mojo_anything/codegen_batch.mojo:2:6: error: unable to locate module 'string'\n/tmp/evolve-h3gxbyrs/src/mojo_anything/codegen_batch.mojo:20:1: error: 'fn' has been removed; use 'def' instead\n/tmp/evolve-h3gxbyrs/src/mojo_anything/codegen_batch.mojo:1:6: error: unable to locate module 'collections'\n/home/bart/github/mojo-anything/.pixi/envs/default/bin/mojo: error: failed to parse the provided Mojo source module",
+          "passed": 0,
+          "total": 21,
+          "fails": [],
+          "agent_tokens": 643
+        }
+      },
+      "stopped": null,
+      "kpis": {
+        "agent_tokens": 643,
+        "tool_calls": 0,
+        "repair_rounds": 0,
+        "first_try_build": false,
+        "quality_pass": false,
+        "code_tokens": 334,
+        "rust_tokens": 213,
+        "length_vs_rust": 1.568,
+        "efficiency_rust_ported_pct": 33.126,
+        "usage": {
+          "prompt": 334,
+          "completion": 309,
+          "cached": 256,
+          "cache_write": 0,
+          "reasoning": 0,
+          "cost_usd": 0.0004243065
+        }
+      }
+    },
+    {
+      "generation": 5,
+      "id": "P10",
+      "unit": "codegen_batch",
+      "genome": {
+        "agent": "openrouter",
+        "model": "minimax/minimax-m3.1-flash",
+        "context": "inline",
+        "verify": "external",
+        "channel": "reply",
+        "style": "short",
+        "batch": 1,
+        "rules_in_brief": false,
+        "rules": false,
+        "effort": "low",
+        "repair": 0,
+        "max_tokens": 6000,
+        "structured": false,
+        "budget_usd": 0.03,
+        "settings_sent": {},
+        "settings_ignored": [],
+        "provider": {
+          "max_price": null,
+          "sort": null
+        }
+      },
+      "brief": {
+        "system": "You translate Rust to Mojo 1.2. Reply with the code only: no prose, no markdown fence, no comments, no docstrings, and no note after the code.",
+        "user": [
+          "Port this Rust to one Mojo file, `mojo_anything/codegen_batch.mojo`.\n\nExports:\nstruct Batch(Copyable, Movable) with fields function: String, param: String\ndef parse_batch(spec: String) -> Optional[Batch]  (Rust's Batch::parse)\ndef pascal(name: String) -> String\n\nRust:\nuse serde::{Deserialize, Serialize};\n#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]\npub struct Batch {\n    pub function: String,\n    pub param: String,\n}\nimpl Batch {\n    pub fn parse(spec: &str) -> Option<Self> {\n        let (function, param) = spec.split_once(':')?;\n        Some(Self {\n            function: function.trim().into(),\n            param: param.trim().into(),\n        })\n    }\n}\npub fn pascal(name: &str) -> String {\n    let mut out = String::new();\n    let mut up = true;\n    for c in name.chars() {\n        if c == '_' || c == '-' {\n            up = true;\n        } else if up {\n            out.extend(c.to_uppercase());\n            up = false;\n        } else {\n            out.push(c);\n        }\n    }\n    out\n}"
+        ]
+      },
+      "runs": [
+        {
+          "agent_tokens": 664,
+          "tool_calls": 0,
+          "seconds": 6.8,
+          "build": "fail",
+          "stop_reason": "stop",
+          "usage": {
+            "prompt": 478,
+            "completion": 186,
+            "cached": 256,
+            "cache_write": 0,
+            "reasoning": 0,
+            "cost_usd": 7.437e-05,
+            "provider": "Inferact vLLM",
+            "model": "minimax/minimax-m3.1-flash"
+          },
+          "units": [
+            "codegen_batch"
+          ]
+        }
+      ],
+      "candidate": [
+        "evolve/gen5/P10/codegen_batch.mojo"
+      ],
+      "cases_passed": 0,
+      "notes": "Messages API, no harness",
+      "results": {
+        "codegen_batch": {
+          "candidate": "evolve/gen5/P10/codegen_batch.mojo",
+          "code_lines": 26,
+          "code_tokens": 205,
+          "compiles": false,
+          "build_error": "/tmp/evolve-365o21dn/src/mojo_anything/codegen_batch.mojo:11:1: error: 'fn' has been removed; use 'def' instead\n/tmp/evolve-365o21dn/src/mojo_anything/codegen_batch.mojo:1:1: error: 'fn' has been removed; use 'def' instead\n/tmp/evolve-365o21dn/src/mojo_anything/codegen_batch.mojo:29:5: error: 'fn' has been removed; use 'def' instead\n/home/bart/github/mojo-anything/.pixi/envs/default/bin/mojo: error: failed to parse the provided Mojo source module",
+          "passed": 0,
+          "total": 21,
+          "fails": [],
+          "agent_tokens": 664
+        }
+      },
+      "stopped": null,
+      "kpis": {
+        "agent_tokens": 664,
+        "tool_calls": 0,
+        "repair_rounds": 0,
+        "first_try_build": false,
+        "quality_pass": false,
+        "code_tokens": 205,
+        "rust_tokens": 213,
+        "length_vs_rust": 0.962,
+        "efficiency_rust_ported_pct": 32.078,
+        "usage": {
+          "prompt": 478,
+          "completion": 186,
+          "cached": 256,
+          "cache_write": 0,
+          "reasoning": 0,
+          "cost_usd": 7.437e-05
+        }
+      }
+    },
+    {
+      "generation": 5,
+      "id": "P11",
+      "unit": "codegen_batch",
+      "genome": {
+        "agent": "openrouter",
+        "model": "anthropic/claude-sonnet-5.5",
+        "context": "inline",
+        "verify": "external",
+        "channel": "reply",
+        "style": "short",
+        "batch": 1,
+        "rules_in_brief": false,
+        "rules": false,
+        "effort": "low",
+        "repair": 0,
+        "max_tokens": 6000,
+        "structured": false,
+        "budget_usd": 0.03,
+        "settings_sent": {},
+        "settings_ignored": [],
+        "provider": {
+          "max_price": null,
+          "sort": null
+        }
+      },
+      "brief": {
+        "system": "You translate Rust to Mojo 1.2. Reply with the code only: no prose, no markdown fence, no comments, no docstrings, and no note after the code.",
+        "user": [
+          "Port this Rust to one Mojo file, `mojo_anything/codegen_batch.mojo`.\n\nExports:\nstruct Batch(Copyable, Movable) with fields function: String, param: String\ndef parse_batch(spec: String) -> Optional[Batch]  (Rust's Batch::parse)\ndef pascal(name: String) -> String\n\nRust:\nuse serde::{Deserialize, Serialize};\n#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]\npub struct Batch {\n    pub function: String,\n    pub param: String,\n}\nimpl Batch {\n    pub fn parse(spec: &str) -> Option<Self> {\n        let (function, param) = spec.split_once(':')?;\n        Some(Self {\n            function: function.trim().into(),\n            param: param.trim().into(),\n        })\n    }\n}\npub fn pascal(name: &str) -> String {\n    let mut out = String::new();\n    let mut up = true;\n    for c in name.chars() {\n        if c == '_' || c == '-' {\n            up = true;\n        } else if up {\n            out.extend(c.to_uppercase());\n            up = false;\n        } else {\n            out.push(c);\n        }\n    }\n    out\n}"
+        ]
+      },
+      "runs": [
+        {
+          "agent_tokens": 740,
+          "tool_calls": 0,
+          "seconds": 2.0,
+          "build": "pass",
+          "stop_reason": "stop",
+          "usage": {
+            "prompt": 474,
+            "completion": 266,
+            "cached": 0,
+            "cache_write": 0,
+            "reasoning": 0,
+            "cost_usd": 0.003608,
+            "provider": "Claude Platform on AWS",
+            "model": "anthropic/claude-sonnet-5.5"
+          },
+          "units": [
+            "codegen_batch"
+          ]
+        }
+      ],
+      "candidate": [
+        "evolve/gen5/P11/codegen_batch.mojo"
+      ],
+      "cases_passed": 21,
+      "notes": "Messages API, no harness",
+      "results": {
+        "codegen_batch": {
+          "candidate": "evolve/gen5/P11/codegen_batch.mojo",
+          "code_lines": 26,
+          "code_tokens": 219,
+          "compiles": true,
+          "passed": 21,
+          "total": 21,
+          "fails": [],
+          "agent_tokens": 740
+        }
+      },
+      "stopped": null,
+      "kpis": {
+        "agent_tokens": 740,
+        "tool_calls": 0,
+        "repair_rounds": 0,
+        "first_try_build": true,
+        "quality_pass": true,
+        "code_tokens": 219,
+        "rust_tokens": 213,
+        "length_vs_rust": 1.028,
+        "efficiency_rust_ported_pct": 28.784,
+        "usage": {
+          "prompt": 474,
+          "completion": 266,
+          "cached": 0,
+          "cache_write": 0,
+          "reasoning": 0,
+          "cost_usd": 0.003608
+        }
+      }
+    },
+    {
+      "generation": 5,
+      "id": "P12",
+      "unit": "codegen_batch",
+      "genome": {
+        "agent": "openrouter",
+        "model": "anthropic/claude-haiku-5.5",
+        "context": "inline",
+        "verify": "external",
+        "channel": "reply",
+        "style": "short",
+        "batch": 1,
+        "rules_in_brief": false,
+        "rules": false,
+        "effort": "none",
+        "repair": 0,
+        "max_tokens": 6000,
+        "structured": false,
+        "budget_usd": 0.03,
+        "settings_sent": {},
+        "settings_ignored": [],
+        "provider": {
+          "max_price": null,
+          "sort": null
+        }
+      },
+      "brief": {
+        "system": "You translate Rust to Mojo 1.2. Reply with the code only: no prose, no markdown fence, no comments, no docstrings, and no note after the code.",
+        "user": [
+          "Port this Rust to one Mojo file, `mojo_anything/codegen_batch.mojo`.\n\nExports:\nstruct Batch(Copyable, Movable) with fields function: String, param: String\ndef parse_batch(spec: String) -> Optional[Batch]  (Rust's Batch::parse)\ndef pascal(name: String) -> String\n\nRust:\nuse serde::{Deserialize, Serialize};\n#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]\npub struct Batch {\n    pub function: String,\n    pub param: String,\n}\nimpl Batch {\n    pub fn parse(spec: &str) -> Option<Self> {\n        let (function, param) = spec.split_once(':')?;\n        Some(Self {\n            function: function.trim().into(),\n            param: param.trim().into(),\n        })\n    }\n}\npub fn pascal(name: &str) -> String {\n    let mut out = String::new();\n    let mut up = true;\n    for c in name.chars() {\n        if c == '_' || c == '-' {\n            up = true;\n        } else if up {\n            out.extend(c.to_uppercase());\n            up = false;\n        } else {\n            out.push(c);\n        }\n    }\n    out\n}"
+        ]
+      },
+      "runs": [
+        {
+          "agent_tokens": 756,
+          "tool_calls": 0,
+          "seconds": 1.6,
+          "build": "fail",
+          "stop_reason": "stop",
+          "usage": {
+            "prompt": 473,
+            "completion": 283,
+            "cached": 0,
+            "cache_write": 0,
+            "reasoning": 0,
+            "cost_usd": 0.0001888,
+            "provider": "Claude Platform on AWS",
+            "model": "anthropic/claude-haiku-5.5"
+          },
+          "units": [
+            "codegen_batch"
+          ]
+        }
+      ],
+      "candidate": [
+        "evolve/gen5/P12/codegen_batch.mojo"
+      ],
+      "cases_passed": 0,
+      "notes": "Messages API, no harness",
+      "results": {
+        "codegen_batch": {
+          "candidate": "evolve/gen5/P12/codegen_batch.mojo",
+          "code_lines": 25,
+          "code_tokens": 211,
+          "compiles": false,
+          "build_error": "/tmp/evolve-dd__8waw/src/mojo_anything/codegen_batch.mojo:1:6: error: unable to locate module 'collections'\n/home/bart/github/mojo-anything/.pixi/envs/default/bin/mojo: error: failed to parse the provided Mojo source module",
+          "passed": 0,
+          "total": 21,
+          "fails": [],
+          "agent_tokens": 756
+        }
+      },
+      "stopped": null,
+      "kpis": {
+        "agent_tokens": 756,
+        "tool_calls": 0,
+        "repair_rounds": 0,
+        "first_try_build": false,
+        "quality_pass": false,
+        "code_tokens": 211,
+        "rust_tokens": 213,
+        "length_vs_rust": 0.991,
+        "efficiency_rust_ported_pct": 28.175,
+        "usage": {
+          "prompt": 473,
+          "completion": 283,
+          "cached": 0,
+          "cache_write": 0,
+          "reasoning": 0,
+          "cost_usd": 0.0001888
+        }
+      }
+    },
+    {
+      "generation": 5,
+      "id": "P5",
+      "unit": "codegen_batch",
+      "genome": {
+        "agent": "openrouter",
+        "model": "mistralai/mistral-large-4-0",
+        "context": "inline",
+        "verify": "external",
+        "channel": "reply",
+        "style": "short",
+        "batch": 1,
+        "rules_in_brief": false,
+        "rules": false,
+        "effort": "low",
+        "repair": 0,
+        "max_tokens": 6000,
+        "structured": false,
+        "budget_usd": 0.03,
+        "settings_sent": {},
+        "settings_ignored": [],
+        "provider": {
+          "max_price": null,
+          "sort": null
+        }
+      },
+      "brief": {
+        "system": "You translate Rust to Mojo 1.2. Reply with the code only: no prose, no markdown fence, no comments, no docstrings, and no note after the code.",
+        "user": [
+          "Port this Rust to one Mojo file, `mojo_anything/codegen_batch.mojo`.\n\nExports:\nstruct Batch(Copyable, Movable) with fields function: String, param: String\ndef parse_batch(spec: String) -> Optional[Batch]  (Rust's Batch::parse)\ndef pascal(name: String) -> String\n\nRust:\nuse serde::{Deserialize, Serialize};\n#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]\npub struct Batch {\n    pub function: String,\n    pub param: String,\n}\nimpl Batch {\n    pub fn parse(spec: &str) -> Option<Self> {\n        let (function, param) = spec.split_once(':')?;\n        Some(Self {\n            function: function.trim().into(),\n            param: param.trim().into(),\n        })\n    }\n}\npub fn pascal(name: &str) -> String {\n    let mut out = String::new();\n    let mut up = true;\n    for c in name.chars() {\n        if c == '_' || c == '-' {\n            up = true;\n        } else if up {\n            out.extend(c.to_uppercase());\n            up = false;\n        } else {\n            out.push(c);\n        }\n    }\n    out\n}"
+        ]
+      },
+      "runs": [
+        {
+          "agent_tokens": 6319,
+          "tool_calls": 0,
+          "seconds": 62.0,
+          "build": "fail",
+          "stop_reason": "length",
+          "usage": {
+            "prompt": 319,
+            "completion": 6000,
+            "cached": 0,
+            "cache_write": 0,
+            "reasoning": 5999,
+            "cost_usd": 0.01410563,
+            "provider": "Mistral",
+            "model": "mistralai/mistral-large-4-0"
+          },
+          "units": [
+            "codegen_batch"
+          ]
+        }
+      ],
+      "candidate": [
+        "evolve/gen5/P5/codegen_batch.mojo"
+      ],
+      "cases_passed": 0,
+      "notes": "Messages API, no harness",
+      "results": {
+        "codegen_batch": {
+          "candidate": "evolve/gen5/P5/codegen_batch.mojo",
+          "code_lines": 0,
+          "code_tokens": 0,
+          "compiles": false,
+          "build_error": "/tmp/evolve-ano09731/drv.mojo:3:41: error: module 'codegen_batch' does not contain 'pascal'\n/tmp/evolve-ano09731/drv.mojo:3:49: error: module 'codegen_batch' does not contain 'parse_batch'\n/home/bart/github/mojo-anything/.pixi/envs/default/bin/mojo: error: failed to parse the provided Mojo source module",
+          "passed": 0,
+          "total": 21,
+          "fails": [],
+          "agent_tokens": 6319
+        }
+      },
+      "stopped": null,
+      "kpis": {
+        "agent_tokens": 6319,
+        "tool_calls": 0,
+        "repair_rounds": 0,
+        "first_try_build": false,
+        "quality_pass": false,
+        "code_tokens": 0,
+        "rust_tokens": 213,
+        "length_vs_rust": 0.0,
+        "efficiency_rust_ported_pct": 3.371,
+        "usage": {
+          "prompt": 319,
+          "completion": 6000,
+          "cached": 0,
+          "cache_write": 0,
+          "reasoning": 5999,
+          "cost_usd": 0.01410563
+        }
+      }
+    },
+    {
+      "generation": 5,
+      "id": "T1",
+      "unit": "codegen_batch",
+      "genome": {
+        "agent": "openrouter",
+        "model": "openai/gpt-6-luna",
+        "context": "inline",
+        "verify": "external",
+        "channel": "reply",
+        "style": "short",
+        "batch": 1,
+        "rules_in_brief": false,
+        "rules": true,
+        "teach": true,
+        "effort": "none",
+        "repair": 0,
+        "max_tokens": 6000,
+        "structured": false,
+        "budget_usd": 0.03,
+        "settings_sent": {},
+        "settings_ignored": [],
+        "provider": {
+          "max_price": null,
+          "sort": null
+        }
+      },
+      "brief": {
+        "system": "You translate Rust to Mojo 1.2. Reply with the code only: no prose, no markdown fence, no comments, no docstrings, and no note after the code.\n\nMojo 1.2 rules:\n- Functions are `def`; type aliases are `comptime`. No f-strings: build text with `+`.\n- No `len()` on a `String`: use `s.byte_length()`. `String(s[byte=a:b])` slices bytes; `s.find(x)` is -1 when absent; `String(s.strip())`.\n- A `List` is not implicitly copyable: use `.copy()` or move with `^`; build lists with `append`.\n- `--Werror` rejects a variable assigned and then overwritten before use: declare `var x: String`.\n- `raise Error(\"...\")` for errors; bind an error before raising a call result (`var e = f(); raise e^`).\n\nFewest lines: one literal over concatenation, no helper used once, parse inputs once.\n\nMore Mojo 1.2 facts (older Mojo differs; follow these):\n- `fn`, `let`, `inout` and `borrowed` are removed: use `def`, `var`, `mut`, and `out self` in `__init__`.\n- `List`, `Dict`, `Optional` and `String` are built in: import nothing for them (there is no `collections` or `string` module to import).\n- A struct used in a List or Optional is `struct Name(Copyable, Movable):` with an explicit `def __init__(out self, ...)`.\n- Strings: `String(s[byte=a:b])` slices; `s.split(\";\")` gives slices, wrap each in `String(...)`; `for c in s.codepoints(): String(c)` walks characters; `s.as_bytes()[i]` is a byte value; `atol(s)` parses an Int and raises if it cannot.\n- Optional: `return None` or return the value itself; test with `if not x:`; read with `x.value()`; take a struct out with `x.value().copy()`.\n- A function that can raise says `raises`; catch with `try:` / `except:` (or `except e:`).\n- Return a local List or Dict with `^` (`return out^`).\n\nExample. Rust:\npub struct Pair { pub key: String, pub value: i64 }\npub fn parse_pair(s: &str) -> Option<Pair> {\n    let (k, v) = s.split_once('=')?;\n    Some(Pair { key: k.trim().to_string(), value: v.trim().parse().ok()? })\n}\npub fn parse_all(text: &str) -> Result<Vec<Pair>, String> {\n    let mut out = Vec::new();\n    for p in text.split(';').filter(|p| !p.is_empty()) {\n        out.push(parse_pair(p).ok_or(format!(\"bad pair `{p}`\"))?);\n    }\n    Ok(out)\n}\npub fn totals(pairs: &[Pair]) -> HashMap<String, i64> {\n    let mut d = HashMap::new();\n    for p in pairs { *d.entry(p.key.clone()).or_insert(0) += p.value; }\n    d\n}\npub fn snake(name: &str) -> String {\n    let mut out = String::new();\n    for c in name.chars() {\n        if c.is_uppercase() { if !out.is_empty() { out.push('_'); } out.extend(c.to_lowercase()); } else { out.push(c); }\n    }\n    out\n}\n\nMojo 1.2:\nstruct Pair(Copyable, Movable):\n    var key: String\n    var value: Int\n\n    def __init__(out self, key: String, value: Int):\n        self.key = key\n        self.value = value\n\n\ndef parse_pair(s: String) -> Optional[Pair]:\n    var i = s.find(\"=\")\n    if i < 0:\n        return None\n    try:\n        return Pair(String(s[byte=:i].strip()), atol(String(s[byte = i + 1 :].strip())))\n    except:\n        return None\n\n\ndef parse_all(text: String) raises -> List[Pair]:\n    var out = List[Pair]()\n    for part in text.split(\";\"):\n        var p = String(part)\n        if p.byte_length() == 0:\n            continue\n        var got = parse_pair(p)\n        if not got:\n            raise Error(\"bad pair `\" + p + \"`\")\n        out.append(got.value().copy())\n    return out^\n\n\ndef totals(pairs: List[Pair]) -> Dict[String, Int]:\n    var d = Dict[String, Int]()\n    for p in pairs:\n        d[p.key] = d.get(p.key, 0) + p.value\n    return d^\n\n\ndef snake(name: String) -> String:\n    var out = String()\n    for c in name.codepoints():\n        var s = String(c)\n        if s != s.lower():\n            if out.byte_length() > 0:\n                out += \"_\"\n            out += s.lower()\n        else:\n            out += s\n    return out",
+        "user": [
+          "Port this Rust to one Mojo file, `mojo_anything/codegen_batch.mojo`.\n\nExports:\nstruct Batch(Copyable, Movable) with fields function: String, param: String\ndef parse_batch(spec: String) -> Optional[Batch]  (Rust's Batch::parse)\ndef pascal(name: String) -> String\n\nRust:\nuse serde::{Deserialize, Serialize};\n#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]\npub struct Batch {\n    pub function: String,\n    pub param: String,\n}\nimpl Batch {\n    pub fn parse(spec: &str) -> Option<Self> {\n        let (function, param) = spec.split_once(':')?;\n        Some(Self {\n            function: function.trim().into(),\n            param: param.trim().into(),\n        })\n    }\n}\npub fn pascal(name: &str) -> String {\n    let mut out = String::new();\n    let mut up = true;\n    for c in name.chars() {\n        if c == '_' || c == '-' {\n            up = true;\n        } else if up {\n            out.extend(c.to_uppercase());\n            up = false;\n        } else {\n            out.push(c);\n        }\n    }\n    out\n}"
+        ]
+      },
+      "runs": [
+        {
+          "agent_tokens": 1552,
+          "tool_calls": 0,
+          "seconds": 2.3,
+          "build": "pass",
+          "stop_reason": "stop",
+          "usage": {
+            "prompt": 1359,
+            "completion": 193,
+            "cached": 0,
+            "cache_write": 1356,
+            "reasoning": 0,
+            "cost_usd": 0.0002663,
+            "provider": "OpenAI",
+            "model": "openai/gpt-6-luna"
+          },
+          "units": [
+            "codegen_batch"
+          ]
+        }
+      ],
+      "candidate": [
+        "evolve/gen5/T1/codegen_batch.mojo"
+      ],
+      "cases_passed": 21,
+      "notes": "Messages API, no harness",
+      "results": {
+        "codegen_batch": {
+          "candidate": "evolve/gen5/T1/codegen_batch.mojo",
+          "code_lines": 27,
+          "code_tokens": 209,
+          "compiles": true,
+          "passed": 21,
+          "total": 21,
+          "fails": [],
+          "agent_tokens": 1552
+        }
+      },
+      "stopped": null,
+      "kpis": {
+        "agent_tokens": 1552,
+        "tool_calls": 0,
+        "repair_rounds": 0,
+        "first_try_build": true,
+        "quality_pass": true,
+        "code_tokens": 209,
+        "rust_tokens": 213,
+        "length_vs_rust": 0.981,
+        "efficiency_rust_ported_pct": 13.724,
+        "usage": {
+          "prompt": 1359,
+          "completion": 193,
+          "cached": 0,
+          "cache_write": 1356,
+          "reasoning": 0,
+          "cost_usd": 0.0002663
+        }
+      }
+    },
+    {
+      "generation": 5,
+      "id": "T2",
+      "unit": "codegen_batch",
+      "genome": {
+        "agent": "openrouter",
+        "model": "anthropic/claude-haiku-5.5",
+        "context": "inline",
+        "verify": "external",
+        "channel": "reply",
+        "style": "short",
+        "batch": 1,
+        "rules_in_brief": false,
+        "rules": true,
+        "teach": true,
+        "effort": "none",
+        "repair": 0,
+        "max_tokens": 6000,
+        "structured": false,
+        "budget_usd": 0.03,
+        "settings_sent": {},
+        "settings_ignored": [],
+        "provider": {
+          "max_price": null,
+          "sort": null
+        }
+      },
+      "brief": {
+        "system": "You translate Rust to Mojo 1.2. Reply with the code only: no prose, no markdown fence, no comments, no docstrings, and no note after the code.\n\nMojo 1.2 rules:\n- Functions are `def`; type aliases are `comptime`. No f-strings: build text with `+`.\n- No `len()` on a `String`: use `s.byte_length()`. `String(s[byte=a:b])` slices bytes; `s.find(x)` is -1 when absent; `String(s.strip())`.\n- A `List` is not implicitly copyable: use `.copy()` or move with `^`; build lists with `append`.\n- `--Werror` rejects a variable assigned and then overwritten before use: declare `var x: String`.\n- `raise Error(\"...\")` for errors; bind an error before raising a call result (`var e = f(); raise e^`).\n\nFewest lines: one literal over concatenation, no helper used once, parse inputs once.\n\nMore Mojo 1.2 facts (older Mojo differs; follow these):\n- `fn`, `let`, `inout` and `borrowed` are removed: use `def`, `var`, `mut`, and `out self` in `__init__`.\n- `List`, `Dict`, `Optional` and `String` are built in: import nothing for them (there is no `collections` or `string` module to import).\n- A struct used in a List or Optional is `struct Name(Copyable, Movable):` with an explicit `def __init__(out self, ...)`.\n- Strings: `String(s[byte=a:b])` slices; `s.split(\";\")` gives slices, wrap each in `String(...)`; `for c in s.codepoints(): String(c)` walks characters; `s.as_bytes()[i]` is a byte value; `atol(s)` parses an Int and raises if it cannot.\n- Optional: `return None` or return the value itself; test with `if not x:`; read with `x.value()`; take a struct out with `x.value().copy()`.\n- A function that can raise says `raises`; catch with `try:` / `except:` (or `except e:`).\n- Return a local List or Dict with `^` (`return out^`).\n\nExample. Rust:\npub struct Pair { pub key: String, pub value: i64 }\npub fn parse_pair(s: &str) -> Option<Pair> {\n    let (k, v) = s.split_once('=')?;\n    Some(Pair { key: k.trim().to_string(), value: v.trim().parse().ok()? })\n}\npub fn parse_all(text: &str) -> Result<Vec<Pair>, String> {\n    let mut out = Vec::new();\n    for p in text.split(';').filter(|p| !p.is_empty()) {\n        out.push(parse_pair(p).ok_or(format!(\"bad pair `{p}`\"))?);\n    }\n    Ok(out)\n}\npub fn totals(pairs: &[Pair]) -> HashMap<String, i64> {\n    let mut d = HashMap::new();\n    for p in pairs { *d.entry(p.key.clone()).or_insert(0) += p.value; }\n    d\n}\npub fn snake(name: &str) -> String {\n    let mut out = String::new();\n    for c in name.chars() {\n        if c.is_uppercase() { if !out.is_empty() { out.push('_'); } out.extend(c.to_lowercase()); } else { out.push(c); }\n    }\n    out\n}\n\nMojo 1.2:\nstruct Pair(Copyable, Movable):\n    var key: String\n    var value: Int\n\n    def __init__(out self, key: String, value: Int):\n        self.key = key\n        self.value = value\n\n\ndef parse_pair(s: String) -> Optional[Pair]:\n    var i = s.find(\"=\")\n    if i < 0:\n        return None\n    try:\n        return Pair(String(s[byte=:i].strip()), atol(String(s[byte = i + 1 :].strip())))\n    except:\n        return None\n\n\ndef parse_all(text: String) raises -> List[Pair]:\n    var out = List[Pair]()\n    for part in text.split(\";\"):\n        var p = String(part)\n        if p.byte_length() == 0:\n            continue\n        var got = parse_pair(p)\n        if not got:\n            raise Error(\"bad pair `\" + p + \"`\")\n        out.append(got.value().copy())\n    return out^\n\n\ndef totals(pairs: List[Pair]) -> Dict[String, Int]:\n    var d = Dict[String, Int]()\n    for p in pairs:\n        d[p.key] = d.get(p.key, 0) + p.value\n    return d^\n\n\ndef snake(name: String) -> String:\n    var out = String()\n    for c in name.codepoints():\n        var s = String(c)\n        if s != s.lower():\n            if out.byte_length() > 0:\n                out += \"_\"\n            out += s.lower()\n        else:\n            out += s\n    return out",
+        "user": [
+          "Port this Rust to one Mojo file, `mojo_anything/codegen_batch.mojo`.\n\nExports:\nstruct Batch(Copyable, Movable) with fields function: String, param: String\ndef parse_batch(spec: String) -> Optional[Batch]  (Rust's Batch::parse)\ndef pascal(name: String) -> String\n\nRust:\nuse serde::{Deserialize, Serialize};\n#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]\npub struct Batch {\n    pub function: String,\n    pub param: String,\n}\nimpl Batch {\n    pub fn parse(spec: &str) -> Option<Self> {\n        let (function, param) = spec.split_once(':')?;\n        Some(Self {\n            function: function.trim().into(),\n            param: param.trim().into(),\n        })\n    }\n}\npub fn pascal(name: &str) -> String {\n    let mut out = String::new();\n    let mut up = true;\n    for c in name.chars() {\n        if c == '_' || c == '-' {\n            up = true;\n        } else if up {\n            out.extend(c.to_uppercase());\n            up = false;\n        } else {\n            out.push(c);\n        }\n    }\n    out\n}"
+        ]
+      },
+      "runs": [
+        {
+          "agent_tokens": 2271,
+          "tool_calls": 0,
+          "seconds": 1.3,
+          "build": "pass",
+          "stop_reason": "stop",
+          "usage": {
+            "prompt": 2021,
+            "completion": 250,
+            "cached": 0,
+            "cache_write": 1602,
+            "reasoning": 0,
+            "cost_usd": 0.00036715,
+            "provider": "Claude Platform on AWS",
+            "model": "anthropic/claude-haiku-5.5"
+          },
+          "units": [
+            "codegen_batch"
+          ]
+        }
+      ],
+      "candidate": [
+        "evolve/gen5/T2/codegen_batch.mojo"
+      ],
+      "cases_passed": 21,
+      "notes": "Messages API, no harness",
+      "results": {
+        "codegen_batch": {
+          "candidate": "evolve/gen5/T2/codegen_batch.mojo",
+          "code_lines": 24,
+          "code_tokens": 202,
+          "compiles": true,
+          "passed": 21,
+          "total": 21,
+          "fails": [],
+          "agent_tokens": 2271
+        }
+      },
+      "stopped": null,
+      "kpis": {
+        "agent_tokens": 2271,
+        "tool_calls": 0,
+        "repair_rounds": 0,
+        "first_try_build": true,
+        "quality_pass": true,
+        "code_tokens": 202,
+        "rust_tokens": 213,
+        "length_vs_rust": 0.948,
+        "efficiency_rust_ported_pct": 9.379,
+        "usage": {
+          "prompt": 2021,
+          "completion": 250,
+          "cached": 0,
+          "cache_write": 1602,
+          "reasoning": 0,
+          "cost_usd": 0.00036715
+        }
+      }
+    },
+    {
+      "generation": 5,
+      "id": "T3",
+      "unit": "codegen_batch",
+      "genome": {
+        "agent": "openrouter",
+        "model": "minimax/minimax-m3.1-flash",
+        "context": "inline",
+        "verify": "external",
+        "channel": "reply",
+        "style": "short",
+        "batch": 1,
+        "rules_in_brief": false,
+        "rules": true,
+        "teach": true,
+        "effort": "low",
+        "repair": 0,
+        "max_tokens": 6000,
+        "structured": false,
+        "budget_usd": 0.03,
+        "settings_sent": {},
+        "settings_ignored": [],
+        "provider": {
+          "max_price": null,
+          "sort": null
+        }
+      },
+      "brief": {
+        "system": "You translate Rust to Mojo 1.2. Reply with the code only: no prose, no markdown fence, no comments, no docstrings, and no note after the code.\n\nMojo 1.2 rules:\n- Functions are `def`; type aliases are `comptime`. No f-strings: build text with `+`.\n- No `len()` on a `String`: use `s.byte_length()`. `String(s[byte=a:b])` slices bytes; `s.find(x)` is -1 when absent; `String(s.strip())`.\n- A `List` is not implicitly copyable: use `.copy()` or move with `^`; build lists with `append`.\n- `--Werror` rejects a variable assigned and then overwritten before use: declare `var x: String`.\n- `raise Error(\"...\")` for errors; bind an error before raising a call result (`var e = f(); raise e^`).\n\nFewest lines: one literal over concatenation, no helper used once, parse inputs once.\n\nMore Mojo 1.2 facts (older Mojo differs; follow these):\n- `fn`, `let`, `inout` and `borrowed` are removed: use `def`, `var`, `mut`, and `out self` in `__init__`.\n- `List`, `Dict`, `Optional` and `String` are built in: import nothing for them (there is no `collections` or `string` module to import).\n- A struct used in a List or Optional is `struct Name(Copyable, Movable):` with an explicit `def __init__(out self, ...)`.\n- Strings: `String(s[byte=a:b])` slices; `s.split(\";\")` gives slices, wrap each in `String(...)`; `for c in s.codepoints(): String(c)` walks characters; `s.as_bytes()[i]` is a byte value; `atol(s)` parses an Int and raises if it cannot.\n- Optional: `return None` or return the value itself; test with `if not x:`; read with `x.value()`; take a struct out with `x.value().copy()`.\n- A function that can raise says `raises`; catch with `try:` / `except:` (or `except e:`).\n- Return a local List or Dict with `^` (`return out^`).\n\nExample. Rust:\npub struct Pair { pub key: String, pub value: i64 }\npub fn parse_pair(s: &str) -> Option<Pair> {\n    let (k, v) = s.split_once('=')?;\n    Some(Pair { key: k.trim().to_string(), value: v.trim().parse().ok()? })\n}\npub fn parse_all(text: &str) -> Result<Vec<Pair>, String> {\n    let mut out = Vec::new();\n    for p in text.split(';').filter(|p| !p.is_empty()) {\n        out.push(parse_pair(p).ok_or(format!(\"bad pair `{p}`\"))?);\n    }\n    Ok(out)\n}\npub fn totals(pairs: &[Pair]) -> HashMap<String, i64> {\n    let mut d = HashMap::new();\n    for p in pairs { *d.entry(p.key.clone()).or_insert(0) += p.value; }\n    d\n}\npub fn snake(name: &str) -> String {\n    let mut out = String::new();\n    for c in name.chars() {\n        if c.is_uppercase() { if !out.is_empty() { out.push('_'); } out.extend(c.to_lowercase()); } else { out.push(c); }\n    }\n    out\n}\n\nMojo 1.2:\nstruct Pair(Copyable, Movable):\n    var key: String\n    var value: Int\n\n    def __init__(out self, key: String, value: Int):\n        self.key = key\n        self.value = value\n\n\ndef parse_pair(s: String) -> Optional[Pair]:\n    var i = s.find(\"=\")\n    if i < 0:\n        return None\n    try:\n        return Pair(String(s[byte=:i].strip()), atol(String(s[byte = i + 1 :].strip())))\n    except:\n        return None\n\n\ndef parse_all(text: String) raises -> List[Pair]:\n    var out = List[Pair]()\n    for part in text.split(\";\"):\n        var p = String(part)\n        if p.byte_length() == 0:\n            continue\n        var got = parse_pair(p)\n        if not got:\n            raise Error(\"bad pair `\" + p + \"`\")\n        out.append(got.value().copy())\n    return out^\n\n\ndef totals(pairs: List[Pair]) -> Dict[String, Int]:\n    var d = Dict[String, Int]()\n    for p in pairs:\n        d[p.key] = d.get(p.key, 0) + p.value\n    return d^\n\n\ndef snake(name: String) -> String:\n    var out = String()\n    for c in name.codepoints():\n        var s = String(c)\n        if s != s.lower():\n            if out.byte_length() > 0:\n                out += \"_\"\n            out += s.lower()\n        else:\n            out += s\n    return out",
+        "user": [
+          "Port this Rust to one Mojo file, `mojo_anything/codegen_batch.mojo`.\n\nExports:\nstruct Batch(Copyable, Movable) with fields function: String, param: String\ndef parse_batch(spec: String) -> Optional[Batch]  (Rust's Batch::parse)\ndef pascal(name: String) -> String\n\nRust:\nuse serde::{Deserialize, Serialize};\n#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]\npub struct Batch {\n    pub function: String,\n    pub param: String,\n}\nimpl Batch {\n    pub fn parse(spec: &str) -> Option<Self> {\n        let (function, param) = spec.split_once(':')?;\n        Some(Self {\n            function: function.trim().into(),\n            param: param.trim().into(),\n        })\n    }\n}\npub fn pascal(name: &str) -> String {\n    let mut out = String::new();\n    let mut up = true;\n    for c in name.chars() {\n        if c == '_' || c == '-' {\n            up = true;\n        } else if up {\n            out.extend(c.to_uppercase());\n            up = false;\n        } else {\n            out.push(c);\n        }\n    }\n    out\n}"
+        ]
+      },
+      "runs": [
+        {
+          "agent_tokens": 1837,
+          "tool_calls": 0,
+          "seconds": 1.3,
+          "build": "pass",
+          "stop_reason": "stop",
+          "usage": {
+            "prompt": 1546,
+            "completion": 291,
+            "cached": 0,
+            "cache_write": 0,
+            "reasoning": 103,
+            "cost_usd": 0.00020325,
+            "provider": "Inferact vLLM",
+            "model": "minimax/minimax-m3.1-flash"
+          },
+          "units": [
+            "codegen_batch"
+          ]
+        }
+      ],
+      "candidate": [
+        "evolve/gen5/T3/codegen_batch.mojo"
+      ],
+      "cases_passed": 21,
+      "notes": "Messages API, no harness",
+      "results": {
+        "codegen_batch": {
+          "candidate": "evolve/gen5/T3/codegen_batch.mojo",
+          "code_lines": 24,
+          "code_tokens": 201,
+          "compiles": true,
+          "passed": 21,
+          "total": 21,
+          "fails": [],
+          "agent_tokens": 1837
+        }
+      },
+      "stopped": null,
+      "kpis": {
+        "agent_tokens": 1837,
+        "tool_calls": 0,
+        "repair_rounds": 0,
+        "first_try_build": true,
+        "quality_pass": true,
+        "code_tokens": 201,
+        "rust_tokens": 213,
+        "length_vs_rust": 0.944,
+        "efficiency_rust_ported_pct": 11.595,
+        "usage": {
+          "prompt": 1546,
+          "completion": 291,
+          "cached": 0,
+          "cache_write": 0,
+          "reasoning": 103,
+          "cost_usd": 0.00020325
+        }
+      }
+    },
+    {
+      "generation": 5,
+      "id": "T4",
+      "unit": "codegen_batch",
+      "genome": {
+        "agent": "openrouter",
+        "model": "tencent/hy4",
+        "context": "inline",
+        "verify": "external",
+        "channel": "reply",
+        "style": "short",
+        "batch": 1,
+        "rules_in_brief": false,
+        "rules": true,
+        "teach": true,
+        "effort": "none",
+        "repair": 0,
+        "max_tokens": 6000,
+        "structured": false,
+        "budget_usd": 0.03,
+        "settings_sent": {},
+        "settings_ignored": [],
+        "provider": {
+          "max_price": null,
+          "sort": null
+        }
+      },
+      "brief": {
+        "system": "You translate Rust to Mojo 1.2. Reply with the code only: no prose, no markdown fence, no comments, no docstrings, and no note after the code.\n\nMojo 1.2 rules:\n- Functions are `def`; type aliases are `comptime`. No f-strings: build text with `+`.\n- No `len()` on a `String`: use `s.byte_length()`. `String(s[byte=a:b])` slices bytes; `s.find(x)` is -1 when absent; `String(s.strip())`.\n- A `List` is not implicitly copyable: use `.copy()` or move with `^`; build lists with `append`.\n- `--Werror` rejects a variable assigned and then overwritten before use: declare `var x: String`.\n- `raise Error(\"...\")` for errors; bind an error before raising a call result (`var e = f(); raise e^`).\n\nFewest lines: one literal over concatenation, no helper used once, parse inputs once.\n\nMore Mojo 1.2 facts (older Mojo differs; follow these):\n- `fn`, `let`, `inout` and `borrowed` are removed: use `def`, `var`, `mut`, and `out self` in `__init__`.\n- `List`, `Dict`, `Optional` and `String` are built in: import nothing for them (there is no `collections` or `string` module to import).\n- A struct used in a List or Optional is `struct Name(Copyable, Movable):` with an explicit `def __init__(out self, ...)`.\n- Strings: `String(s[byte=a:b])` slices; `s.split(\";\")` gives slices, wrap each in `String(...)`; `for c in s.codepoints(): String(c)` walks characters; `s.as_bytes()[i]` is a byte value; `atol(s)` parses an Int and raises if it cannot.\n- Optional: `return None` or return the value itself; test with `if not x:`; read with `x.value()`; take a struct out with `x.value().copy()`.\n- A function that can raise says `raises`; catch with `try:` / `except:` (or `except e:`).\n- Return a local List or Dict with `^` (`return out^`).\n\nExample. Rust:\npub struct Pair { pub key: String, pub value: i64 }\npub fn parse_pair(s: &str) -> Option<Pair> {\n    let (k, v) = s.split_once('=')?;\n    Some(Pair { key: k.trim().to_string(), value: v.trim().parse().ok()? })\n}\npub fn parse_all(text: &str) -> Result<Vec<Pair>, String> {\n    let mut out = Vec::new();\n    for p in text.split(';').filter(|p| !p.is_empty()) {\n        out.push(parse_pair(p).ok_or(format!(\"bad pair `{p}`\"))?);\n    }\n    Ok(out)\n}\npub fn totals(pairs: &[Pair]) -> HashMap<String, i64> {\n    let mut d = HashMap::new();\n    for p in pairs { *d.entry(p.key.clone()).or_insert(0) += p.value; }\n    d\n}\npub fn snake(name: &str) -> String {\n    let mut out = String::new();\n    for c in name.chars() {\n        if c.is_uppercase() { if !out.is_empty() { out.push('_'); } out.extend(c.to_lowercase()); } else { out.push(c); }\n    }\n    out\n}\n\nMojo 1.2:\nstruct Pair(Copyable, Movable):\n    var key: String\n    var value: Int\n\n    def __init__(out self, key: String, value: Int):\n        self.key = key\n        self.value = value\n\n\ndef parse_pair(s: String) -> Optional[Pair]:\n    var i = s.find(\"=\")\n    if i < 0:\n        return None\n    try:\n        return Pair(String(s[byte=:i].strip()), atol(String(s[byte = i + 1 :].strip())))\n    except:\n        return None\n\n\ndef parse_all(text: String) raises -> List[Pair]:\n    var out = List[Pair]()\n    for part in text.split(\";\"):\n        var p = String(part)\n        if p.byte_length() == 0:\n            continue\n        var got = parse_pair(p)\n        if not got:\n            raise Error(\"bad pair `\" + p + \"`\")\n        out.append(got.value().copy())\n    return out^\n\n\ndef totals(pairs: List[Pair]) -> Dict[String, Int]:\n    var d = Dict[String, Int]()\n    for p in pairs:\n        d[p.key] = d.get(p.key, 0) + p.value\n    return d^\n\n\ndef snake(name: String) -> String:\n    var out = String()\n    for c in name.codepoints():\n        var s = String(c)\n        if s != s.lower():\n            if out.byte_length() > 0:\n                out += \"_\"\n            out += s.lower()\n        else:\n            out += s\n    return out",
+        "user": [
+          "Port this Rust to one Mojo file, `mojo_anything/codegen_batch.mojo`.\n\nExports:\nstruct Batch(Copyable, Movable) with fields function: String, param: String\ndef parse_batch(spec: String) -> Optional[Batch]  (Rust's Batch::parse)\ndef pascal(name: String) -> String\n\nRust:\nuse serde::{Deserialize, Serialize};\n#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]\npub struct Batch {\n    pub function: String,\n    pub param: String,\n}\nimpl Batch {\n    pub fn parse(spec: &str) -> Option<Self> {\n        let (function, param) = spec.split_once(':')?;\n        Some(Self {\n            function: function.trim().into(),\n            param: param.trim().into(),\n        })\n    }\n}\npub fn pascal(name: &str) -> String {\n    let mut out = String::new();\n    let mut up = true;\n    for c in name.chars() {\n        if c == '_' || c == '-' {\n            up = true;\n        } else if up {\n            out.extend(c.to_uppercase());\n            up = false;\n        } else {\n            out.push(c);\n        }\n    }\n    out\n}"
+        ]
+      },
+      "runs": [
+        {
+          "agent_tokens": 1601,
+          "tool_calls": 0,
+          "seconds": 4.1,
+          "build": "pass",
+          "stop_reason": "stop",
+          "usage": {
+            "prompt": 1407,
+            "completion": 194,
+            "cached": 0,
+            "cache_write": 0,
+            "reasoning": 0,
+            "cost_usd": 0.0014098372,
+            "provider": "DeepInfra",
+            "model": "tencent/hy4"
+          },
+          "units": [
+            "codegen_batch"
+          ]
+        }
+      ],
+      "candidate": [
+        "evolve/gen5/T4/codegen_batch.mojo"
+      ],
+      "cases_passed": 21,
+      "notes": "Messages API, no harness",
+      "results": {
+        "codegen_batch": {
+          "candidate": "evolve/gen5/T4/codegen_batch.mojo",
+          "code_lines": 24,
+          "code_tokens": 201,
+          "compiles": true,
+          "passed": 21,
+          "total": 21,
+          "fails": [],
+          "agent_tokens": 1601
+        }
+      },
+      "stopped": null,
+      "kpis": {
+        "agent_tokens": 1601,
+        "tool_calls": 0,
+        "repair_rounds": 0,
+        "first_try_build": true,
+        "quality_pass": true,
+        "code_tokens": 201,
+        "rust_tokens": 213,
+        "length_vs_rust": 0.944,
+        "efficiency_rust_ported_pct": 13.304,
+        "usage": {
+          "prompt": 1407,
+          "completion": 194,
+          "cached": 0,
+          "cache_write": 0,
+          "reasoning": 0,
+          "cost_usd": 0.0014098372
+        }
+      }
+    },
+    {
+      "generation": 5,
+      "id": "T5",
+      "unit": "codegen_batch",
+      "genome": {
+        "agent": "openrouter",
+        "model": "qwen/qwen4-max",
+        "context": "inline",
+        "verify": "external",
+        "channel": "reply",
+        "style": "short",
+        "batch": 1,
+        "rules_in_brief": false,
+        "rules": true,
+        "teach": true,
+        "effort": "none",
+        "repair": 0,
+        "max_tokens": 6000,
+        "structured": false,
+        "budget_usd": 0.03,
+        "settings_sent": {},
+        "settings_ignored": [],
+        "provider": {
+          "max_price": null,
+          "sort": null
+        }
+      },
+      "brief": {
+        "system": "You translate Rust to Mojo 1.2. Reply with the code only: no prose, no markdown fence, no comments, no docstrings, and no note after the code.\n\nMojo 1.2 rules:\n- Functions are `def`; type aliases are `comptime`. No f-strings: build text with `+`.\n- No `len()` on a `String`: use `s.byte_length()`. `String(s[byte=a:b])` slices bytes; `s.find(x)` is -1 when absent; `String(s.strip())`.\n- A `List` is not implicitly copyable: use `.copy()` or move with `^`; build lists with `append`.\n- `--Werror` rejects a variable assigned and then overwritten before use: declare `var x: String`.\n- `raise Error(\"...\")` for errors; bind an error before raising a call result (`var e = f(); raise e^`).\n\nFewest lines: one literal over concatenation, no helper used once, parse inputs once.\n\nMore Mojo 1.2 facts (older Mojo differs; follow these):\n- `fn`, `let`, `inout` and `borrowed` are removed: use `def`, `var`, `mut`, and `out self` in `__init__`.\n- `List`, `Dict`, `Optional` and `String` are built in: import nothing for them (there is no `collections` or `string` module to import).\n- A struct used in a List or Optional is `struct Name(Copyable, Movable):` with an explicit `def __init__(out self, ...)`.\n- Strings: `String(s[byte=a:b])` slices; `s.split(\";\")` gives slices, wrap each in `String(...)`; `for c in s.codepoints(): String(c)` walks characters; `s.as_bytes()[i]` is a byte value; `atol(s)` parses an Int and raises if it cannot.\n- Optional: `return None` or return the value itself; test with `if not x:`; read with `x.value()`; take a struct out with `x.value().copy()`.\n- A function that can raise says `raises`; catch with `try:` / `except:` (or `except e:`).\n- Return a local List or Dict with `^` (`return out^`).\n\nExample. Rust:\npub struct Pair { pub key: String, pub value: i64 }\npub fn parse_pair(s: &str) -> Option<Pair> {\n    let (k, v) = s.split_once('=')?;\n    Some(Pair { key: k.trim().to_string(), value: v.trim().parse().ok()? })\n}\npub fn parse_all(text: &str) -> Result<Vec<Pair>, String> {\n    let mut out = Vec::new();\n    for p in text.split(';').filter(|p| !p.is_empty()) {\n        out.push(parse_pair(p).ok_or(format!(\"bad pair `{p}`\"))?);\n    }\n    Ok(out)\n}\npub fn totals(pairs: &[Pair]) -> HashMap<String, i64> {\n    let mut d = HashMap::new();\n    for p in pairs { *d.entry(p.key.clone()).or_insert(0) += p.value; }\n    d\n}\npub fn snake(name: &str) -> String {\n    let mut out = String::new();\n    for c in name.chars() {\n        if c.is_uppercase() { if !out.is_empty() { out.push('_'); } out.extend(c.to_lowercase()); } else { out.push(c); }\n    }\n    out\n}\n\nMojo 1.2:\nstruct Pair(Copyable, Movable):\n    var key: String\n    var value: Int\n\n    def __init__(out self, key: String, value: Int):\n        self.key = key\n        self.value = value\n\n\ndef parse_pair(s: String) -> Optional[Pair]:\n    var i = s.find(\"=\")\n    if i < 0:\n        return None\n    try:\n        return Pair(String(s[byte=:i].strip()), atol(String(s[byte = i + 1 :].strip())))\n    except:\n        return None\n\n\ndef parse_all(text: String) raises -> List[Pair]:\n    var out = List[Pair]()\n    for part in text.split(\";\"):\n        var p = String(part)\n        if p.byte_length() == 0:\n            continue\n        var got = parse_pair(p)\n        if not got:\n            raise Error(\"bad pair `\" + p + \"`\")\n        out.append(got.value().copy())\n    return out^\n\n\ndef totals(pairs: List[Pair]) -> Dict[String, Int]:\n    var d = Dict[String, Int]()\n    for p in pairs:\n        d[p.key] = d.get(p.key, 0) + p.value\n    return d^\n\n\ndef snake(name: String) -> String:\n    var out = String()\n    for c in name.codepoints():\n        var s = String(c)\n        if s != s.lower():\n            if out.byte_length() > 0:\n                out += \"_\"\n            out += s.lower()\n        else:\n            out += s\n    return out",
+        "user": [
+          "Port this Rust to one Mojo file, `mojo_anything/codegen_batch.mojo`.\n\nExports:\nstruct Batch(Copyable, Movable) with fields function: String, param: String\ndef parse_batch(spec: String) -> Optional[Batch]  (Rust's Batch::parse)\ndef pascal(name: String) -> String\n\nRust:\nuse serde::{Deserialize, Serialize};\n#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]\npub struct Batch {\n    pub function: String,\n    pub param: String,\n}\nimpl Batch {\n    pub fn parse(spec: &str) -> Option<Self> {\n        let (function, param) = spec.split_once(':')?;\n        Some(Self {\n            function: function.trim().into(),\n            param: param.trim().into(),\n        })\n    }\n}\npub fn pascal(name: &str) -> String {\n    let mut out = String::new();\n    let mut up = true;\n    for c in name.chars() {\n        if c == '_' || c == '-' {\n            up = true;\n        } else if up {\n            out.extend(c.to_uppercase());\n            up = false;\n        } else {\n            out.push(c);\n        }\n    }\n    out\n}"
+        ]
+      },
+      "runs": [
+        {
+          "agent_tokens": 1673,
+          "tool_calls": 0,
+          "seconds": 2.8,
+          "build": "pass",
+          "stop_reason": "stop",
+          "usage": {
+            "prompt": 1475,
+            "completion": 198,
+            "cached": 0,
+            "cache_write": 1175,
+            "reasoning": 0,
+            "cost_usd": 0.00336691875,
+            "provider": "Alibaba",
+            "model": "qwen/qwen4-max"
+          },
+          "units": [
+            "codegen_batch"
+          ]
+        }
+      ],
+      "candidate": [
+        "evolve/gen5/T5/codegen_batch.mojo"
+      ],
+      "cases_passed": 21,
+      "notes": "Messages API, no harness",
+      "results": {
+        "codegen_batch": {
+          "candidate": "evolve/gen5/T5/codegen_batch.mojo",
+          "code_lines": 24,
+          "code_tokens": 202,
+          "compiles": true,
+          "passed": 21,
+          "total": 21,
+          "fails": [],
+          "agent_tokens": 1673
+        }
+      },
+      "stopped": null,
+      "kpis": {
+        "agent_tokens": 1673,
+        "tool_calls": 0,
+        "repair_rounds": 0,
+        "first_try_build": true,
+        "quality_pass": true,
+        "code_tokens": 202,
+        "rust_tokens": 213,
+        "length_vs_rust": 0.948,
+        "efficiency_rust_ported_pct": 12.732,
+        "usage": {
+          "prompt": 1475,
+          "completion": 198,
+          "cached": 0,
+          "cache_write": 1175,
+          "reasoning": 0,
+          "cost_usd": 0.00336691875
+        }
+      }
+    },
+    {
+      "generation": 5,
+      "id": "T6",
+      "unit": "codegen_batch",
+      "genome": {
+        "agent": "openrouter",
+        "model": "deepseek/deepseek-v4.1-flash",
+        "context": "inline",
+        "verify": "external",
+        "channel": "reply",
+        "style": "short",
+        "batch": 1,
+        "rules_in_brief": false,
+        "rules": true,
+        "teach": true,
+        "effort": "none",
+        "repair": 0,
+        "max_tokens": 6000,
+        "structured": false,
+        "budget_usd": 0.03,
+        "settings_sent": {},
+        "settings_ignored": [],
+        "provider": {
+          "max_price": null,
+          "sort": null
+        }
+      },
+      "brief": {
+        "system": "You translate Rust to Mojo 1.2. Reply with the code only: no prose, no markdown fence, no comments, no docstrings, and no note after the code.\n\nMojo 1.2 rules:\n- Functions are `def`; type aliases are `comptime`. No f-strings: build text with `+`.\n- No `len()` on a `String`: use `s.byte_length()`. `String(s[byte=a:b])` slices bytes; `s.find(x)` is -1 when absent; `String(s.strip())`.\n- A `List` is not implicitly copyable: use `.copy()` or move with `^`; build lists with `append`.\n- `--Werror` rejects a variable assigned and then overwritten before use: declare `var x: String`.\n- `raise Error(\"...\")` for errors; bind an error before raising a call result (`var e = f(); raise e^`).\n\nFewest lines: one literal over concatenation, no helper used once, parse inputs once.\n\nMore Mojo 1.2 facts (older Mojo differs; follow these):\n- `fn`, `let`, `inout` and `borrowed` are removed: use `def`, `var`, `mut`, and `out self` in `__init__`.\n- `List`, `Dict`, `Optional` and `String` are built in: import nothing for them (there is no `collections` or `string` module to import).\n- A struct used in a List or Optional is `struct Name(Copyable, Movable):` with an explicit `def __init__(out self, ...)`.\n- Strings: `String(s[byte=a:b])` slices; `s.split(\";\")` gives slices, wrap each in `String(...)`; `for c in s.codepoints(): String(c)` walks characters; `s.as_bytes()[i]` is a byte value; `atol(s)` parses an Int and raises if it cannot.\n- Optional: `return None` or return the value itself; test with `if not x:`; read with `x.value()`; take a struct out with `x.value().copy()`.\n- A function that can raise says `raises`; catch with `try:` / `except:` (or `except e:`).\n- Return a local List or Dict with `^` (`return out^`).\n\nExample. Rust:\npub struct Pair { pub key: String, pub value: i64 }\npub fn parse_pair(s: &str) -> Option<Pair> {\n    let (k, v) = s.split_once('=')?;\n    Some(Pair { key: k.trim().to_string(), value: v.trim().parse().ok()? })\n}\npub fn parse_all(text: &str) -> Result<Vec<Pair>, String> {\n    let mut out = Vec::new();\n    for p in text.split(';').filter(|p| !p.is_empty()) {\n        out.push(parse_pair(p).ok_or(format!(\"bad pair `{p}`\"))?);\n    }\n    Ok(out)\n}\npub fn totals(pairs: &[Pair]) -> HashMap<String, i64> {\n    let mut d = HashMap::new();\n    for p in pairs { *d.entry(p.key.clone()).or_insert(0) += p.value; }\n    d\n}\npub fn snake(name: &str) -> String {\n    let mut out = String::new();\n    for c in name.chars() {\n        if c.is_uppercase() { if !out.is_empty() { out.push('_'); } out.extend(c.to_lowercase()); } else { out.push(c); }\n    }\n    out\n}\n\nMojo 1.2:\nstruct Pair(Copyable, Movable):\n    var key: String\n    var value: Int\n\n    def __init__(out self, key: String, value: Int):\n        self.key = key\n        self.value = value\n\n\ndef parse_pair(s: String) -> Optional[Pair]:\n    var i = s.find(\"=\")\n    if i < 0:\n        return None\n    try:\n        return Pair(String(s[byte=:i].strip()), atol(String(s[byte = i + 1 :].strip())))\n    except:\n        return None\n\n\ndef parse_all(text: String) raises -> List[Pair]:\n    var out = List[Pair]()\n    for part in text.split(\";\"):\n        var p = String(part)\n        if p.byte_length() == 0:\n            continue\n        var got = parse_pair(p)\n        if not got:\n            raise Error(\"bad pair `\" + p + \"`\")\n        out.append(got.value().copy())\n    return out^\n\n\ndef totals(pairs: List[Pair]) -> Dict[String, Int]:\n    var d = Dict[String, Int]()\n    for p in pairs:\n        d[p.key] = d.get(p.key, 0) + p.value\n    return d^\n\n\ndef snake(name: String) -> String:\n    var out = String()\n    for c in name.codepoints():\n        var s = String(c)\n        if s != s.lower():\n            if out.byte_length() > 0:\n                out += \"_\"\n            out += s.lower()\n        else:\n            out += s\n    return out",
+        "user": [
+          "Port this Rust to one Mojo file, `mojo_anything/codegen_batch.mojo`.\n\nExports:\nstruct Batch(Copyable, Movable) with fields function: String, param: String\ndef parse_batch(spec: String) -> Optional[Batch]  (Rust's Batch::parse)\ndef pascal(name: String) -> String\n\nRust:\nuse serde::{Deserialize, Serialize};\n#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]\npub struct Batch {\n    pub function: String,\n    pub param: String,\n}\nimpl Batch {\n    pub fn parse(spec: &str) -> Option<Self> {\n        let (function, param) = spec.split_once(':')?;\n        Some(Self {\n            function: function.trim().into(),\n            param: param.trim().into(),\n        })\n    }\n}\npub fn pascal(name: &str) -> String {\n    let mut out = String::new();\n    let mut up = true;\n    for c in name.chars() {\n        if c == '_' || c == '-' {\n            up = true;\n        } else if up {\n            out.extend(c.to_uppercase());\n            up = false;\n        } else {\n            out.push(c);\n        }\n    }\n    out\n}"
+        ]
+      },
+      "runs": [
+        {
+          "agent_tokens": 1609,
+          "tool_calls": 0,
+          "seconds": 2.1,
+          "build": "pass",
+          "stop_reason": "stop",
+          "usage": {
+            "prompt": 1414,
+            "completion": 195,
+            "cached": 0,
+            "cache_write": 0,
+            "reasoning": 0,
+            "cost_usd": 0.0001112358,
+            "provider": "Baidu",
+            "model": "deepseek/deepseek-v4.1-flash"
+          },
+          "units": [
+            "codegen_batch"
+          ]
+        }
+      ],
+      "candidate": [
+        "evolve/gen5/T6/codegen_batch.mojo"
+      ],
+      "cases_passed": 21,
+      "notes": "Messages API, no harness",
+      "results": {
+        "codegen_batch": {
+          "candidate": "evolve/gen5/T6/codegen_batch.mojo",
+          "code_lines": 24,
+          "code_tokens": 202,
+          "compiles": true,
+          "passed": 21,
+          "total": 21,
+          "fails": [],
+          "agent_tokens": 1609
+        }
+      },
+      "stopped": null,
+      "kpis": {
+        "agent_tokens": 1609,
+        "tool_calls": 0,
+        "repair_rounds": 0,
+        "first_try_build": true,
+        "quality_pass": true,
+        "code_tokens": 202,
+        "rust_tokens": 213,
+        "length_vs_rust": 0.948,
+        "efficiency_rust_ported_pct": 13.238,
+        "usage": {
+          "prompt": 1414,
+          "completion": 195,
+          "cached": 0,
+          "cache_write": 0,
+          "reasoning": 0,
+          "cost_usd": 0.0001112358
+        }
+      }
+    },
+    {
+      "generation": 5,
+      "id": "T7",
+      "unit": "codegen_batch",
+      "genome": {
+        "agent": "openrouter",
+        "model": "moonshotai/kimi-k3.1-pro",
+        "context": "inline",
+        "verify": "external",
+        "channel": "reply",
+        "style": "short",
+        "batch": 1,
+        "rules_in_brief": false,
+        "rules": true,
+        "teach": true,
+        "effort": "none",
+        "repair": 0,
+        "max_tokens": 6000,
+        "structured": false,
+        "budget_usd": 0.03,
+        "settings_sent": {},
+        "settings_ignored": [],
+        "provider": {
+          "max_price": null,
+          "sort": null
+        }
+      },
+      "brief": {
+        "system": "You translate Rust to Mojo 1.2. Reply with the code only: no prose, no markdown fence, no comments, no docstrings, and no note after the code.\n\nMojo 1.2 rules:\n- Functions are `def`; type aliases are `comptime`. No f-strings: build text with `+`.\n- No `len()` on a `String`: use `s.byte_length()`. `String(s[byte=a:b])` slices bytes; `s.find(x)` is -1 when absent; `String(s.strip())`.\n- A `List` is not implicitly copyable: use `.copy()` or move with `^`; build lists with `append`.\n- `--Werror` rejects a variable assigned and then overwritten before use: declare `var x: String`.\n- `raise Error(\"...\")` for errors; bind an error before raising a call result (`var e = f(); raise e^`).\n\nFewest lines: one literal over concatenation, no helper used once, parse inputs once.\n\nMore Mojo 1.2 facts (older Mojo differs; follow these):\n- `fn`, `let`, `inout` and `borrowed` are removed: use `def`, `var`, `mut`, and `out self` in `__init__`.\n- `List`, `Dict`, `Optional` and `String` are built in: import nothing for them (there is no `collections` or `string` module to import).\n- A struct used in a List or Optional is `struct Name(Copyable, Movable):` with an explicit `def __init__(out self, ...)`.\n- Strings: `String(s[byte=a:b])` slices; `s.split(\";\")` gives slices, wrap each in `String(...)`; `for c in s.codepoints(): String(c)` walks characters; `s.as_bytes()[i]` is a byte value; `atol(s)` parses an Int and raises if it cannot.\n- Optional: `return None` or return the value itself; test with `if not x:`; read with `x.value()`; take a struct out with `x.value().copy()`.\n- A function that can raise says `raises`; catch with `try:` / `except:` (or `except e:`).\n- Return a local List or Dict with `^` (`return out^`).\n\nExample. Rust:\npub struct Pair { pub key: String, pub value: i64 }\npub fn parse_pair(s: &str) -> Option<Pair> {\n    let (k, v) = s.split_once('=')?;\n    Some(Pair { key: k.trim().to_string(), value: v.trim().parse().ok()? })\n}\npub fn parse_all(text: &str) -> Result<Vec<Pair>, String> {\n    let mut out = Vec::new();\n    for p in text.split(';').filter(|p| !p.is_empty()) {\n        out.push(parse_pair(p).ok_or(format!(\"bad pair `{p}`\"))?);\n    }\n    Ok(out)\n}\npub fn totals(pairs: &[Pair]) -> HashMap<String, i64> {\n    let mut d = HashMap::new();\n    for p in pairs { *d.entry(p.key.clone()).or_insert(0) += p.value; }\n    d\n}\npub fn snake(name: &str) -> String {\n    let mut out = String::new();\n    for c in name.chars() {\n        if c.is_uppercase() { if !out.is_empty() { out.push('_'); } out.extend(c.to_lowercase()); } else { out.push(c); }\n    }\n    out\n}\n\nMojo 1.2:\nstruct Pair(Copyable, Movable):\n    var key: String\n    var value: Int\n\n    def __init__(out self, key: String, value: Int):\n        self.key = key\n        self.value = value\n\n\ndef parse_pair(s: String) -> Optional[Pair]:\n    var i = s.find(\"=\")\n    if i < 0:\n        return None\n    try:\n        return Pair(String(s[byte=:i].strip()), atol(String(s[byte = i + 1 :].strip())))\n    except:\n        return None\n\n\ndef parse_all(text: String) raises -> List[Pair]:\n    var out = List[Pair]()\n    for part in text.split(\";\"):\n        var p = String(part)\n        if p.byte_length() == 0:\n            continue\n        var got = parse_pair(p)\n        if not got:\n            raise Error(\"bad pair `\" + p + \"`\")\n        out.append(got.value().copy())\n    return out^\n\n\ndef totals(pairs: List[Pair]) -> Dict[String, Int]:\n    var d = Dict[String, Int]()\n    for p in pairs:\n        d[p.key] = d.get(p.key, 0) + p.value\n    return d^\n\n\ndef snake(name: String) -> String:\n    var out = String()\n    for c in name.codepoints():\n        var s = String(c)\n        if s != s.lower():\n            if out.byte_length() > 0:\n                out += \"_\"\n            out += s.lower()\n        else:\n            out += s\n    return out",
+        "user": [
+          "Port this Rust to one Mojo file, `mojo_anything/codegen_batch.mojo`.\n\nExports:\nstruct Batch(Copyable, Movable) with fields function: String, param: String\ndef parse_batch(spec: String) -> Optional[Batch]  (Rust's Batch::parse)\ndef pascal(name: String) -> String\n\nRust:\nuse serde::{Deserialize, Serialize};\n#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]\npub struct Batch {\n    pub function: String,\n    pub param: String,\n}\nimpl Batch {\n    pub fn parse(spec: &str) -> Option<Self> {\n        let (function, param) = spec.split_once(':')?;\n        Some(Self {\n            function: function.trim().into(),\n            param: param.trim().into(),\n        })\n    }\n}\npub fn pascal(name: &str) -> String {\n    let mut out = String::new();\n    let mut up = true;\n    for c in name.chars() {\n        if c == '_' || c == '-' {\n            up = true;\n        } else if up {\n            out.extend(c.to_uppercase());\n            up = false;\n        } else {\n            out.push(c);\n        }\n    }\n    out\n}"
+        ]
+      },
+      "runs": [
+        {
+          "agent_tokens": 1576,
+          "tool_calls": 0,
+          "seconds": 0.8,
+          "build": "pass",
+          "stop_reason": "stop",
+          "usage": {
+            "prompt": 1381,
+            "completion": 195,
+            "cached": 0,
+            "cache_write": 0,
+            "reasoning": 0,
+            "cost_usd": 0.004712,
+            "provider": "Nebius",
+            "model": "moonshotai/kimi-k3.1-pro"
+          },
+          "units": [
+            "codegen_batch"
+          ]
+        }
+      ],
+      "candidate": [
+        "evolve/gen5/T7/codegen_batch.mojo"
+      ],
+      "cases_passed": 21,
+      "notes": "Messages API, no harness",
+      "results": {
+        "codegen_batch": {
+          "candidate": "evolve/gen5/T7/codegen_batch.mojo",
+          "code_lines": 27,
+          "code_tokens": 209,
+          "compiles": true,
+          "passed": 21,
+          "total": 21,
+          "fails": [],
+          "agent_tokens": 1576
+        }
+      },
+      "stopped": null,
+      "kpis": {
+        "agent_tokens": 1576,
+        "tool_calls": 0,
+        "repair_rounds": 0,
+        "first_try_build": true,
+        "quality_pass": true,
+        "code_tokens": 209,
+        "rust_tokens": 213,
+        "length_vs_rust": 0.981,
+        "efficiency_rust_ported_pct": 13.515,
+        "usage": {
+          "prompt": 1381,
+          "completion": 195,
+          "cached": 0,
+          "cache_write": 0,
+          "reasoning": 0,
+          "cost_usd": 0.004712
+        }
+      }
+    },
+    {
+      "generation": 5,
+      "id": "T8",
+      "unit": "codegen_batch",
+      "genome": {
+        "agent": "openrouter",
+        "model": "xiaomi/mimo-v2.6-flash",
+        "context": "inline",
+        "verify": "external",
+        "channel": "reply",
+        "style": "short",
+        "batch": 1,
+        "rules_in_brief": false,
+        "rules": true,
+        "teach": true,
+        "effort": null,
+        "repair": 0,
+        "max_tokens": 6000,
+        "structured": false,
+        "budget_usd": 0.03,
+        "settings_sent": {},
+        "settings_ignored": [],
+        "provider": {
+          "max_price": null,
+          "sort": null
+        }
+      },
+      "brief": {
+        "system": "You translate Rust to Mojo 1.2. Reply with the code only: no prose, no markdown fence, no comments, no docstrings, and no note after the code.\n\nMojo 1.2 rules:\n- Functions are `def`; type aliases are `comptime`. No f-strings: build text with `+`.\n- No `len()` on a `String`: use `s.byte_length()`. `String(s[byte=a:b])` slices bytes; `s.find(x)` is -1 when absent; `String(s.strip())`.\n- A `List` is not implicitly copyable: use `.copy()` or move with `^`; build lists with `append`.\n- `--Werror` rejects a variable assigned and then overwritten before use: declare `var x: String`.\n- `raise Error(\"...\")` for errors; bind an error before raising a call result (`var e = f(); raise e^`).\n\nFewest lines: one literal over concatenation, no helper used once, parse inputs once.\n\nMore Mojo 1.2 facts (older Mojo differs; follow these):\n- `fn`, `let`, `inout` and `borrowed` are removed: use `def`, `var`, `mut`, and `out self` in `__init__`.\n- `List`, `Dict`, `Optional` and `String` are built in: import nothing for them (there is no `collections` or `string` module to import).\n- A struct used in a List or Optional is `struct Name(Copyable, Movable):` with an explicit `def __init__(out self, ...)`.\n- Strings: `String(s[byte=a:b])` slices; `s.split(\";\")` gives slices, wrap each in `String(...)`; `for c in s.codepoints(): String(c)` walks characters; `s.as_bytes()[i]` is a byte value; `atol(s)` parses an Int and raises if it cannot.\n- Optional: `return None` or return the value itself; test with `if not x:`; read with `x.value()`; take a struct out with `x.value().copy()`.\n- A function that can raise says `raises`; catch with `try:` / `except:` (or `except e:`).\n- Return a local List or Dict with `^` (`return out^`).\n\nExample. Rust:\npub struct Pair { pub key: String, pub value: i64 }\npub fn parse_pair(s: &str) -> Option<Pair> {\n    let (k, v) = s.split_once('=')?;\n    Some(Pair { key: k.trim().to_string(), value: v.trim().parse().ok()? })\n}\npub fn parse_all(text: &str) -> Result<Vec<Pair>, String> {\n    let mut out = Vec::new();\n    for p in text.split(';').filter(|p| !p.is_empty()) {\n        out.push(parse_pair(p).ok_or(format!(\"bad pair `{p}`\"))?);\n    }\n    Ok(out)\n}\npub fn totals(pairs: &[Pair]) -> HashMap<String, i64> {\n    let mut d = HashMap::new();\n    for p in pairs { *d.entry(p.key.clone()).or_insert(0) += p.value; }\n    d\n}\npub fn snake(name: &str) -> String {\n    let mut out = String::new();\n    for c in name.chars() {\n        if c.is_uppercase() { if !out.is_empty() { out.push('_'); } out.extend(c.to_lowercase()); } else { out.push(c); }\n    }\n    out\n}\n\nMojo 1.2:\nstruct Pair(Copyable, Movable):\n    var key: String\n    var value: Int\n\n    def __init__(out self, key: String, value: Int):\n        self.key = key\n        self.value = value\n\n\ndef parse_pair(s: String) -> Optional[Pair]:\n    var i = s.find(\"=\")\n    if i < 0:\n        return None\n    try:\n        return Pair(String(s[byte=:i].strip()), atol(String(s[byte = i + 1 :].strip())))\n    except:\n        return None\n\n\ndef parse_all(text: String) raises -> List[Pair]:\n    var out = List[Pair]()\n    for part in text.split(\";\"):\n        var p = String(part)\n        if p.byte_length() == 0:\n            continue\n        var got = parse_pair(p)\n        if not got:\n            raise Error(\"bad pair `\" + p + \"`\")\n        out.append(got.value().copy())\n    return out^\n\n\ndef totals(pairs: List[Pair]) -> Dict[String, Int]:\n    var d = Dict[String, Int]()\n    for p in pairs:\n        d[p.key] = d.get(p.key, 0) + p.value\n    return d^\n\n\ndef snake(name: String) -> String:\n    var out = String()\n    for c in name.codepoints():\n        var s = String(c)\n        if s != s.lower():\n            if out.byte_length() > 0:\n                out += \"_\"\n            out += s.lower()\n        else:\n            out += s\n    return out",
+        "user": [
+          "Port this Rust to one Mojo file, `mojo_anything/codegen_batch.mojo`.\n\nExports:\nstruct Batch(Copyable, Movable) with fields function: String, param: String\ndef parse_batch(spec: String) -> Optional[Batch]  (Rust's Batch::parse)\ndef pascal(name: String) -> String\n\nRust:\nuse serde::{Deserialize, Serialize};\n#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]\npub struct Batch {\n    pub function: String,\n    pub param: String,\n}\nimpl Batch {\n    pub fn parse(spec: &str) -> Option<Self> {\n        let (function, param) = spec.split_once(':')?;\n        Some(Self {\n            function: function.trim().into(),\n            param: param.trim().into(),\n        })\n    }\n}\npub fn pascal(name: &str) -> String {\n    let mut out = String::new();\n    let mut up = true;\n    for c in name.chars() {\n        if c == '_' || c == '-' {\n            up = true;\n        } else if up {\n            out.extend(c.to_uppercase());\n            up = false;\n        } else {\n            out.push(c);\n        }\n    }\n    out\n}"
+        ]
+      },
+      "runs": [
+        {
+          "agent_tokens": 1548,
+          "tool_calls": 0,
+          "seconds": 1.4,
+          "build": "pass",
+          "stop_reason": "stop",
+          "usage": {
+            "prompt": 1358,
+            "completion": 190,
+            "cached": 0,
+            "cache_write": 0,
+            "reasoning": 3,
+            "cost_usd": 0.00024332,
+            "provider": "Cohere",
+            "model": "xiaomi/mimo-v2.6-flash"
+          },
+          "units": [
+            "codegen_batch"
+          ]
+        }
+      ],
+      "candidate": [
+        "evolve/gen5/T8/codegen_batch.mojo"
+      ],
+      "cases_passed": 21,
+      "notes": "Messages API, no harness",
+      "results": {
+        "codegen_batch": {
+          "candidate": "evolve/gen5/T8/codegen_batch.mojo",
+          "code_lines": 24,
+          "code_tokens": 202,
+          "compiles": true,
+          "passed": 21,
+          "total": 21,
+          "fails": [],
+          "agent_tokens": 1548
+        }
+      },
+      "stopped": null,
+      "kpis": {
+        "agent_tokens": 1548,
+        "tool_calls": 0,
+        "repair_rounds": 0,
+        "first_try_build": true,
+        "quality_pass": true,
+        "code_tokens": 202,
+        "rust_tokens": 213,
+        "length_vs_rust": 0.948,
+        "efficiency_rust_ported_pct": 13.76,
+        "usage": {
+          "prompt": 1358,
+          "completion": 190,
+          "cached": 0,
+          "cache_write": 0,
+          "reasoning": 3,
+          "cost_usd": 0.00024332
+        }
+      }
+    },
+    {
+      "generation": 5,
+      "id": "C1",
+      "unit": "mcp_prompts+codegen_py+codegen_batch",
+      "genome": {
+        "agent": "openrouter",
+        "model": "deepseek/deepseek-v4.1-flash",
+        "context": "inline",
+        "verify": "external",
+        "channel": "reply",
+        "style": "short",
+        "batch": 3,
+        "rules_in_brief": false,
+        "rules": true,
+        "teach": true,
+        "effort": "none",
+        "repair": 2,
+        "max_tokens": 8000,
+        "structured": false,
+        "budget_usd": 0.05,
+        "settings_sent": {},
+        "settings_ignored": [],
+        "provider": {
+          "max_price": null,
+          "sort": null
+        }
+      },
+      "brief": {
+        "system": "You translate Rust to Mojo 1.2. Reply with the code only: no prose, no markdown fence, no comments, no docstrings, and no note after the code.\n\nMojo 1.2 rules:\n- Functions are `def`; type aliases are `comptime`. No f-strings: build text with `+`.\n- No `len()` on a `String`: use `s.byte_length()`. `String(s[byte=a:b])` slices bytes; `s.find(x)` is -1 when absent; `String(s.strip())`.\n- A `List` is not implicitly copyable: use `.copy()` or move with `^`; build lists with `append`.\n- `--Werror` rejects a variable assigned and then overwritten before use: declare `var x: String`.\n- `raise Error(\"...\")` for errors; bind an error before raising a call result (`var e = f(); raise e^`).\n\nFewest lines: one literal over concatenation, no helper used once, parse inputs once.\n\nMore Mojo 1.2 facts (older Mojo differs; follow these):\n- `fn`, `let`, `inout` and `borrowed` are removed: use `def`, `var`, `mut`, and `out self` in `__init__`.\n- `List`, `Dict`, `Optional` and `String` are built in: import nothing for them (there is no `collections` or `string` module to import).\n- A struct used in a List or Optional is `struct Name(Copyable, Movable):` with an explicit `def __init__(out self, ...)`.\n- Strings: `String(s[byte=a:b])` slices; `s.split(\";\")` gives slices, wrap each in `String(...)`; `for c in s.codepoints(): String(c)` walks characters; `s.as_bytes()[i]` is a byte value; `atol(s)` parses an Int and raises if it cannot.\n- Optional: `return None` or return the value itself; test with `if not x:`; read with `x.value()`; take a struct out with `x.value().copy()`.\n- A function that can raise says `raises`; catch with `try:` / `except:` (or `except e:`).\n- Return a local List or Dict with `^` (`return out^`).\n\nExample. Rust:\npub struct Pair { pub key: String, pub value: i64 }\npub fn parse_pair(s: &str) -> Option<Pair> {\n    let (k, v) = s.split_once('=')?;\n    Some(Pair { key: k.trim().to_string(), value: v.trim().parse().ok()? })\n}\npub fn parse_all(text: &str) -> Result<Vec<Pair>, String> {\n    let mut out = Vec::new();\n    for p in text.split(';').filter(|p| !p.is_empty()) {\n        out.push(parse_pair(p).ok_or(format!(\"bad pair `{p}`\"))?);\n    }\n    Ok(out)\n}\npub fn totals(pairs: &[Pair]) -> HashMap<String, i64> {\n    let mut d = HashMap::new();\n    for p in pairs { *d.entry(p.key.clone()).or_insert(0) += p.value; }\n    d\n}\npub fn snake(name: &str) -> String {\n    let mut out = String::new();\n    for c in name.chars() {\n        if c.is_uppercase() { if !out.is_empty() { out.push('_'); } out.extend(c.to_lowercase()); } else { out.push(c); }\n    }\n    out\n}\n\nMojo 1.2:\nstruct Pair(Copyable, Movable):\n    var key: String\n    var value: Int\n\n    def __init__(out self, key: String, value: Int):\n        self.key = key\n        self.value = value\n\n\ndef parse_pair(s: String) -> Optional[Pair]:\n    var i = s.find(\"=\")\n    if i < 0:\n        return None\n    try:\n        return Pair(String(s[byte=:i].strip()), atol(String(s[byte = i + 1 :].strip())))\n    except:\n        return None\n\n\ndef parse_all(text: String) raises -> List[Pair]:\n    var out = List[Pair]()\n    for part in text.split(\";\"):\n        var p = String(part)\n        if p.byte_length() == 0:\n            continue\n        var got = parse_pair(p)\n        if not got:\n            raise Error(\"bad pair `\" + p + \"`\")\n        out.append(got.value().copy())\n    return out^\n\n\ndef totals(pairs: List[Pair]) -> Dict[String, Int]:\n    var d = Dict[String, Int]()\n    for p in pairs:\n        d[p.key] = d.get(p.key, 0) + p.value\n    return d^\n\n\ndef snake(name: String) -> String:\n    var out = String()\n    for c in name.codepoints():\n        var s = String(c)\n        if s != s.lower():\n            if out.byte_length() > 0:\n                out += \"_\"\n            out += s.lower()\n        else:\n            out += s\n    return out",
+        "user": [
+          "Port these 3 Rust modules to 3 Mojo files. Reply with each file preceded by its own marker line, exactly `#### FILE <name>.mojo`, and nothing else.\n\n#### UNIT 1: mcp_prompts.mojo\n\nExports:\ndef list() raises -> String  (the JSON text)\ndef get(name: String, arguments_json: String) raises -> String  (the result JSON text; raise Error(msg) where Rust returns Err(msg); arguments_json may be any JSON value, e.g. an array or a string, and then no key is found)\n\nYou can import:\nfrom mojo_anything.json import Value, parse_json  -- parse_json(text: String) raises -> Value; v.is_object(), v.object() (a dict: key in v.object(), ref item = v.object()[key]), item.is_string(), item.string() -> String\nfrom mojo_anything.json_text import write_string  -- write_string(s: String) -> String: a JSON string literal escaped as serde_json does\nfrom mojo_anything.skill_files import skill_file_text  -- skill_file_text(\"SKILL.md\"), skill_file_text(\"whole-app.md\") return the markdown\n\nserde_json has preserve_order: keys print in source order; output is compact JSON.\n\nRust:\nuse serde_json::{Value, json};\nconst SKILL: &str = include_str!(\"../skills/mojo-anything/SKILL.md\");\nconst WHOLE_APP: &str = include_str!(\"../skills/mojo-anything/whole-app.md\");\npub fn list() -> Value {\n    json!({ \"prompts\": [\n        {\n            \"name\": \"port_unit\",\n            \"title\": \"Port one unit to Mojo\",\n            \"description\": \"Port one unit of a repository to Mojo: analyze, bridge, record, port it in port.mojo, build, diff, shadow, gate.\",\n            \"arguments\": [\n                { \"name\": \"path\", \"description\": \"Repository root.\", \"required\": true },\n                { \"name\": \"unit\", \"description\": \"Unit id from analyze; the best first port from `start_here` when omitted.\", \"required\": false },\n            ],\n        },\n        {\n            \"name\": \"port_whole_app\",\n            \"title\": \"Port a whole app to Mojo\",\n            \"description\": \"Rewrite a whole app (CLI, server or library) as a pure Mojo app: grill the decisions, record the app, put a Mojo front door in mojo/app, port every unit, lift.\",\n            \"arguments\": [\n                { \"name\": \"path\", \"description\": \"Repository root.\", \"required\": true },\n            ],\n        },\n    ] })\n}\npub fn get(name: &str, arguments: &Value) -> Result<Value, String> {\n    let arg = |key: &str| arguments[key].as_str().filter(|s| !s.trim().is_empty());\n    let path = arg(\"path\").ok_or_else(|| format!(\"prompt `{name}` needs the `path` argument\"))?;\n    let (description, text) = match name {\n        \"port_unit\" => {\n            let target = match arg(\"unit\") {\n                Some(unit) => format!(\n                    \"Port the unit `{unit}` of the repository at {path} to Mojo with mojo-anything.\"\n                ),\n                None => format!(\n                    \"Port one unit of the repository at {path} to Mojo with mojo-anything: run \\\n                     analyze on it first and take the best first port from `start_here`.\"\n                ),\n            };\n            (\n                \"Port one unit to Mojo\",\n                format!(\n                    \"{}\\n\\n---\\n\\nFollow the guide above. {target} Call the port done only when \\\n                     gate passes.\",\n                    body(SKILL)\n                ),\n            )\n        }\n        \"port_whole_app\" => (\n            \"Port a whole app to Mojo\",\n            format!(\n                \"{}\\n\\n---\\n\\nEach unit goes through the per-unit loop:\\n\\n{}\\n\\n---\\n\\nFollow the \\\n                 guides above. Rewrite the app at {path} as a pure Mojo app with mojo-anything, \\\n                 keeping the original only as reference.\",\n                body(WHOLE_APP),\n                body(SKILL)\n            ),\n        ),\n        _ => return Err(format!(\"unknown prompt `{name}`\")),\n    };\n    Ok(json!({\n        \"description\": description,\n        \"messages\": [{ \"role\": \"user\", \"content\": { \"type\": \"text\", \"text\": text } }],\n    }))\n}\npub(crate) fn body(markdown: &str) -> &str {\n    markdown\n        .strip_prefix(\"---\\n\")\n        .and_then(|rest| rest.split_once(\"\\n---\\n\"))\n        .map_or(markdown, |(_, body)| body)\n        .trim()\n}\n\n#### UNIT 2: codegen_py.mojo\n\nExports:\ndef rust_literal(default: String) -> Optional[String]\n\nMatch Rust's parse::<i64>() and parse::<f64>() exactly, including what they reject.\n\nRust:\nuse crate::ts::exports::Param;\npub fn rust_literal(default: &str) -> Option<String> {\n    let d = default.trim();\n    match d {\n        \"True\" | \"true\" => return Some(\"true\".into()),\n        \"False\" | \"false\" => return Some(\"false\".into()),\n        \"None\" => return None,\n        _ => {}\n    }\n    let digits = d.replace('_', \"\");\n    if digits.parse::<i64>().is_ok() {\n        return Some(digits);\n    }\n    if (digits.contains('.') || digits.contains('e')) && digits.parse::<f64>().is_ok() {\n        return Some(if digits.contains('.') {\n            digits\n        } else {\n            format!(\"{digits}_f64\")\n        });\n    }\n    let quote = d.chars().next().filter(|c| *c == '\"' || *c == '\\'')?;\n    let inner = d.strip_prefix(quote)?.strip_suffix(quote)?;\n    if inner.contains('\\\\') || inner.contains('\"') || inner.contains('\\'') {\n        return None;\n    }\n    Some(format!(\"String::from(\\\"{inner}\\\")\"))\n}\n\n#### UNIT 3: codegen_batch.mojo\n\nExports:\nstruct Batch(Copyable, Movable) with fields function: String, param: String\ndef parse_batch(spec: String) -> Optional[Batch]  (Rust's Batch::parse)\ndef pascal(name: String) -> String\n\nRust:\nuse serde::{Deserialize, Serialize};\n#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]\npub struct Batch {\n    pub function: String,\n    pub param: String,\n}\nimpl Batch {\n    pub fn parse(spec: &str) -> Option<Self> {\n        let (function, param) = spec.split_once(':')?;\n        Some(Self {\n            function: function.trim().into(),\n            param: param.trim().into(),\n        })\n    }\n}\npub fn pascal(name: &str) -> String {\n    let mut out = String::new();\n    let mut up = true;\n    for c in name.chars() {\n        if c == '_' || c == '-' {\n            up = true;\n        } else if up {\n            out.extend(c.to_uppercase());\n            up = false;\n        } else {\n            out.push(c);\n        }\n    }\n    out\n}"
+        ]
+      },
+      "runs": [
+        {
+          "agent_tokens": 4678,
+          "tool_calls": 0,
+          "seconds": 4.6,
+          "build": "fail",
+          "stop_reason": "stop",
+          "usage": {
+            "prompt": 2763,
+            "completion": 1915,
+            "cached": 128,
+            "cache_write": 0,
+            "reasoning": 0,
+            "cost_usd": 0.001746936,
+            "provider": "Wafer",
+            "model": "deepseek/deepseek-v4.1-flash"
+          },
+          "units": [
+            "mcp_prompts",
+            "codegen_py",
+            "codegen_batch"
+          ]
+        },
+        {
+          "agent_tokens": 3997,
+          "tool_calls": 0,
+          "seconds": 3.8,
+          "build": "pass",
+          "stop_reason": "stop",
+          "usage": {
+            "prompt": 3109,
+            "completion": 888,
+            "cached": 0,
+            "cache_write": 0,
+            "reasoning": 0,
+            "cost_usd": 0.0019983,
+            "provider": "BaseTen",
+            "model": "deepseek/deepseek-v4.1-flash"
+          },
+          "units": [
+            "mcp_prompts"
+          ],
+          "repair_round": 1
+        },
+        {
+          "agent_tokens": 3339,
+          "tool_calls": 0,
+          "seconds": 2.5,
+          "build": "fail",
+          "stop_reason": "stop",
+          "usage": {
+            "prompt": 2495,
+            "completion": 844,
+            "cached": 0,
+            "cache_write": 0,
+            "reasoning": 0,
+            "cost_usd": 0.00140904,
+            "provider": "Nebius",
+            "model": "deepseek/deepseek-v4.1-flash"
+          },
+          "units": [
+            "codegen_py"
+          ],
+          "repair_round": 1
+        },
+        {
+          "agent_tokens": 4026,
+          "tool_calls": 0,
+          "seconds": 2.5,
+          "build": "pass",
+          "stop_reason": "stop",
+          "usage": {
+            "prompt": 3136,
+            "completion": 890,
+            "cached": 0,
+            "cache_write": 0,
+            "reasoning": 0,
+            "cost_usd": 0.0020088,
+            "provider": "Together",
+            "model": "deepseek/deepseek-v4.1-flash"
+          },
+          "units": [
+            "mcp_prompts"
+          ],
+          "repair_round": 2
+        },
+        {
+          "agent_tokens": 3263,
+          "tool_calls": 0,
+          "seconds": 3.1,
+          "build": "fail",
+          "stop_reason": "stop",
+          "usage": {
+            "prompt": 2406,
+            "completion": 857,
+            "cached": 0,
+            "cache_write": 0,
+            "reasoning": 0,
+            "cost_usd": 0.0017502,
+            "provider": "Parasail",
+            "model": "deepseek/deepseek-v4.1-flash"
+          },
+          "units": [
+            "codegen_py"
+          ],
+          "repair_round": 2
+        }
+      ],
+      "candidate": [
+        "evolve/gen5/C1/mcp_prompts.mojo",
+        "evolve/gen5/C1/codegen_py.mojo",
+        "evolve/gen5/C1/codegen_batch.mojo"
+      ],
+      "cases_passed": 29,
+      "notes": "Messages API, no harness",
+      "results": {
+        "mcp_prompts": {
+          "candidate": "evolve/gen5/C1/mcp_prompts.mojo",
+          "code_lines": 50,
+          "code_tokens": 927,
+          "compiles": true,
+          "passed": 8,
+          "total": 16,
+          "fails": [
+            {
+              "case": {
+                "method": "list"
+              },
+              "want": "ok: {\"prompts\":[{\"name\":\"port_unit\",\"title\":\"Port one unit to Mojo\",\"description\":\"Port one unit of a repository to Mojo: an",
+              "got": "ok: {\"prompts\": [{\"name\": \"port_unit\", \"title\": \"Port one unit to Mojo\", \"description\": \"Port one unit of a repository to Mo"
+            },
+            {
+              "case": {
+                "method": "get",
+                "name": "port_unit",
+                "arguments": {
+                  "path": "/repo"
+                }
+              },
+              "want": "ok: {\"description\":\"Port one unit to Mojo\",\"messages\":[{\"role\":\"user\",\"content\":{\"type\":\"text\",\"text\":\"# Migration to Mojo w",
+              "got": "ok: {\"description\": \"Port one unit to Mojo\", \"messages\": [{\"role\": \"user\", \"content\": {\"type\": \"text\", \"text\": \"# Migration "
+            },
+            {
+              "case": {
+                "method": "get",
+                "name": "port_unit",
+                "arguments": {
+                  "path": "/repo",
+                  "unit": "src/a.ts"
+                }
+              },
+              "want": "ok: {\"description\":\"Port one unit to Mojo\",\"messages\":[{\"role\":\"user\",\"content\":{\"type\":\"text\",\"text\":\"# Migration to Mojo w",
+              "got": "ok: {\"description\": \"Port one unit to Mojo\", \"messages\": [{\"role\": \"user\", \"content\": {\"type\": \"text\", \"text\": \"# Migration "
+            },
+            {
+              "case": {
+                "method": "get",
+                "name": "port_unit",
+                "arguments": {
+                  "path": "/repo",
+                  "unit": "   "
+                }
+              },
+              "want": "ok: {\"description\":\"Port one unit to Mojo\",\"messages\":[{\"role\":\"user\",\"content\":{\"type\":\"text\",\"text\":\"# Migration to Mojo w",
+              "got": "ok: {\"description\": \"Port one unit to Mojo\", \"messages\": [{\"role\": \"user\", \"content\": {\"type\": \"text\", \"text\": \"# Migration "
+            },
+            {
+              "case": {
+                "method": "get",
+                "name": "port_unit",
+                "arguments": {
+                  "path": "/repo",
+                  "unit": 5
+                }
+              },
+              "want": "ok: {\"description\":\"Port one unit to Mojo\",\"messages\":[{\"role\":\"user\",\"content\":{\"type\":\"text\",\"text\":\"# Migration to Mojo w",
+              "got": "ok: {\"description\": \"Port one unit to Mojo\", \"messages\": [{\"role\": \"user\", \"content\": {\"type\": \"text\", \"text\": \"# Migration "
+            },
+            {
+              "case": {
+                "method": "get",
+                "name": "port_unit",
+                "arguments": {
+                  "path": "zażółć 😀 \"q\"\n"
+                }
+              },
+              "want": "ok: {\"description\":\"Port one unit to Mojo\",\"messages\":[{\"role\":\"user\",\"content\":{\"type\":\"text\",\"text\":\"# Migration to Mojo w",
+              "got": "ok: {\"description\": \"Port one unit to Mojo\", \"messages\": [{\"role\": \"user\", \"content\": {\"type\": \"text\", \"text\": \"# Migration "
+            },
+            {
+              "case": {
+                "method": "get",
+                "name": "port_whole_app",
+                "arguments": {
+                  "path": "/repo"
+                }
+              },
+              "want": "ok: {\"description\":\"Port a whole app to Mojo\",\"messages\":[{\"role\":\"user\",\"content\":{\"type\":\"text\",\"text\":\"# Whole app to a p",
+              "got": "ok: {\"description\": \"Port a whole app to Mojo\", \"messages\": [{\"role\": \"user\", \"content\": {\"type\": \"text\", \"text\": \"# Whole a"
+            },
+            {
+              "case": {
+                "method": "get",
+                "name": "port_whole_app",
+                "arguments": {
+                  "path": "/repo",
+                  "unit": "x"
+                }
+              },
+              "want": "ok: {\"description\":\"Port a whole app to Mojo\",\"messages\":[{\"role\":\"user\",\"content\":{\"type\":\"text\",\"text\":\"# Whole app to a p",
+              "got": "ok: {\"description\": \"Port a whole app to Mojo\", \"messages\": [{\"role\": \"user\", \"content\": {\"type\": \"text\", \"text\": \"# Whole a"
+            }
+          ],
+          "agent_tokens": 19303,
+          "efficiency_pct": 4.8
+        },
+        "codegen_py": {
+          "candidate": "evolve/gen5/C1/codegen_py.mojo",
+          "code_lines": 86,
+          "code_tokens": 795,
+          "compiles": false,
+          "build_error": "/tmp/evolve-g0tsc19g/src/mojo_anything/codegen_py.mojo:6:19: error: aliasing values passed immutably to 'args' argument and constructed as a result in 'String' initializer call\n/home/bart/github/mojo-anything/.pixi/envs/default/bin/mojo: error: failed to parse the provided Mojo source module",
+          "passed": 0,
+          "total": 47,
+          "fails": [],
+          "agent_tokens": 19303
+        },
+        "codegen_batch": {
+          "candidate": "evolve/gen5/C1/codegen_batch.mojo",
+          "code_lines": 24,
+          "code_tokens": 203,
+          "compiles": true,
+          "passed": 21,
+          "total": 21,
+          "fails": [],
+          "agent_tokens": 4678
+        }
+      },
+      "stopped": null,
+      "kpis": {
+        "agent_tokens": 19303,
+        "tool_calls": 0,
+        "repair_rounds": 2,
+        "first_try_build": false,
+        "quality_pass": false,
+        "code_tokens": 1925,
+        "rust_tokens": 1363,
+        "length_vs_rust": 1.412,
+        "efficiency_rust_ported_pct": 7.061,
+        "usage": {
+          "prompt": 13909,
+          "completion": 5394,
+          "cached": 128,
+          "cache_write": 0,
+          "reasoning": 0,
+          "cost_usd": 0.008913276
+        }
+      }
+    },
+    {
+      "generation": 5,
+      "id": "C2",
+      "unit": "mcp_prompts+codegen_py+codegen_batch",
+      "genome": {
+        "agent": "openrouter",
+        "model": "minimax/minimax-m3.1-flash",
+        "context": "inline",
+        "verify": "external",
+        "channel": "reply",
+        "style": "short",
+        "batch": 3,
+        "rules_in_brief": false,
+        "rules": true,
+        "teach": true,
+        "effort": "low",
+        "repair": 2,
+        "max_tokens": 8000,
+        "structured": false,
+        "budget_usd": 0.05,
+        "settings_sent": {},
+        "settings_ignored": [],
+        "provider": {
+          "max_price": null,
+          "sort": null
+        }
+      },
+      "brief": {
+        "system": "You translate Rust to Mojo 1.2. Reply with the code only: no prose, no markdown fence, no comments, no docstrings, and no note after the code.\n\nMojo 1.2 rules:\n- Functions are `def`; type aliases are `comptime`. No f-strings: build text with `+`.\n- No `len()` on a `String`: use `s.byte_length()`. `String(s[byte=a:b])` slices bytes; `s.find(x)` is -1 when absent; `String(s.strip())`.\n- A `List` is not implicitly copyable: use `.copy()` or move with `^`; build lists with `append`.\n- `--Werror` rejects a variable assigned and then overwritten before use: declare `var x: String`.\n- `raise Error(\"...\")` for errors; bind an error before raising a call result (`var e = f(); raise e^`).\n\nFewest lines: one literal over concatenation, no helper used once, parse inputs once.\n\nMore Mojo 1.2 facts (older Mojo differs; follow these):\n- `fn`, `let`, `inout` and `borrowed` are removed: use `def`, `var`, `mut`, and `out self` in `__init__`.\n- `List`, `Dict`, `Optional` and `String` are built in: import nothing for them (there is no `collections` or `string` module to import).\n- A struct used in a List or Optional is `struct Name(Copyable, Movable):` with an explicit `def __init__(out self, ...)`.\n- Strings: `String(s[byte=a:b])` slices; `s.split(\";\")` gives slices, wrap each in `String(...)`; `for c in s.codepoints(): String(c)` walks characters; `s.as_bytes()[i]` is a byte value; `atol(s)` parses an Int and raises if it cannot.\n- Optional: `return None` or return the value itself; test with `if not x:`; read with `x.value()`; take a struct out with `x.value().copy()`.\n- A function that can raise says `raises`; catch with `try:` / `except:` (or `except e:`).\n- Return a local List or Dict with `^` (`return out^`).\n\nExample. Rust:\npub struct Pair { pub key: String, pub value: i64 }\npub fn parse_pair(s: &str) -> Option<Pair> {\n    let (k, v) = s.split_once('=')?;\n    Some(Pair { key: k.trim().to_string(), value: v.trim().parse().ok()? })\n}\npub fn parse_all(text: &str) -> Result<Vec<Pair>, String> {\n    let mut out = Vec::new();\n    for p in text.split(';').filter(|p| !p.is_empty()) {\n        out.push(parse_pair(p).ok_or(format!(\"bad pair `{p}`\"))?);\n    }\n    Ok(out)\n}\npub fn totals(pairs: &[Pair]) -> HashMap<String, i64> {\n    let mut d = HashMap::new();\n    for p in pairs { *d.entry(p.key.clone()).or_insert(0) += p.value; }\n    d\n}\npub fn snake(name: &str) -> String {\n    let mut out = String::new();\n    for c in name.chars() {\n        if c.is_uppercase() { if !out.is_empty() { out.push('_'); } out.extend(c.to_lowercase()); } else { out.push(c); }\n    }\n    out\n}\n\nMojo 1.2:\nstruct Pair(Copyable, Movable):\n    var key: String\n    var value: Int\n\n    def __init__(out self, key: String, value: Int):\n        self.key = key\n        self.value = value\n\n\ndef parse_pair(s: String) -> Optional[Pair]:\n    var i = s.find(\"=\")\n    if i < 0:\n        return None\n    try:\n        return Pair(String(s[byte=:i].strip()), atol(String(s[byte = i + 1 :].strip())))\n    except:\n        return None\n\n\ndef parse_all(text: String) raises -> List[Pair]:\n    var out = List[Pair]()\n    for part in text.split(\";\"):\n        var p = String(part)\n        if p.byte_length() == 0:\n            continue\n        var got = parse_pair(p)\n        if not got:\n            raise Error(\"bad pair `\" + p + \"`\")\n        out.append(got.value().copy())\n    return out^\n\n\ndef totals(pairs: List[Pair]) -> Dict[String, Int]:\n    var d = Dict[String, Int]()\n    for p in pairs:\n        d[p.key] = d.get(p.key, 0) + p.value\n    return d^\n\n\ndef snake(name: String) -> String:\n    var out = String()\n    for c in name.codepoints():\n        var s = String(c)\n        if s != s.lower():\n            if out.byte_length() > 0:\n                out += \"_\"\n            out += s.lower()\n        else:\n            out += s\n    return out",
+        "user": [
+          "Port these 3 Rust modules to 3 Mojo files. Reply with each file preceded by its own marker line, exactly `#### FILE <name>.mojo`, and nothing else.\n\n#### UNIT 1: mcp_prompts.mojo\n\nExports:\ndef list() raises -> String  (the JSON text)\ndef get(name: String, arguments_json: String) raises -> String  (the result JSON text; raise Error(msg) where Rust returns Err(msg); arguments_json may be any JSON value, e.g. an array or a string, and then no key is found)\n\nYou can import:\nfrom mojo_anything.json import Value, parse_json  -- parse_json(text: String) raises -> Value; v.is_object(), v.object() (a dict: key in v.object(), ref item = v.object()[key]), item.is_string(), item.string() -> String\nfrom mojo_anything.json_text import write_string  -- write_string(s: String) -> String: a JSON string literal escaped as serde_json does\nfrom mojo_anything.skill_files import skill_file_text  -- skill_file_text(\"SKILL.md\"), skill_file_text(\"whole-app.md\") return the markdown\n\nserde_json has preserve_order: keys print in source order; output is compact JSON.\n\nRust:\nuse serde_json::{Value, json};\nconst SKILL: &str = include_str!(\"../skills/mojo-anything/SKILL.md\");\nconst WHOLE_APP: &str = include_str!(\"../skills/mojo-anything/whole-app.md\");\npub fn list() -> Value {\n    json!({ \"prompts\": [\n        {\n            \"name\": \"port_unit\",\n            \"title\": \"Port one unit to Mojo\",\n            \"description\": \"Port one unit of a repository to Mojo: analyze, bridge, record, port it in port.mojo, build, diff, shadow, gate.\",\n            \"arguments\": [\n                { \"name\": \"path\", \"description\": \"Repository root.\", \"required\": true },\n                { \"name\": \"unit\", \"description\": \"Unit id from analyze; the best first port from `start_here` when omitted.\", \"required\": false },\n            ],\n        },\n        {\n            \"name\": \"port_whole_app\",\n            \"title\": \"Port a whole app to Mojo\",\n            \"description\": \"Rewrite a whole app (CLI, server or library) as a pure Mojo app: grill the decisions, record the app, put a Mojo front door in mojo/app, port every unit, lift.\",\n            \"arguments\": [\n                { \"name\": \"path\", \"description\": \"Repository root.\", \"required\": true },\n            ],\n        },\n    ] })\n}\npub fn get(name: &str, arguments: &Value) -> Result<Value, String> {\n    let arg = |key: &str| arguments[key].as_str().filter(|s| !s.trim().is_empty());\n    let path = arg(\"path\").ok_or_else(|| format!(\"prompt `{name}` needs the `path` argument\"))?;\n    let (description, text) = match name {\n        \"port_unit\" => {\n            let target = match arg(\"unit\") {\n                Some(unit) => format!(\n                    \"Port the unit `{unit}` of the repository at {path} to Mojo with mojo-anything.\"\n                ),\n                None => format!(\n                    \"Port one unit of the repository at {path} to Mojo with mojo-anything: run \\\n                     analyze on it first and take the best first port from `start_here`.\"\n                ),\n            };\n            (\n                \"Port one unit to Mojo\",\n                format!(\n                    \"{}\\n\\n---\\n\\nFollow the guide above. {target} Call the port done only when \\\n                     gate passes.\",\n                    body(SKILL)\n                ),\n            )\n        }\n        \"port_whole_app\" => (\n            \"Port a whole app to Mojo\",\n            format!(\n                \"{}\\n\\n---\\n\\nEach unit goes through the per-unit loop:\\n\\n{}\\n\\n---\\n\\nFollow the \\\n                 guides above. Rewrite the app at {path} as a pure Mojo app with mojo-anything, \\\n                 keeping the original only as reference.\",\n                body(WHOLE_APP),\n                body(SKILL)\n            ),\n        ),\n        _ => return Err(format!(\"unknown prompt `{name}`\")),\n    };\n    Ok(json!({\n        \"description\": description,\n        \"messages\": [{ \"role\": \"user\", \"content\": { \"type\": \"text\", \"text\": text } }],\n    }))\n}\npub(crate) fn body(markdown: &str) -> &str {\n    markdown\n        .strip_prefix(\"---\\n\")\n        .and_then(|rest| rest.split_once(\"\\n---\\n\"))\n        .map_or(markdown, |(_, body)| body)\n        .trim()\n}\n\n#### UNIT 2: codegen_py.mojo\n\nExports:\ndef rust_literal(default: String) -> Optional[String]\n\nMatch Rust's parse::<i64>() and parse::<f64>() exactly, including what they reject.\n\nRust:\nuse crate::ts::exports::Param;\npub fn rust_literal(default: &str) -> Option<String> {\n    let d = default.trim();\n    match d {\n        \"True\" | \"true\" => return Some(\"true\".into()),\n        \"False\" | \"false\" => return Some(\"false\".into()),\n        \"None\" => return None,\n        _ => {}\n    }\n    let digits = d.replace('_', \"\");\n    if digits.parse::<i64>().is_ok() {\n        return Some(digits);\n    }\n    if (digits.contains('.') || digits.contains('e')) && digits.parse::<f64>().is_ok() {\n        return Some(if digits.contains('.') {\n            digits\n        } else {\n            format!(\"{digits}_f64\")\n        });\n    }\n    let quote = d.chars().next().filter(|c| *c == '\"' || *c == '\\'')?;\n    let inner = d.strip_prefix(quote)?.strip_suffix(quote)?;\n    if inner.contains('\\\\') || inner.contains('\"') || inner.contains('\\'') {\n        return None;\n    }\n    Some(format!(\"String::from(\\\"{inner}\\\")\"))\n}\n\n#### UNIT 3: codegen_batch.mojo\n\nExports:\nstruct Batch(Copyable, Movable) with fields function: String, param: String\ndef parse_batch(spec: String) -> Optional[Batch]  (Rust's Batch::parse)\ndef pascal(name: String) -> String\n\nRust:\nuse serde::{Deserialize, Serialize};\n#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]\npub struct Batch {\n    pub function: String,\n    pub param: String,\n}\nimpl Batch {\n    pub fn parse(spec: &str) -> Option<Self> {\n        let (function, param) = spec.split_once(':')?;\n        Some(Self {\n            function: function.trim().into(),\n            param: param.trim().into(),\n        })\n    }\n}\npub fn pascal(name: &str) -> String {\n    let mut out = String::new();\n    let mut up = true;\n    for c in name.chars() {\n        if c == '_' || c == '-' {\n            up = true;\n        } else if up {\n            out.extend(c.to_uppercase());\n            up = false;\n        } else {\n            out.push(c);\n        }\n    }\n    out\n}"
+        ]
+      },
+      "runs": [
+        {
+          "agent_tokens": 6383,
+          "tool_calls": 0,
+          "seconds": 8.2,
+          "build": "fail",
+          "stop_reason": "stop",
+          "usage": {
+            "prompt": 2841,
+            "completion": 3542,
+            "cached": 128,
+            "cache_write": 0,
+            "reasoning": 1580,
+            "cost_usd": 0.00253407,
+            "provider": "DigitalOcean",
+            "model": "minimax/minimax-m3.1-flash"
+          },
+          "units": [
+            "mcp_prompts",
+            "codegen_py",
+            "codegen_batch"
+          ]
+        },
+        {
+          "agent_tokens": 4428,
+          "tool_calls": 0,
+          "seconds": 2.8,
+          "build": "fail",
+          "stop_reason": "stop",
+          "usage": {
+            "prompt": 3232,
+            "completion": 1196,
+            "cached": 1280,
+            "cache_write": 0,
+            "reasoning": 285,
+            "cost_usd": 0.0005148,
+            "provider": "Inferact vLLM",
+            "model": "minimax/minimax-m3.1-flash"
+          },
+          "units": [
+            "mcp_prompts"
+          ],
+          "repair_round": 1
+        },
+        {
+          "agent_tokens": 5910,
+          "tool_calls": 0,
+          "seconds": 10.6,
+          "build": "pass",
+          "stop_reason": "stop",
+          "usage": {
+            "prompt": 2557,
+            "completion": 3353,
+            "cached": 1280,
+            "cache_write": 0,
+            "reasoning": 2480,
+            "cost_usd": 0.001111275,
+            "provider": "Inferact vLLM",
+            "model": "minimax/minimax-m3.1-flash"
+          },
+          "units": [
+            "codegen_py"
+          ],
+          "repair_round": 1
+        },
+        {
+          "agent_tokens": 4956,
+          "tool_calls": 0,
+          "seconds": 4.1,
+          "build": "fail",
+          "stop_reason": "stop",
+          "usage": {
+            "prompt": 3389,
+            "completion": 1567,
+            "cached": 0,
+            "cache_write": 0,
+            "reasoning": 639,
+            "cost_usd": 0.000724275,
+            "provider": "Inferact vLLM",
+            "model": "minimax/minimax-m3.1-flash"
+          },
+          "units": [
+            "mcp_prompts"
+          ],
+          "repair_round": 2
+        },
+        {
+          "agent_tokens": 3737,
+          "tool_calls": 0,
+          "seconds": 3.1,
+          "build": "pass",
+          "stop_reason": "stop",
+          "usage": {
+            "prompt": 2584,
+            "completion": 1153,
+            "cached": 128,
+            "cache_write": 0,
+            "reasoning": 261,
+            "cost_usd": 0.00106212,
+            "provider": "Parasail",
+            "model": "minimax/minimax-m3.1-flash"
+          },
+          "units": [
+            "codegen_py"
+          ],
+          "repair_round": 2
+        }
+      ],
+      "candidate": [
+        "evolve/gen5/C2/mcp_prompts.mojo",
+        "evolve/gen5/C2/codegen_py.mojo",
+        "evolve/gen5/C2/codegen_batch.mojo"
+      ],
+      "cases_passed": 68,
+      "notes": "Messages API, no harness",
+      "results": {
+        "mcp_prompts": {
+          "candidate": "evolve/gen5/C2/mcp_prompts.mojo",
+          "code_lines": 75,
+          "code_tokens": 1082,
+          "compiles": false,
+          "build_error": "/tmp/evolve-zy7b_6sb/src/mojo_anything/mcp_prompts.mojo:60:29: error: assignment to 'description' was never used; assign to '_' instead?\n/tmp/evolve-zy7b_6sb/src/mojo_anything/mcp_prompts.mojo:61:22: error: assignment to 'text' was never used; assign to '_' instead?\n/tmp/evolve-zy7b_6sb/src/mojo_anything/mcp_prompts.mojo:64:28: error: assignment to 'target' was never used; assign to '_' instead?",
+          "passed": 0,
+          "total": 16,
+          "fails": [],
+          "agent_tokens": 25414,
+          "efficiency_pct": 4.26
+        },
+        "codegen_py": {
+          "candidate": "evolve/gen5/C2/codegen_py.mojo",
+          "code_lines": 90,
+          "code_tokens": 846,
+          "compiles": true,
+          "passed": 47,
+          "total": 47,
+          "fails": [],
+          "agent_tokens": 25414
+        },
+        "codegen_batch": {
+          "candidate": "evolve/gen5/C2/codegen_batch.mojo",
+          "code_lines": 27,
+          "code_tokens": 207,
+          "compiles": true,
+          "passed": 21,
+          "total": 21,
+          "fails": [],
+          "agent_tokens": 6383
+        }
+      },
+      "stopped": null,
+      "kpis": {
+        "agent_tokens": 25414,
+        "tool_calls": 0,
+        "repair_rounds": 2,
+        "first_try_build": false,
+        "quality_pass": false,
+        "code_tokens": 2135,
+        "rust_tokens": 1363,
+        "length_vs_rust": 1.566,
+        "efficiency_rust_ported_pct": 5.363,
+        "usage": {
+          "prompt": 14603,
+          "completion": 10811,
+          "cached": 2816,
+          "cache_write": 0,
+          "reasoning": 5245,
+          "cost_usd": 0.00594654
+        }
+      }
+    },
+    {
+      "generation": 5,
+      "id": "C4",
+      "unit": "mcp_prompts+codegen_py+codegen_batch",
+      "genome": {
+        "agent": "openrouter",
+        "model": "xiaomi/mimo-v2.6-flash",
+        "context": "inline",
+        "verify": "external",
+        "channel": "reply",
+        "style": "short",
+        "batch": 3,
+        "rules_in_brief": false,
+        "rules": true,
+        "teach": true,
+        "effort": null,
+        "repair": 2,
+        "max_tokens": 8000,
+        "structured": false,
+        "budget_usd": 0.05,
+        "settings_sent": {},
+        "settings_ignored": [],
+        "provider": {
+          "max_price": null,
+          "sort": null
+        }
+      },
+      "brief": {
+        "system": "You translate Rust to Mojo 1.2. Reply with the code only: no prose, no markdown fence, no comments, no docstrings, and no note after the code.\n\nMojo 1.2 rules:\n- Functions are `def`; type aliases are `comptime`. No f-strings: build text with `+`.\n- No `len()` on a `String`: use `s.byte_length()`. `String(s[byte=a:b])` slices bytes; `s.find(x)` is -1 when absent; `String(s.strip())`.\n- A `List` is not implicitly copyable: use `.copy()` or move with `^`; build lists with `append`.\n- `--Werror` rejects a variable assigned and then overwritten before use: declare `var x: String`.\n- `raise Error(\"...\")` for errors; bind an error before raising a call result (`var e = f(); raise e^`).\n\nFewest lines: one literal over concatenation, no helper used once, parse inputs once.\n\nMore Mojo 1.2 facts (older Mojo differs; follow these):\n- `fn`, `let`, `inout` and `borrowed` are removed: use `def`, `var`, `mut`, and `out self` in `__init__`.\n- `List`, `Dict`, `Optional` and `String` are built in: import nothing for them (there is no `collections` or `string` module to import).\n- A struct used in a List or Optional is `struct Name(Copyable, Movable):` with an explicit `def __init__(out self, ...)`.\n- Strings: `String(s[byte=a:b])` slices; `s.split(\";\")` gives slices, wrap each in `String(...)`; `for c in s.codepoints(): String(c)` walks characters; `s.as_bytes()[i]` is a byte value; `atol(s)` parses an Int and raises if it cannot.\n- Optional: `return None` or return the value itself; test with `if not x:`; read with `x.value()`; take a struct out with `x.value().copy()`.\n- A function that can raise says `raises`; catch with `try:` / `except:` (or `except e:`).\n- Return a local List or Dict with `^` (`return out^`).\n\nExample. Rust:\npub struct Pair { pub key: String, pub value: i64 }\npub fn parse_pair(s: &str) -> Option<Pair> {\n    let (k, v) = s.split_once('=')?;\n    Some(Pair { key: k.trim().to_string(), value: v.trim().parse().ok()? })\n}\npub fn parse_all(text: &str) -> Result<Vec<Pair>, String> {\n    let mut out = Vec::new();\n    for p in text.split(';').filter(|p| !p.is_empty()) {\n        out.push(parse_pair(p).ok_or(format!(\"bad pair `{p}`\"))?);\n    }\n    Ok(out)\n}\npub fn totals(pairs: &[Pair]) -> HashMap<String, i64> {\n    let mut d = HashMap::new();\n    for p in pairs { *d.entry(p.key.clone()).or_insert(0) += p.value; }\n    d\n}\npub fn snake(name: &str) -> String {\n    let mut out = String::new();\n    for c in name.chars() {\n        if c.is_uppercase() { if !out.is_empty() { out.push('_'); } out.extend(c.to_lowercase()); } else { out.push(c); }\n    }\n    out\n}\n\nMojo 1.2:\nstruct Pair(Copyable, Movable):\n    var key: String\n    var value: Int\n\n    def __init__(out self, key: String, value: Int):\n        self.key = key\n        self.value = value\n\n\ndef parse_pair(s: String) -> Optional[Pair]:\n    var i = s.find(\"=\")\n    if i < 0:\n        return None\n    try:\n        return Pair(String(s[byte=:i].strip()), atol(String(s[byte = i + 1 :].strip())))\n    except:\n        return None\n\n\ndef parse_all(text: String) raises -> List[Pair]:\n    var out = List[Pair]()\n    for part in text.split(\";\"):\n        var p = String(part)\n        if p.byte_length() == 0:\n            continue\n        var got = parse_pair(p)\n        if not got:\n            raise Error(\"bad pair `\" + p + \"`\")\n        out.append(got.value().copy())\n    return out^\n\n\ndef totals(pairs: List[Pair]) -> Dict[String, Int]:\n    var d = Dict[String, Int]()\n    for p in pairs:\n        d[p.key] = d.get(p.key, 0) + p.value\n    return d^\n\n\ndef snake(name: String) -> String:\n    var out = String()\n    for c in name.codepoints():\n        var s = String(c)\n        if s != s.lower():\n            if out.byte_length() > 0:\n                out += \"_\"\n            out += s.lower()\n        else:\n            out += s\n    return out",
+        "user": [
+          "Port these 3 Rust modules to 3 Mojo files. Reply with each file preceded by its own marker line, exactly `#### FILE <name>.mojo`, and nothing else.\n\n#### UNIT 1: mcp_prompts.mojo\n\nExports:\ndef list() raises -> String  (the JSON text)\ndef get(name: String, arguments_json: String) raises -> String  (the result JSON text; raise Error(msg) where Rust returns Err(msg); arguments_json may be any JSON value, e.g. an array or a string, and then no key is found)\n\nYou can import:\nfrom mojo_anything.json import Value, parse_json  -- parse_json(text: String) raises -> Value; v.is_object(), v.object() (a dict: key in v.object(), ref item = v.object()[key]), item.is_string(), item.string() -> String\nfrom mojo_anything.json_text import write_string  -- write_string(s: String) -> String: a JSON string literal escaped as serde_json does\nfrom mojo_anything.skill_files import skill_file_text  -- skill_file_text(\"SKILL.md\"), skill_file_text(\"whole-app.md\") return the markdown\n\nserde_json has preserve_order: keys print in source order; output is compact JSON.\n\nRust:\nuse serde_json::{Value, json};\nconst SKILL: &str = include_str!(\"../skills/mojo-anything/SKILL.md\");\nconst WHOLE_APP: &str = include_str!(\"../skills/mojo-anything/whole-app.md\");\npub fn list() -> Value {\n    json!({ \"prompts\": [\n        {\n            \"name\": \"port_unit\",\n            \"title\": \"Port one unit to Mojo\",\n            \"description\": \"Port one unit of a repository to Mojo: analyze, bridge, record, port it in port.mojo, build, diff, shadow, gate.\",\n            \"arguments\": [\n                { \"name\": \"path\", \"description\": \"Repository root.\", \"required\": true },\n                { \"name\": \"unit\", \"description\": \"Unit id from analyze; the best first port from `start_here` when omitted.\", \"required\": false },\n            ],\n        },\n        {\n            \"name\": \"port_whole_app\",\n            \"title\": \"Port a whole app to Mojo\",\n            \"description\": \"Rewrite a whole app (CLI, server or library) as a pure Mojo app: grill the decisions, record the app, put a Mojo front door in mojo/app, port every unit, lift.\",\n            \"arguments\": [\n                { \"name\": \"path\", \"description\": \"Repository root.\", \"required\": true },\n            ],\n        },\n    ] })\n}\npub fn get(name: &str, arguments: &Value) -> Result<Value, String> {\n    let arg = |key: &str| arguments[key].as_str().filter(|s| !s.trim().is_empty());\n    let path = arg(\"path\").ok_or_else(|| format!(\"prompt `{name}` needs the `path` argument\"))?;\n    let (description, text) = match name {\n        \"port_unit\" => {\n            let target = match arg(\"unit\") {\n                Some(unit) => format!(\n                    \"Port the unit `{unit}` of the repository at {path} to Mojo with mojo-anything.\"\n                ),\n                None => format!(\n                    \"Port one unit of the repository at {path} to Mojo with mojo-anything: run \\\n                     analyze on it first and take the best first port from `start_here`.\"\n                ),\n            };\n            (\n                \"Port one unit to Mojo\",\n                format!(\n                    \"{}\\n\\n---\\n\\nFollow the guide above. {target} Call the port done only when \\\n                     gate passes.\",\n                    body(SKILL)\n                ),\n            )\n        }\n        \"port_whole_app\" => (\n            \"Port a whole app to Mojo\",\n            format!(\n                \"{}\\n\\n---\\n\\nEach unit goes through the per-unit loop:\\n\\n{}\\n\\n---\\n\\nFollow the \\\n                 guides above. Rewrite the app at {path} as a pure Mojo app with mojo-anything, \\\n                 keeping the original only as reference.\",\n                body(WHOLE_APP),\n                body(SKILL)\n            ),\n        ),\n        _ => return Err(format!(\"unknown prompt `{name}`\")),\n    };\n    Ok(json!({\n        \"description\": description,\n        \"messages\": [{ \"role\": \"user\", \"content\": { \"type\": \"text\", \"text\": text } }],\n    }))\n}\npub(crate) fn body(markdown: &str) -> &str {\n    markdown\n        .strip_prefix(\"---\\n\")\n        .and_then(|rest| rest.split_once(\"\\n---\\n\"))\n        .map_or(markdown, |(_, body)| body)\n        .trim()\n}\n\n#### UNIT 2: codegen_py.mojo\n\nExports:\ndef rust_literal(default: String) -> Optional[String]\n\nMatch Rust's parse::<i64>() and parse::<f64>() exactly, including what they reject.\n\nRust:\nuse crate::ts::exports::Param;\npub fn rust_literal(default: &str) -> Option<String> {\n    let d = default.trim();\n    match d {\n        \"True\" | \"true\" => return Some(\"true\".into()),\n        \"False\" | \"false\" => return Some(\"false\".into()),\n        \"None\" => return None,\n        _ => {}\n    }\n    let digits = d.replace('_', \"\");\n    if digits.parse::<i64>().is_ok() {\n        return Some(digits);\n    }\n    if (digits.contains('.') || digits.contains('e')) && digits.parse::<f64>().is_ok() {\n        return Some(if digits.contains('.') {\n            digits\n        } else {\n            format!(\"{digits}_f64\")\n        });\n    }\n    let quote = d.chars().next().filter(|c| *c == '\"' || *c == '\\'')?;\n    let inner = d.strip_prefix(quote)?.strip_suffix(quote)?;\n    if inner.contains('\\\\') || inner.contains('\"') || inner.contains('\\'') {\n        return None;\n    }\n    Some(format!(\"String::from(\\\"{inner}\\\")\"))\n}\n\n#### UNIT 3: codegen_batch.mojo\n\nExports:\nstruct Batch(Copyable, Movable) with fields function: String, param: String\ndef parse_batch(spec: String) -> Optional[Batch]  (Rust's Batch::parse)\ndef pascal(name: String) -> String\n\nRust:\nuse serde::{Deserialize, Serialize};\n#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]\npub struct Batch {\n    pub function: String,\n    pub param: String,\n}\nimpl Batch {\n    pub fn parse(spec: &str) -> Option<Self> {\n        let (function, param) = spec.split_once(':')?;\n        Some(Self {\n            function: function.trim().into(),\n            param: param.trim().into(),\n        })\n    }\n}\npub fn pascal(name: &str) -> String {\n    let mut out = String::new();\n    let mut up = true;\n    for c in name.chars() {\n        if c == '_' || c == '-' {\n            up = true;\n        } else if up {\n            out.extend(c.to_uppercase());\n            up = false;\n        } else {\n            out.push(c);\n        }\n    }\n    out\n}"
+        ]
+      },
+      "runs": [
+        {
+          "agent_tokens": 10632,
+          "tool_calls": 0,
+          "seconds": 89.0,
+          "build": "fail",
+          "stop_reason": "length",
+          "usage": {
+            "prompt": 2632,
+            "completion": 8000,
+            "cached": 0,
+            "cache_write": 0,
+            "reasoning": 7998,
+            "cost_usd": 0.00260848,
+            "provider": "Cohere",
+            "model": "xiaomi/mimo-v2.6-flash"
+          },
+          "units": [
+            "mcp_prompts",
+            "codegen_py",
+            "codegen_batch"
+          ]
+        }
+      ],
+      "candidate": [
+        "evolve/gen5/C4/mcp_prompts.mojo",
+        "evolve/gen5/C4/codegen_py.mojo",
+        "evolve/gen5/C4/codegen_batch.mojo"
+      ],
+      "cases_passed": 0,
+      "notes": "Messages API, no harness",
+      "results": {
+        "mcp_prompts": {
+          "compiles": false,
+          "build_error": "missing from the reply"
+        },
+        "codegen_py": {
+          "compiles": false,
+          "build_error": "missing from the reply"
+        },
+        "codegen_batch": {
+          "compiles": false,
+          "build_error": "missing from the reply"
+        }
+      },
+      "stopped": null,
+      "kpis": {
+        "agent_tokens": 10632,
+        "tool_calls": 0,
+        "repair_rounds": 0,
+        "first_try_build": false,
+        "quality_pass": false,
+        "code_tokens": 0,
+        "rust_tokens": 1363,
+        "length_vs_rust": 0.0,
+        "efficiency_rust_ported_pct": 12.82,
+        "usage": {
+          "prompt": 2632,
+          "completion": 8000,
+          "cached": 0,
+          "cache_write": 0,
+          "reasoning": 7998,
+          "cost_usd": 0.00260848
+        }
+      }
+    },
+    {
+      "generation": 5,
+      "id": "C5",
+      "unit": "mcp_prompts+codegen_py+codegen_batch",
+      "genome": {
+        "agent": "openrouter",
+        "model": "anthropic/claude-haiku-5.5",
+        "context": "inline",
+        "verify": "external",
+        "channel": "reply",
+        "style": "short",
+        "batch": 3,
+        "rules_in_brief": false,
+        "rules": true,
+        "teach": true,
+        "effort": "none",
+        "repair": 2,
+        "max_tokens": 8000,
+        "structured": false,
+        "budget_usd": 0.05,
+        "settings_sent": {},
+        "settings_ignored": [],
+        "provider": {
+          "max_price": null,
+          "sort": null
+        }
+      },
+      "brief": {
+        "system": "You translate Rust to Mojo 1.2. Reply with the code only: no prose, no markdown fence, no comments, no docstrings, and no note after the code.\n\nMojo 1.2 rules:\n- Functions are `def`; type aliases are `comptime`. No f-strings: build text with `+`.\n- No `len()` on a `String`: use `s.byte_length()`. `String(s[byte=a:b])` slices bytes; `s.find(x)` is -1 when absent; `String(s.strip())`.\n- A `List` is not implicitly copyable: use `.copy()` or move with `^`; build lists with `append`.\n- `--Werror` rejects a variable assigned and then overwritten before use: declare `var x: String`.\n- `raise Error(\"...\")` for errors; bind an error before raising a call result (`var e = f(); raise e^`).\n\nFewest lines: one literal over concatenation, no helper used once, parse inputs once.\n\nMore Mojo 1.2 facts (older Mojo differs; follow these):\n- `fn`, `let`, `inout` and `borrowed` are removed: use `def`, `var`, `mut`, and `out self` in `__init__`.\n- `List`, `Dict`, `Optional` and `String` are built in: import nothing for them (there is no `collections` or `string` module to import).\n- A struct used in a List or Optional is `struct Name(Copyable, Movable):` with an explicit `def __init__(out self, ...)`.\n- Strings: `String(s[byte=a:b])` slices; `s.split(\";\")` gives slices, wrap each in `String(...)`; `for c in s.codepoints(): String(c)` walks characters; `s.as_bytes()[i]` is a byte value; `atol(s)` parses an Int and raises if it cannot.\n- Optional: `return None` or return the value itself; test with `if not x:`; read with `x.value()`; take a struct out with `x.value().copy()`.\n- A function that can raise says `raises`; catch with `try:` / `except:` (or `except e:`).\n- Return a local List or Dict with `^` (`return out^`).\n\nExample. Rust:\npub struct Pair { pub key: String, pub value: i64 }\npub fn parse_pair(s: &str) -> Option<Pair> {\n    let (k, v) = s.split_once('=')?;\n    Some(Pair { key: k.trim().to_string(), value: v.trim().parse().ok()? })\n}\npub fn parse_all(text: &str) -> Result<Vec<Pair>, String> {\n    let mut out = Vec::new();\n    for p in text.split(';').filter(|p| !p.is_empty()) {\n        out.push(parse_pair(p).ok_or(format!(\"bad pair `{p}`\"))?);\n    }\n    Ok(out)\n}\npub fn totals(pairs: &[Pair]) -> HashMap<String, i64> {\n    let mut d = HashMap::new();\n    for p in pairs { *d.entry(p.key.clone()).or_insert(0) += p.value; }\n    d\n}\npub fn snake(name: &str) -> String {\n    let mut out = String::new();\n    for c in name.chars() {\n        if c.is_uppercase() { if !out.is_empty() { out.push('_'); } out.extend(c.to_lowercase()); } else { out.push(c); }\n    }\n    out\n}\n\nMojo 1.2:\nstruct Pair(Copyable, Movable):\n    var key: String\n    var value: Int\n\n    def __init__(out self, key: String, value: Int):\n        self.key = key\n        self.value = value\n\n\ndef parse_pair(s: String) -> Optional[Pair]:\n    var i = s.find(\"=\")\n    if i < 0:\n        return None\n    try:\n        return Pair(String(s[byte=:i].strip()), atol(String(s[byte = i + 1 :].strip())))\n    except:\n        return None\n\n\ndef parse_all(text: String) raises -> List[Pair]:\n    var out = List[Pair]()\n    for part in text.split(\";\"):\n        var p = String(part)\n        if p.byte_length() == 0:\n            continue\n        var got = parse_pair(p)\n        if not got:\n            raise Error(\"bad pair `\" + p + \"`\")\n        out.append(got.value().copy())\n    return out^\n\n\ndef totals(pairs: List[Pair]) -> Dict[String, Int]:\n    var d = Dict[String, Int]()\n    for p in pairs:\n        d[p.key] = d.get(p.key, 0) + p.value\n    return d^\n\n\ndef snake(name: String) -> String:\n    var out = String()\n    for c in name.codepoints():\n        var s = String(c)\n        if s != s.lower():\n            if out.byte_length() > 0:\n                out += \"_\"\n            out += s.lower()\n        else:\n            out += s\n    return out",
+        "user": [
+          "Port these 3 Rust modules to 3 Mojo files. Reply with each file preceded by its own marker line, exactly `#### FILE <name>.mojo`, and nothing else.\n\n#### UNIT 1: mcp_prompts.mojo\n\nExports:\ndef list() raises -> String  (the JSON text)\ndef get(name: String, arguments_json: String) raises -> String  (the result JSON text; raise Error(msg) where Rust returns Err(msg); arguments_json may be any JSON value, e.g. an array or a string, and then no key is found)\n\nYou can import:\nfrom mojo_anything.json import Value, parse_json  -- parse_json(text: String) raises -> Value; v.is_object(), v.object() (a dict: key in v.object(), ref item = v.object()[key]), item.is_string(), item.string() -> String\nfrom mojo_anything.json_text import write_string  -- write_string(s: String) -> String: a JSON string literal escaped as serde_json does\nfrom mojo_anything.skill_files import skill_file_text  -- skill_file_text(\"SKILL.md\"), skill_file_text(\"whole-app.md\") return the markdown\n\nserde_json has preserve_order: keys print in source order; output is compact JSON.\n\nRust:\nuse serde_json::{Value, json};\nconst SKILL: &str = include_str!(\"../skills/mojo-anything/SKILL.md\");\nconst WHOLE_APP: &str = include_str!(\"../skills/mojo-anything/whole-app.md\");\npub fn list() -> Value {\n    json!({ \"prompts\": [\n        {\n            \"name\": \"port_unit\",\n            \"title\": \"Port one unit to Mojo\",\n            \"description\": \"Port one unit of a repository to Mojo: analyze, bridge, record, port it in port.mojo, build, diff, shadow, gate.\",\n            \"arguments\": [\n                { \"name\": \"path\", \"description\": \"Repository root.\", \"required\": true },\n                { \"name\": \"unit\", \"description\": \"Unit id from analyze; the best first port from `start_here` when omitted.\", \"required\": false },\n            ],\n        },\n        {\n            \"name\": \"port_whole_app\",\n            \"title\": \"Port a whole app to Mojo\",\n            \"description\": \"Rewrite a whole app (CLI, server or library) as a pure Mojo app: grill the decisions, record the app, put a Mojo front door in mojo/app, port every unit, lift.\",\n            \"arguments\": [\n                { \"name\": \"path\", \"description\": \"Repository root.\", \"required\": true },\n            ],\n        },\n    ] })\n}\npub fn get(name: &str, arguments: &Value) -> Result<Value, String> {\n    let arg = |key: &str| arguments[key].as_str().filter(|s| !s.trim().is_empty());\n    let path = arg(\"path\").ok_or_else(|| format!(\"prompt `{name}` needs the `path` argument\"))?;\n    let (description, text) = match name {\n        \"port_unit\" => {\n            let target = match arg(\"unit\") {\n                Some(unit) => format!(\n                    \"Port the unit `{unit}` of the repository at {path} to Mojo with mojo-anything.\"\n                ),\n                None => format!(\n                    \"Port one unit of the repository at {path} to Mojo with mojo-anything: run \\\n                     analyze on it first and take the best first port from `start_here`.\"\n                ),\n            };\n            (\n                \"Port one unit to Mojo\",\n                format!(\n                    \"{}\\n\\n---\\n\\nFollow the guide above. {target} Call the port done only when \\\n                     gate passes.\",\n                    body(SKILL)\n                ),\n            )\n        }\n        \"port_whole_app\" => (\n            \"Port a whole app to Mojo\",\n            format!(\n                \"{}\\n\\n---\\n\\nEach unit goes through the per-unit loop:\\n\\n{}\\n\\n---\\n\\nFollow the \\\n                 guides above. Rewrite the app at {path} as a pure Mojo app with mojo-anything, \\\n                 keeping the original only as reference.\",\n                body(WHOLE_APP),\n                body(SKILL)\n            ),\n        ),\n        _ => return Err(format!(\"unknown prompt `{name}`\")),\n    };\n    Ok(json!({\n        \"description\": description,\n        \"messages\": [{ \"role\": \"user\", \"content\": { \"type\": \"text\", \"text\": text } }],\n    }))\n}\npub(crate) fn body(markdown: &str) -> &str {\n    markdown\n        .strip_prefix(\"---\\n\")\n        .and_then(|rest| rest.split_once(\"\\n---\\n\"))\n        .map_or(markdown, |(_, body)| body)\n        .trim()\n}\n\n#### UNIT 2: codegen_py.mojo\n\nExports:\ndef rust_literal(default: String) -> Optional[String]\n\nMatch Rust's parse::<i64>() and parse::<f64>() exactly, including what they reject.\n\nRust:\nuse crate::ts::exports::Param;\npub fn rust_literal(default: &str) -> Option<String> {\n    let d = default.trim();\n    match d {\n        \"True\" | \"true\" => return Some(\"true\".into()),\n        \"False\" | \"false\" => return Some(\"false\".into()),\n        \"None\" => return None,\n        _ => {}\n    }\n    let digits = d.replace('_', \"\");\n    if digits.parse::<i64>().is_ok() {\n        return Some(digits);\n    }\n    if (digits.contains('.') || digits.contains('e')) && digits.parse::<f64>().is_ok() {\n        return Some(if digits.contains('.') {\n            digits\n        } else {\n            format!(\"{digits}_f64\")\n        });\n    }\n    let quote = d.chars().next().filter(|c| *c == '\"' || *c == '\\'')?;\n    let inner = d.strip_prefix(quote)?.strip_suffix(quote)?;\n    if inner.contains('\\\\') || inner.contains('\"') || inner.contains('\\'') {\n        return None;\n    }\n    Some(format!(\"String::from(\\\"{inner}\\\")\"))\n}\n\n#### UNIT 3: codegen_batch.mojo\n\nExports:\nstruct Batch(Copyable, Movable) with fields function: String, param: String\ndef parse_batch(spec: String) -> Optional[Batch]  (Rust's Batch::parse)\ndef pascal(name: String) -> String\n\nRust:\nuse serde::{Deserialize, Serialize};\n#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]\npub struct Batch {\n    pub function: String,\n    pub param: String,\n}\nimpl Batch {\n    pub fn parse(spec: &str) -> Option<Self> {\n        let (function, param) = spec.split_once(':')?;\n        Some(Self {\n            function: function.trim().into(),\n            param: param.trim().into(),\n        })\n    }\n}\npub fn pascal(name: &str) -> String {\n    let mut out = String::new();\n    let mut up = true;\n    for c in name.chars() {\n        if c == '_' || c == '-' {\n            up = true;\n        } else if up {\n            out.extend(c.to_uppercase());\n            up = false;\n        } else {\n            out.push(c);\n        }\n    }\n    out\n}"
+        ]
+      },
+      "runs": [
+        {
+          "agent_tokens": 6200,
+          "tool_calls": 0,
+          "seconds": 7.4,
+          "build": "pass",
+          "stop_reason": "stop",
+          "usage": {
+            "prompt": 3986,
+            "completion": 2214,
+            "cached": 1602,
+            "cache_write": 0,
+            "reasoning": 0,
+            "cost_usd": 0.00136142,
+            "provider": "Claude Platform on AWS",
+            "model": "anthropic/claude-haiku-5.5"
+          },
+          "units": [
+            "mcp_prompts",
+            "codegen_py",
+            "codegen_batch"
+          ]
+        },
+        {
+          "agent_tokens": 6063,
+          "tool_calls": 0,
+          "seconds": 4.5,
+          "build": "pass",
+          "stop_reason": "stop",
+          "usage": {
+            "prompt": 4734,
+            "completion": 1329,
+            "cached": 1602,
+            "cache_write": 0,
+            "reasoning": 0,
+            "cost_usd": 0.00099372,
+            "provider": "Claude Platform on AWS",
+            "model": "anthropic/claude-haiku-5.5"
+          },
+          "units": [
+            "mcp_prompts"
+          ],
+          "repair_round": 1
+        }
+      ],
+      "candidate": [
+        "evolve/gen5/C5/mcp_prompts.mojo",
+        "evolve/gen5/C5/codegen_py.mojo",
+        "evolve/gen5/C5/codegen_batch.mojo"
+      ],
+      "cases_passed": 84,
+      "notes": "Messages API, no harness",
+      "results": {
+        "mcp_prompts": {
+          "candidate": "evolve/gen5/C5/mcp_prompts.mojo",
+          "code_lines": 74,
+          "code_tokens": 1028,
+          "compiles": true,
+          "passed": 16,
+          "total": 16,
+          "fails": [],
+          "agent_tokens": 12263,
+          "efficiency_pct": 8.38
+        },
+        "codegen_py": {
+          "candidate": "evolve/gen5/C5/codegen_py.mojo",
+          "code_lines": 52,
+          "code_tokens": 436,
+          "compiles": true,
+          "passed": 47,
+          "total": 47,
+          "fails": [],
+          "agent_tokens": 6200
+        },
+        "codegen_batch": {
+          "candidate": "evolve/gen5/C5/codegen_batch.mojo",
+          "code_lines": 26,
+          "code_tokens": 216,
+          "compiles": true,
+          "passed": 21,
+          "total": 21,
+          "fails": [],
+          "agent_tokens": 6200
+        }
+      },
+      "stopped": null,
+      "kpis": {
+        "agent_tokens": 12263,
+        "tool_calls": 0,
+        "repair_rounds": 1,
+        "first_try_build": true,
+        "quality_pass": true,
+        "code_tokens": 1680,
+        "rust_tokens": 1363,
+        "length_vs_rust": 1.233,
+        "efficiency_rust_ported_pct": 11.115,
+        "usage": {
+          "prompt": 8720,
+          "completion": 3543,
+          "cached": 3204,
+          "cache_write": 0,
+          "reasoning": 0,
+          "cost_usd": 0.00235514
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+#### FILE Thermostat.mojo
+@fieldwise_init
+struct Thermostat(Copyable, Movable):
+    var setpoint: Float64
+    var current: Float64
+
+    def __init__(out self, sp: Float64):
+        self.setpoint = sp
+        self.current = sp
+
+    def adjust(mut self, delta: Float64):
+        self.setpoint = self.setpoint + delta
+
+    def step(mut self):
+        self.current = self.current + (self.setpoint - self.current) * 0.5
+
+    def error(self) -> Float64:
+        var e = self.setpoint - self.current
+        if e < 0:
+            e = -e
+        return e
+
+#### FILE mutual_recursion_even_odd.mojo
+def is_odd(n: Int) -> Bool:
+    if n == 0:
+        return False
+    return is_even(n - 1)
+
+def is_even(n: Int) -> Bool:
+    if n == 0:
+        return True
+    return is_odd(n - 1)
+
+#### FILE transpose.mojo
+def transpose(m: List[List[Float64]]) -> List[List[Float64]]:
+    var rows = len(m)
+    var cols = len(m[0])
+    var t = List[List[Float64]]()
+    for _ in range(cols):
+        t.append(List[Float64](length=rows, fill=0.0))
+    for i in range(rows):
+        for j in range(cols):
+            t[j][i] = m[i][j]
+    return t^

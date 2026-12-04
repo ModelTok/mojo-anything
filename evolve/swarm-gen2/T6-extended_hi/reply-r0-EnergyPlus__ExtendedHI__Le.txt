@@ -1,0 +1,9 @@
+from std.math import isnan, isinf
+
+def q26(q25: Float64) raises -> Float64:
+    comptime Ttrip = 273.16
+    comptime E0v = 2.3740e6
+    comptime rgasv = 461.0
+    comptime cvv = 1418.0
+    comptime cvl = 4119.0
+    return E0v + (cvv - cvl) * (q25 - Ttrip) + rgasv * q25

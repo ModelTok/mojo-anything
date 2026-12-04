@@ -1,0 +1,829 @@
+{
+ "generation": 2,
+ "id": "T7-extended_hi",
+ "slice": "extended_hi",
+ "genome": {
+  "model": "deepseek/deepseek-v4.1-flash",
+  "effort": "none",
+  "pack_core": false,
+  "pack_lang": false,
+  "cpp_pack": null,
+  "short": false,
+  "sort": null,
+  "rename": true,
+  "context": "contract+callees",
+  "contract_style": "signatures",
+  "repair": 1,
+  "final_agent": false,
+  "temperature": 0.0,
+  "seed": 0,
+  "budget_usd": 0.0231
+ },
+ "rounds": [
+  {
+   "round": "swarm",
+   "calls": 15,
+   "seconds": 109.4,
+   "usage": {
+    "prompt": 52305,
+    "completion": 6968,
+    "cached": 896,
+    "reasoning": 0,
+    "cost_usd": 0.012452928
+   },
+   "cost_usd": 0.012453,
+   "isolated": {
+    "EnergyPlus::ExtendedHI::pvstar": [
+     2,
+     32
+    ],
+    "EnergyPlus::ExtendedHI::Le": [
+     10,
+     10
+    ],
+    "EnergyPlus::ExtendedHI::Qv": [
+     32,
+     32
+    ],
+    "EnergyPlus::ExtendedHI::Zs": [
+     15,
+     32
+    ],
+    "EnergyPlus::ExtendedHI::Ra": [
+     32,
+     32
+    ],
+    "EnergyPlus::ExtendedHI::Ra_bar": [
+     25,
+     32
+    ],
+    "EnergyPlus::ExtendedHI::Ra_un": [
+     32,
+     32
+    ],
+    "EnergyPlus::ExtendedHI::find_eqvar_phi": [
+     0,
+     32
+    ],
+    "EnergyPlus::ExtendedHI::find_eqvar_Rf": [
+     0,
+     32
+    ],
+    "EnergyPlus::ExtendedHI::find_eqvar_rs": [
+     0,
+     32
+    ],
+    "EnergyPlus::ExtendedHI::find_eqvar_dTcdt": [
+     0,
+     32
+    ],
+    "EnergyPlus::ExtendedHI::find_eqvar_name_and_value": [
+     0,
+     32
+    ],
+    "EnergyPlus::ExtendedHI::find_T": [
+     0,
+     32
+    ],
+    "EnergyPlus::ExtendedHI::heatindex": [
+     32,
+     32
+    ],
+    "EnergyPlus::General::SolveRoot": [
+     32,
+     32
+    ]
+   },
+   "glued": {
+    "EnergyPlus::ExtendedHI::pvstar": [
+     2,
+     32
+    ],
+    "EnergyPlus::ExtendedHI::Le": [
+     10,
+     10
+    ],
+    "EnergyPlus::ExtendedHI::Qv": [
+     0,
+     32
+    ],
+    "EnergyPlus::ExtendedHI::Zs": [
+     15,
+     32
+    ],
+    "EnergyPlus::ExtendedHI::Ra": [
+     32,
+     32
+    ],
+    "EnergyPlus::ExtendedHI::Ra_bar": [
+     25,
+     32
+    ],
+    "EnergyPlus::ExtendedHI::Ra_un": [
+     32,
+     32
+    ],
+    "EnergyPlus::ExtendedHI::find_eqvar_phi": [
+     0,
+     32
+    ],
+    "EnergyPlus::ExtendedHI::find_eqvar_Rf": [
+     0,
+     32
+    ],
+    "EnergyPlus::ExtendedHI::find_eqvar_rs": [
+     0,
+     32
+    ],
+    "EnergyPlus::ExtendedHI::find_eqvar_dTcdt": [
+     0,
+     32
+    ],
+    "EnergyPlus::ExtendedHI::find_eqvar_name_and_value": [
+     0,
+     32
+    ],
+    "EnergyPlus::ExtendedHI::find_T": [
+     0,
+     32
+    ],
+    "EnergyPlus::ExtendedHI::heatindex": [
+     8,
+     32
+    ],
+    "EnergyPlus::General::SolveRoot": [
+     32,
+     32
+    ]
+   },
+   "swapped": [
+    "EnergyPlus::ExtendedHI::find_eqvar_phi",
+    "EnergyPlus::ExtendedHI::find_eqvar_Rf",
+    "EnergyPlus::ExtendedHI::find_eqvar_rs",
+    "EnergyPlus::ExtendedHI::find_eqvar_dTcdt",
+    "EnergyPlus::ExtendedHI::find_eqvar_name_and_value",
+    "EnergyPlus::ExtendedHI::find_T"
+   ],
+   "entry": [
+    8,
+    32
+   ],
+   "failing": [
+    "EnergyPlus::ExtendedHI::pvstar",
+    "EnergyPlus::ExtendedHI::Qv",
+    "EnergyPlus::ExtendedHI::Zs",
+    "EnergyPlus::ExtendedHI::Ra_bar",
+    "EnergyPlus::ExtendedHI::find_eqvar_phi",
+    "EnergyPlus::ExtendedHI::find_eqvar_Rf",
+    "EnergyPlus::ExtendedHI::find_eqvar_rs",
+    "EnergyPlus::ExtendedHI::find_eqvar_dTcdt",
+    "EnergyPlus::ExtendedHI::find_eqvar_name_and_value",
+    "EnergyPlus::ExtendedHI::find_T",
+    "EnergyPlus::ExtendedHI::heatindex"
+   ]
+  },
+  {
+   "round": "repair1",
+   "calls": 11,
+   "seconds": 232.4,
+   "usage": {
+    "prompt": 57318,
+    "completion": 5757,
+    "cached": 384,
+    "reasoning": 0,
+    "cost_usd": 0.010623425
+   },
+   "cost_usd": 0.010623,
+   "isolated": {
+    "EnergyPlus::ExtendedHI::pvstar": [
+     2,
+     32
+    ],
+    "EnergyPlus::ExtendedHI::Le": [
+     10,
+     10
+    ],
+    "EnergyPlus::ExtendedHI::Qv": [
+     32,
+     32
+    ],
+    "EnergyPlus::ExtendedHI::Zs": [
+     15,
+     32
+    ],
+    "EnergyPlus::ExtendedHI::Ra": [
+     32,
+     32
+    ],
+    "EnergyPlus::ExtendedHI::Ra_bar": [
+     25,
+     32
+    ],
+    "EnergyPlus::ExtendedHI::Ra_un": [
+     32,
+     32
+    ],
+    "EnergyPlus::ExtendedHI::find_eqvar_phi": [
+     0,
+     32
+    ],
+    "EnergyPlus::ExtendedHI::find_eqvar_Rf": [
+     0,
+     32
+    ],
+    "EnergyPlus::ExtendedHI::find_eqvar_rs": [
+     0,
+     32
+    ],
+    "EnergyPlus::ExtendedHI::find_eqvar_dTcdt": [
+     0,
+     32
+    ],
+    "EnergyPlus::ExtendedHI::find_eqvar_name_and_value": [
+     0,
+     32
+    ],
+    "EnergyPlus::ExtendedHI::find_T": [
+     0,
+     32
+    ],
+    "EnergyPlus::ExtendedHI::heatindex": [
+     32,
+     32
+    ],
+    "EnergyPlus::General::SolveRoot": [
+     32,
+     32
+    ]
+   },
+   "glued": {
+    "EnergyPlus::ExtendedHI::pvstar": [
+     2,
+     32
+    ],
+    "EnergyPlus::ExtendedHI::Le": [
+     10,
+     10
+    ],
+    "EnergyPlus::ExtendedHI::Qv": [
+     0,
+     32
+    ],
+    "EnergyPlus::ExtendedHI::Zs": [
+     15,
+     32
+    ],
+    "EnergyPlus::ExtendedHI::Ra": [
+     32,
+     32
+    ],
+    "EnergyPlus::ExtendedHI::Ra_bar": [
+     25,
+     32
+    ],
+    "EnergyPlus::ExtendedHI::Ra_un": [
+     32,
+     32
+    ],
+    "EnergyPlus::ExtendedHI::find_eqvar_phi": [
+     0,
+     32
+    ],
+    "EnergyPlus::ExtendedHI::find_eqvar_Rf": [
+     0,
+     32
+    ],
+    "EnergyPlus::ExtendedHI::find_eqvar_rs": [
+     0,
+     32
+    ],
+    "EnergyPlus::ExtendedHI::find_eqvar_dTcdt": [
+     0,
+     32
+    ],
+    "EnergyPlus::ExtendedHI::find_eqvar_name_and_value": [
+     0,
+     32
+    ],
+    "EnergyPlus::ExtendedHI::find_T": [
+     0,
+     32
+    ],
+    "EnergyPlus::ExtendedHI::heatindex": [
+     8,
+     32
+    ],
+    "EnergyPlus::General::SolveRoot": [
+     32,
+     32
+    ]
+   },
+   "swapped": [
+    "EnergyPlus::ExtendedHI::find_eqvar_phi",
+    "EnergyPlus::ExtendedHI::find_eqvar_Rf",
+    "EnergyPlus::ExtendedHI::find_eqvar_rs",
+    "EnergyPlus::ExtendedHI::find_eqvar_dTcdt",
+    "EnergyPlus::ExtendedHI::find_eqvar_name_and_value",
+    "EnergyPlus::ExtendedHI::find_T"
+   ],
+   "entry": [
+    8,
+    32
+   ],
+   "failing": [
+    "EnergyPlus::ExtendedHI::pvstar",
+    "EnergyPlus::ExtendedHI::Qv",
+    "EnergyPlus::ExtendedHI::Zs",
+    "EnergyPlus::ExtendedHI::Ra_bar",
+    "EnergyPlus::ExtendedHI::find_eqvar_phi",
+    "EnergyPlus::ExtendedHI::find_eqvar_Rf",
+    "EnergyPlus::ExtendedHI::find_eqvar_rs",
+    "EnergyPlus::ExtendedHI::find_eqvar_dTcdt",
+    "EnergyPlus::ExtendedHI::find_eqvar_name_and_value",
+    "EnergyPlus::ExtendedHI::find_T",
+    "EnergyPlus::ExtendedHI::heatindex"
+   ]
+  }
+ ],
+ "stopped": null,
+ "calls": [
+  {
+   "key": "EnergyPlus::ExtendedHI::Le",
+   "round": "r0",
+   "usage": {
+    "prompt": 1640,
+    "completion": 114,
+    "cached": 128,
+    "cache_write": 0,
+    "reasoning": 0,
+    "cost_usd": 0.000362916,
+    "provider": "Wafer",
+    "model": "deepseek/deepseek-v4.1-flash"
+   },
+   "finish": "stop",
+   "brief_tokens": 1217,
+   "seconds": 1.14
+  },
+  {
+   "key": "EnergyPlus::ExtendedHI::Ra_bar",
+   "round": "r0",
+   "usage": {
+    "prompt": 1654,
+    "completion": 125,
+    "cached": 0,
+    "cache_write": 0,
+    "reasoning": 0,
+    "cost_usd": 0.0006462,
+    "provider": "Parasail",
+    "model": "deepseek/deepseek-v4.1-flash"
+   },
+   "finish": "stop",
+   "brief_tokens": 1235,
+   "seconds": 1.03
+  },
+  {
+   "key": "EnergyPlus::ExtendedHI::Qv",
+   "round": "r0",
+   "usage": {
+    "prompt": 2437,
+    "completion": 194,
+    "cached": 0,
+    "cache_write": 0,
+    "reasoning": 0,
+    "cost_usd": 0.000603255,
+    "provider": "Cohere",
+    "model": "deepseek/deepseek-v4.1-flash"
+   },
+   "finish": "stop",
+   "brief_tokens": 1871,
+   "seconds": 1.63
+  },
+  {
+   "key": "EnergyPlus::ExtendedHI::Ra",
+   "round": "r0",
+   "usage": {
+    "prompt": 1654,
+    "completion": 125,
+    "cached": 0,
+    "cache_write": 0,
+    "reasoning": 0,
+    "cost_usd": 0.000245362,
+    "provider": "InferenceNet",
+    "model": "deepseek/deepseek-v4.1-flash"
+   },
+   "finish": "stop",
+   "brief_tokens": 1235,
+   "seconds": 1.65
+  },
+  {
+   "key": "EnergyPlus::ExtendedHI::heatindex",
+   "round": "r0",
+   "usage": {
+    "prompt": 3696,
+    "completion": 141,
+    "cached": 128,
+    "cache_write": 0,
+    "reasoning": 0,
+    "cost_usd": 0.00081486,
+    "provider": "Ionstream",
+    "model": "deepseek/deepseek-v4.1-flash"
+   },
+   "finish": "stop",
+   "brief_tokens": 2997,
+   "seconds": 1.29
+  },
+  {
+   "key": "EnergyPlus::ExtendedHI::Zs",
+   "round": "r0",
+   "usage": {
+    "prompt": 1545,
+    "completion": 53,
+    "cached": 0,
+    "cache_write": 0,
+    "reasoning": 0,
+    "cost_usd": 0.0002119,
+    "provider": "Relace",
+    "model": "deepseek/deepseek-v4.1-flash"
+   },
+   "finish": "stop",
+   "brief_tokens": 1136,
+   "seconds": 2.1
+  },
+  {
+   "key": "EnergyPlus::ExtendedHI::find_eqvar_Rf",
+   "round": "r0",
+   "usage": {
+    "prompt": 5015,
+    "completion": 809,
+    "cached": 128,
+    "cache_write": 0,
+    "reasoning": 0,
+    "cost_usd": 0.000710244,
+    "provider": "Wafer",
+    "model": "deepseek/deepseek-v4.1-flash"
+   },
+   "finish": "stop",
+   "brief_tokens": 4200,
+   "seconds": 2.79
+  },
+  {
+   "key": "EnergyPlus::ExtendedHI::find_eqvar_rs",
+   "round": "r0",
+   "usage": {
+    "prompt": 5477,
+    "completion": 943,
+    "cached": 128,
+    "cache_write": 0,
+    "reasoning": 0,
+    "cost_usd": 0.000809784,
+    "provider": "Wafer",
+    "model": "deepseek/deepseek-v4.1-flash"
+   },
+   "finish": "stop",
+   "brief_tokens": 4639,
+   "seconds": 2.8
+  },
+  {
+   "key": "EnergyPlus::ExtendedHI::find_eqvar_dTcdt",
+   "round": "r0",
+   "usage": {
+    "prompt": 5196,
+    "completion": 740,
+    "cached": 0,
+    "cache_write": 0,
+    "reasoning": 0,
+    "cost_usd": 0.00150162,
+    "provider": "Cohere",
+    "model": "deepseek/deepseek-v4.1-flash"
+   },
+   "finish": "stop",
+   "brief_tokens": 4365,
+   "seconds": 3.38
+  },
+  {
+   "key": "EnergyPlus::ExtendedHI::Ra_un",
+   "round": "r0",
+   "usage": {
+    "prompt": 1654,
+    "completion": 140,
+    "cached": 0,
+    "cache_write": 0,
+    "reasoning": 0,
+    "cost_usd": 0.00026848,
+    "provider": "Relace",
+    "model": "deepseek/deepseek-v4.1-flash"
+   },
+   "finish": "stop",
+   "brief_tokens": 1235,
+   "seconds": 3.73
+  },
+  {
+   "key": "EnergyPlus::General::SolveRoot",
+   "round": "r0",
+   "usage": {
+    "prompt": 2861,
+    "completion": 762,
+    "cached": 128,
+    "cache_write": 0,
+    "reasoning": 0,
+    "cost_usd": 0.00108256,
+    "provider": "Ionstream",
+    "model": "deepseek/deepseek-v4.1-flash"
+   },
+   "finish": "stop",
+   "brief_tokens": 2416,
+   "seconds": 3.37
+  },
+  {
+   "key": "EnergyPlus::ExtendedHI::find_T",
+   "round": "r0",
+   "usage": {
+    "prompt": 7331,
+    "completion": 372,
+    "cached": 0,
+    "cache_write": 0,
+    "reasoning": 0,
+    "cost_usd": 0.0011178,
+    "provider": "Reka",
+    "model": "deepseek/deepseek-v4.1-flash"
+   },
+   "finish": "stop",
+   "brief_tokens": 6222,
+   "seconds": 4.69
+  },
+  {
+   "key": "EnergyPlus::ExtendedHI::find_eqvar_name_and_value",
+   "round": "r0",
+   "usage": {
+    "prompt": 5832,
+    "completion": 1317,
+    "cached": 0,
+    "cache_write": 0,
+    "reasoning": 0,
+    "cost_usd": 0.00200646,
+    "provider": "Cohere",
+    "model": "deepseek/deepseek-v4.1-flash"
+   },
+   "finish": "stop",
+   "brief_tokens": 4924,
+   "seconds": 5.25
+  },
+  {
+   "key": "EnergyPlus::ExtendedHI::pvstar",
+   "round": "r0",
+   "usage": {
+    "prompt": 1896,
+    "completion": 289,
+    "cached": 0,
+    "cache_write": 0,
+    "reasoning": 0,
+    "cost_usd": 0.000260559,
+    "provider": "Wafer",
+    "model": "deepseek/deepseek-v4.1-flash"
+   },
+   "finish": "stop",
+   "brief_tokens": 1403,
+   "seconds": 13.01
+  },
+  {
+   "key": "EnergyPlus::ExtendedHI::find_eqvar_phi",
+   "round": "r0",
+   "usage": {
+    "prompt": 4417,
+    "completion": 844,
+    "cached": 256,
+    "cache_write": 0,
+    "reasoning": 0,
+    "cost_usd": 0.001810928,
+    "provider": "Nebius",
+    "model": "deepseek/deepseek-v4.1-flash"
+   },
+   "finish": "length",
+   "brief_tokens": 3643,
+   "seconds": 15.9
+  },
+  {
+   "key": "EnergyPlus::ExtendedHI::Zs",
+   "round": "r1",
+   "usage": {
+    "prompt": 1683,
+    "completion": 51,
+    "cached": 0,
+    "cache_write": 0,
+    "reasoning": 0,
+    "cost_usd": 0.000203949,
+    "provider": "InferenceNet",
+    "model": "deepseek/deepseek-v4.1-flash"
+   },
+   "finish": "stop",
+   "brief_tokens": 1204,
+   "seconds": 0.88
+  },
+  {
+   "key": "EnergyPlus::ExtendedHI::Ra_bar",
+   "round": "r1",
+   "usage": {
+    "prompt": 1874,
+    "completion": 118,
+    "cached": 0,
+    "cache_write": 0,
+    "reasoning": 0,
+    "cost_usd": 0.00043276,
+    "provider": "Wafer",
+    "model": "deepseek/deepseek-v4.1-flash"
+   },
+   "finish": "stop",
+   "brief_tokens": 1356,
+   "seconds": 0.93
+  },
+  {
+   "key": "EnergyPlus::ExtendedHI::heatindex",
+   "round": "r1",
+   "usage": {
+    "prompt": 4757,
+    "completion": 141,
+    "cached": 0,
+    "cache_write": 0,
+    "reasoning": 0,
+    "cost_usd": 0.000322554,
+    "provider": "Wafer",
+    "model": "deepseek/deepseek-v4.1-flash"
+   },
+   "finish": "stop",
+   "brief_tokens": 3829,
+   "seconds": 0.91
+  },
+  {
+   "key": "EnergyPlus::ExtendedHI::Qv",
+   "round": "r1",
+   "usage": {
+    "prompt": 2865,
+    "completion": 194,
+    "cached": 0,
+    "cache_write": 0,
+    "reasoning": 0,
+    "cost_usd": 0.00046796,
+    "provider": "Reka",
+    "model": "deepseek/deepseek-v4.1-flash"
+   },
+   "finish": "stop",
+   "brief_tokens": 2137,
+   "seconds": 1.85
+  },
+  {
+   "key": "EnergyPlus::ExtendedHI::pvstar",
+   "round": "r1",
+   "usage": {
+    "prompt": 2267,
+    "completion": 287,
+    "cached": 0,
+    "cache_write": 0,
+    "reasoning": 0,
+    "cost_usd": 0.00045572,
+    "provider": "Reka",
+    "model": "deepseek/deepseek-v4.1-flash"
+   },
+   "finish": "stop",
+   "brief_tokens": 1614,
+   "seconds": 2.39
+  },
+  {
+   "key": "EnergyPlus::ExtendedHI::find_eqvar_Rf",
+   "round": "r1",
+   "usage": {
+    "prompt": 6638,
+    "completion": 778,
+    "cached": 128,
+    "cache_write": 0,
+    "reasoning": 0,
+    "cost_usd": 0.00077544,
+    "provider": "Wafer",
+    "model": "deepseek/deepseek-v4.1-flash"
+   },
+   "finish": "stop",
+   "brief_tokens": 5296,
+   "seconds": 2.42
+  },
+  {
+   "key": "EnergyPlus::ExtendedHI::find_eqvar_phi",
+   "round": "r1",
+   "usage": {
+    "prompt": 5827,
+    "completion": 844,
+    "cached": 128,
+    "cache_write": 0,
+    "reasoning": 0,
+    "cost_usd": 0.000771501,
+    "provider": "Wafer",
+    "model": "deepseek/deepseek-v4.1-flash"
+   },
+   "finish": "length",
+   "brief_tokens": 4719,
+   "seconds": 2.63
+  },
+  {
+   "key": "EnergyPlus::ExtendedHI::find_T",
+   "round": "r1",
+   "usage": {
+    "prompt": 9303,
+    "completion": 368,
+    "cached": 0,
+    "cache_write": 0,
+    "reasoning": 0,
+    "cost_usd": 0.0019395,
+    "provider": "Alibaba",
+    "model": "deepseek/deepseek-v4.1-flash"
+   },
+   "finish": "stop",
+   "brief_tokens": 7756,
+   "seconds": 2.5
+  },
+  {
+   "key": "EnergyPlus::ExtendedHI::find_eqvar_dTcdt",
+   "round": "r1",
+   "usage": {
+    "prompt": 6766,
+    "completion": 740,
+    "cached": 0,
+    "cache_write": 0,
+    "reasoning": 0,
+    "cost_usd": 0.001140898,
+    "provider": "InferenceNet",
+    "model": "deepseek/deepseek-v4.1-flash"
+   },
+   "finish": "stop",
+   "brief_tokens": 5418,
+   "seconds": 3.32
+  },
+  {
+   "key": "EnergyPlus::ExtendedHI::find_eqvar_name_and_value",
+   "round": "r1",
+   "usage": {
+    "prompt": 8098,
+    "completion": 1317,
+    "cached": 128,
+    "cache_write": 0,
+    "reasoning": 0,
+    "cost_usd": 0.001155513,
+    "provider": "Wafer",
+    "model": "deepseek/deepseek-v4.1-flash"
+   },
+   "finish": "stop",
+   "brief_tokens": 6433,
+   "seconds": 3.57
+  },
+  {
+   "key": "EnergyPlus::ExtendedHI::find_eqvar_rs",
+   "round": "r1",
+   "usage": {
+    "prompt": 7240,
+    "completion": 919,
+    "cached": 0,
+    "cache_write": 0,
+    "reasoning": 0,
+    "cost_usd": 0.00295763,
+    "provider": "Makora",
+    "model": "deepseek/deepseek-v4.1-flash"
+   },
+   "finish": "stop",
+   "brief_tokens": 5837,
+   "seconds": 3.77
+  }
+ ],
+ "kpis": {
+  "glued_share": 0.2667,
+  "functions_passing": 4,
+  "functions": 15,
+  "cases_passed": 156,
+  "cases": 458,
+  "case_share": 0.3406,
+  "isolated_share": 0.4,
+  "entry": [
+   8,
+   32
+  ],
+  "correct_tokens": 966,
+  "output_tokens": 12725,
+  "usd_per_1k_correct": 0.023889,
+  "efficiency": 0.0759,
+  "cost_usd": 0.023076,
+  "seconds": 232.4,
+  "failures_by_cause": {
+   "EnergyPlus::ExtendedHI::pvstar": "logic",
+   "EnergyPlus::ExtendedHI::Qv": "cascade",
+   "EnergyPlus::ExtendedHI::Zs": "logic",
+   "EnergyPlus::ExtendedHI::Ra_bar": "logic",
+   "EnergyPlus::ExtendedHI::find_eqvar_phi": "build",
+   "EnergyPlus::ExtendedHI::find_eqvar_Rf": "build",
+   "EnergyPlus::ExtendedHI::find_eqvar_rs": "build",
+   "EnergyPlus::ExtendedHI::find_eqvar_dTcdt": "build",
+   "EnergyPlus::ExtendedHI::find_eqvar_name_and_value": "build",
+   "EnergyPlus::ExtendedHI::find_T": "build",
+   "EnergyPlus::ExtendedHI::heatindex": "cascade"
+  },
+  "failing_after_round": [
+   11,
+   11
+  ]
+ }
+}

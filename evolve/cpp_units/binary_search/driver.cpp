@@ -1,0 +1,1 @@
+int main(){ std::vector<long> data={1,3,5,7,9,11,13}; printf("%ld\n", binary_search(data,7)); printf("%ld\n", binary_search(data,1)); printf("%ld\n", binary_search(data,13)); printf("%ld\n", binary_search(data,8)); return 0; }

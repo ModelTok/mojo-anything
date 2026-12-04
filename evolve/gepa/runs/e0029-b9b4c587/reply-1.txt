@@ -1,0 +1,35 @@
+#### FILE running_apply.mojo
+trait IntFn(Copyable, Movable):
+    def call(self, x: Int) -> Int:
+        ...
+
+struct DoubleR(IntFn, Copyable, Movable):
+    def call(self, x: Int) -> Int:
+        return x * 2
+
+def running_apply[F: IntFn](f: F, x: Int, n: Int):
+    var cur = x
+    for _ in range(n):
+        cur = f.call(cur)
+        print(cur)
+
+#### FILE dispatch_op.mojo
+def dispatch_op(op: Int, a: Int, b: Int) -> Int:
+    if op == 0:
+        return a + b
+    elif op == 1:
+        return a - b
+    elif op == 2:
+        return a * b
+    elif op == 3:
+        return a // b if b != 0 else 0
+    else:
+        return -1
+
+#### FILE parse_bool_checked.mojo
+def parse_bool_checked(s: String) raises -> Int:
+    if s == "true":
+        return 1
+    if s == "false":
+        return 0
+    raise Error("not a bool")

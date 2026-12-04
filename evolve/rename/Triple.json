@@ -1,0 +1,19 @@
+{
+ "source": "template <typename A>\nstruct B {\n    A D; A E; A F;\n    B(A G, A H, A I) : D(G), E(H), F(I) {}\n    A J() const { A K = D; if (E < K) K = E; if (F < K) K = F; return K; }\n};",
+ "exports": "struct B[A: ...](Copyable, Movable), generic over the element type, built as B[Int](5, 2, 8), B[Float64](3.5, 9.0, 1.5) and B[String](\"pear\", \"apple\", \"fig\"), with method J(self) -> A",
+ "notes": "Match the C++ exactly.",
+ "map": {
+  "A": "T",
+  "B": "Triple",
+  "D": "a",
+  "E": "b",
+  "F": "c",
+  "G": "x",
+  "H": "y",
+  "I": "z",
+  "J": "mid",
+  "K": "m"
+ },
+ "parse_errors": [],
+ "unit": "Triple"
+}

@@ -1,0 +1,80 @@
+from mojo_anything.json import Value, parse_json
+from mojo_anything.json_text import write_string
+from mojo_anything.skill_files import skill_file_text
+
+
+def list() raises -> String:
+    var out = "{\"prompts\":["
+    out += "{\"name\":" + write_string("port_unit")
+    out += ",\"title\":" + write_string("Port one unit to Mojo")
+    out += ",\"description\":" + write_string("Port one unit of a repository to Mojo: analyze, bridge, record, port it in port.mojo, build, diff, shadow, gate.")
+    out += ",\"arguments\":["
+    out += "{\"name\":" + write_string("path")
+    out += ",\"description\":" + write_string("Repository root.")
+    out += ",\"required\":true}"
+    out += ",{\"name\":" + write_string("unit")
+    out += ",\"description\":" + write_string("Unit id from analyze; the best first port from `start_here` when omitted.")
+    out += ",\"required\":false}"
+    out += "]}"
+    out += ",{\"name\":" + write_string("port_whole_app")
+    out += ",\"title\":" + write_string("Port a whole app to Mojo")
+    out += ",\"description\":" + write_string("Rewrite a whole app (CLI, server or library) as a pure Mojo app: grill the decisions, record the app, put a Mojo front door in mojo/app, port every unit, lift.")
+    out += ",\"arguments\":["
+    out += "{\"name\":" + write_string("path")
+    out += ",\"description\":" + write_string("Repository root.")
+    out += ",\"required\":true}"
+    out += "]}"
+    out += "]}"
+    return out
+
+
+def body(markdown: String) -> String:
+    if markdown.find("---\n") == 0:
+        var rest = String(markdown[byte=4:])
+        var marker = rest.find("\n---\n")
+        if marker >= 0:
+            return String(String(rest[byte=marker + 5:]).strip())
+    return String(markdown.strip())
+
+
+def argument(arguments: Value, key: String) -> Optional[String]:
+    if not arguments.is_object():
+        return None
+    var values = arguments.object()
+    if key not in values:
+        return None
+    var item = values[key]
+    if not item.is_string():
+        return None
+    var value = item.string()
+    if value.strip().byte_length() == 0:
+        return None
+    return value
+
+
+def get(name: String, arguments_json: String) raises -> String:
+    var arguments = parse_json(arguments_json)
+    var path = argument(arguments, "path")
+    if not path:
+        raise Error("prompt `" + name + "` needs the `path` argument")
+
+    var description = String()
+    var text = String()
+    if name == "port_unit":
+        description = "Port one unit to Mojo"
+        var unit = argument(arguments, "unit")
+        var target = String()
+        if unit:
+            target = "Port the unit `" + unit.value() + "` of the repository at " + path.value() + " to Mojo with mojo-anything."
+        else:
+            target = "Port one unit of the repository at " + path.value() + " to Mojo with mojo-anything: run analyze on it first and take the best first port from `start_here`."
+        text = body(skill_file_text("SKILL.md")) + "\n\n---\n\nFollow the guide above. " + target + " Call the port done only when gate passes."
+    elif name == "port_whole_app":
+        description = "Port a whole app to Mojo"
+        text = body(skill_file_text("whole-app.md")) + "\n\n---\n\nEach unit goes through the per-unit loop:\n\n" + body(skill_file_text("SKILL.md")) + "\n\n---\n\nFollow the guides above. Rewrite the app at " + path.value() + " as a pure Mojo app with mojo-anything, keeping the original only as reference."
+    else:
+        raise Error("unknown prompt `" + name + "`")
+
+    var out = "{\"description\":" + write_string(description)
+    out += ",\"messages\":[{\"role\":\"user\",\"content\":{\"type\":\"text\",\"text\":" + write_string(text) + "}}]}"
+    return out

@@ -1,0 +1,68 @@
+{"fn": "rust_literal", "input": "'-'"}
+{"fn": "rust_literal", "input": "8"}
+{"fn": "rust_literal", "input": "1_000"}
+{"fn": "rust_literal", "input": "0.5"}
+{"fn": "rust_literal", "input": "True"}
+{"fn": "rust_literal", "input": "None"}
+{"fn": "rust_literal", "input": "[]"}
+{"fn": "rust_literal", "input": "'a\nb'"}
+{"fn": "rust_literal", "input": "true"}
+{"fn": "rust_literal", "input": "false"}
+{"fn": "rust_literal", "input": "False"}
+{"fn": "rust_literal", "input": "  8 "}
+{"fn": "rust_literal", "input": "+5"}
+{"fn": "rust_literal", "input": "-5"}
+{"fn": "rust_literal", "input": "_1"}
+{"fn": "rust_literal", "input": "1__0"}
+{"fn": "rust_literal", "input": "1e5"}
+{"fn": "rust_literal", "input": "1.e5"}
+{"fn": "rust_literal", "input": ".5"}
+{"fn": "rust_literal", "input": "-.5"}
+{"fn": "rust_literal", "input": "+.5e-3"}
+{"fn": "rust_literal", "input": "1_0.5"}
+{"fn": "rust_literal", "input": "1e"}
+{"fn": "rust_literal", "input": "e"}
+{"fn": "rust_literal", "input": "inf"}
+{"fn": "rust_literal", "input": "nan"}
+{"fn": "rust_literal", "input": "infinity"}
+{"fn": "rust_literal", "input": "nan."}
+{"fn": "rust_literal", "input": "1.5e400"}
+{"fn": "rust_literal", "input": "99999999999999999999"}
+{"fn": "rust_literal", "input": "0x10"}
+{"fn": "rust_literal", "input": "''"}
+{"fn": "rust_literal", "input": "'"}
+{"fn": "rust_literal", "input": "\"x\""}
+{"fn": "rust_literal", "input": "'abc\""}
+{"fn": "rust_literal", "input": "'a_b'"}
+{"fn": "rust_literal", "input": "\"it's\""}
+{"fn": "rust_literal", "input": "'say \"hi\"'"}
+{"fn": "rust_literal", "input": "\"zażółć 😀\""}
+{"fn": "rust_literal", "input": "'a b'"}
+{"fn": "rust_literal", "input": "\"\""}
+{"fn": "rust_literal", "input": "None "}
+{"fn": "rust_literal", "input": "[1]"}
+{"fn": "rust_literal", "input": "3."}
+{"fn": "rust_literal", "input": "0"}
+{"fn": "pascal", "input": "fuzzyScore"}
+{"fn": "pascal", "input": "rgb_to_hsv"}
+{"fn": "pascal", "input": "a-b_c"}
+{"fn": "pascal", "input": "__x"}
+{"fn": "pascal", "input": ""}
+{"fn": "pascal", "input": "élan_vital"}
+{"fn": "pascal", "input": "żółw_x"}
+{"fn": "pascal", "input": "x1_2y"}
+{"fn": "pascal", "input": "ß_a"}
+{"fn": "pascal", "input": "already"}
+{"fn": "pascal", "input": "A_B"}
+{"fn": "pascal", "input": "trailing_"}
+{"fn": "pascal", "input": "-lead"}
+{"fn": "parse_batch", "input": "fuzzyScore:text"}
+{"fn": "parse_batch", "input": " a : b "}
+{"fn": "parse_batch", "input": "a:b:c"}
+{"fn": "parse_batch", "input": "nocolon"}
+{"fn": "parse_batch", "input": ":"}
+{"fn": "parse_batch", "input": "a:"}
+{"fn": "parse_batch", "input": "  :x"}
+{"fn": "parse_batch", "input": "\tf\t:\tp\n"}
+{"fn": "rust_literal", "input": "'a\nb'"}
+{"fn": "rust_literal", "input": "\"x\\\"\""}

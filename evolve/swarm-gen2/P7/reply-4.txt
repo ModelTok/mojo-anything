@@ -1,0 +1,40 @@
+#### FILE u10.mojo
+@fieldwise_init
+struct B[A: Copyable & Movable](Copyable, Movable):
+    var D: A
+    var E: A
+
+    def H(self) -> A:
+        return self.E if self.E < self.D else self.D
+
+    def I(self) -> B[A]:
+        return B[A](self.E, self.D)
+
+#### FILE u11.mojo
+struct B[A: Copyable & Movable](Copyable, Movable):
+    var D: List[A]
+
+    def __init__(out self):
+        self.D = List[A]()
+
+    def E(mut self, F: A):
+        self.D.append(F)
+
+    def G(mut self) raises -> A:
+        if len(self.D) == 0:
+            raise Error("empty")
+        var F = self.D.pop()
+        return F
+
+    def H(self) raises -> A:
+        if len(self.D) == 0:
+            raise Error("empty")
+        return self.D[len(self.D) - 1]
+
+    def I(self) -> Int:
+        return len(self.D)
+
+#### FILE u12.mojo
+def A(B: Int) -> Int:
+    var D = B >> 63
+    return (B + D) ^ D

@@ -1,0 +1,13 @@
+{
+ "source": "long A(long B, long D){\n  if(D==0) return 1;\n  long E=A(B, D/2);\n  if(D%2==0) return E*E;\n  return E*E*B;\n}",
+ "exports": "def A(B: Int, D: Int) -> Int\nvar E = A(B, D // 2)",
+ "notes": "Match the C++ exactly.",
+ "map": {
+  "A": "int_pow",
+  "B": "base",
+  "D": "exp",
+  "E": "half"
+ },
+ "parse_errors": [],
+ "unit": "int_pow"
+}

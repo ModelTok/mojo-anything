@@ -1,0 +1,16 @@
+{
+ "source": "std::string A(std::string B){ int D=(int)B.size(); std::string E=\"\"; int F=0; while(F<D){ char G=B[F]; int H=1; while(F+H<D && B[F+H]==G) H++; E+=G; E+=std::to_string(H); F+=H; } return E; }",
+ "exports": "def A(B: String) -> String\nvar D = B.byte_length()\nvar E = String(\"\")\nvar F = 0",
+ "notes": "Match the C++ exactly.",
+ "map": {
+  "A": "run_length_encode",
+  "B": "s",
+  "D": "n",
+  "E": "result",
+  "F": "i",
+  "G": "c",
+  "H": "run"
+ },
+ "parse_errors": [],
+ "unit": "run_length_encode"
+}

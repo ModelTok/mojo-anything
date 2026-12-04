@@ -1,0 +1,13 @@
+{
+ "source": "long A(long B){\n    if (B <= 0) throw std::runtime_error(\"must be positive\");\n    long D = 0;\n    for (long E = 1; E <= B; ++E) D += E;\n    return D;\n}",
+ "exports": "def A(B: Int) raises -> Int  (raise where the C++ throws)",
+ "notes": "Match the C++ exactly.",
+ "map": {
+  "A": "parse_positive",
+  "B": "n",
+  "D": "total",
+  "E": "i"
+ },
+ "parse_errors": [],
+ "unit": "parse_positive"
+}

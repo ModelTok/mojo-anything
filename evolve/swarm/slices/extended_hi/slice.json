@@ -1,0 +1,65 @@
+{
+ "name": "extended_hi",
+ "role": "train",
+ "sources": [
+  {
+   "path": "src/EnergyPlus/ExtendedHeatIndex.cc"
+  },
+  {
+   "path": "src/EnergyPlus/General.cc",
+   "extract": [
+    "EnergyPlus::General::SolveRoot"
+   ],
+   "namespace": "EnergyPlus::General",
+   "prelude": "#include <cmath>\n#include <functional>\n#include <EnergyPlus/Data/EnergyPlusData.hh>\n#include <EnergyPlus/General.hh>\n#include <EnergyPlus/HVACSystemRootFindingAlgorithm.hh>\n"
+  }
+ ],
+ "headers": [
+  "src/EnergyPlus/ExtendedHeatIndex.hh",
+  "src/EnergyPlus/HVACSystemRootFindingAlgorithm.hh"
+ ],
+ "functions": [
+  "EnergyPlus::ExtendedHI::pvstar",
+  "EnergyPlus::ExtendedHI::Le",
+  "EnergyPlus::ExtendedHI::Qv",
+  "EnergyPlus::ExtendedHI::Zs",
+  "EnergyPlus::ExtendedHI::Ra",
+  "EnergyPlus::ExtendedHI::Ra_bar",
+  "EnergyPlus::ExtendedHI::Ra_un",
+  "EnergyPlus::ExtendedHI::find_eqvar_phi",
+  "EnergyPlus::ExtendedHI::find_eqvar_Rf",
+  "EnergyPlus::ExtendedHI::find_eqvar_rs",
+  "EnergyPlus::ExtendedHI::find_eqvar_dTcdt",
+  "EnergyPlus::ExtendedHI::find_eqvar_name_and_value",
+  "EnergyPlus::ExtendedHI::find_T",
+  "EnergyPlus::ExtendedHI::heatindex",
+  "EnergyPlus::General::SolveRoot"
+ ],
+ "entry": [
+  "EnergyPlus::ExtendedHI::heatindex"
+ ],
+ "out_params": {
+  "EnergyPlus::General::SolveRoot": [
+   3,
+   4
+  ]
+ },
+ "cxxflags": [
+  "-include",
+  "limits"
+ ],
+ "constants": [
+  "comptime tol: Float64 = 1e-5  # C++ constexpr Real64 EnergyPlus::ExtendedHI::tol",
+  "comptime maxIter: Int = 100  # C++ constexpr Real64 EnergyPlus::ExtendedHI::maxIter, passed where an int is taken"
+ ],
+ "state_fields": {
+  "rootAlgo": ["dataRootFinder.rootAlgo", "RootAlgo"],
+  "NumOfIter": ["dataRootFinder.NumOfIter", "Int"]
+ },
+ "types": [
+  "EnergyPlus::RootAlgo",
+  "EnergyPlus::RootFindingData",
+  "EnergyPlus::EnergyPlusData",
+  "EnergyPlus::ExtendedHI::EqvarName"
+ ]
+}

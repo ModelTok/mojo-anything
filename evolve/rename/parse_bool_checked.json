@@ -1,0 +1,11 @@
+{
+ "source": "int A(std::string B){ if(B==\"true\") return 1; if(B==\"false\") return 0; throw std::runtime_error(\"not a bool\"); }",
+ "exports": "def A(B: String) raises -> Int",
+ "notes": "Match the C++ exactly.",
+ "map": {
+  "A": "parse_bool_checked",
+  "B": "s"
+ },
+ "parse_errors": [],
+ "unit": "parse_bool_checked"
+}

@@ -1,0 +1,4 @@
+from emberjson import Array, Object, Value
+
+def q20(mut self) raises -> Bool:
+    return len(self.q17) > 0

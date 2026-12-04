@@ -1,0 +1,28 @@
+#### FILE run_length_encode.mojo
+def run_length_encode(s: String) -> String:
+    var n = s.byte_length()
+    var result = String("")
+    var i = 0
+    var bytes = s.as_bytes()
+    while i < n:
+        var c = bytes[i]
+        var run = 1
+        while i + run < n and bytes[i + run] == c:
+            run += 1
+        result += String(chr(Int(c)))
+        result += String(run)
+        i += run
+    return result
+
+#### FILE count_chars.mojo
+def count_chars(s: String) -> Int:
+    return s.byte_length()
+
+#### FILE reverse_number_rec.mojo
+def rev_helper(n: Int, acc: Int) -> Int:
+    if n == 0:
+        return acc
+    return rev_helper(n // 10, acc * 10 + n % 10)
+
+def reverse_number_rec(n: Int) -> Int:
+    return rev_helper(n, 0)

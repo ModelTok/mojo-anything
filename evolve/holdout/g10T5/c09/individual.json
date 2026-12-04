@@ -1,0 +1,173 @@
+{
+  "generation": 0,
+  "id": "c09",
+  "unit": "is_power_of_two+bitwise_abs+fraction_reduce_num",
+  "genome": {
+    "agent": "openrouter",
+    "model": "minimax/minimax-m3.1-flash",
+    "context": "inline",
+    "verify": "external",
+    "channel": "reply",
+    "style": "short",
+    "batch": 3,
+    "rules_in_brief": false,
+    "rules": true,
+    "short_rules": true,
+    "pack_core": true,
+    "pack_lang": true,
+    "packs": [
+      {
+        "name": "mojo-core.md",
+        "sha256": "e336e8fd1d1d3a8e"
+      },
+      {
+        "name": "from-cpp.md",
+        "sha256": "b7a12826b3a3be81"
+      }
+    ],
+    "effort": "low",
+    "repair": 1,
+    "max_tokens": 8000,
+    "structured": false,
+    "budget_usd": 0.005,
+    "settings_sent": {
+      "temperature": 0.0,
+      "seed": 0
+    },
+    "settings_ignored": [],
+    "provider": {
+      "max_price": null,
+      "sort": "price"
+    }
+  },
+  "brief": {
+    "system": {
+      "cpp": "You translate code to Mojo 1.2. Reply with the code only: no prose, no markdown fence, no comments, no docstrings, and no note after the code.\n\nMojo 1.2 rules:\n- Functions are `def`; type aliases are `comptime`. No f-strings: build text with `+`.\n- No `len()` on a `String`: use `s.byte_length()`. `String(s[byte=a:b])` slices bytes; `s.find(x)` is -1 when absent; `String(s.strip())`.\n- A `List` is not implicitly copyable: use `.copy()` or move with `^`; build lists with `append`.\n- `--Werror` rejects a variable assigned and then overwritten before use: declare `var x: String`.\n- `raise Error(\"...\")` for errors; bind an error before raising a call result (`var e = f(); raise e^`).\n\nFewest lines: one literal over concatenation, no helper used once, parse inputs once.\n\nShortest code wins, as long as every case still matches:\n- Let Mojo infer local types (`var x = ...`); annotate only parameters, results and fields.\n- No blank lines inside a function, no type the compiler does not need, no helper called once.\n- `return a if c else b` over an if/else that only returns; `x += 1` over `x = x + 1`.\n- `@fieldwise_init` instead of an `__init__` that only copies its arguments into fields.\n\nMore Mojo 1.2 facts (older Mojo differs; follow these):\n- `fn`, `let`, `inout` and `borrowed` are removed: use `def`, `var`, `mut`, and `out self` in `__init__`.\n- `List`, `Dict`, `Optional` and `String` are built in: import nothing for them (there is no `collections` or `string` module to import). Maths: `from std.math import sqrt`.\n- A struct used in a List or Optional is `struct Name(Copyable, Movable):`; `@fieldwise_init` above it gives the constructor that sets every field in order, or write `def __init__(out self, ...)`.\n- Strings: `String(s[byte=a:b])` slices bytes and aborts if a or b falls inside a multi-byte character; compare single bytes with `s.as_bytes()[i]`; `s.split(\";\")` gives slices, wrap each in `String(...)`; `for c in s.codepoints(): String(c)` walks characters; `atol(s)` parses an Int and raises if it cannot.\n- Optional: `return None` or return the value itself; test with `if not x:`; read with `x.value()`; take a struct out with `x.value().copy()`.\n- A function that can raise says `raises`; catch with `try:` / `except:` (or `except e:`).\n- Return a local List or Dict with `^` (`return out^`).\n- `mojo build --Werror` refuses a variable assigned and never read: drop it, or assign to `_`.\n\nC++ to Mojo 1.2:\n- A class or struct becomes `struct Name(Copyable, Movable):` with typed `var` fields; a constructor that only sets fields becomes `@fieldwise_init`, otherwise `def __init__(out self, ...)`.\n- A `const` method takes `self`; a method that changes fields takes `mut self`.\n- `throw X(\"msg\")` becomes `raise Error(\"msg\")`, and the function says `raises`; a `catch` becomes `except:`.\n- `int`, `long`, `size_t` become `Int`; `double` becomes `Float64`; `bool` becomes `Bool`; `std::string` becomes `String`; a `char` comparison compares bytes (`s.as_bytes()[i]`).\n- `std::vector<T>` becomes `List[T]` (`len(v)`, `v.append(x)`, `List[Int](length=n, fill=0)`); `std::map<K, V>` becomes `Dict[K, V]` (`m.get(k, default)`).\n- A non-const reference parameter `T&` becomes `mut v: T`; `const T&` becomes a plain parameter.\n- Operator overloads become dunders (`operator+` is `__add__`, `operator==` is `__eq__`); a template becomes a parameter list (`def f[T: Copyable & Movable](x: T)`).\n- `printf` and `std::cout` output in the original is the caller's business: port the functions, not the printing.\n\nExample. C++:\nstruct Account {\n    std::string owner; double balance;\n    Account(std::string o, double b) : owner(o), balance(b) {}\n    double withdraw(double x) { if (x > balance) throw std::runtime_error(\"insufficient\"); balance -= x; return balance; }\n};\nint count_words(const std::string& s) {\n    int n = 0; bool in = false;\n    for (char c : s) { if (c == ' ') in = false; else if (!in) { in = true; n++; } }\n    return n;\n}\nstd::map<std::string, int> tally(const std::vector<std::string>& xs) {\n    std::map<std::string, int> m; for (auto& x : xs) m[x]++; return m;\n}\nvoid scale(std::vector<double>& v, double k) { for (auto& x : v) x *= k; }\n\nMojo 1.2:\n@fieldwise_init\nstruct Account(Copyable, Movable):\n    var owner: String\n    var balance: Float64\n\n    def withdraw(mut self, x: Float64) raises -> Float64:\n        if x > self.balance:\n            raise Error(\"insufficient\")\n        self.balance -= x\n        return self.balance\n\n\ndef count_words(s: String) -> Int:\n    var n = 0\n    var inside = False\n    for b in s.as_bytes():\n        if b == 32:\n            inside = False\n        elif not inside:\n            inside = True\n            n += 1\n    return n\n\n\ndef tally(xs: List[String]) -> Dict[String, Int]:\n    var m = Dict[String, Int]()\n    for x in xs:\n        m[x] = m.get(x, 0) + 1\n    return m^\n\n\ndef scale(mut v: List[Float64], k: Float64):\n    for i in range(len(v)):\n        v[i] *= k"
+    },
+    "user": [
+      "Port these 3 C++ modules to 3 Mojo files. Reply with each file preceded by its own marker line, exactly `#### FILE <name>.mojo`, and nothing else.\n\n#### UNIT 1: is_power_of_two.mojo\n\nExports:\ndef is_pow2(n: Int) -> Bool\n\nMatch the C++ exactly.\n\nC++:\nbool is_pow2(long n){ return n>0 && (n&(n-1))==0; }\n\n#### UNIT 2: bitwise_abs.mojo\n\nExports:\ndef bitwise_abs(n: Int) -> Int\nvar mask = n >> 63\n\nMatch the C++ exactly.\n\nC++:\nlong bitwise_abs(long n){ long mask = n >> 63; return (n + mask) ^ mask; }\n\n#### UNIT 3: fraction_reduce_num.mojo\n\nExports:\ndef gcd3(a: Int, b: Int) -> Int\nvar x = a\nvar y = b\ndef reduce_num(num: Int, den: Int) -> Int\nvar an = -num if num < 0 else num\nvar ad = -den if den < 0 else den\nvar g = gcd3(an, ad)\n\nMatch the C++ exactly.\n\nC++:\nlong gcd3(long a, long b){ while(b!=0){ long t=b; b=a%b; a=t; } return a; }\nlong reduce_num(long num, long den){ long g=gcd3(num<0?-num:num, den<0?-den:den); if(g==0) return num; return num/g; }"
+    ]
+  },
+  "runs": [
+    {
+      "agent_tokens": 2330,
+      "tool_calls": 0,
+      "seconds": 1.7,
+      "build": "fail",
+      "stop_reason": "stop",
+      "usage": {
+        "prompt": 1948,
+        "completion": 382,
+        "cached": 1536,
+        "cache_write": 0,
+        "reasoning": 179,
+        "cost_usd": 0.00015702,
+        "provider": "Inferact vLLM",
+        "model": "minimax/minimax-m3.1-flash"
+      },
+      "units": [
+        "is_power_of_two",
+        "bitwise_abs",
+        "fraction_reduce_num"
+      ],
+      "lang": "cpp"
+    },
+    {
+      "agent_tokens": 2866,
+      "tool_calls": 0,
+      "seconds": 2.5,
+      "build": "pass",
+      "stop_reason": "stop",
+      "usage": {
+        "prompt": 2008,
+        "completion": 858,
+        "cached": 1536,
+        "cache_write": 0,
+        "reasoning": 731,
+        "cost_usd": 0.00030432,
+        "provider": "Inferact vLLM",
+        "model": "minimax/minimax-m3.1-flash"
+      },
+      "units": [
+        "fraction_reduce_num"
+      ],
+      "repair_round": 1,
+      "lang": "cpp"
+    }
+  ],
+  "candidate": [
+    "evolve/holdout/g10T5/c09/is_power_of_two.mojo",
+    "evolve/holdout/g10T5/c09/bitwise_abs.mojo",
+    "evolve/holdout/g10T5/c09/fraction_reduce_num.mojo"
+  ],
+  "cases_passed": 12,
+  "notes": "Messages API, no harness",
+  "results": {
+    "is_power_of_two": {
+      "candidate": "evolve/holdout/g10T5/c09/is_power_of_two.mojo",
+      "code_lines": 2,
+      "code_tokens": 20,
+      "passed": 4,
+      "total": 4,
+      "fails": [],
+      "compiles": true,
+      "agent_tokens": 2330
+    },
+    "bitwise_abs": {
+      "candidate": "evolve/holdout/g10T5/c09/bitwise_abs.mojo",
+      "code_lines": 3,
+      "code_tokens": 24,
+      "passed": 4,
+      "total": 4,
+      "fails": [],
+      "compiles": true,
+      "agent_tokens": 2330
+    },
+    "fraction_reduce_num": {
+      "candidate": "evolve/holdout/g10T5/c09/fraction_reduce_num.mojo",
+      "code_lines": 15,
+      "code_tokens": 97,
+      "passed": 4,
+      "total": 4,
+      "fails": [],
+      "compiles": true,
+      "agent_tokens": 5196
+    }
+  },
+  "stopped": null,
+  "kpis": {
+    "agent_tokens": 5196,
+    "tool_calls": 0,
+    "repair_rounds": 1,
+    "first_try_build": false,
+    "first_try_recorded": true,
+    "quality_pass": true,
+    "code_tokens": 141,
+    "rust_tokens": 92,
+    "source_tokens": 92,
+    "by_lang": {
+      "cpp": {
+        "units": [
+          "is_power_of_two",
+          "bitwise_abs",
+          "fraction_reduce_num"
+        ],
+        "source_tokens": 92,
+        "passed": 12,
+        "total": 12,
+        "quality_pass": true
+      }
+    },
+    "length_vs_rust": 1.533,
+    "efficiency_rust_ported_pct": 1.771,
+    "efficiency_source_ported_pct": 1.771,
+    "usage": {
+      "prompt": 3956,
+      "completion": 1240,
+      "cached": 3072,
+      "cache_write": 0,
+      "reasoning": 910,
+      "cost_usd": 0.00046134
+    }
+  }
+}

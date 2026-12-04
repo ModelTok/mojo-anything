@@ -1,0 +1,17 @@
+from emberjson import Array, Object, Value
+
+
+def q38(q39: String) raises -> String:
+    if q39.byte_length() == 0:
+        return q39
+    var q28 = q39.byte_length() - 1
+    while q28 >= 0:
+        var b = q39.as_bytes()[q28]
+        if b != 32 and b != 9:
+            break
+        q28 -= 1
+    if q28 < 0:
+        return String()
+    if q28 + 1 < q39.byte_length():
+        return String(q39[byte=0:q28 + 1])
+    return q39

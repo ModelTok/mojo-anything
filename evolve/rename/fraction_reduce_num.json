@@ -1,0 +1,17 @@
+{
+ "source": "long A(long B, long D){ while(D!=0){ long E=D; D=B%D; B=E; } return B; }\nlong F(long G, long H){ long I=A(G<0?-G:G, H<0?-H:H); if(I==0) return G; return G/I; }",
+ "exports": "def A(B: Int, D: Int) -> Int\nvar x = B\nvar y = D\ndef F(G: Int, H: Int) -> Int\nvar an = -G if G < 0 else G\nvar ad = -H if H < 0 else H\nvar I = A(an, ad)",
+ "notes": "Match the C++ exactly.",
+ "map": {
+  "A": "gcd3",
+  "B": "a",
+  "D": "b",
+  "E": "t",
+  "F": "reduce_num",
+  "G": "num",
+  "H": "den",
+  "I": "g"
+ },
+ "parse_errors": [],
+ "unit": "fraction_reduce_num"
+}

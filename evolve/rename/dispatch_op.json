@@ -1,0 +1,13 @@
+{
+ "source": "long A(int B, long D, long E){ switch(B){ case 0: return D+E; case 1: return D-E; case 2: return D*E; case 3: return (E!=0)? D/E : 0; default: return -1; } }",
+ "exports": "def A(B: Int, D: Int, E: Int) -> Int",
+ "notes": "Match the C++ exactly.",
+ "map": {
+  "A": "dispatch_op",
+  "B": "op",
+  "D": "a",
+  "E": "b"
+ },
+ "parse_errors": [],
+ "unit": "dispatch_op"
+}

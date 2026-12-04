@@ -1,0 +1,1 @@
+"def gray_code(n: Int) -> Int:\n    return n ^ (n >> 1)\n"

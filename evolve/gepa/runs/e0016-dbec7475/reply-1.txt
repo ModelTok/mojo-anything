@@ -1,0 +1,25 @@
+#### FILE factorial_iter.mojo
+def factorial_iter(n: Int) -> Int:
+    var r = 1
+    for i in range(2, n + 1):
+        r *= i
+    return r
+
+#### FILE clamp_int.mojo
+def clamp_int(x: Int, lo: Int, hi: Int) -> Int:
+    if x < lo:
+        return lo
+    if x > hi:
+        return hi
+    return x
+
+#### FILE reverse_in_place.mojo
+def reverse_in_place(mut v: List[Float64]):
+    var i = 0
+    var j = len(v) - 1
+    while i < j:
+        var tmp = v[i]
+        v[i] = v[j]
+        v[j] = tmp
+        i += 1
+        j -= 1

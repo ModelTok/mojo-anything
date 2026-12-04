@@ -1,0 +1,14 @@
+{"fn": "is_null", "args": [null]}
+{"fn": "is_null", "args": [""]}
+{"fn": "is_null", "args": ["x"]}
+{"fn": "fill_but_four", "args": [10]}
+{"fn": "fill_but_four", "args": [4]}
+{"fn": "fill_but_four", "args": [0]}
+{"fn": "skip_spaces", "args": ["   x", true]}
+{"fn": "skip_spaces", "args": ["x", true]}
+{"fn": "skip_spaces", "args": ["  ", null]}
+{"fn": "add32", "args": [2147483647, 1]}
+{"fn": "add32", "args": [-2147483648, -1]}
+{"fn": "sub_u", "args": [0, 1]}
+{"fn": "negative", "args": [-128]}
+{"fn": "negative", "args": [127]}

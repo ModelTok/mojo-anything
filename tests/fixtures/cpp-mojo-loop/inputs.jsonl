@@ -1,0 +1,25 @@
+{"fn": "kit::add", "args": [2147483647, 1]}
+{"fn": "kit::add", "args": [-2, 3]}
+{"fn": "kit::wide", "args": [9223372036854775807, 2]}
+{"fn": "kit::wrap", "args": [0, 1]}
+{"fn": "kit::count_bytes", "args": ["héllo"]}
+{"fn": "kit::count_bytes", "args": [""]}
+{"fn": "kit::half", "args": [0.1]}
+{"fn": "kit::mean", "args": [[1, 2, 4]]}
+{"fn": "kit::mean", "args": [[]]}
+{"fn": "kit::mean", "args": [[0.1, 0.2]]}
+{"fn": "kit::evens", "args": [[1, 2, 3, 4, -6]]}
+{"fn": "kit::evens", "args": [[]]}
+{"fn": "kit::scale", "args": [[1.5, -2, {"$num": "-0"}], 3]}
+{"fn": "kit::scale", "args": [[], 3]}
+{"fn": "kit::is_upper", "args": ["ABC"]}
+{"fn": "kit::is_upper", "args": ["AbC"]}
+{"fn": "kit::is_upper", "args": [""]}
+{"fn": "kit::shout", "args": ["hi there"]}
+{"fn": "kit::shout", "args": [""]}
+{"fn": "kit::shout", "args": ["a\u0000b é"]}
+{"fn": "kit::checked_sqrt", "args": [2]}
+{"fn": "kit::checked_sqrt", "args": [-1]}
+{"fn": "kit::touch", "args": []}
+{"fn": "kit::text::join", "args": [[1, -2, 9223372036854775807], ", "]}
+{"fn": "kit::text::join", "args": [[], "-"]}

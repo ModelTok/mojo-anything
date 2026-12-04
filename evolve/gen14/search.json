@@ -1,0 +1,205 @@
+{
+  "generation": 14,
+  "spent_usd": 0.35309,
+  "trials": [
+    {
+      "trial": "T2",
+      "params": {
+        "model": "deepseek/deepseek-v4.1-flash",
+        "effort_deepseek": "low",
+        "pack_core": true,
+        "pack_lang": true,
+        "short": true,
+        "repair": 0,
+        "mode": "batch",
+        "sort": "default",
+        "cpp_pack": "v2"
+      },
+      "estimate_usd": 0.0163,
+      "values": [
+        7.2862,
+        0.0057
+      ],
+      "failed_share": 0.1705,
+      "length": 0.737,
+      "cost_usd": 0.016,
+      "samples": 1
+    },
+    {
+      "trial": "T1",
+      "params": {
+        "model": "minimax/minimax-m3.1-flash",
+        "effort_minimax": "low",
+        "pack_core": true,
+        "pack_lang": false,
+        "short": true,
+        "repair": 1,
+        "mode": "batch",
+        "sort": "default"
+      },
+      "estimate_usd": 0.0386,
+      "values": [
+        2.7569,
+        0.0105
+      ],
+      "failed_share": 0.5869,
+      "length": 0.567,
+      "cost_usd": 0.0296,
+      "samples": 1
+    },
+    {
+      "trial": "T3",
+      "params": {
+        "model": "tencent/hy4",
+        "effort_hy4": "low",
+        "pack_core": false,
+        "pack_lang": true,
+        "short": false,
+        "repair": 2,
+        "mode": "single",
+        "sort": "price",
+        "cpp_pack": "v1"
+      },
+      "estimate_usd": 0.1403,
+      "values": [
+        2.209,
+        0.051
+      ],
+      "failed_share": 0.9182,
+      "length": 0.027,
+      "cost_usd": 0.14327,
+      "samples": 1
+    },
+    {
+      "trial": "T4",
+      "params": {
+        "model": "tencent/hy4",
+        "effort_hy4": "none",
+        "pack_core": false,
+        "pack_lang": false,
+        "short": true,
+        "repair": 1,
+        "mode": "batch",
+        "sort": "price"
+      },
+      "estimate_usd": 0.3,
+      "skipped": "would pass the generation cap (0.1889 spent, 0.0000 running, of 0.4)"
+    },
+    {
+      "trial": "T5",
+      "params": {
+        "model": "deepseek/deepseek-v4.1-flash",
+        "effort_deepseek": "none",
+        "pack_core": false,
+        "pack_lang": true,
+        "short": true,
+        "repair": 2,
+        "mode": "single",
+        "sort": "price",
+        "cpp_pack": "v1"
+      },
+      "estimate_usd": 0.0973,
+      "values": [
+        3.6682,
+        0.0025
+      ],
+      "failed_share": 0.3568,
+      "length": 1.325,
+      "cost_usd": 0.00702,
+      "samples": 1
+    },
+    {
+      "trial": "T7",
+      "params": {
+        "model": "minimax/minimax-m3.1-flash",
+        "effort_minimax": "low",
+        "pack_core": false,
+        "pack_lang": true,
+        "short": false,
+        "repair": 1,
+        "mode": "single",
+        "sort": "price",
+        "cpp_pack": "v2"
+      },
+      "estimate_usd": 0.0444,
+      "values": [
+        2.5455,
+        0.0051
+      ],
+      "failed_share": 0.4319,
+      "length": 1.08,
+      "cost_usd": 0.01441,
+      "samples": 1
+    },
+    {
+      "trial": "T6",
+      "params": {
+        "model": "tencent/hy4",
+        "effort_hy4": "low",
+        "pack_core": false,
+        "pack_lang": false,
+        "short": false,
+        "repair": 2,
+        "mode": "single",
+        "sort": "price"
+      },
+      "estimate_usd": 0.1403,
+      "values": [
+        2.3675,
+        0.0508
+      ],
+      "failed_share": 1.0,
+      "length": 0.0,
+      "cost_usd": 0.14279,
+      "samples": 1
+    },
+    {
+      "trial": "T8",
+      "params": {
+        "model": "tencent/hy4",
+        "effort_hy4": "low",
+        "pack_core": false,
+        "pack_lang": true,
+        "short": false,
+        "repair": 0,
+        "mode": "batch",
+        "sort": "default",
+        "cpp_pack": "v1"
+      },
+      "estimate_usd": 0.3,
+      "skipped": "would pass the generation cap (0.3531 spent, 0.0000 running, of 0.4)"
+    },
+    {
+      "trial": "T9",
+      "params": {
+        "model": "tencent/hy4",
+        "effort_hy4": "none",
+        "pack_core": true,
+        "pack_lang": true,
+        "short": true,
+        "repair": 1,
+        "mode": "batch",
+        "sort": "price",
+        "cpp_pack": "v2"
+      },
+      "estimate_usd": 0.3,
+      "skipped": "would pass the generation cap (0.3531 spent, 0.0000 running, of 0.4)"
+    },
+    {
+      "trial": "T10",
+      "params": {
+        "model": "tencent/hy4",
+        "effort_hy4": "none",
+        "pack_core": true,
+        "pack_lang": false,
+        "short": true,
+        "repair": 0,
+        "mode": "single",
+        "sort": "price"
+      },
+      "estimate_usd": 0.1403,
+      "skipped": "would pass the generation cap (0.3531 spent, 0.0000 running, of 0.4)"
+    }
+  ],
+  "pareto_front": []
+}

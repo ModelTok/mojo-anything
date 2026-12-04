@@ -1,0 +1,36 @@
+#### FILE int_pow.mojo
+def int_pow(base: Int, exp: Int) -> Int:
+    if exp == 0:
+        return 1
+    var half = int_pow(base, exp // 2)
+    if exp % 2 == 0:
+        return half * half
+    return half * half * base
+
+#### FILE min_value_key.mojo
+def min_value_key(keys: List[Int], vals: List[Int]) raises -> Int:
+    var m = Dict[Int, Int]()
+    for i in range(len(keys)):
+        m[keys[i]] = vals[i]
+    var best_key = keys[0]
+    var best_val = m[keys[0]]
+    for i in range(len(keys)):
+        if m[keys[i]] < best_val:
+            best_val = m[keys[i]]
+            best_key = keys[i]
+    return best_key
+
+#### FILE run_length_encode.mojo
+def run_length_encode(s: String) -> String:
+    var n = s.byte_length()
+    var result = String("")
+    var i = 0
+    while i < n:
+        var c = s.as_bytes()[i]
+        var run = 1
+        while i + run < n and s.as_bytes()[i + run] == c:
+            run += 1
+        result += String(s[byte=i:i + 1])
+        result += String(run)
+        i += run
+    return result

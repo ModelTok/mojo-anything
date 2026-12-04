@@ -1,0 +1,13 @@
+{
+ "source": "long A(long B){ long D=1; for(long E=2;E<=B;E++) D*=E; return D; }",
+ "exports": "def A(B: Int) -> Int\nvar D = 1",
+ "notes": "Match the C++ exactly.",
+ "map": {
+  "A": "factorial_iter",
+  "B": "n",
+  "D": "r",
+  "E": "i"
+ },
+ "parse_errors": [],
+ "unit": "factorial_iter"
+}

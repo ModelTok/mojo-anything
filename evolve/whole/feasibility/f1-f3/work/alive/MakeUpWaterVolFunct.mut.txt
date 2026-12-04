@@ -1,0 +1,34 @@
+
+----------------------------------------
+define double @ep_MakeUpWaterVolFunct(double noundef %#0, double noundef %#1) {
+#2:
+  %#3 = fdiv double noundef %#0, noundef %#1
+  ret double %#3
+}
+=>
+define double @ep_MakeUpWaterVolFunct(double noundef %#0, double noundef %#1) {
+#2:
+  %#3 = fadd double noundef %#0, noundef %#1
+  ret double %#3
+}
+Transformation doesn't verify!
+
+ERROR: Value mismatch
+
+Example:
+double noundef %#0 = #x0000000000000000 (+0.0)
+double noundef %#1 = #x0000000000000000 (+0.0)
+
+Source:
+double %#3 = #xfff8000000000003 (QNaN)
+
+Target:
+double %#3 = #x0000000000000000 (+0.0)
+Source value: #xfff8000000000003 (QNaN)
+Target value: #x0000000000000000 (+0.0)
+
+Summary:
+  0 correct transformations
+  1 incorrect transformations
+  0 failed-to-prove transformations
+  0 Alive2 errors

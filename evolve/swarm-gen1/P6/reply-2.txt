@@ -1,0 +1,41 @@
+#### FILE u4.mojo
+def A(B: String, D: String) -> Int:
+    var E = B.byte_length()
+    var F = D.byte_length()
+    var G = List[Int]()
+    for i in range(F + 1):
+        G.append(i)
+    var H = List[Int]()
+    for j in range(1, E + 1):
+        H = List[Int]()
+        H.append(j)
+        for i in range(1, F + 1):
+            var K = 0 if B.as_bytes()[j - 1] == D.as_bytes()[i - 1] else 1
+            var L = G[i] + 1
+            var M = H[i - 1] + 1
+            var N = G[i - 1] + K
+            var O = L
+            if M < O:
+                O = M
+            if N < O:
+                O = N
+            H.append(O)
+        for i in range(F + 1):
+            G[i] = H[i]
+    return G[F]
+
+#### FILE u5.mojo
+from std.math import sqrt
+
+@fieldwise_init
+struct A(Copyable, Movable):
+    B: Float64
+    D: Float64
+    E: Float64
+    F: Float64
+    G: Float64
+    H: Float64
+
+    def O(self) -> Float64:
+        var P = (self.E - self.B) * (self.H - self.D) - (self.G - self.B) * (self.F - self.D)
+        return (P if P

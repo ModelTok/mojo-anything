@@ -1,0 +1,13 @@
+{
+ "source": "long A(long B, long D, long E){ if(B<D) return D; if(B>E) return E; return B; }",
+ "exports": "def A(B: Int, D: Int, E: Int) -> Int",
+ "notes": "Match the C++ exactly.",
+ "map": {
+  "A": "clamp_int",
+  "B": "x",
+  "D": "lo",
+  "E": "hi"
+ },
+ "parse_errors": [],
+ "unit": "clamp_int"
+}

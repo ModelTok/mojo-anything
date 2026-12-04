@@ -1,0 +1,31 @@
+from emberjson import Array, Object, Value
+
+def q30(mut self, q24: String, mut q28: Int) raises -> Value:
+    var root = Object()
+    root["q32"] = Array()
+    root["values"] = Array()
+    var check_first_row = True
+    var has_header = self.q16 == 1
+    if self.q14 > 3:
+        if q24.as_bytes()[0] == 0xEF and q24.as_bytes()[1] == 0xBB and q24.as_bytes()[2] == 0xBF:
+            q28 += 3
+            self.q12 += 3
+    if self.q16 > 1:
+        self.q27(q24, q28)
+    var q32 = root["q32"]
+    var q34 = root["values"]
+    while True:
+        if q28 == self.q14:
+            break
+        if check_first_row:
+            if has_header:
+                self.q31(q24, q28, q32)
+            var num_columns = self.q29(q24, q28)
+            check_first_row = False
+            for i in range(num_columns):
+                q34.append(Array())
+            continue
+        self.q33(q24, q28, q34)
+        if not self.q10:
+            break
+    return root

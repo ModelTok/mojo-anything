@@ -1,0 +1,49 @@
+#### FILE Box3.mojo
+@fieldwise_init
+struct Box3(Copyable, Movable):
+    var lx: Float64
+    var ly: Float64
+    var lz: Float64
+    var ux: Float64
+    var uy: Float64
+    var uz: Float64
+
+    def volume(self) -> Float64:
+        return (self.ux - self.lx) * (self.uy - self.ly) * (self.uz - self.lz)
+
+    def contains(self, x: Float64, y: Float64, z: Float64) -> Bool:
+        return x >= self.lx and x <= self.ux and y >= self.ly and y <= self.uy and z >= self.lz and z <= self.uz
+
+#### FILE Calculator.mojo
+@fieldwise_init
+struct Calculator(Copyable, Movable):
+    var acc: Float64
+
+    def add(mut self, x: Float64):
+        self.acc += x
+
+    def sub(mut self, x: Float64):
+        self.acc -= x
+
+    def mul(mut self, x: Float64):
+        self.acc *= x
+
+    def clear(mut self):
+        self.acc = 0.0
+
+    def result(self) -> Float64:
+        return self.acc
+
+#### FILE Maybe_generic.mojo
+@fieldwise_init
+struct Maybe[dt: DType](Copyable, Movable):
+    var present: Bool
+    var value: Scalar[Self.dt]
+
+    def get_or(self, fallback: Scalar[Self.dt]) -> Scalar[Self.dt]:
+        if not self.present:
+            return fallback
+        return self.value
+
+    def has(self) -> Bool:
+        return self.present

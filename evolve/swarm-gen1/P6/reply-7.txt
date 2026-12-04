@@ -1,0 +1,7 @@
+#### FILE u19.mojo
+def A(B: Int) -> Int:
+    return B ^ (B >> 1)
+#### FILE u20.mojo
+def A(B: Int, D: Int) -> Int:
+    if D == 0:
+        return

@@ -1,0 +1,533 @@
+{
+ "header": [
+  "from emberjson import Array, Object, Value"
+ ],
+ "chunks": [
+  {
+   "id": "CsvParser::Token",
+   "kind": "type",
+   "name": "CsvParser::Token",
+   "mojo_name": "Token",
+   "code": "@fieldwise_init\nstruct Token(Copyable, Movable, Equatable, ImplicitlyCopyable):\n    \"\"\"C++ enum CsvParser::Token.\"\"\"\n    var value: Int\n    comptime NONE = Token(0)\n    comptime FILE_END = Token(1)\n    comptime DELIMITER = Token(2)\n    comptime LINE_END = Token(3)\n    comptime VALUE = Token(4)\n    comptime Num = Token(5)\n\n    def __eq__(self, other: Self) -> Bool:\n        return self.value == other.value\n\n    def __ne__(self, other: Self) -> Bool:\n        return self.value != other.value\n"
+  },
+  {
+   "id": "CsvParser",
+   "kind": "type",
+   "name": "CsvParser",
+   "mojo_name": "CsvParser",
+   "code": "struct CsvParser(Copyable, Movable):\n    \"\"\"C++ CsvParser.\"\"\"\n    var success: Bool\n    var cur_line_num: Int\n    var index_into_cur_line: Int\n    var beginning_of_line_index: Int\n    var csv_size: Int\n    var delimiter: UInt8\n    var rows_to_skip: Int\n    var errors_: List[Tuple[String, Bool]]\n    var warnings_: List[Tuple[String, Bool]]\n\n    def __init__(out self):\n        self.success = False\n        self.cur_line_num = 1\n        self.index_into_cur_line = 0\n        self.beginning_of_line_index = 0\n        self.csv_size = 0\n        self.delimiter = 44\n        self.rows_to_skip = 0\n        self.errors_ = List[Tuple[String, Bool]]()\n        self.warnings_ = List[Tuple[String, Bool]]()\n"
+  },
+  {
+   "id": "CsvParser::errors",
+   "kind": "function",
+   "name": "errors",
+   "mojo_name": "CsvParser.errors",
+   "owner": "CsvParser",
+   "cpp": "std::vector<std::pair<std::string, bool>> const &CsvParser::errors()\n{\n    return errors_;\n}",
+   "signature": "def errors(mut self) raises -> List[Tuple[String, Bool]]:",
+   "params": [],
+   "ret": "List[Tuple[String, Bool]]",
+   "self": "mut",
+   "callees": [],
+   "callers": [],
+   "summary": "",
+   "tokens": 31
+  },
+  {
+   "id": "CsvParser::hasErrors",
+   "kind": "function",
+   "name": "hasErrors",
+   "mojo_name": "CsvParser.hasErrors",
+   "owner": "CsvParser",
+   "cpp": "bool CsvParser::hasErrors()\n{\n    return !errors_.empty();\n}",
+   "signature": "def hasErrors(mut self) raises -> Bool:",
+   "params": [],
+   "ret": "Bool",
+   "self": "mut",
+   "callees": [],
+   "callers": [],
+   "summary": "",
+   "tokens": 17
+  },
+  {
+   "id": "CsvParser::warnings",
+   "kind": "function",
+   "name": "warnings",
+   "mojo_name": "CsvParser.warnings",
+   "owner": "CsvParser",
+   "cpp": "std::vector<std::pair<std::string, bool>> const &CsvParser::warnings()\n{\n    return warnings_;\n}",
+   "signature": "def warnings(mut self) raises -> List[Tuple[String, Bool]]:",
+   "params": [],
+   "ret": "List[Tuple[String, Bool]]",
+   "self": "mut",
+   "callees": [],
+   "callers": [],
+   "summary": "",
+   "tokens": 31
+  },
+  {
+   "id": "CsvParser::hasWarnings",
+   "kind": "function",
+   "name": "hasWarnings",
+   "mojo_name": "CsvParser.hasWarnings",
+   "owner": "CsvParser",
+   "cpp": "bool CsvParser::hasWarnings()\n{\n    return !warnings_.empty();\n}",
+   "signature": "def hasWarnings(mut self) raises -> Bool:",
+   "params": [],
+   "ret": "Bool",
+   "self": "mut",
+   "callees": [],
+   "callers": [],
+   "summary": "",
+   "tokens": 17
+  },
+  {
+   "id": "CsvParser::decode",
+   "kind": "function",
+   "name": "decode",
+   "mojo_name": "CsvParser.decode",
+   "owner": "CsvParser",
+   "cpp": "json CsvParser::decode(std::string_view csv, char t_delimiter, int t_rows_to_skip)\n{\n    if (csv.empty()) {\n        errors_.emplace_back(\"CSV File is empty\", false);\n        success = false;\n        return nullptr;\n    }\n\n    success = true;\n    cur_line_num = 1;\n    index_into_cur_line = 0;\n    beginning_of_line_index = 0;\n    delimiter = t_delimiter;\n    rows_to_skip = t_rows_to_skip;\n    csv_size = csv.size();\n\n    size_t index = 0;\n    return parse_csv(csv, index);\n}",
+   "signature": "def decode(mut self, csv: String, t_delimiter: UInt8, t_rows_to_skip: Int) raises -> Value:",
+   "params": [
+    {
+     "name": "csv",
+     "type": "String",
+     "conv": "read",
+     "kind": "value"
+    },
+    {
+     "name": "t_delimiter",
+     "type": "UInt8",
+     "conv": "read",
+     "kind": "value"
+    },
+    {
+     "name": "t_rows_to_skip",
+     "type": "Int",
+     "conv": "read",
+     "kind": "value"
+    }
+   ],
+   "ret": "Value",
+   "self": "mut",
+   "callees": [
+    "CsvParser::parse_csv"
+   ],
+   "callers": [],
+   "summary": "",
+   "tokens": 96
+  },
+  {
+   "id": "CsvParser::skip_rows",
+   "kind": "function",
+   "name": "skip_rows",
+   "mojo_name": "CsvParser.skip_rows",
+   "owner": "CsvParser",
+   "cpp": "void CsvParser::skip_rows(std::string_view csv, size_t &index)\n{\n    Token token;\n    int rows_skipped = 0;\n    while (true) {\n        token = next_token(csv, index);\n        if (token == Token::FILE_END) {\n            break;\n        }\n        if (token == Token::LINE_END) {\n            ++rows_skipped;\n            if (rows_skipped == rows_to_skip) {\n                break;\n            }\n        }\n    }\n}",
+   "signature": "def skip_rows(mut self, csv: String, mut index: Int) raises:",
+   "params": [
+    {
+     "name": "csv",
+     "type": "String",
+     "conv": "read",
+     "kind": "value"
+    },
+    {
+     "name": "index",
+     "type": "Int",
+     "conv": "mut",
+     "kind": "value"
+    }
+   ],
+   "ret": null,
+   "self": "mut",
+   "callees": [
+    "CsvParser::next_token"
+   ],
+   "callers": [
+    "CsvParser::parse_csv"
+   ],
+   "summary": "",
+   "tokens": 82
+  },
+  {
+   "id": "CsvParser::find_number_columns",
+   "kind": "function",
+   "name": "find_number_columns",
+   "mojo_name": "CsvParser.find_number_columns",
+   "owner": "CsvParser",
+   "cpp": "int CsvParser::find_number_columns(std::string_view csv, size_t &index)\n{\n    Token token;\n    Token prev_token = Token::NONE;\n    int num_columns = 0;\n\n    size_t save_index = index;\n    size_t save_line_num = cur_line_num;\n    size_t save_line_index = index_into_cur_line;\n    size_t save_beginning_of_line_index = beginning_of_line_index;\n\n    while (true) {\n        token = next_token(csv, save_index);\n        if (token == Token::FILE_END) {\n            break;\n        }\n        if (token == Token::DELIMITER) {\n            ++num_columns;\n        } else if (token == Token::LINE_END) {\n            // Catch a trailing comma, such as Shading files from E+ 22.2.0 and below\n            if (prev_token != Token::DELIMITER) {\n                ++num_columns;\n            }\n            break;\n        }\n        prev_token = token;\n    }\n\n    cur_line_num = save_line_num;\n    index_into_cur_line = save_line_index;\n    beginning_of_line_index = save_beginning_of_line_index;\n\n    return num_columns;\n}",
+   "signature": "def find_number_columns(mut self, csv: String, mut index: Int) raises -> Int:",
+   "params": [
+    {
+     "name": "csv",
+     "type": "String",
+     "conv": "read",
+     "kind": "value"
+    },
+    {
+     "name": "index",
+     "type": "Int",
+     "conv": "mut",
+     "kind": "value"
+    }
+   ],
+   "ret": "Int",
+   "self": "mut",
+   "callees": [
+    "CsvParser::next_token"
+   ],
+   "callers": [
+    "CsvParser::parse_csv"
+   ],
+   "summary": "",
+   "tokens": 170
+  },
+  {
+   "id": "CsvParser::parse_csv",
+   "kind": "function",
+   "name": "parse_csv",
+   "mojo_name": "CsvParser.parse_csv",
+   "owner": "CsvParser",
+   "cpp": "json CsvParser::parse_csv(std::string_view csv, size_t &index)\n{\n    json root = {{\"header\", json::array()}, {\"values\", json::array()}};\n    bool check_first_row = true;\n    bool has_header = (rows_to_skip == 1);\n\n    constexpr size_t reservedSize = 8764 * 4;\n\n    if (csv_size > 3) {\n        // UTF-8 Byte Order Mark\n        if (csv[0] == '\\xEF' && csv[1] == '\\xBB' && csv[2] == '\\xBF') {\n            index += 3;\n            index_into_cur_line += 3;\n        }\n    }\n\n    if (rows_to_skip > 1) {\n        skip_rows(csv, index);\n    }\n\n    json &header = root[\"header\"];\n    json &columns = root[\"values\"];\n    while (true) {\n        if (index == csv_size) {\n            break;\n        }\n        if (check_first_row) {\n            // Parse the header first, it could have an extra '()' for shading in 22.2.0 and below\n            if (has_header) {\n                parse_header(csv, index, header);\n            }\n            int num_columns = find_number_columns(csv, index);\n            check_first_row = false;\n\n            for (int i = 0; i < num_columns; ++i) {\n                auto arr = std::vector<json>(); // (THIS_AUTO_OK)\n                arr.reserve(reservedSize);\n                columns.push_back(std::move(arr));\n            }\n\n            continue;\n        }\n\n        parse_line(csv, index, columns);\n        if (!success) {\n            break; // Bail early\n        }\n    }\n\n    return root;\n}",
+   "signature": "def parse_csv(mut self, csv: String, mut index: Int) raises -> Value:",
+   "params": [
+    {
+     "name": "csv",
+     "type": "String",
+     "conv": "read",
+     "kind": "value"
+    },
+    {
+     "name": "index",
+     "type": "Int",
+     "conv": "mut",
+     "kind": "value"
+    }
+   ],
+   "ret": "Value",
+   "self": "mut",
+   "callees": [
+    "CsvParser::skip_rows",
+    "CsvParser::parse_header",
+    "CsvParser::find_number_columns",
+    "CsvParser::parse_line"
+   ],
+   "callers": [
+    "CsvParser::decode"
+   ],
+   "summary": "",
+   "tokens": 334
+  },
+  {
+   "id": "CsvParser::parse_header",
+   "kind": "function",
+   "name": "parse_header",
+   "mojo_name": "CsvParser.parse_header",
+   "owner": "CsvParser",
+   "cpp": "void CsvParser::parse_header(std::string_view csv, size_t &index, json &header)\n{\n    Token token;\n\n    while (true) {\n        token = look_ahead(csv, index);\n        if (token == Token::LINE_END || token == Token::FILE_END) {\n            next_token(csv, index);\n            return;\n        }\n        if (token == Token::DELIMITER) {\n            next_token(csv, index);\n        } else {\n            header.push_back(parse_value(csv, index));\n        }\n    }\n}",
+   "signature": "def parse_header(mut self, csv: String, mut index: Int, mut header: Value) raises:",
+   "params": [
+    {
+     "name": "csv",
+     "type": "String",
+     "conv": "read",
+     "kind": "value"
+    },
+    {
+     "name": "index",
+     "type": "Int",
+     "conv": "mut",
+     "kind": "value"
+    },
+    {
+     "name": "header",
+     "type": "Value",
+     "conv": "mut",
+     "kind": "value"
+    }
+   ],
+   "ret": null,
+   "self": "mut",
+   "callees": [
+    "CsvParser::look_ahead",
+    "CsvParser::next_token",
+    "CsvParser::parse_value"
+   ],
+   "callers": [
+    "CsvParser::parse_csv"
+   ],
+   "summary": "",
+   "tokens": 104
+  },
+  {
+   "id": "CsvParser::parse_line",
+   "kind": "function",
+   "name": "parse_line",
+   "mojo_name": "CsvParser.parse_line",
+   "owner": "CsvParser",
+   "cpp": "void CsvParser::parse_line(std::string_view csv, size_t &index, json &columns)\n{\n    Token token;\n    size_t column_num = 0;\n    size_t parsed_values = 0;\n    const size_t num_columns = columns.size(); // Csv isn't empty, so we know it's at least 1\n\n    bool has_extra_columns = false;\n\n    size_t this_cur_line_num = cur_line_num;\n    size_t this_beginning_of_line_index = beginning_of_line_index;\n\n    auto getCurrentLine = [&]() {\n        size_t found_index = csv.find_first_of(\"\\r\\n\", this_beginning_of_line_index);\n        std::string_view line;\n        if (found_index != std::string::npos) {\n            line = csv.substr(this_beginning_of_line_index, found_index - this_beginning_of_line_index);\n        }\n        return line;\n    };\n\n    while (true) {\n        token = look_ahead(csv, index);\n        if (token == Token::LINE_END || token == Token::FILE_END) {\n            if (has_extra_columns) {\n                warnings_.emplace_back(\n                    std::format(\"CsvParser - Line {} - Expected {} columns, got {}. Ignored extra columns. Error in following line.\",\n                                this_cur_line_num,\n                                num_columns,\n                                parsed_values),\n                    false);\n                warnings_.emplace_back(getCurrentLine(), true);\n            } else if (parsed_values != num_columns) {\n\n                size_t found_index = csv.find_first_of(\"\\r\\n\", this_beginning_of_line_index);\n                std::string line;\n                if (found_index != std::string::npos) {\n                    line = csv.substr(this_beginning_of_line_index, found_index - this_beginning_of_line_index);\n                }\n\n                // Determine if we're at the end of the file\n                // if the token isn't end of file, check for  an additional\n                // 1 character for \\n and 2 characters for \\r\\n\n                bool last_line = false;\n                if (token == Token::FILE_END || (found_index + 1 == csv_size) || (found_index + 2 == csv_size)) {\n                    last_line = true;\n                }\n\n                // If we're at the end of a file and the line is blank, ignore the line. This is because\n                // some external programs append an extra blank line in their exports.\n                if (!line.empty() || !last_line) {\n                    success = false;\n                    errors_.emplace_back(std::format(\"CsvParser - Line {} - Expected {} columns, got {}. Error in following line.\",\n                                                     this_cur_line_num,\n                                                     num_columns,\n                                                     parsed_values),\n                                         false);\n                    errors_.emplace_back(line, true);\n                }\n            }\n            next_token(csv, index);\n            return;\n        }\n        if (token == Token::DELIMITER) {\n            next_token(csv, index);\n            token = look_ahead(csv, index);\n            if (token == Token::DELIMITER) {\n                // Two delimiters in a row means a blank value\n                // This is not yet an error, in case the user is not using this column... It will crash later if they do try to cast it to a number\n                size_t const next_col = column_num + 1;\n                if (next_col < num_columns) {\n                    // Push a nan for blank value\n                    columns.at(next_col).push_back(json::value_t::null);\n                    warnings_.emplace_back(std::format(\"CsvParser - Line {} Column {} - Blank value found, setting to null. Error in following line.\",\n                                                       this_cur_line_num,\n                                                       next_col + 1),\n                                           false);\n                    warnings_.emplace_back(getCurrentLine(), true);\n                } else {\n                    has_extra_columns = true;\n                }\n                ++parsed_values;\n            }\n            ++column_num;\n        } else {\n            if (column_num < num_columns) {\n                columns.at(column_num).push_back(parse_value(csv, index));\n            } else {\n                // Just parse and ignore the value\n                parse_value(csv, index);\n                has_extra_columns = true;\n            }\n            ++parsed_values;\n        }\n    }\n}",
+   "signature": "def parse_line(mut self, csv: String, mut index: Int, mut columns: Value) raises:",
+   "params": [
+    {
+     "name": "csv",
+     "type": "String",
+     "conv": "read",
+     "kind": "value"
+    },
+    {
+     "name": "index",
+     "type": "Int",
+     "conv": "mut",
+     "kind": "value"
+    },
+    {
+     "name": "columns",
+     "type": "Value",
+     "conv": "mut",
+     "kind": "value"
+    }
+   ],
+   "ret": null,
+   "self": "mut",
+   "callees": [
+    "CsvParser::look_ahead",
+    "CsvParser::next_token",
+    "CsvParser::parse_value"
+   ],
+   "callers": [
+    "CsvParser::parse_csv"
+   ],
+   "summary": "",
+   "tokens": 757
+  },
+  {
+   "id": "CsvParser::parse_value",
+   "kind": "function",
+   "name": "parse_value",
+   "mojo_name": "CsvParser.parse_value",
+   "owner": "CsvParser",
+   "cpp": "json CsvParser::parse_value(std::string_view csv, size_t &index)\n{\n    eat_whitespace(csv, index);\n\n    size_t save_i = index;\n\n    while (true) {\n        if (save_i == csv_size) {\n            break;\n        }\n\n        char const c = csv[save_i];\n        if (c == delimiter || c == '\\n' || c == '\\r') {\n            break;\n        }\n        ++save_i;\n    }\n\n    size_t diff = save_i - index;\n    std::string_view value = csv.substr(index, diff);\n    index_into_cur_line += diff;\n    index = save_i;\n\n    size_t plus_sign = 0;\n    if (value.front() == '+') {\n        plus_sign = 1;\n    }\n\n    auto const value_end = value.data() + value.size(); // have to do this for MSVC // (AUTO_OK_ITER)\n\n    double val;\n    auto result = fast_float::from_chars(value.data() + plus_sign, value.data() + value.size(), val); // (AUTO_OK_OBJ)\n    if (result.ec == std::errc::invalid_argument || result.ec == std::errc::result_out_of_range) {\n        return rtrim(value);\n    }\n    if (result.ptr != value_end) {\n        auto const initial_ptr = result.ptr; // (THIS_AUTO_OK)\n        while (delimiter != ' ' && result.ptr != value_end) {\n            if (*result.ptr != ' ') {\n                break;\n            }\n            ++result.ptr;\n        }\n        if (result.ptr == value_end) {\n            index -= (value_end - initial_ptr);\n            index_into_cur_line -= (value_end - initial_ptr);\n            return val;\n        }\n        return rtrim(value);\n    }\n\n    return val;\n}",
+   "signature": "def parse_value(mut self, csv: String, mut index: Int) raises -> Value:",
+   "params": [
+    {
+     "name": "csv",
+     "type": "String",
+     "conv": "read",
+     "kind": "value"
+    },
+    {
+     "name": "index",
+     "type": "Int",
+     "conv": "mut",
+     "kind": "value"
+    }
+   ],
+   "ret": "Value",
+   "self": "mut",
+   "callees": [
+    "CsvParser::eat_whitespace",
+    "CsvParser::rtrim"
+   ],
+   "callers": [
+    "CsvParser::parse_header",
+    "CsvParser::parse_line"
+   ],
+   "summary": "",
+   "tokens": 353
+  },
+  {
+   "id": "CsvParser::look_ahead",
+   "kind": "function",
+   "name": "look_ahead",
+   "mojo_name": "CsvParser.look_ahead",
+   "owner": "CsvParser",
+   "cpp": "CsvParser::Token CsvParser::look_ahead(std::string_view csv, size_t index)\n{\n    size_t save_index = index;\n    size_t save_line_num = cur_line_num;\n    size_t save_line_index = index_into_cur_line;\n    size_t save_beginning_of_line_index = beginning_of_line_index;\n    Token token = next_token(csv, save_index);\n    cur_line_num = save_line_num;\n    index_into_cur_line = save_line_index;\n    beginning_of_line_index = save_beginning_of_line_index;\n    return token;\n}",
+   "signature": "def look_ahead(mut self, csv: String, index: Int) raises -> Token:",
+   "params": [
+    {
+     "name": "csv",
+     "type": "String",
+     "conv": "read",
+     "kind": "value"
+    },
+    {
+     "name": "index",
+     "type": "Int",
+     "conv": "read",
+     "kind": "value"
+    }
+   ],
+   "ret": "Token",
+   "self": "mut",
+   "callees": [
+    "CsvParser::next_token"
+   ],
+   "callers": [
+    "CsvParser::parse_header",
+    "CsvParser::parse_line"
+   ],
+   "summary": "",
+   "tokens": 65
+  },
+  {
+   "id": "CsvParser::next_token",
+   "kind": "function",
+   "name": "next_token",
+   "mojo_name": "CsvParser.next_token",
+   "owner": "CsvParser",
+   "cpp": "CsvParser::Token CsvParser::next_token(std::string_view csv, size_t &index)\n{\n    eat_whitespace(csv, index);\n\n    if (index == csv_size) {\n        return Token::FILE_END;\n    }\n\n    char const c = csv[index];\n    if (c == delimiter) {\n        increment_both_index(index, index_into_cur_line);\n        return Token::DELIMITER;\n    }\n    if (c == '\\n') {\n        increment_both_index(index, cur_line_num);\n        beginning_of_line_index = index;\n        index_into_cur_line = 0;\n        return Token::LINE_END;\n    }\n    increment_both_index(index, index_into_cur_line);\n    return Token::VALUE;\n}",
+   "signature": "def next_token(mut self, csv: String, mut index: Int) raises -> Token:",
+   "params": [
+    {
+     "name": "csv",
+     "type": "String",
+     "conv": "read",
+     "kind": "value"
+    },
+    {
+     "name": "index",
+     "type": "Int",
+     "conv": "mut",
+     "kind": "value"
+    }
+   ],
+   "ret": "Token",
+   "self": "mut",
+   "callees": [
+    "CsvParser::eat_whitespace",
+    "CsvParser::increment_both_index"
+   ],
+   "callers": [
+    "CsvParser::skip_rows",
+    "CsvParser::find_number_columns",
+    "CsvParser::parse_header",
+    "CsvParser::parse_line",
+    "CsvParser::look_ahead"
+   ],
+   "summary": "",
+   "tokens": 120
+  },
+  {
+   "id": "CsvParser::rtrim",
+   "kind": "function",
+   "name": "rtrim",
+   "mojo_name": "CsvParser.rtrim",
+   "owner": "CsvParser",
+   "cpp": "std::string_view CsvParser::rtrim(std::string_view str)\n{\n    static constexpr std::string_view whitespace(\" \\t\", 2);\n    if (str.empty()) {\n        return str;\n    }\n    size_t const index = str.find_last_not_of(whitespace);\n    if (index == std::string::npos) {\n        str.remove_suffix(str.size());\n        return str;\n    }\n    if (index + 1 < str.length()) {\n        return str.substr(0, index + 1);\n    }\n    return str;\n}",
+   "signature": "@staticmethod\ndef rtrim(str: String) raises -> String:",
+   "params": [
+    {
+     "name": "str",
+     "type": "String",
+     "conv": "read",
+     "kind": "value"
+    }
+   ],
+   "ret": "String",
+   "self": "static",
+   "callees": [],
+   "callers": [
+    "CsvParser::parse_value"
+   ],
+   "summary": "",
+   "tokens": 115
+  },
+  {
+   "id": "CsvParser::increment_both_index",
+   "kind": "function",
+   "name": "increment_both_index",
+   "mojo_name": "CsvParser.increment_both_index",
+   "owner": "CsvParser",
+   "cpp": "void CsvParser::increment_both_index(size_t &index, size_t &line_index)\n{\n    index++;\n    line_index++;\n}",
+   "signature": "@staticmethod\ndef increment_both_index(mut index: Int, mut line_index: Int) raises:",
+   "params": [
+    {
+     "name": "index",
+     "type": "Int",
+     "conv": "mut",
+     "kind": "value"
+    },
+    {
+     "name": "line_index",
+     "type": "Int",
+     "conv": "mut",
+     "kind": "value"
+    }
+   ],
+   "ret": null,
+   "self": "static",
+   "callees": [],
+   "callers": [
+    "CsvParser::next_token",
+    "CsvParser::eat_whitespace"
+   ],
+   "summary": "",
+   "tokens": 24
+  },
+  {
+   "id": "CsvParser::decrement_both_index",
+   "kind": "function",
+   "name": "decrement_both_index",
+   "mojo_name": "CsvParser.decrement_both_index",
+   "owner": "CsvParser",
+   "cpp": "void CsvParser::decrement_both_index(size_t &index, size_t &line_index)\n{\n    index--;\n    line_index--;\n}",
+   "signature": "@staticmethod\ndef decrement_both_index(mut index: Int, mut line_index: Int) raises:",
+   "params": [
+    {
+     "name": "index",
+     "type": "Int",
+     "conv": "mut",
+     "kind": "value"
+    },
+    {
+     "name": "line_index",
+     "type": "Int",
+     "conv": "mut",
+     "kind": "value"
+    }
+   ],
+   "ret": null,
+   "self": "static",
+   "callees": [],
+   "callers": [],
+   "summary": "",
+   "tokens": 24
+  },
+  {
+   "id": "CsvParser::eat_whitespace",
+   "kind": "function",
+   "name": "eat_whitespace",
+   "mojo_name": "CsvParser.eat_whitespace",
+   "owner": "CsvParser",
+   "cpp": "void CsvParser::eat_whitespace(std::string_view csv, size_t &index)\n{\n    while (index < csv_size) {\n        if ((delimiter != ' ' && csv[index] == ' ') || (delimiter != '\\t' && csv[index] == '\\t') || csv[index] == '\\r') {\n            increment_both_index(index, index_into_cur_line);\n            continue;\n        }\n        return;\n    }\n}",
+   "signature": "def eat_whitespace(mut self, csv: String, mut index: Int) raises:",
+   "params": [
+    {
+     "name": "csv",
+     "type": "String",
+     "conv": "read",
+     "kind": "value"
+    },
+    {
+     "name": "index",
+     "type": "Int",
+     "conv": "mut",
+     "kind": "value"
+    }
+   ],
+   "ret": null,
+   "self": "mut",
+   "callees": [
+    "CsvParser::increment_both_index"
+   ],
+   "callers": [
+    "CsvParser::parse_value",
+    "CsvParser::next_token"
+   ],
+   "summary": "",
+   "tokens": 94
+  }
+ ]
+}

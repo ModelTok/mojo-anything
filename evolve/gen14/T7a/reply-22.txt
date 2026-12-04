@@ -1,0 +1,11 @@
+trait MaxComparable(Copyable, Movable):
+    def __lt__(self, other: Self) -> Bool: ...
+
+
+def max_of3[T: MaxComparable](a: T, b: T, c: T) -> T:
+    var m = a
+    if m < b:
+        m = b
+    if m < c:
+        m = c
+    return m

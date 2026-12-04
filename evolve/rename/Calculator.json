@@ -1,0 +1,17 @@
+{
+ "source": "struct A {\n    double B;\n    A() : B(0.0) {}\n    A& D(double E) { B += E; return *this; }\n    A& F(double E) { B -= E; return *this; }\n    A& G(double E) { B *= E; return *this; }\n    A& H() { B = 0.0; return *this; }\n    double I() const { return B; }\n};",
+ "exports": "struct A(Copyable, Movable)\nvar B: Float64\ndef __init__(out self)\ndef D(mut self, E: Float64)\ndef F(mut self, E: Float64)\ndef G(mut self, E: Float64)\ndef H(mut self)\ndef I(self) -> Float64",
+ "notes": "Match the C++ exactly.",
+ "map": {
+  "A": "Calculator",
+  "B": "acc",
+  "D": "add",
+  "E": "x",
+  "F": "sub",
+  "G": "mul",
+  "H": "clear",
+  "I": "result"
+ },
+ "parse_errors": [],
+ "unit": "Calculator"
+}

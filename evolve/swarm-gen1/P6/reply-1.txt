@@ -1,0 +1,94 @@
+#### FILE mcp_prompts.mojo
+from mojo_anything.json import Value, parse_json
+from mojo_anything.json_text import write_string
+from mojo_anything.skill_files import skill_file_text
+
+def list() raises -> String:
+    return "{\"prompts\":[{\"name\":\"port_unit\",\"title\":" + write_string("Port one unit to Mojo") + ",\"description\":" + write_string("Port one unit of a repository to Mojo: analyze, bridge, record, port it in port.mojo, build, diff, shadow, gate.") + ",\"arguments\":[{\"name\":\"path\",\"description\":" + write_string("Repository root.") + ",\"required\":true},{\"name\":\"unit\",\"description\":" + write_string("Unit id from analyze; the best first port from `start_here` when omitted.") + ",\"required\":false}]},{\"name\":\"port_whole_app\",\"title\":" + write_string("Port a whole app to Mojo") + ",\"description\":" + write_string("Rewrite a whole app (CLI, server or library) as a pure Mojo app: grill the decisions, record the app, put a Mojo front door in mojo/app, port every unit, lift.") + ",\"arguments\":[{\"name\":\"path\",\"description\":" + write_string("Repository root.") + ",\"required\":true}]}]}"
+
+def body(markdown: String) -> String:
+    var s = markdown.strip()
+    if s.startswith("---\n"):
+        var rest = s[byte=4:]
+        var i = rest.find("\n---\n")
+        if i >= 0:
+            s = rest[byte=i + 5:]
+    return s.strip()
+
+def get(name: String, arguments_json: String) raises -> String:
+    var v = parse_json(arguments_json)
+    var args = Dict[String, Value]()
+    if v.is_object():
+        args = v.object()
+    var path = ""
+    if "path" in args:
+        var item = args["path"]
+        if item.is_string():
+            var p = item.string().strip()
+            if p != "":
+                path = p
+    if path == "":
+        raise Error("prompt `" + name + "` needs the `path` argument")
+    var description = ""
+    var text = ""
+    if name == "port_unit":
+        description = "Port one unit to Mojo"
+        var unit = ""
+        if "unit" in args:
+            var item = args["unit"]
+            if item.is_string():
+                var u = item.string().strip()
+                if u != "":
+                    unit = u
+        var target = ""
+        if unit != "":
+            target = "Port the unit `" + unit + "` of the repository at " + path + " to Mojo with mojo-anything."
+        else:
+            target = "Port one unit of the repository at " + path + " to Mojo with mojo-anything: run analyze on it first and take the best first port from `start_here`."
+        text = body(skill_file_text("SKILL.md")) + "\n\n---\n\nFollow the guide above. " + target + " Call the port done only when gate passes."
+    elif name == "port_whole_app":
+        description = "Port a whole app to Mojo"
+        text = body(skill_file_text("whole-app.md")) + "\n\n---\n\nEach unit goes through the per-unit loop:\n\n" + body(skill_file_text("SKILL.md")) + "\n\n---\n\nFollow the guides above. Rewrite the app at " + path + " as a pure Mojo app with mojo-anything, keeping the original only as reference."
+    else:
+        raise Error("unknown prompt `" + name + "`")
+    return "{\"description\":" + write_string(description) + ",\"messages\":[{\"role\":\"user\",\"content\":{\"type\":\"text\",\"text\":" + write_string(text) + "}}]}"
+
+#### FILE codegen_py.mojo
+def parse_i64(s: String) -> Bool:
+    if s.byte_length() == 0:
+        return False
+    var i = 0
+    var neg = False
+    if s[byte=0] == 45 or s[byte=0] == 43:
+        neg = s[byte=0] == 45
+        i = 1
+    if i >= s.byte_length():
+        return False
+    var limit = 9223372036854775807
+    if neg:
+        limit = 9223372036854775808
+    var n = 0
+    while i < s.byte_length():
+        var c = s[byte=i]
+        if c < 48 or c > 57:
+            return False
+        var d = c - 48
+        if n > (limit - d) // 10:
+            return False
+        n = n * 10 + d
+        i += 1
+    return True
+
+def parse_f64(s: String) -> Bool:
+    if s.byte_length() == 0:
+        return False
+    var i = 0
+    if s[byte=0] == 45 or s[byte=0] == 43:
+        i = 1
+    var digits = 0
+    while i < s.byte_length() and s[byte=i] >= 48 and s[byte=i] <= 57:
+        digits += 1
+        i += 1
+    if i < s.byte_length() and s[byte=i] == 46:
+        i += 1
+        while i < s.byte_length

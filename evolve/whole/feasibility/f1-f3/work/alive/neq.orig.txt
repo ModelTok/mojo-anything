@@ -1,0 +1,25 @@
+
+----------------------------------------
+define i1 @ep_neq(double noundef %#0, double noundef %#1) zeroext {
+#2:
+  %#3 = fsub double noundef %#0, noundef %#1
+  %#4 = fabs double %#3
+  assume_welldefined double %#4
+  %#5 = fcmp ogt double %#4, 2e+00
+  ret i1 %#5
+}
+=>
+define i1 @ep_neq(double noundef %#0, double noundef %#1) {
+#2:
+  %#3 = fsub double noundef %#0, noundef %#1
+  %#4 = fabs double %#3
+  %#5 = fcmp ogt double %#4, 2e+00
+  ret i1 %#5
+}
+Transformation seems to be correct!
+
+Summary:
+  1 correct transformations
+  0 incorrect transformations
+  0 failed-to-prove transformations
+  0 Alive2 errors

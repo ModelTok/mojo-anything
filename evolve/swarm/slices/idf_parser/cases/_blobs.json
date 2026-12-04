@@ -1,0 +1,4551 @@
+{
+"03b6f1447d7ca63b": "Specifies the \"basic\" timestep for the simulation. The value entered here is also known as the Zone Timestep. This is used in the Zone Heat Balance Model calculation as the driving timestep for heat transfer and load calculations.",
+"03ef5e8a23fc77fa": "Temperature (C or F) DeltaTemperature (C or F) PrecipitationRate (m/hr or ft/hr) Angle (degrees) Convection Coefficient (W/m2-K or Btu/sqft-hr-F) Activity Level (W/person) Velocity (m/s or ft/min) Capacity (W or Btu/h) Power (W)",
+"0444be4c7973e4d8": "If this field is 0.0, negative or autocalculate, then the average height of the zone is automatically calculated and used in subsequent calculations. If this field is positive, then the number entered here will be used. Note that the Zone Ceiling Height is the distance from the Floor to the Ceiling in the Zone, not an absolute height from the ground.",
+"22f399a3ce921d5e": "Numeric type is either Continuous (all numbers within the min and max are valid or Discrete (only integer numbers between min and max are valid. (Could also allow REAL and INTEGER to mean the same things)",
+"28a0acd20d9ca43b": "Will default to same value as SurfaceConvectionAlgorithm:Inside object setting this field overrides the default SurfaceConvectionAlgorithm:Inside for this zone Simple = constant natural convection (ASHRAE) TARP = variable natural convection based on temperature difference (ASHRAE) CeilingDiffuser = ACH based forced and mixed convection correlations for ceiling diffuser configuration with simple natural convection limit AdaptiveConvectionAlgorithm = dynamic selection of convection models based on conditions TrombeWall = variable natural convection in an enclosed rectangular cavity ASTMC1340 = mixed convection correlations specified for attic zone",
+"2ea2c5e1863710c0": "The minimum number of warmup days that produce enough temperature and flux history to start EnergyPlus simulation for all reference buildings was suggested to be 6. However this can lead to excessive run times as warmup days can be repeated needlessly. For faster execution rely on the convergence criteria to detect when warmup is complete. When this field is greater than the maximum warmup days defined previous field the maximum number of warmup days will be reset to the minimum value entered here. Warmup days will be set to be the value you entered. The default is 1.",
+"37a2fc6c81bfa99f": "Irregular object. Does not follow the usual definition for fields. Fields A3... are: Through: Date For: Applicable days (ref: Schedule:Week:Compact) Interpolate: Average/Linear/No (ref: Schedule:Day:Interval) -- optional, if not used will be \"No\" Until: <Time> (ref: Schedule:Day:Interval) <numeric value> words \"Through\",\"For\",\"Interpolate\",\"Until\" must be included.",
+"417321731fd058a9": "shown with 120 vertex coordinates -- extensible object \"extensible\" -- duplicate last set of x,y,z coordinates (last 3 fields), remembering to remove ; from \"inner\" fields. for clarity in any error messages, renumber the fields as well. (and changing z terminator to a comma \",\" for all but last one which needs a semi-colon \";\") vertices are given in GlobalGeometryRules coordinates -- if relative, all surface coordinates are \"relative\" to the Zone Origin. If world, then building and zone origins are used for some internal calculations, but all coordinates are given in an \"absolute\" system.",
+"41f42e1a97a30172": "Non-blank only if the field Outside Boundary Condition is Surface, Zone, Space, OtherSideCoefficients or OtherSideConditionsModel If Surface, specify name of corresponding surface in adjacent zone or specify current surface name for internal partition separating like zones If Zone, specify the name of the corresponding zone and the program will generate the corresponding interzone surface If Foundation, specify the name of the corresponding Foundation object and the program will calculate the heat transfer appropriately If OtherSideCoefficients, specify name of SurfaceProperty:OtherSideCoefficients If OtherSideConditionsModel, specify name of SurfaceProperty:OtherSideConditionsModel",
+"62cc57613e641ab8": "﻿Version,25.2;\nSimulationControl,yes,NO,No,Yes,yes,No,1;\n  Building,\n    Ref Bldg Medium Office,  !- Name\n    0.0000,                  !- North Axis {deg}\n    CITY,                    !- Terrain\n    +0.0400,                 !- Loads Convergence Tolerance Value\n    2e-1,                    !- Temperature Convergence Tolerance Value {deltaC}\n    fullinteriorandexterior, !- Solar Distribution\n    25.6,                    !- Maximum Number of Warmup Days\n    6  ;  \nTimestep,4;\r\nGlobalGeometryRules,UpperLeftCorner,Counterclockwise,Relative;\r\n! a comment line\nScheduleTypeLimits,Fraction,0,1,CONTINUOUS;\nSchedule:Constant,OnSch,,1.0;\nSchedule:Constant,Aula people sched,,-.5;\nSchedule:Compact,\n  Occ,\t\t!- Name\n  Fraction,\n  Through: 12/31,\n  For: AllDays,\n  Until: 24:00,0.5;\nMaterial,Brick,Rough,0.1,0.89,1920,790,0.9,0.7,0.7;\nConstruction,Wall,Brick,autosize;\nZone,Z1,0,0,0,0,1,1,autocalculate,1e400,12.5   ,TARP;\nzone,Z2,  -3.5  ,1x,,+,2147483648,abc,3.5,AutoCalculate;\nBuildingSurface:Detailed,W1,wall,Wall,Z1,,Outdoors,,SunExposed,WindExposed,0.5,4,\n  0,0,3,  !- vertex 1\n  0,0,0,\n  10,,0,\n  10,0;\nBuildingSurface:Detailed,W2,Floor,Wall,Z2,,Ground,,NoSun,NoWind,autocalculate,autocalculate,1,2,3;\nOutput:Variable,*,Zone Mean Air Temperature,hourly;\nOutput:Variable,,Site Outdoor Air Drybulb Temperature,TIMESTEP,OnSch;\nZone,Z1,90;\n",
+"6384ee9dca24408f": "If this field is 0.0, negative or autocalculate, then the floor area of the zone is automatically calculated and used in subsequent calculations. If this field is positive, then the number entered here will be used.",
+"66a0d429369a2df5": "Specified as entry for a 4 sided surface/rectangle Surfaces are specified as viewed from outside the surface Shading surfaces as viewed from behind. (towards what they are shading)",
+"6b4806c67c43f525": "the entire set of SizingPeriod:* objects may be repeated to fine tune size results this input sets a limit on the number of passes that the sizing algorithms can repeat the set",
+"6e807ce510b59fee": "Optional. Provides inherited construction assignments for surfaces and sub-surfaces in the building. Assignments referenced by Space take precedence over assignments referenced by Building.",
+"8b4dfc91aff785c8": "Will default to same value as SurfaceConvectionAlgorithm:Outside object setting this field overrides the default SurfaceConvectionAlgorithm:Outside for this zone SimpleCombined = Combined radiation and convection coefficient using simple ASHRAE model TARP = correlation from models developed by ASHRAE, Walton, and Sparrow et. al. MoWiTT = correlation from measurements by Klems and Yazdanian for smooth surfaces DOE-2 = correlation from measurements by Klems and Yazdanian for rough surfaces AdaptiveConvectionAlgorithm = dynamic selection of correlations based on conditions",
+"99c686680eb77add": "When blank, this value is equal to the Visible Absorptance field above. When entered, the Visible Absorptance field applies to the outside face and this field applies to the inside face.",
+"b81e066b26520b65": "Describes parameters that are used during the simulation of the building. There are necessary correlations between the entries for this object and some entries in the Site:WeatherStation and Site:HeightVariation objects, specifically the Terrain field.",
+"bdfe41967d78b113": "Note that the following 3 fields are related to the Sizing:Zone, Sizing:System, and Sizing:Plant objects. Having these fields set to Yes but no corresponding Sizing object will not cause the sizing to be done. However, having any of these fields set to No, the corresponding Sizing object is ignored. Note also, if you want to do system sizing, you must also do zone sizing in the same run or an error will result.",
+"c78252faf9586b55": "If Yes, SizingPeriod:* objects are executed additional times for advanced sizing. Currently limited to use with coincident plant sizing, see Sizing:Plant object",
+"c87dd099ccb5329a": "Defines a thermal zone of the building. Every zone contains one or more Spaces. Space is an optional input. If a Zone has no Space(s) specified in input then a default Space named <Zone Name> will be created. If some surfaces in a Zone are assigned to a space and some are not, then a default Space named <Zone Name>-Remainder will be created. Input references to Space Names must have a matching Space object (default space names may not be referenced except in output variable keys).",
+"cb7325b2a98d405f": "When blank, this value is equal to the Solar Absorptance field above. When entered, the Solar Absorptance field applies to the outside face and this field applies to the inside face.",
+"d8eba11d109548b7": "When blank, this value is equal to the Thermal Absorptance field above. When entered, the Thermal Absorptance field applies to the outside face and this field applies to the inside face.",
+"dc2498cdbd24f5be": "Number in hour: normal validity 4 to 60: 6 suggested Must be evenly divisible into 60 Allowable values include 1, 2, 3, 4, 5, 6, 10, 12, 15, 20, 30, and 60 Normal 6 is minimum as lower values may cause inaccuracies A minimum value of 20 is suggested for both ConductionFiniteDifference and CombinedHeatAndMoistureFiniteElement surface heat balance algorithms A minimum of 12 is suggested for simulations involving a Vegetated Roof (Material:RoofVegetation).",
+"e1d2008df5b75cfe": "From the exterior of the surface Unused if one uses the \"reflections\" options in Solar Distribution in Building input unless a DaylightingDevice:Shelf or DaylightingDevice:Tubular object has been specified. autocalculate will automatically calculate this value from the tilt of the surface",
+"e34d5ca0eced8f7e": "Detailed lists every instance (i.e. HVAC variable timesteps) Timestep refers to the zone Timestep/Number of Timesteps in hour value RunPeriod and Environment are the same",
+"eebb2e0ad36c0320": "each Output:Variable command picks variables to be put onto the standard output file (.eso) some variables may not be reported for every simulation. a list of variables that can be reported are available after a run on the report dictionary file (.rdd) if the Output:VariableDictionary has been requested.",
+"fb6610434570e92c": "If this field is 0.0, negative or autocalculate, then the volume of the zone is automatically calculated and used in subsequent calculations. If this field is positive, then the number entered here will be used.",
+"j06a13fe65697f9f": {
+"Building": {
+"Ref Bldg Medium Office": {
+"idf_max_extensible_fields": 0,
+"idf_max_fields": 8,
+"idf_order": 3,
+"loads_convergence_tolerance_value": 0.04,
+"maximum_number_of_warmup_days": 26,
+"minimum_number_of_warmup_days": 6,
+"north_axis": 0.0,
+"solar_distribution": "FullInteriorAndExterior",
+"temperature_convergence_tolerance_value": 0.2,
+"terrain": "City"
+}
+},
+"BuildingSurface:Detailed": {
+"W1": {
+"construction_name": "Wall",
+"idf_max_extensible_fields": 11,
+"idf_max_fields": 22,
+"idf_order": 14,
+"number_of_vertices": 4,
+"outside_boundary_condition": "Outdoors",
+"sun_exposure": "SunExposed",
+"surface_type": "Wall",
+"vertices": [
+{
+"vertex_x_coordinate": 0,
+"vertex_y_coordinate": 0,
+"vertex_z_coordinate": 3
+},
+{
+"vertex_x_coordinate": 0,
+"vertex_y_coordinate": 0,
+"vertex_z_coordinate": 0
+},
+{
+"vertex_x_coordinate": 10,
+"vertex_z_coordinate": 0
+},
+{
+"vertex_x_coordinate": 10,
+"vertex_y_coordinate": 0
+}
+],
+"view_factor_to_ground": 0.5,
+"wind_exposure": "WindExposed",
+"zone_name": "Z1"
+},
+"W2": {
+"construction_name": "Wall",
+"idf_max_extensible_fields": 3,
+"idf_max_fields": 20,
+"idf_order": 15,
+"number_of_vertices": "Autocalculate",
+"outside_boundary_condition": "Ground",
+"sun_exposure": "NoSun",
+"surface_type": "Floor",
+"vertices": [
+{
+"vertex_x_coordinate": 1,
+"vertex_y_coordinate": 2,
+"vertex_z_coordinate": 3
+}
+],
+"view_factor_to_ground": "Autocalculate",
+"wind_exposure": "NoWind",
+"zone_name": "Z2"
+}
+},
+"Construction": {
+"Wall": {
+"idf_max_extensible_fields": 0,
+"idf_max_fields": 3,
+"idf_order": 11,
+"layer_2": "autosize",
+"outside_layer": "Brick"
+}
+},
+"GlobalGeometryRules": {
+"GlobalGeometryRules 1": {
+"coordinate_system": "Relative",
+"idf_max_extensible_fields": 0,
+"idf_max_fields": 3,
+"idf_order": 5,
+"starting_vertex_position": "UpperLeftCorner",
+"vertex_entry_direction": "Counterclockwise"
+}
+},
+"Material": {
+"Brick": {
+"conductivity": 0.89,
+"density": 1920,
+"idf_max_extensible_fields": 0,
+"idf_max_fields": 9,
+"idf_order": 10,
+"roughness": "Rough",
+"solar_absorptance": 0.7,
+"specific_heat": 790,
+"thermal_absorptance": 0.9,
+"thickness": 0.1,
+"visible_absorptance": 0.7
+}
+},
+"Output:Variable": {
+"Output:Variable 1": {
+"idf_max_extensible_fields": 0,
+"idf_max_fields": 3,
+"idf_order": 16,
+"key_value": "*",
+"reporting_frequency": "Hourly",
+"variable_name": "Zone Mean Air Temperature"
+},
+"Output:Variable 2": {
+"idf_max_extensible_fields": 0,
+"idf_max_fields": 4,
+"idf_order": 17,
+"reporting_frequency": "Timestep",
+"schedule_name": "OnSch",
+"variable_name": "Site Outdoor Air Drybulb Temperature"
+}
+},
+"Schedule:Compact": {
+"Occ": {
+"data": [
+{
+"field": "Through: 12/31"
+},
+{
+"field": "For: AllDays"
+},
+{
+"field": "Until: 24:00"
+},
+{
+"field": 0.5
+}
+],
+"idf_max_extensible_fields": 4,
+"idf_max_fields": 6,
+"idf_order": 9,
+"schedule_type_limits_name": "Fraction"
+}
+},
+"Schedule:Constant": {
+"Aula people sched": {
+"hourly_value": -0.5,
+"idf_max_extensible_fields": 0,
+"idf_max_fields": 3,
+"idf_order": 8
+},
+"OnSch": {
+"hourly_value": 1.0,
+"idf_max_extensible_fields": 0,
+"idf_max_fields": 3,
+"idf_order": 7
+}
+},
+"ScheduleTypeLimits": {
+"Fraction": {
+"idf_max_extensible_fields": 0,
+"idf_max_fields": 4,
+"idf_order": 6,
+"lower_limit_value": 0,
+"numeric_type": "Continuous",
+"upper_limit_value": 1
+}
+},
+"SimulationControl": {
+"SimulationControl 1": {
+"do_hvac_sizing_simulation_for_sizing_periods": "No",
+"do_plant_sizing_calculation": "No",
+"do_system_sizing_calculation": "No",
+"do_zone_sizing_calculation": "Yes",
+"idf_max_extensible_fields": 0,
+"idf_max_fields": 7,
+"idf_order": 2,
+"maximum_number_of_hvac_sizing_simulation_passes": 1,
+"run_simulation_for_sizing_periods": "Yes",
+"run_simulation_for_weather_file_run_periods": "Yes"
+}
+},
+"Timestep": {
+"Timestep 1": {
+"idf_max_extensible_fields": 0,
+"idf_max_fields": 1,
+"idf_order": 4,
+"number_of_timesteps_per_hour": 4
+}
+},
+"Version": {
+"Version 1": {
+"idf_max_extensible_fields": 0,
+"idf_max_fields": 1,
+"idf_order": 1,
+"version_identifier": "25.2"
+}
+},
+"Zone": {
+"Z1": {
+"direction_of_relative_north": 90,
+"idf_max_extensible_fields": 0,
+"idf_max_fields": 2,
+"idf_order": 18
+},
+"Z2": {
+"ceiling_height": 3.5,
+"direction_of_relative_north": -3.5,
+"idf_max_extensible_fields": 0,
+"idf_max_fields": 9,
+"idf_order": 13,
+"multiplier": "abc",
+"type": "2147483648",
+"volume": "Autocalculate",
+"x_origin": "1x",
+"z_origin": "+"
+}
+}
+},
+"j103c1ee81b91f3e": {
+"additionalProperties": false,
+"group": "Surface Construction Elements",
+"legacy_idd": {
+"alphas": {
+"fields": [
+"name",
+"roughness"
+]
+},
+"field_info": {
+"conductivity": {
+"field_name": "Conductivity",
+"field_type": "n"
+},
+"density": {
+"field_name": "Density",
+"field_type": "n"
+},
+"name": {
+"field_name": "Name",
+"field_type": "a"
+},
+"roughness": {
+"field_name": "Roughness",
+"field_type": "a"
+},
+"solar_absorptance": {
+"field_name": "Solar Absorptance",
+"field_type": "n"
+},
+"solar_absorptance_inside_face": {
+"field_name": "Solar Absorptance Inside Face",
+"field_type": "n"
+},
+"specific_heat": {
+"field_name": "Specific Heat",
+"field_type": "n"
+},
+"thermal_absorptance": {
+"field_name": "Thermal Absorptance",
+"field_type": "n"
+},
+"thermal_absorptance_inside_face": {
+"field_name": "Thermal Absorptance Inside Face",
+"field_type": "n"
+},
+"thickness": {
+"field_name": "Thickness",
+"field_type": "n"
+},
+"visible_absorptance": {
+"field_name": "Visible Absorptance",
+"field_type": "n"
+},
+"visible_absorptance_inside_face": {
+"field_name": "Visible Absorptance Inside Face",
+"field_type": "n"
+}
+},
+"fields": [
+"name",
+"roughness",
+"thickness",
+"conductivity",
+"density",
+"specific_heat",
+"thermal_absorptance",
+"solar_absorptance",
+"visible_absorptance",
+"thermal_absorptance_inside_face",
+"solar_absorptance_inside_face",
+"visible_absorptance_inside_face"
+],
+"numerics": {
+"fields": [
+"thickness",
+"conductivity",
+"density",
+"specific_heat",
+"thermal_absorptance",
+"solar_absorptance",
+"visible_absorptance",
+"thermal_absorptance_inside_face",
+"solar_absorptance_inside_face",
+"visible_absorptance_inside_face"
+]
+}
+},
+"memo": "Regular materials described with full set of thermal properties",
+"min_fields": 6.0,
+"name": {
+"is_required": true,
+"reference": [
+"MaterialName"
+],
+"type": "string"
+},
+"patternProperties": {
+"^.*\\S.*$": {
+"properties": {
+"conductivity": {
+"exclusiveMinimum": 0.0,
+"type": "number",
+"units": "W/m-K"
+},
+"density": {
+"exclusiveMinimum": 0.0,
+"type": "number",
+"units": "kg/m3"
+},
+"roughness": {
+"enum": [
+"MediumRough",
+"MediumSmooth",
+"Rough",
+"Smooth",
+"VeryRough",
+"VerySmooth"
+],
+"type": "string"
+},
+"solar_absorptance": {
+"default": 0.7,
+"maximum": 1.0,
+"minimum": 0.0,
+"type": "number"
+},
+"solar_absorptance_inside_face": {
+"maximum": 1.0,
+"minimum": 0.0,
+"note": {
+"$str": "cb7325b2a98d405f"
+},
+"type": "number"
+},
+"specific_heat": {
+"minimum": 100.0,
+"type": "number",
+"units": "J/kg-K"
+},
+"thermal_absorptance": {
+"default": 0.9,
+"exclusiveMinimum": 0.0,
+"maximum": 0.99999,
+"type": "number"
+},
+"thermal_absorptance_inside_face": {
+"exclusiveMinimum": 0.0,
+"maximum": 0.99999,
+"note": {
+"$str": "d8eba11d109548b7"
+},
+"type": "number"
+},
+"thickness": {
+"exclusiveMinimum": 0.0,
+"ip-units": "in",
+"type": "number",
+"units": "m"
+},
+"visible_absorptance": {
+"default": 0.7,
+"maximum": 1.0,
+"minimum": 0.0,
+"type": "number"
+},
+"visible_absorptance_inside_face": {
+"maximum": 1.0,
+"minimum": 0.0,
+"note": {
+"$str": "99c686680eb77add"
+},
+"type": "number"
+}
+},
+"required": [
+"roughness",
+"thickness",
+"conductivity",
+"density",
+"specific_heat"
+],
+"type": "object"
+}
+},
+"type": "object"
+},
+"j170127d755fc97e": {
+"Building": {
+"Ref Bldg Medium Office": {
+"idf_max_extensible_fields": 0,
+"idf_max_fields": 8,
+"idf_order": 3,
+"loads_convergence_tolerance_value": 0.04,
+"maximum_number_of_warmup_days": 26,
+"minimum_number_of_warmup_days": 6,
+"north_axis": 0.0,
+"solar_distribution": "FullInteriorAndExterior",
+"temperature_convergence_tolerance_value": 0.2,
+"terrain": "City"
+}
+},
+"BuildingSurface:Detailed": {
+"W1": {
+"construction_name": "Wall",
+"idf_max_extensible_fields": 11,
+"idf_max_fields": 22,
+"idf_order": 14,
+"number_of_vertices": 4,
+"outside_boundary_condition": "Outdoors",
+"sun_exposure": "SunExposed",
+"surface_type": "Wall",
+"vertices": [
+{
+"vertex_x_coordinate": 0,
+"vertex_y_coordinate": 0,
+"vertex_z_coordinate": 3
+},
+{
+"vertex_x_coordinate": 0,
+"vertex_y_coordinate": 0,
+"vertex_z_coordinate": 0
+},
+{
+"vertex_x_coordinate": 10,
+"vertex_z_coordinate": 0
+},
+{
+"vertex_x_coordinate": 10,
+"vertex_y_coordinate": 0
+}
+],
+"view_factor_to_ground": 0.5,
+"wind_exposure": "WindExposed",
+"zone_name": "Z1"
+},
+"W2": {
+"construction_name": "Wall",
+"idf_max_extensible_fields": 3,
+"idf_max_fields": 20,
+"idf_order": 15,
+"number_of_vertices": "Autocalculate",
+"outside_boundary_condition": "Ground",
+"sun_exposure": "NoSun",
+"surface_type": "Floor",
+"vertices": [
+{
+"vertex_x_coordinate": 1,
+"vertex_y_coordinate": 2,
+"vertex_z_coordinate": 3
+}
+],
+"view_factor_to_ground": "Autocalculate",
+"wind_exposure": "NoWind",
+"zone_name": "Z2"
+}
+},
+"Construction": {
+"Wall": {
+"idf_max_extensible_fields": 0,
+"idf_max_fields": 3,
+"idf_order": 11,
+"layer_2": "autosize",
+"outside_layer": "Brick"
+}
+},
+"GlobalGeometryRules": {
+"GlobalGeometryRules 1": {
+"coordinate_system": "Relative",
+"idf_max_extensible_fields": 0,
+"idf_max_fields": 3,
+"idf_order": 5,
+"starting_vertex_position": "UpperLeftCorner",
+"vertex_entry_direction": "Counterclockwise"
+}
+},
+"Material": {
+"Brick": {
+"conductivity": 0.89,
+"density": 1920,
+"idf_max_extensible_fields": 0,
+"idf_max_fields": 9,
+"idf_order": 10,
+"roughness": "Rough",
+"solar_absorptance": 0.7,
+"specific_heat": 790,
+"thermal_absorptance": 0.9,
+"thickness": 0.1,
+"visible_absorptance": 0.7
+}
+},
+"Output:Variable": {
+"Output:Variable 1": {
+"idf_max_extensible_fields": 0,
+"idf_max_fields": 3,
+"idf_order": 16,
+"key_value": "*",
+"reporting_frequency": "Hourly",
+"variable_name": "Zone Mean Air Temperature"
+},
+"Output:Variable 2": {
+"idf_max_extensible_fields": 0,
+"idf_max_fields": 4,
+"idf_order": 17,
+"reporting_frequency": "Timestep",
+"schedule_name": "OnSch",
+"variable_name": "Site Outdoor Air Drybulb Temperature"
+}
+},
+"Schedule:Compact": {
+"Occ": {
+"data": [
+{
+"field": "Through: 12/31"
+},
+{
+"field": "For: AllDays"
+},
+{
+"field": "Until: 24:00"
+},
+{
+"field": 0.5
+}
+],
+"idf_max_extensible_fields": 4,
+"idf_max_fields": 6,
+"idf_order": 9,
+"schedule_type_limits_name": "Fraction"
+}
+},
+"Schedule:Constant": {
+"Aula people sched": {
+"hourly_value": -0.5,
+"idf_max_extensible_fields": 0,
+"idf_max_fields": 3,
+"idf_order": 8
+},
+"OnSch": {
+"hourly_value": 1.0,
+"idf_max_extensible_fields": 0,
+"idf_max_fields": 3,
+"idf_order": 7
+}
+},
+"ScheduleTypeLimits": {
+"Fraction": {
+"idf_max_extensible_fields": 0,
+"idf_max_fields": 4,
+"idf_order": 6,
+"lower_limit_value": 0,
+"numeric_type": "Continuous",
+"upper_limit_value": 1
+}
+},
+"SimulationControl": {
+"SimulationControl 1": {
+"do_hvac_sizing_simulation_for_sizing_periods": "No",
+"do_plant_sizing_calculation": "No",
+"do_system_sizing_calculation": "No",
+"do_zone_sizing_calculation": "Yes",
+"idf_max_extensible_fields": 0,
+"idf_max_fields": 7,
+"idf_order": 2,
+"maximum_number_of_hvac_sizing_simulation_passes": 1,
+"run_simulation_for_sizing_periods": "Yes",
+"run_simulation_for_weather_file_run_periods": "Yes"
+}
+},
+"Timestep": {
+"Timestep 1": {
+"idf_max_extensible_fields": 0,
+"idf_max_fields": 1,
+"idf_order": 4,
+"number_of_timesteps_per_hour": 4
+}
+},
+"Version": {
+"Version 1": {
+"idf_max_extensible_fields": 0,
+"idf_max_fields": 1,
+"idf_order": 1,
+"version_identifier": "25.2"
+}
+},
+"Zone": {
+"Z1": {
+"ceiling_height": "Autocalculate",
+"direction_of_relative_north": 0,
+"floor_area": 12.5,
+"idf_max_extensible_fields": 0,
+"idf_max_fields": 11,
+"idf_order": 12,
+"multiplier": 1,
+"type": 1,
+"volume": {
+"$num": "Infinity"
+},
+"x_origin": 0,
+"y_origin": 0,
+"z_origin": 0,
+"zone_inside_convection_algorithm": "TARP"
+},
+"Z2": {
+"ceiling_height": 3.5,
+"direction_of_relative_north": -3.5,
+"idf_max_extensible_fields": 0,
+"idf_max_fields": 9,
+"idf_order": 13,
+"multiplier": "abc",
+"type": "2147483648",
+"volume": "Autocalculate",
+"x_origin": "1x",
+"z_origin": "+"
+}
+}
+},
+"j1a0f8c940be081a": {
+"format": "singleLine",
+"group": "Output Reporting",
+"legacy_idd": {
+"alphas": {
+"fields": [
+"key_value",
+"variable_name",
+"reporting_frequency",
+"schedule_name"
+]
+},
+"field_info": {
+"key_value": {
+"field_name": "Key Value",
+"field_type": "a"
+},
+"reporting_frequency": {
+"field_name": "Reporting Frequency",
+"field_type": "a"
+},
+"schedule_name": {
+"field_name": "Schedule Name",
+"field_type": "a"
+},
+"variable_name": {
+"field_name": "Variable Name",
+"field_type": "a"
+}
+},
+"fields": [
+"key_value",
+"variable_name",
+"reporting_frequency",
+"schedule_name"
+],
+"numerics": {
+"fields": []
+}
+},
+"memo": {
+"$str": "eebb2e0ad36c0320"
+},
+"patternProperties": {
+".*": {
+"properties": {
+"key_value": {
+"default": "*",
+"note": "use '*' (without quotes) to apply this variable to all keys",
+"retaincase": true,
+"type": "string"
+},
+"reporting_frequency": {
+"default": "Hourly",
+"enum": [
+"",
+"Annual",
+"Daily",
+"Detailed",
+"Environment",
+"Hourly",
+"Monthly",
+"RunPeriod",
+"Timestep"
+],
+"note": {
+"$str": "e34d5ca0eced8f7e"
+},
+"type": "string"
+},
+"schedule_name": {
+"data_type": "object_list",
+"object_list": [
+"ScheduleNames"
+],
+"type": "string"
+},
+"variable_name": {
+"data_type": "external_list",
+"external_list": [
+"autoRDDvariable"
+],
+"type": "string"
+}
+},
+"required": [
+"variable_name"
+],
+"type": "object"
+}
+},
+"type": "object"
+},
+"j1e3c02e2b12754d": {
+"format": "singleLine",
+"group": "Simulation Parameters",
+"legacy_idd": {
+"alphas": {
+"fields": []
+},
+"field_info": {
+"number_of_timesteps_per_hour": {
+"field_name": "Number of Timesteps per Hour",
+"field_type": "n"
+}
+},
+"fields": [
+"number_of_timesteps_per_hour"
+],
+"numerics": {
+"fields": [
+"number_of_timesteps_per_hour"
+]
+}
+},
+"maxProperties": 1,
+"memo": {
+"$str": "03b6f1447d7ca63b"
+},
+"patternProperties": {
+".*": {
+"properties": {
+"number_of_timesteps_per_hour": {
+"default": 6,
+"maximum": 60,
+"minimum": 1,
+"note": {
+"$str": "dc2498cdbd24f5be"
+},
+"type": "integer"
+}
+},
+"type": "object"
+}
+},
+"type": "object"
+},
+"j2425cb87b984d7f": {
+"alphas": {
+"fields": [
+"name",
+"surface_type",
+"construction_name",
+"zone_name",
+"space_name",
+"outside_boundary_condition",
+"outside_boundary_condition_object",
+"sun_exposure",
+"wind_exposure"
+]
+},
+"extensibles": [
+"vertex_x_coordinate",
+"vertex_y_coordinate",
+"vertex_z_coordinate"
+],
+"extension": "vertices",
+"field_info": {
+"construction_name": {
+"field_name": "Construction Name",
+"field_type": "a"
+},
+"name": {
+"field_name": "Name",
+"field_type": "a"
+},
+"number_of_vertices": {
+"field_name": "Number of Vertices",
+"field_type": "n"
+},
+"outside_boundary_condition": {
+"field_name": "Outside Boundary Condition",
+"field_type": "a"
+},
+"outside_boundary_condition_object": {
+"field_name": "Outside Boundary Condition Object",
+"field_type": "a"
+},
+"space_name": {
+"field_name": "Space Name",
+"field_type": "a"
+},
+"sun_exposure": {
+"field_name": "Sun Exposure",
+"field_type": "a"
+},
+"surface_type": {
+"field_name": "Surface Type",
+"field_type": "a"
+},
+"vertex_x_coordinate": {
+"field_name": "Vertex X-coordinate",
+"field_type": "n"
+},
+"vertex_y_coordinate": {
+"field_name": "Vertex Y-coordinate",
+"field_type": "n"
+},
+"vertex_z_coordinate": {
+"field_name": "Vertex Z-coordinate",
+"field_type": "n"
+},
+"view_factor_to_ground": {
+"field_name": "View Factor to Ground",
+"field_type": "n"
+},
+"wind_exposure": {
+"field_name": "Wind Exposure",
+"field_type": "a"
+},
+"zone_name": {
+"field_name": "Zone Name",
+"field_type": "a"
+}
+},
+"fields": [
+"name",
+"surface_type",
+"construction_name",
+"zone_name",
+"space_name",
+"outside_boundary_condition",
+"outside_boundary_condition_object",
+"sun_exposure",
+"wind_exposure",
+"view_factor_to_ground",
+"number_of_vertices"
+],
+"numerics": {
+"extensions": [
+"vertex_x_coordinate",
+"vertex_y_coordinate",
+"vertex_z_coordinate"
+],
+"fields": [
+"view_factor_to_ground",
+"number_of_vertices"
+]
+}
+},
+"j2a7def2215b501e": {
+"alphas": {
+"fields": [
+"name",
+"zone_inside_convection_algorithm",
+"zone_outside_convection_algorithm",
+"part_of_total_floor_area"
+]
+},
+"field_info": {
+"ceiling_height": {
+"field_name": "Ceiling Height",
+"field_type": "n"
+},
+"direction_of_relative_north": {
+"field_name": "Direction of Relative North",
+"field_type": "n"
+},
+"floor_area": {
+"field_name": "Floor Area",
+"field_type": "n"
+},
+"multiplier": {
+"field_name": "Multiplier",
+"field_type": "n"
+},
+"name": {
+"field_name": "Name",
+"field_type": "a"
+},
+"part_of_total_floor_area": {
+"field_name": "Part of Total Floor Area",
+"field_type": "a"
+},
+"type": {
+"field_name": "Type",
+"field_type": "n"
+},
+"volume": {
+"field_name": "Volume",
+"field_type": "n"
+},
+"x_origin": {
+"field_name": "X Origin",
+"field_type": "n"
+},
+"y_origin": {
+"field_name": "Y Origin",
+"field_type": "n"
+},
+"z_origin": {
+"field_name": "Z Origin",
+"field_type": "n"
+},
+"zone_inside_convection_algorithm": {
+"field_name": "Zone Inside Convection Algorithm",
+"field_type": "a"
+},
+"zone_outside_convection_algorithm": {
+"field_name": "Zone Outside Convection Algorithm",
+"field_type": "a"
+}
+},
+"fields": [
+"name",
+"direction_of_relative_north",
+"x_origin",
+"y_origin",
+"z_origin",
+"type",
+"multiplier",
+"ceiling_height",
+"volume",
+"floor_area",
+"zone_inside_convection_algorithm",
+"zone_outside_convection_algorithm",
+"part_of_total_floor_area"
+],
+"numerics": {
+"fields": [
+"direction_of_relative_north",
+"x_origin",
+"y_origin",
+"z_origin",
+"type",
+"multiplier",
+"ceiling_height",
+"volume",
+"floor_area"
+]
+}
+},
+"j47c35dc370a9fee": {
+"additionalProperties": false,
+"format": "singleLine",
+"group": "Schedules",
+"legacy_idd": {
+"alphas": {
+"fields": [
+"name",
+"schedule_type_limits_name"
+]
+},
+"field_info": {
+"hourly_value": {
+"field_name": "Hourly Value",
+"field_type": "n"
+},
+"name": {
+"field_name": "Name",
+"field_type": "a"
+},
+"schedule_type_limits_name": {
+"field_name": "Schedule Type Limits Name",
+"field_type": "a"
+}
+},
+"fields": [
+"name",
+"schedule_type_limits_name",
+"hourly_value"
+],
+"numerics": {
+"fields": [
+"hourly_value"
+]
+}
+},
+"memo": "Constant hourly value for entire year.",
+"name": {
+"is_required": true,
+"reference": [
+"ScheduleNames"
+],
+"type": "string"
+},
+"patternProperties": {
+"^.*\\S.*$": {
+"properties": {
+"hourly_value": {
+"default": 0.0,
+"type": "number"
+},
+"schedule_type_limits_name": {
+"data_type": "object_list",
+"object_list": [
+"ScheduleTypeLimitsNames"
+],
+"type": "string"
+}
+},
+"type": "object"
+}
+},
+"type": "object"
+},
+"j55d3b326b75a7ad": {
+"additionalProperties": false,
+"group": "Schedules",
+"legacy_idd": {
+"alphas": {
+"fields": [
+"name",
+"numeric_type",
+"unit_type"
+]
+},
+"field_info": {
+"lower_limit_value": {
+"field_name": "Lower Limit Value",
+"field_type": "n"
+},
+"name": {
+"field_name": "Name",
+"field_type": "a"
+},
+"numeric_type": {
+"field_name": "Numeric Type",
+"field_type": "a"
+},
+"unit_type": {
+"field_name": "Unit Type",
+"field_type": "a"
+},
+"upper_limit_value": {
+"field_name": "Upper Limit Value",
+"field_type": "n"
+}
+},
+"fields": [
+"name",
+"lower_limit_value",
+"upper_limit_value",
+"numeric_type",
+"unit_type"
+],
+"numerics": {
+"fields": [
+"lower_limit_value",
+"upper_limit_value"
+]
+}
+},
+"memo": "ScheduleTypeLimits specifies the data types and limits for the values contained in schedules",
+"name": {
+"is_required": true,
+"note": "used to validate schedule types in various schedule objects",
+"reference": [
+"ScheduleTypeLimitsNames"
+],
+"type": "string"
+},
+"patternProperties": {
+"^.*\\S.*$": {
+"properties": {
+"lower_limit_value": {
+"note": "lower limit (real or integer) for the Schedule Type. e.g. if fraction, this is 0.0",
+"type": "number",
+"unitsBasedOnField": "unit_type"
+},
+"numeric_type": {
+"enum": [
+"Continuous",
+"Discrete"
+],
+"note": {
+"$str": "22f399a3ce921d5e"
+},
+"type": "string"
+},
+"unit_type": {
+"default": "Dimensionless",
+"enum": [
+"",
+"ActivityLevel",
+"Angle",
+"Availability",
+"Capacity",
+"Control",
+"ConvectionCoefficient",
+"DeltaTemperature",
+"Dimensionless",
+"Mode",
+"Percent",
+"Power",
+"PrecipitationRate",
+"Temperature",
+"Velocity"
+],
+"note": {
+"$str": "03ef5e8a23fc77fa"
+},
+"type": "string"
+},
+"upper_limit_value": {
+"note": "upper limit (real or integer) for the Schedule Type. e.g. if fraction, this is 1.0",
+"type": "number",
+"unitsBasedOnField": "unit_type"
+}
+},
+"type": "object"
+}
+},
+"type": "object"
+},
+"j602d53c8db118af": {
+"alphas": {
+"fields": [
+"name",
+"roughness"
+]
+},
+"field_info": {
+"conductivity": {
+"field_name": "Conductivity",
+"field_type": "n"
+},
+"density": {
+"field_name": "Density",
+"field_type": "n"
+},
+"name": {
+"field_name": "Name",
+"field_type": "a"
+},
+"roughness": {
+"field_name": "Roughness",
+"field_type": "a"
+},
+"solar_absorptance": {
+"field_name": "Solar Absorptance",
+"field_type": "n"
+},
+"solar_absorptance_inside_face": {
+"field_name": "Solar Absorptance Inside Face",
+"field_type": "n"
+},
+"specific_heat": {
+"field_name": "Specific Heat",
+"field_type": "n"
+},
+"thermal_absorptance": {
+"field_name": "Thermal Absorptance",
+"field_type": "n"
+},
+"thermal_absorptance_inside_face": {
+"field_name": "Thermal Absorptance Inside Face",
+"field_type": "n"
+},
+"thickness": {
+"field_name": "Thickness",
+"field_type": "n"
+},
+"visible_absorptance": {
+"field_name": "Visible Absorptance",
+"field_type": "n"
+},
+"visible_absorptance_inside_face": {
+"field_name": "Visible Absorptance Inside Face",
+"field_type": "n"
+}
+},
+"fields": [
+"name",
+"roughness",
+"thickness",
+"conductivity",
+"density",
+"specific_heat",
+"thermal_absorptance",
+"solar_absorptance",
+"visible_absorptance",
+"thermal_absorptance_inside_face",
+"solar_absorptance_inside_face",
+"visible_absorptance_inside_face"
+],
+"numerics": {
+"fields": [
+"thickness",
+"conductivity",
+"density",
+"specific_heat",
+"thermal_absorptance",
+"solar_absorptance",
+"visible_absorptance",
+"thermal_absorptance_inside_face",
+"solar_absorptance_inside_face",
+"visible_absorptance_inside_face"
+]
+}
+},
+"j649a96cf7b4f2f5": {
+"alphas": {
+"fields": [
+"name",
+"terrain",
+"solar_distribution",
+"construction_assignment_set_name"
+]
+},
+"field_info": {
+"construction_assignment_set_name": {
+"field_name": "Construction Assignment Set Name",
+"field_type": "a"
+},
+"loads_convergence_tolerance_value": {
+"field_name": "Loads Convergence Tolerance Value",
+"field_type": "n"
+},
+"maximum_number_of_warmup_days": {
+"field_name": "Maximum Number of Warmup Days",
+"field_type": "n"
+},
+"minimum_number_of_warmup_days": {
+"field_name": "Minimum Number of Warmup Days",
+"field_type": "n"
+},
+"name": {
+"field_name": "Name",
+"field_type": "a"
+},
+"north_axis": {
+"field_name": "North Axis",
+"field_type": "n"
+},
+"solar_distribution": {
+"field_name": "Solar Distribution",
+"field_type": "a"
+},
+"temperature_convergence_tolerance_value": {
+"field_name": "Temperature Convergence Tolerance Value",
+"field_type": "n"
+},
+"terrain": {
+"field_name": "Terrain",
+"field_type": "a"
+}
+},
+"fields": [
+"name",
+"north_axis",
+"terrain",
+"loads_convergence_tolerance_value",
+"temperature_convergence_tolerance_value",
+"solar_distribution",
+"maximum_number_of_warmup_days",
+"minimum_number_of_warmup_days",
+"construction_assignment_set_name"
+],
+"numerics": {
+"fields": [
+"north_axis",
+"loads_convergence_tolerance_value",
+"temperature_convergence_tolerance_value",
+"maximum_number_of_warmup_days",
+"minimum_number_of_warmup_days"
+]
+}
+},
+"j65831bed8a43442": {
+"group": "Simulation Parameters",
+"legacy_idd": {
+"alphas": {
+"fields": [
+"name",
+"terrain",
+"solar_distribution",
+"construction_assignment_set_name"
+]
+},
+"field_info": {
+"construction_assignment_set_name": {
+"field_name": "Construction Assignment Set Name",
+"field_type": "a"
+},
+"loads_convergence_tolerance_value": {
+"field_name": "Loads Convergence Tolerance Value",
+"field_type": "n"
+},
+"maximum_number_of_warmup_days": {
+"field_name": "Maximum Number of Warmup Days",
+"field_type": "n"
+},
+"minimum_number_of_warmup_days": {
+"field_name": "Minimum Number of Warmup Days",
+"field_type": "n"
+},
+"name": {
+"field_name": "Name",
+"field_type": "a"
+},
+"north_axis": {
+"field_name": "North Axis",
+"field_type": "n"
+},
+"solar_distribution": {
+"field_name": "Solar Distribution",
+"field_type": "a"
+},
+"temperature_convergence_tolerance_value": {
+"field_name": "Temperature Convergence Tolerance Value",
+"field_type": "n"
+},
+"terrain": {
+"field_name": "Terrain",
+"field_type": "a"
+}
+},
+"fields": [
+"name",
+"north_axis",
+"terrain",
+"loads_convergence_tolerance_value",
+"temperature_convergence_tolerance_value",
+"solar_distribution",
+"maximum_number_of_warmup_days",
+"minimum_number_of_warmup_days",
+"construction_assignment_set_name"
+],
+"numerics": {
+"fields": [
+"north_axis",
+"loads_convergence_tolerance_value",
+"temperature_convergence_tolerance_value",
+"maximum_number_of_warmup_days",
+"minimum_number_of_warmup_days"
+]
+}
+},
+"maxProperties": 1,
+"memo": {
+"$str": "b81e066b26520b65"
+},
+"minProperties": 1,
+"min_fields": 8.0,
+"name": {
+"default": "NONE",
+"retaincase": true,
+"type": "string"
+},
+"patternProperties": {
+".*": {
+"properties": {
+"construction_assignment_set_name": {
+"data_type": "object_list",
+"note": {
+"$str": "6e807ce510b59fee"
+},
+"object_list": [
+"ConstructionAssignmentSetNames"
+],
+"type": "string"
+},
+"loads_convergence_tolerance_value": {
+"default": 0.04,
+"exclusiveMinimum": 0.0,
+"maximum": 0.5,
+"note": "Loads Convergence Tolerance Value is a change in load from one warmup day to the next",
+"type": "number",
+"units": "W"
+},
+"maximum_number_of_warmup_days": {
+"default": 25,
+"exclusiveMinimum": 0,
+"note": "EnergyPlus will only use as many warmup days as needed to reach convergence tolerance. This field's value should NOT be set less than 25.",
+"type": "integer"
+},
+"minimum_number_of_warmup_days": {
+"default": 1,
+"exclusiveMinimum": 0,
+"note": {
+"$str": "2ea2c5e1863710c0"
+},
+"type": "integer"
+},
+"north_axis": {
+"default": 0.0,
+"note": "degrees from true North",
+"type": "number",
+"units": "deg"
+},
+"solar_distribution": {
+"default": "FullExterior",
+"enum": [
+"",
+"FullExterior",
+"FullExteriorWithReflections",
+"FullInteriorAndExterior",
+"FullInteriorAndExteriorWithReflections",
+"MinimalShadowing"
+],
+"note": "MinimalShadowing | FullExterior | FullInteriorAndExterior | FullExteriorWithReflections | FullInteriorAndExteriorWithReflections",
+"type": "string"
+},
+"temperature_convergence_tolerance_value": {
+"default": 0.4,
+"exclusiveMinimum": 0.0,
+"maximum": 0.5,
+"type": "number",
+"units": "deltaC"
+},
+"terrain": {
+"default": "Suburbs",
+"enum": [
+"",
+"City",
+"Country",
+"Ocean",
+"Suburbs",
+"Urban"
+],
+"note": "Country=FlatOpenCountry | Suburbs=CountryTownsSuburbs | City=CityCenter | Ocean=body of water (5km) | Urban=Urban-Industrial-Forest",
+"type": "string"
+}
+},
+"type": "object"
+}
+},
+"type": "object"
+},
+"j70979c3e2f9f47f": {
+"additionalProperties": false,
+"format": "vertices",
+"group": "Thermal Zones and Surfaces",
+"legacy_idd": {
+"alphas": {
+"fields": [
+"name",
+"zone_inside_convection_algorithm",
+"zone_outside_convection_algorithm",
+"part_of_total_floor_area"
+]
+},
+"field_info": {
+"ceiling_height": {
+"field_name": "Ceiling Height",
+"field_type": "n"
+},
+"direction_of_relative_north": {
+"field_name": "Direction of Relative North",
+"field_type": "n"
+},
+"floor_area": {
+"field_name": "Floor Area",
+"field_type": "n"
+},
+"multiplier": {
+"field_name": "Multiplier",
+"field_type": "n"
+},
+"name": {
+"field_name": "Name",
+"field_type": "a"
+},
+"part_of_total_floor_area": {
+"field_name": "Part of Total Floor Area",
+"field_type": "a"
+},
+"type": {
+"field_name": "Type",
+"field_type": "n"
+},
+"volume": {
+"field_name": "Volume",
+"field_type": "n"
+},
+"x_origin": {
+"field_name": "X Origin",
+"field_type": "n"
+},
+"y_origin": {
+"field_name": "Y Origin",
+"field_type": "n"
+},
+"z_origin": {
+"field_name": "Z Origin",
+"field_type": "n"
+},
+"zone_inside_convection_algorithm": {
+"field_name": "Zone Inside Convection Algorithm",
+"field_type": "a"
+},
+"zone_outside_convection_algorithm": {
+"field_name": "Zone Outside Convection Algorithm",
+"field_type": "a"
+}
+},
+"fields": [
+"name",
+"direction_of_relative_north",
+"x_origin",
+"y_origin",
+"z_origin",
+"type",
+"multiplier",
+"ceiling_height",
+"volume",
+"floor_area",
+"zone_inside_convection_algorithm",
+"zone_outside_convection_algorithm",
+"part_of_total_floor_area"
+],
+"numerics": {
+"fields": [
+"direction_of_relative_north",
+"x_origin",
+"y_origin",
+"z_origin",
+"type",
+"multiplier",
+"ceiling_height",
+"volume",
+"floor_area"
+]
+}
+},
+"memo": {
+"$str": "c87dd099ccb5329a"
+},
+"name": {
+"is_required": true,
+"note": "Name of the Zone. This name must be unique across Zone, Space, ZoneList, and SpaceList names.",
+"reference": [
+"AirflowNetworkNodeAndZoneNames",
+"OutFaceEnvNames",
+"ZoneAndZoneListAndSpaceAndSpaceListNames",
+"ZoneAndZoneListNames",
+"ZoneNames"
+],
+"type": "string"
+},
+"patternProperties": {
+"^.*\\S.*$": {
+"properties": {
+"ceiling_height": {
+"anyOf": [
+{
+"type": "number"
+},
+{
+"enum": [
+"",
+"Autocalculate"
+],
+"type": "string"
+}
+],
+"default": "Autocalculate",
+"note": {
+"$str": "0444be4c7973e4d8"
+},
+"units": "m"
+},
+"direction_of_relative_north": {
+"default": 0.0,
+"type": "number",
+"units": "deg"
+},
+"floor_area": {
+"anyOf": [
+{
+"type": "number"
+},
+{
+"enum": [
+"",
+"Autocalculate"
+],
+"type": "string"
+}
+],
+"default": "Autocalculate",
+"note": {
+"$str": "6384ee9dca24408f"
+},
+"units": "m2"
+},
+"multiplier": {
+"default": 1,
+"minimum": 1,
+"type": "integer"
+},
+"part_of_total_floor_area": {
+"default": "Yes",
+"enum": [
+"",
+"No",
+"Yes"
+],
+"type": "string"
+},
+"type": {
+"default": 1,
+"maximum": 1,
+"minimum": 1,
+"type": "integer"
+},
+"volume": {
+"anyOf": [
+{
+"type": "number"
+},
+{
+"enum": [
+"",
+"Autocalculate"
+],
+"type": "string"
+}
+],
+"default": "Autocalculate",
+"note": {
+"$str": "fb6610434570e92c"
+},
+"units": "m3"
+},
+"x_origin": {
+"default": 0.0,
+"type": "number",
+"units": "m"
+},
+"y_origin": {
+"default": 0.0,
+"type": "number",
+"units": "m"
+},
+"z_origin": {
+"default": 0.0,
+"type": "number",
+"units": "m"
+},
+"zone_inside_convection_algorithm": {
+"enum": [
+"",
+"ASTMC1340",
+"AdaptiveConvectionAlgorithm",
+"CeilingDiffuser",
+"Simple",
+"TARP",
+"TrombeWall"
+],
+"note": {
+"$str": "28a0acd20d9ca43b"
+},
+"type": "string"
+},
+"zone_outside_convection_algorithm": {
+"enum": [
+"",
+"AdaptiveConvectionAlgorithm",
+"DOE-2",
+"MoWiTT",
+"SimpleCombined",
+"TARP"
+],
+"note": {
+"$str": "8b4dfc91aff785c8"
+},
+"type": "string"
+}
+},
+"type": "object"
+}
+},
+"type": "object"
+},
+"j754c8443885634f": {
+"additionalProperties": false,
+"group": "Surface Construction Elements",
+"legacy_idd": {
+"alphas": {
+"fields": [
+"name",
+"outside_layer",
+"layer_2",
+"layer_3",
+"layer_4",
+"layer_5",
+"layer_6",
+"layer_7",
+"layer_8",
+"layer_9",
+"layer_10"
+]
+},
+"field_info": {
+"layer_2": {
+"field_name": "Layer 2",
+"field_type": "a"
+},
+"layer_3": {
+"field_name": "Layer 3",
+"field_type": "a"
+},
+"layer_4": {
+"field_name": "Layer 4",
+"field_type": "a"
+},
+"layer_5": {
+"field_name": "Layer 5",
+"field_type": "a"
+},
+"layer_6": {
+"field_name": "Layer 6",
+"field_type": "a"
+},
+"layer_7": {
+"field_name": "Layer 7",
+"field_type": "a"
+},
+"layer_8": {
+"field_name": "Layer 8",
+"field_type": "a"
+},
+"layer_9": {
+"field_name": "Layer 9",
+"field_type": "a"
+},
+"layer_10": {
+"field_name": "Layer 10",
+"field_type": "a"
+},
+"name": {
+"field_name": "Name",
+"field_type": "a"
+},
+"outside_layer": {
+"field_name": "Outside Layer",
+"field_type": "a"
+}
+},
+"fields": [
+"name",
+"outside_layer",
+"layer_2",
+"layer_3",
+"layer_4",
+"layer_5",
+"layer_6",
+"layer_7",
+"layer_8",
+"layer_9",
+"layer_10"
+],
+"numerics": {
+"fields": []
+}
+},
+"memo": "Start with outside layer and work your way to the inside layer Up to 10 layers total, 8 for windows Enter the material name for each layer",
+"name": {
+"is_required": true,
+"reference": [
+"ConstructionNames"
+],
+"type": "string"
+},
+"patternProperties": {
+"^.*\\S.*$": {
+"properties": {
+"layer_2": {
+"data_type": "object_list",
+"object_list": [
+"MaterialName"
+],
+"type": "string"
+},
+"layer_3": {
+"data_type": "object_list",
+"object_list": [
+"MaterialName"
+],
+"type": "string"
+},
+"layer_4": {
+"data_type": "object_list",
+"object_list": [
+"MaterialName"
+],
+"type": "string"
+},
+"layer_5": {
+"data_type": "object_list",
+"object_list": [
+"MaterialName"
+],
+"type": "string"
+},
+"layer_6": {
+"data_type": "object_list",
+"object_list": [
+"MaterialName"
+],
+"type": "string"
+},
+"layer_7": {
+"data_type": "object_list",
+"object_list": [
+"MaterialName"
+],
+"type": "string"
+},
+"layer_8": {
+"data_type": "object_list",
+"object_list": [
+"MaterialName"
+],
+"type": "string"
+},
+"layer_9": {
+"data_type": "object_list",
+"object_list": [
+"MaterialName"
+],
+"type": "string"
+},
+"layer_10": {
+"data_type": "object_list",
+"object_list": [
+"MaterialName"
+],
+"type": "string"
+},
+"outside_layer": {
+"data_type": "object_list",
+"object_list": [
+"MaterialName"
+],
+"type": "string"
+}
+},
+"required": [
+"outside_layer"
+],
+"type": "object"
+}
+},
+"type": "object"
+},
+"j7ade47170fb8963": {
+"additionalProperties": false,
+"extensible_size": 3.0,
+"format": "vertices",
+"group": "Thermal Zones and Surfaces",
+"legacy_idd": {
+"alphas": {
+"fields": [
+"name",
+"surface_type",
+"construction_name",
+"zone_name",
+"space_name",
+"outside_boundary_condition",
+"outside_boundary_condition_object",
+"sun_exposure",
+"wind_exposure"
+]
+},
+"extensibles": [
+"vertex_x_coordinate",
+"vertex_y_coordinate",
+"vertex_z_coordinate"
+],
+"extension": "vertices",
+"field_info": {
+"construction_name": {
+"field_name": "Construction Name",
+"field_type": "a"
+},
+"name": {
+"field_name": "Name",
+"field_type": "a"
+},
+"number_of_vertices": {
+"field_name": "Number of Vertices",
+"field_type": "n"
+},
+"outside_boundary_condition": {
+"field_name": "Outside Boundary Condition",
+"field_type": "a"
+},
+"outside_boundary_condition_object": {
+"field_name": "Outside Boundary Condition Object",
+"field_type": "a"
+},
+"space_name": {
+"field_name": "Space Name",
+"field_type": "a"
+},
+"sun_exposure": {
+"field_name": "Sun Exposure",
+"field_type": "a"
+},
+"surface_type": {
+"field_name": "Surface Type",
+"field_type": "a"
+},
+"vertex_x_coordinate": {
+"field_name": "Vertex X-coordinate",
+"field_type": "n"
+},
+"vertex_y_coordinate": {
+"field_name": "Vertex Y-coordinate",
+"field_type": "n"
+},
+"vertex_z_coordinate": {
+"field_name": "Vertex Z-coordinate",
+"field_type": "n"
+},
+"view_factor_to_ground": {
+"field_name": "View Factor to Ground",
+"field_type": "n"
+},
+"wind_exposure": {
+"field_name": "Wind Exposure",
+"field_type": "a"
+},
+"zone_name": {
+"field_name": "Zone Name",
+"field_type": "a"
+}
+},
+"fields": [
+"name",
+"surface_type",
+"construction_name",
+"zone_name",
+"space_name",
+"outside_boundary_condition",
+"outside_boundary_condition_object",
+"sun_exposure",
+"wind_exposure",
+"view_factor_to_ground",
+"number_of_vertices"
+],
+"numerics": {
+"extensions": [
+"vertex_x_coordinate",
+"vertex_y_coordinate",
+"vertex_z_coordinate"
+],
+"fields": [
+"view_factor_to_ground",
+"number_of_vertices"
+]
+}
+},
+"memo": "Allows for detailed entry of building heat transfer surfaces. Does not include subsurfaces such as windows or doors.",
+"min_fields": 20.0,
+"name": {
+"is_required": true,
+"reference": [
+"AllHeatTranAngFacNames",
+"AllHeatTranSurfNames",
+"AllShadingAndHTSurfNames",
+"FloorSurfaceNames",
+"OutFaceEnvNames",
+"RadiantSurfaceNames",
+"SurfAndSubSurfNames",
+"SurfaceNames"
+],
+"type": "string"
+},
+"patternProperties": {
+"^.*\\S.*$": {
+"properties": {
+"construction_name": {
+"data_type": "object_list",
+"note": "To be matched with a construction in this input file. If blank, a ConstructionAssignmentSet assigned to the surface's Space or Building is required.",
+"object_list": [
+"ConstructionNames"
+],
+"type": "string"
+},
+"number_of_vertices": {
+"anyOf": [
+{
+"minimum": 3.0,
+"type": "number"
+},
+{
+"enum": [
+"",
+"Autocalculate"
+],
+"type": "string"
+}
+],
+"default": "Autocalculate",
+"note": {
+"$str": "417321731fd058a9"
+}
+},
+"outside_boundary_condition": {
+"enum": [
+"Adiabatic",
+"Foundation",
+"Ground",
+"GroundBasementPreprocessorAverageFloor",
+"GroundBasementPreprocessorAverageWall",
+"GroundBasementPreprocessorLowerWall",
+"GroundBasementPreprocessorUpperWall",
+"GroundFCfactorMethod",
+"GroundSlabPreprocessorAverage",
+"GroundSlabPreprocessorCore",
+"GroundSlabPreprocessorPerimeter",
+"OtherSideCoefficients",
+"OtherSideConditionsModel",
+"Outdoors",
+"Space",
+"Surface",
+"Zone"
+],
+"type": "string"
+},
+"outside_boundary_condition_object": {
+"data_type": "object_list",
+"note": {
+"$str": "41f42e1a97a30172"
+},
+"object_list": [
+"OutFaceEnvNames"
+],
+"type": "string"
+},
+"space_name": {
+"data_type": "object_list",
+"note": "Space the surface is a part of (optional, see description of Space object for more details).",
+"object_list": [
+"SpaceNames"
+],
+"type": "string"
+},
+"sun_exposure": {
+"default": "SunExposed",
+"enum": [
+"",
+"NoSun",
+"SunExposed"
+],
+"type": "string"
+},
+"surface_type": {
+"enum": [
+"Ceiling",
+"Floor",
+"Roof",
+"Wall"
+],
+"type": "string"
+},
+"vertices": {
+"items": {
+"properties": {
+"vertex_x_coordinate": {
+"type": "number",
+"units": "m"
+},
+"vertex_y_coordinate": {
+"type": "number",
+"units": "m"
+},
+"vertex_z_coordinate": {
+"type": "number",
+"units": "m"
+}
+},
+"required": [
+"vertex_x_coordinate",
+"vertex_y_coordinate",
+"vertex_z_coordinate"
+],
+"type": "object"
+},
+"type": "array"
+},
+"view_factor_to_ground": {
+"anyOf": [
+{
+"maximum": 1.0,
+"minimum": 0.0,
+"type": "number"
+},
+{
+"enum": [
+"",
+"Autocalculate"
+],
+"type": "string"
+}
+],
+"default": "Autocalculate",
+"note": {
+"$str": "e1d2008df5b75cfe"
+}
+},
+"wind_exposure": {
+"default": "WindExposed",
+"enum": [
+"",
+"NoWind",
+"WindExposed"
+],
+"type": "string"
+},
+"zone_name": {
+"data_type": "object_list",
+"note": "Zone the surface is a part of.",
+"object_list": [
+"ZoneNames"
+],
+"type": "string"
+}
+},
+"required": [
+"surface_type",
+"zone_name",
+"outside_boundary_condition"
+],
+"type": "object"
+}
+},
+"type": "object"
+},
+"j84ece8a5302f298": {
+"$schema": "https://json-schema.org/draft-07/schema#",
+"properties": {
+"Building": {
+"group": "Simulation Parameters",
+"legacy_idd": {
+"alphas": {
+"fields": [
+"name",
+"terrain",
+"solar_distribution",
+"construction_assignment_set_name"
+]
+},
+"field_info": {
+"construction_assignment_set_name": {
+"field_name": "Construction Assignment Set Name",
+"field_type": "a"
+},
+"loads_convergence_tolerance_value": {
+"field_name": "Loads Convergence Tolerance Value",
+"field_type": "n"
+},
+"maximum_number_of_warmup_days": {
+"field_name": "Maximum Number of Warmup Days",
+"field_type": "n"
+},
+"minimum_number_of_warmup_days": {
+"field_name": "Minimum Number of Warmup Days",
+"field_type": "n"
+},
+"name": {
+"field_name": "Name",
+"field_type": "a"
+},
+"north_axis": {
+"field_name": "North Axis",
+"field_type": "n"
+},
+"solar_distribution": {
+"field_name": "Solar Distribution",
+"field_type": "a"
+},
+"temperature_convergence_tolerance_value": {
+"field_name": "Temperature Convergence Tolerance Value",
+"field_type": "n"
+},
+"terrain": {
+"field_name": "Terrain",
+"field_type": "a"
+}
+},
+"fields": [
+"name",
+"north_axis",
+"terrain",
+"loads_convergence_tolerance_value",
+"temperature_convergence_tolerance_value",
+"solar_distribution",
+"maximum_number_of_warmup_days",
+"minimum_number_of_warmup_days",
+"construction_assignment_set_name"
+],
+"numerics": {
+"fields": [
+"north_axis",
+"loads_convergence_tolerance_value",
+"temperature_convergence_tolerance_value",
+"maximum_number_of_warmup_days",
+"minimum_number_of_warmup_days"
+]
+}
+},
+"maxProperties": 1,
+"memo": {
+"$str": "b81e066b26520b65"
+},
+"minProperties": 1,
+"min_fields": 8.0,
+"name": {
+"default": "NONE",
+"retaincase": true,
+"type": "string"
+},
+"patternProperties": {
+".*": {
+"properties": {
+"construction_assignment_set_name": {
+"data_type": "object_list",
+"note": {
+"$str": "6e807ce510b59fee"
+},
+"object_list": [
+"ConstructionAssignmentSetNames"
+],
+"type": "string"
+},
+"loads_convergence_tolerance_value": {
+"default": 0.04,
+"exclusiveMinimum": 0.0,
+"maximum": 0.5,
+"note": "Loads Convergence Tolerance Value is a change in load from one warmup day to the next",
+"type": "number",
+"units": "W"
+},
+"maximum_number_of_warmup_days": {
+"default": 25,
+"exclusiveMinimum": 0,
+"note": "EnergyPlus will only use as many warmup days as needed to reach convergence tolerance. This field's value should NOT be set less than 25.",
+"type": "integer"
+},
+"minimum_number_of_warmup_days": {
+"default": 1,
+"exclusiveMinimum": 0,
+"note": {
+"$str": "2ea2c5e1863710c0"
+},
+"type": "integer"
+},
+"north_axis": {
+"default": 0.0,
+"note": "degrees from true North",
+"type": "number",
+"units": "deg"
+},
+"solar_distribution": {
+"default": "FullExterior",
+"enum": [
+"",
+"FullExterior",
+"FullExteriorWithReflections",
+"FullInteriorAndExterior",
+"FullInteriorAndExteriorWithReflections",
+"MinimalShadowing"
+],
+"note": "MinimalShadowing | FullExterior | FullInteriorAndExterior | FullExteriorWithReflections | FullInteriorAndExteriorWithReflections",
+"type": "string"
+},
+"temperature_convergence_tolerance_value": {
+"default": 0.4,
+"exclusiveMinimum": 0.0,
+"maximum": 0.5,
+"type": "number",
+"units": "deltaC"
+},
+"terrain": {
+"default": "Suburbs",
+"enum": [
+"",
+"City",
+"Country",
+"Ocean",
+"Suburbs",
+"Urban"
+],
+"note": "Country=FlatOpenCountry | Suburbs=CountryTownsSuburbs | City=CityCenter | Ocean=body of water (5km) | Urban=Urban-Industrial-Forest",
+"type": "string"
+}
+},
+"type": "object"
+}
+},
+"type": "object"
+},
+"BuildingSurface:Detailed": {
+"additionalProperties": false,
+"extensible_size": 3.0,
+"format": "vertices",
+"group": "Thermal Zones and Surfaces",
+"legacy_idd": {
+"alphas": {
+"fields": [
+"name",
+"surface_type",
+"construction_name",
+"zone_name",
+"space_name",
+"outside_boundary_condition",
+"outside_boundary_condition_object",
+"sun_exposure",
+"wind_exposure"
+]
+},
+"extensibles": [
+"vertex_x_coordinate",
+"vertex_y_coordinate",
+"vertex_z_coordinate"
+],
+"extension": "vertices",
+"field_info": {
+"construction_name": {
+"field_name": "Construction Name",
+"field_type": "a"
+},
+"name": {
+"field_name": "Name",
+"field_type": "a"
+},
+"number_of_vertices": {
+"field_name": "Number of Vertices",
+"field_type": "n"
+},
+"outside_boundary_condition": {
+"field_name": "Outside Boundary Condition",
+"field_type": "a"
+},
+"outside_boundary_condition_object": {
+"field_name": "Outside Boundary Condition Object",
+"field_type": "a"
+},
+"space_name": {
+"field_name": "Space Name",
+"field_type": "a"
+},
+"sun_exposure": {
+"field_name": "Sun Exposure",
+"field_type": "a"
+},
+"surface_type": {
+"field_name": "Surface Type",
+"field_type": "a"
+},
+"vertex_x_coordinate": {
+"field_name": "Vertex X-coordinate",
+"field_type": "n"
+},
+"vertex_y_coordinate": {
+"field_name": "Vertex Y-coordinate",
+"field_type": "n"
+},
+"vertex_z_coordinate": {
+"field_name": "Vertex Z-coordinate",
+"field_type": "n"
+},
+"view_factor_to_ground": {
+"field_name": "View Factor to Ground",
+"field_type": "n"
+},
+"wind_exposure": {
+"field_name": "Wind Exposure",
+"field_type": "a"
+},
+"zone_name": {
+"field_name": "Zone Name",
+"field_type": "a"
+}
+},
+"fields": [
+"name",
+"surface_type",
+"construction_name",
+"zone_name",
+"space_name",
+"outside_boundary_condition",
+"outside_boundary_condition_object",
+"sun_exposure",
+"wind_exposure",
+"view_factor_to_ground",
+"number_of_vertices"
+],
+"numerics": {
+"extensions": [
+"vertex_x_coordinate",
+"vertex_y_coordinate",
+"vertex_z_coordinate"
+],
+"fields": [
+"view_factor_to_ground",
+"number_of_vertices"
+]
+}
+},
+"memo": "Allows for detailed entry of building heat transfer surfaces. Does not include subsurfaces such as windows or doors.",
+"min_fields": 20.0,
+"name": {
+"is_required": true,
+"reference": [
+"AllHeatTranAngFacNames",
+"AllHeatTranSurfNames",
+"AllShadingAndHTSurfNames",
+"FloorSurfaceNames",
+"OutFaceEnvNames",
+"RadiantSurfaceNames",
+"SurfAndSubSurfNames",
+"SurfaceNames"
+],
+"type": "string"
+},
+"patternProperties": {
+"^.*\\S.*$": {
+"properties": {
+"construction_name": {
+"data_type": "object_list",
+"note": "To be matched with a construction in this input file. If blank, a ConstructionAssignmentSet assigned to the surface's Space or Building is required.",
+"object_list": [
+"ConstructionNames"
+],
+"type": "string"
+},
+"number_of_vertices": {
+"anyOf": [
+{
+"minimum": 3.0,
+"type": "number"
+},
+{
+"enum": [
+"",
+"Autocalculate"
+],
+"type": "string"
+}
+],
+"default": "Autocalculate",
+"note": {
+"$str": "417321731fd058a9"
+}
+},
+"outside_boundary_condition": {
+"enum": [
+"Adiabatic",
+"Foundation",
+"Ground",
+"GroundBasementPreprocessorAverageFloor",
+"GroundBasementPreprocessorAverageWall",
+"GroundBasementPreprocessorLowerWall",
+"GroundBasementPreprocessorUpperWall",
+"GroundFCfactorMethod",
+"GroundSlabPreprocessorAverage",
+"GroundSlabPreprocessorCore",
+"GroundSlabPreprocessorPerimeter",
+"OtherSideCoefficients",
+"OtherSideConditionsModel",
+"Outdoors",
+"Space",
+"Surface",
+"Zone"
+],
+"type": "string"
+},
+"outside_boundary_condition_object": {
+"data_type": "object_list",
+"note": {
+"$str": "41f42e1a97a30172"
+},
+"object_list": [
+"OutFaceEnvNames"
+],
+"type": "string"
+},
+"space_name": {
+"data_type": "object_list",
+"note": "Space the surface is a part of (optional, see description of Space object for more details).",
+"object_list": [
+"SpaceNames"
+],
+"type": "string"
+},
+"sun_exposure": {
+"default": "SunExposed",
+"enum": [
+"",
+"NoSun",
+"SunExposed"
+],
+"type": "string"
+},
+"surface_type": {
+"enum": [
+"Ceiling",
+"Floor",
+"Roof",
+"Wall"
+],
+"type": "string"
+},
+"vertices": {
+"items": {
+"properties": {
+"vertex_x_coordinate": {
+"type": "number",
+"units": "m"
+},
+"vertex_y_coordinate": {
+"type": "number",
+"units": "m"
+},
+"vertex_z_coordinate": {
+"type": "number",
+"units": "m"
+}
+},
+"required": [
+"vertex_x_coordinate",
+"vertex_y_coordinate",
+"vertex_z_coordinate"
+],
+"type": "object"
+},
+"type": "array"
+},
+"view_factor_to_ground": {
+"anyOf": [
+{
+"maximum": 1.0,
+"minimum": 0.0,
+"type": "number"
+},
+{
+"enum": [
+"",
+"Autocalculate"
+],
+"type": "string"
+}
+],
+"default": "Autocalculate",
+"note": {
+"$str": "e1d2008df5b75cfe"
+}
+},
+"wind_exposure": {
+"default": "WindExposed",
+"enum": [
+"",
+"NoWind",
+"WindExposed"
+],
+"type": "string"
+},
+"zone_name": {
+"data_type": "object_list",
+"note": "Zone the surface is a part of.",
+"object_list": [
+"ZoneNames"
+],
+"type": "string"
+}
+},
+"required": [
+"surface_type",
+"zone_name",
+"outside_boundary_condition"
+],
+"type": "object"
+}
+},
+"type": "object"
+},
+"Construction": {
+"additionalProperties": false,
+"group": "Surface Construction Elements",
+"legacy_idd": {
+"alphas": {
+"fields": [
+"name",
+"outside_layer",
+"layer_2",
+"layer_3",
+"layer_4",
+"layer_5",
+"layer_6",
+"layer_7",
+"layer_8",
+"layer_9",
+"layer_10"
+]
+},
+"field_info": {
+"layer_2": {
+"field_name": "Layer 2",
+"field_type": "a"
+},
+"layer_3": {
+"field_name": "Layer 3",
+"field_type": "a"
+},
+"layer_4": {
+"field_name": "Layer 4",
+"field_type": "a"
+},
+"layer_5": {
+"field_name": "Layer 5",
+"field_type": "a"
+},
+"layer_6": {
+"field_name": "Layer 6",
+"field_type": "a"
+},
+"layer_7": {
+"field_name": "Layer 7",
+"field_type": "a"
+},
+"layer_8": {
+"field_name": "Layer 8",
+"field_type": "a"
+},
+"layer_9": {
+"field_name": "Layer 9",
+"field_type": "a"
+},
+"layer_10": {
+"field_name": "Layer 10",
+"field_type": "a"
+},
+"name": {
+"field_name": "Name",
+"field_type": "a"
+},
+"outside_layer": {
+"field_name": "Outside Layer",
+"field_type": "a"
+}
+},
+"fields": [
+"name",
+"outside_layer",
+"layer_2",
+"layer_3",
+"layer_4",
+"layer_5",
+"layer_6",
+"layer_7",
+"layer_8",
+"layer_9",
+"layer_10"
+],
+"numerics": {
+"fields": []
+}
+},
+"memo": "Start with outside layer and work your way to the inside layer Up to 10 layers total, 8 for windows Enter the material name for each layer",
+"name": {
+"is_required": true,
+"reference": [
+"ConstructionNames"
+],
+"type": "string"
+},
+"patternProperties": {
+"^.*\\S.*$": {
+"properties": {
+"layer_2": {
+"data_type": "object_list",
+"object_list": [
+"MaterialName"
+],
+"type": "string"
+},
+"layer_3": {
+"data_type": "object_list",
+"object_list": [
+"MaterialName"
+],
+"type": "string"
+},
+"layer_4": {
+"data_type": "object_list",
+"object_list": [
+"MaterialName"
+],
+"type": "string"
+},
+"layer_5": {
+"data_type": "object_list",
+"object_list": [
+"MaterialName"
+],
+"type": "string"
+},
+"layer_6": {
+"data_type": "object_list",
+"object_list": [
+"MaterialName"
+],
+"type": "string"
+},
+"layer_7": {
+"data_type": "object_list",
+"object_list": [
+"MaterialName"
+],
+"type": "string"
+},
+"layer_8": {
+"data_type": "object_list",
+"object_list": [
+"MaterialName"
+],
+"type": "string"
+},
+"layer_9": {
+"data_type": "object_list",
+"object_list": [
+"MaterialName"
+],
+"type": "string"
+},
+"layer_10": {
+"data_type": "object_list",
+"object_list": [
+"MaterialName"
+],
+"type": "string"
+},
+"outside_layer": {
+"data_type": "object_list",
+"object_list": [
+"MaterialName"
+],
+"type": "string"
+}
+},
+"required": [
+"outside_layer"
+],
+"type": "object"
+}
+},
+"type": "object"
+},
+"GlobalGeometryRules": {
+"group": "Thermal Zones and Surfaces",
+"legacy_idd": {
+"alphas": {
+"fields": [
+"starting_vertex_position",
+"vertex_entry_direction",
+"coordinate_system",
+"daylighting_reference_point_coordinate_system",
+"rectangular_surface_coordinate_system"
+]
+},
+"field_info": {
+"coordinate_system": {
+"field_name": "Coordinate System",
+"field_type": "a"
+},
+"daylighting_reference_point_coordinate_system": {
+"field_name": "Daylighting Reference Point Coordinate System",
+"field_type": "a"
+},
+"rectangular_surface_coordinate_system": {
+"field_name": "Rectangular Surface Coordinate System",
+"field_type": "a"
+},
+"starting_vertex_position": {
+"field_name": "Starting Vertex Position",
+"field_type": "a"
+},
+"vertex_entry_direction": {
+"field_name": "Vertex Entry Direction",
+"field_type": "a"
+}
+},
+"fields": [
+"starting_vertex_position",
+"vertex_entry_direction",
+"coordinate_system",
+"daylighting_reference_point_coordinate_system",
+"rectangular_surface_coordinate_system"
+],
+"numerics": {
+"fields": []
+}
+},
+"maxProperties": 1,
+"memo": "Specifies the geometric rules used to describe the input of surface vertices and daylighting reference points.",
+"minProperties": 1,
+"patternProperties": {
+".*": {
+"properties": {
+"coordinate_system": {
+"enum": [
+"Relative",
+"World"
+],
+"note": "Relative -- coordinates are entered relative to zone origin World -- all coordinates entered are \"absolute\" for this facility",
+"type": "string"
+},
+"daylighting_reference_point_coordinate_system": {
+"default": "Relative",
+"enum": [
+"",
+"Relative",
+"World"
+],
+"note": "Relative -- coordinates are entered relative to zone origin World -- all coordinates entered are \"absolute\" for this facility",
+"type": "string"
+},
+"rectangular_surface_coordinate_system": {
+"default": "Relative",
+"enum": [
+"",
+"Relative",
+"World"
+],
+"note": "Relative -- Starting corner is entered relative to zone origin World -- Starting corner is entered in \"absolute\"",
+"type": "string"
+},
+"starting_vertex_position": {
+"enum": [
+"LowerLeftCorner",
+"LowerRightCorner",
+"UpperLeftCorner",
+"UpperRightCorner"
+],
+"note": {
+"$str": "66a0d429369a2df5"
+},
+"type": "string"
+},
+"vertex_entry_direction": {
+"enum": [
+"Clockwise",
+"Counterclockwise"
+],
+"type": "string"
+}
+},
+"required": [
+"starting_vertex_position",
+"vertex_entry_direction",
+"coordinate_system"
+],
+"type": "object"
+}
+},
+"type": "object"
+},
+"Material": {
+"additionalProperties": false,
+"group": "Surface Construction Elements",
+"legacy_idd": {
+"alphas": {
+"fields": [
+"name",
+"roughness"
+]
+},
+"field_info": {
+"conductivity": {
+"field_name": "Conductivity",
+"field_type": "n"
+},
+"density": {
+"field_name": "Density",
+"field_type": "n"
+},
+"name": {
+"field_name": "Name",
+"field_type": "a"
+},
+"roughness": {
+"field_name": "Roughness",
+"field_type": "a"
+},
+"solar_absorptance": {
+"field_name": "Solar Absorptance",
+"field_type": "n"
+},
+"solar_absorptance_inside_face": {
+"field_name": "Solar Absorptance Inside Face",
+"field_type": "n"
+},
+"specific_heat": {
+"field_name": "Specific Heat",
+"field_type": "n"
+},
+"thermal_absorptance": {
+"field_name": "Thermal Absorptance",
+"field_type": "n"
+},
+"thermal_absorptance_inside_face": {
+"field_name": "Thermal Absorptance Inside Face",
+"field_type": "n"
+},
+"thickness": {
+"field_name": "Thickness",
+"field_type": "n"
+},
+"visible_absorptance": {
+"field_name": "Visible Absorptance",
+"field_type": "n"
+},
+"visible_absorptance_inside_face": {
+"field_name": "Visible Absorptance Inside Face",
+"field_type": "n"
+}
+},
+"fields": [
+"name",
+"roughness",
+"thickness",
+"conductivity",
+"density",
+"specific_heat",
+"thermal_absorptance",
+"solar_absorptance",
+"visible_absorptance",
+"thermal_absorptance_inside_face",
+"solar_absorptance_inside_face",
+"visible_absorptance_inside_face"
+],
+"numerics": {
+"fields": [
+"thickness",
+"conductivity",
+"density",
+"specific_heat",
+"thermal_absorptance",
+"solar_absorptance",
+"visible_absorptance",
+"thermal_absorptance_inside_face",
+"solar_absorptance_inside_face",
+"visible_absorptance_inside_face"
+]
+}
+},
+"memo": "Regular materials described with full set of thermal properties",
+"min_fields": 6.0,
+"name": {
+"is_required": true,
+"reference": [
+"MaterialName"
+],
+"type": "string"
+},
+"patternProperties": {
+"^.*\\S.*$": {
+"properties": {
+"conductivity": {
+"exclusiveMinimum": 0.0,
+"type": "number",
+"units": "W/m-K"
+},
+"density": {
+"exclusiveMinimum": 0.0,
+"type": "number",
+"units": "kg/m3"
+},
+"roughness": {
+"enum": [
+"MediumRough",
+"MediumSmooth",
+"Rough",
+"Smooth",
+"VeryRough",
+"VerySmooth"
+],
+"type": "string"
+},
+"solar_absorptance": {
+"default": 0.7,
+"maximum": 1.0,
+"minimum": 0.0,
+"type": "number"
+},
+"solar_absorptance_inside_face": {
+"maximum": 1.0,
+"minimum": 0.0,
+"note": {
+"$str": "cb7325b2a98d405f"
+},
+"type": "number"
+},
+"specific_heat": {
+"minimum": 100.0,
+"type": "number",
+"units": "J/kg-K"
+},
+"thermal_absorptance": {
+"default": 0.9,
+"exclusiveMinimum": 0.0,
+"maximum": 0.99999,
+"type": "number"
+},
+"thermal_absorptance_inside_face": {
+"exclusiveMinimum": 0.0,
+"maximum": 0.99999,
+"note": {
+"$str": "d8eba11d109548b7"
+},
+"type": "number"
+},
+"thickness": {
+"exclusiveMinimum": 0.0,
+"ip-units": "in",
+"type": "number",
+"units": "m"
+},
+"visible_absorptance": {
+"default": 0.7,
+"maximum": 1.0,
+"minimum": 0.0,
+"type": "number"
+},
+"visible_absorptance_inside_face": {
+"maximum": 1.0,
+"minimum": 0.0,
+"note": {
+"$str": "99c686680eb77add"
+},
+"type": "number"
+}
+},
+"required": [
+"roughness",
+"thickness",
+"conductivity",
+"density",
+"specific_heat"
+],
+"type": "object"
+}
+},
+"type": "object"
+},
+"Output:Variable": {
+"format": "singleLine",
+"group": "Output Reporting",
+"legacy_idd": {
+"alphas": {
+"fields": [
+"key_value",
+"variable_name",
+"reporting_frequency",
+"schedule_name"
+]
+},
+"field_info": {
+"key_value": {
+"field_name": "Key Value",
+"field_type": "a"
+},
+"reporting_frequency": {
+"field_name": "Reporting Frequency",
+"field_type": "a"
+},
+"schedule_name": {
+"field_name": "Schedule Name",
+"field_type": "a"
+},
+"variable_name": {
+"field_name": "Variable Name",
+"field_type": "a"
+}
+},
+"fields": [
+"key_value",
+"variable_name",
+"reporting_frequency",
+"schedule_name"
+],
+"numerics": {
+"fields": []
+}
+},
+"memo": {
+"$str": "eebb2e0ad36c0320"
+},
+"patternProperties": {
+".*": {
+"properties": {
+"key_value": {
+"default": "*",
+"note": "use '*' (without quotes) to apply this variable to all keys",
+"retaincase": true,
+"type": "string"
+},
+"reporting_frequency": {
+"default": "Hourly",
+"enum": [
+"",
+"Annual",
+"Daily",
+"Detailed",
+"Environment",
+"Hourly",
+"Monthly",
+"RunPeriod",
+"Timestep"
+],
+"note": {
+"$str": "e34d5ca0eced8f7e"
+},
+"type": "string"
+},
+"schedule_name": {
+"data_type": "object_list",
+"object_list": [
+"ScheduleNames"
+],
+"type": "string"
+},
+"variable_name": {
+"data_type": "external_list",
+"external_list": [
+"autoRDDvariable"
+],
+"type": "string"
+}
+},
+"required": [
+"variable_name"
+],
+"type": "object"
+}
+},
+"type": "object"
+},
+"Schedule:Compact": {
+"additionalProperties": false,
+"extensible_size": 1.0,
+"format": "compactSchedule",
+"group": "Schedules",
+"legacy_idd": {
+"alphas": {
+"extensions": [
+"field"
+],
+"fields": [
+"name",
+"schedule_type_limits_name"
+]
+},
+"extensibles": [
+"field"
+],
+"extension": "data",
+"field_info": {
+"field": {
+"field_name": "Field",
+"field_type": "a"
+},
+"name": {
+"field_name": "Name",
+"field_type": "a"
+},
+"schedule_type_limits_name": {
+"field_name": "Schedule Type Limits Name",
+"field_type": "a"
+}
+},
+"fields": [
+"name",
+"schedule_type_limits_name"
+],
+"numerics": {
+"fields": []
+}
+},
+"memo": {
+"$str": "37a2fc6c81bfa99f"
+},
+"min_fields": 5.0,
+"name": {
+"is_required": true,
+"reference": [
+"ScheduleNames"
+],
+"type": "string"
+},
+"patternProperties": {
+"^.*\\S.*$": {
+"properties": {
+"data": {
+"items": {
+"properties": {
+"field": {
+"anyOf": [
+{
+"type": "number"
+},
+{
+"type": "string"
+}
+]
+}
+},
+"type": "object"
+},
+"type": "array"
+},
+"schedule_type_limits_name": {
+"data_type": "object_list",
+"object_list": [
+"ScheduleTypeLimitsNames"
+],
+"type": "string"
+}
+},
+"type": "object"
+}
+},
+"type": "object"
+},
+"Schedule:Constant": {
+"additionalProperties": false,
+"format": "singleLine",
+"group": "Schedules",
+"legacy_idd": {
+"alphas": {
+"fields": [
+"name",
+"schedule_type_limits_name"
+]
+},
+"field_info": {
+"hourly_value": {
+"field_name": "Hourly Value",
+"field_type": "n"
+},
+"name": {
+"field_name": "Name",
+"field_type": "a"
+},
+"schedule_type_limits_name": {
+"field_name": "Schedule Type Limits Name",
+"field_type": "a"
+}
+},
+"fields": [
+"name",
+"schedule_type_limits_name",
+"hourly_value"
+],
+"numerics": {
+"fields": [
+"hourly_value"
+]
+}
+},
+"memo": "Constant hourly value for entire year.",
+"name": {
+"is_required": true,
+"reference": [
+"ScheduleNames"
+],
+"type": "string"
+},
+"patternProperties": {
+"^.*\\S.*$": {
+"properties": {
+"hourly_value": {
+"default": 0.0,
+"type": "number"
+},
+"schedule_type_limits_name": {
+"data_type": "object_list",
+"object_list": [
+"ScheduleTypeLimitsNames"
+],
+"type": "string"
+}
+},
+"type": "object"
+}
+},
+"type": "object"
+},
+"ScheduleTypeLimits": {
+"additionalProperties": false,
+"group": "Schedules",
+"legacy_idd": {
+"alphas": {
+"fields": [
+"name",
+"numeric_type",
+"unit_type"
+]
+},
+"field_info": {
+"lower_limit_value": {
+"field_name": "Lower Limit Value",
+"field_type": "n"
+},
+"name": {
+"field_name": "Name",
+"field_type": "a"
+},
+"numeric_type": {
+"field_name": "Numeric Type",
+"field_type": "a"
+},
+"unit_type": {
+"field_name": "Unit Type",
+"field_type": "a"
+},
+"upper_limit_value": {
+"field_name": "Upper Limit Value",
+"field_type": "n"
+}
+},
+"fields": [
+"name",
+"lower_limit_value",
+"upper_limit_value",
+"numeric_type",
+"unit_type"
+],
+"numerics": {
+"fields": [
+"lower_limit_value",
+"upper_limit_value"
+]
+}
+},
+"memo": "ScheduleTypeLimits specifies the data types and limits for the values contained in schedules",
+"name": {
+"is_required": true,
+"note": "used to validate schedule types in various schedule objects",
+"reference": [
+"ScheduleTypeLimitsNames"
+],
+"type": "string"
+},
+"patternProperties": {
+"^.*\\S.*$": {
+"properties": {
+"lower_limit_value": {
+"note": "lower limit (real or integer) for the Schedule Type. e.g. if fraction, this is 0.0",
+"type": "number",
+"unitsBasedOnField": "unit_type"
+},
+"numeric_type": {
+"enum": [
+"Continuous",
+"Discrete"
+],
+"note": {
+"$str": "22f399a3ce921d5e"
+},
+"type": "string"
+},
+"unit_type": {
+"default": "Dimensionless",
+"enum": [
+"",
+"ActivityLevel",
+"Angle",
+"Availability",
+"Capacity",
+"Control",
+"ConvectionCoefficient",
+"DeltaTemperature",
+"Dimensionless",
+"Mode",
+"Percent",
+"Power",
+"PrecipitationRate",
+"Temperature",
+"Velocity"
+],
+"note": {
+"$str": "03ef5e8a23fc77fa"
+},
+"type": "string"
+},
+"upper_limit_value": {
+"note": "upper limit (real or integer) for the Schedule Type. e.g. if fraction, this is 1.0",
+"type": "number",
+"unitsBasedOnField": "unit_type"
+}
+},
+"type": "object"
+}
+},
+"type": "object"
+},
+"SimulationControl": {
+"group": "Simulation Parameters",
+"legacy_idd": {
+"alphas": {
+"fields": [
+"do_zone_sizing_calculation",
+"do_system_sizing_calculation",
+"do_plant_sizing_calculation",
+"run_simulation_for_sizing_periods",
+"run_simulation_for_weather_file_run_periods",
+"do_hvac_sizing_simulation_for_sizing_periods"
+]
+},
+"field_info": {
+"do_hvac_sizing_simulation_for_sizing_periods": {
+"field_name": "Do HVAC Sizing Simulation for Sizing Periods",
+"field_type": "a"
+},
+"do_plant_sizing_calculation": {
+"field_name": "Do Plant Sizing Calculation",
+"field_type": "a"
+},
+"do_system_sizing_calculation": {
+"field_name": "Do System Sizing Calculation",
+"field_type": "a"
+},
+"do_zone_sizing_calculation": {
+"field_name": "Do Zone Sizing Calculation",
+"field_type": "a"
+},
+"maximum_number_of_hvac_sizing_simulation_passes": {
+"field_name": "Maximum Number of HVAC Sizing Simulation Passes",
+"field_type": "n"
+},
+"run_simulation_for_sizing_periods": {
+"field_name": "Run Simulation for Sizing Periods",
+"field_type": "a"
+},
+"run_simulation_for_weather_file_run_periods": {
+"field_name": "Run Simulation for Weather File Run Periods",
+"field_type": "a"
+}
+},
+"fields": [
+"do_zone_sizing_calculation",
+"do_system_sizing_calculation",
+"do_plant_sizing_calculation",
+"run_simulation_for_sizing_periods",
+"run_simulation_for_weather_file_run_periods",
+"do_hvac_sizing_simulation_for_sizing_periods",
+"maximum_number_of_hvac_sizing_simulation_passes"
+],
+"numerics": {
+"fields": [
+"maximum_number_of_hvac_sizing_simulation_passes"
+]
+}
+},
+"maxProperties": 1,
+"memo": {
+"$str": "bdfe41967d78b113"
+},
+"min_fields": 7.0,
+"patternProperties": {
+".*": {
+"properties": {
+"do_hvac_sizing_simulation_for_sizing_periods": {
+"default": "No",
+"enum": [
+"",
+"No",
+"Yes"
+],
+"note": {
+"$str": "c78252faf9586b55"
+},
+"type": "string"
+},
+"do_plant_sizing_calculation": {
+"default": "No",
+"enum": [
+"",
+"No",
+"Yes"
+],
+"note": "If Yes, Plant sizing is accomplished from corresponding Sizing:Plant objects and autosize fields.",
+"type": "string"
+},
+"do_system_sizing_calculation": {
+"default": "No",
+"enum": [
+"",
+"No",
+"Yes"
+],
+"note": "If Yes, System sizing is accomplished from corresponding Sizing:System objects and autosize fields. If Yes, Zone sizing (previous field) must also be Yes.",
+"type": "string"
+},
+"do_zone_sizing_calculation": {
+"default": "No",
+"enum": [
+"",
+"No",
+"Yes"
+],
+"note": "If Yes, Zone sizing is accomplished from corresponding Sizing:Zone objects and autosize fields.",
+"type": "string"
+},
+"maximum_number_of_hvac_sizing_simulation_passes": {
+"default": 1,
+"minimum": 1,
+"note": {
+"$str": "6b4806c67c43f525"
+},
+"type": "integer"
+},
+"run_simulation_for_sizing_periods": {
+"default": "Yes",
+"enum": [
+"",
+"No",
+"Yes"
+],
+"note": "If Yes, SizingPeriod:* objects are executed and results from those may be displayed..",
+"type": "string"
+},
+"run_simulation_for_weather_file_run_periods": {
+"default": "Yes",
+"enum": [
+"",
+"No",
+"Yes"
+],
+"note": "If Yes, RunPeriod:* objects are executed and results from those may be displayed..",
+"type": "string"
+}
+},
+"type": "object"
+}
+},
+"type": "object"
+},
+"Timestep": {
+"format": "singleLine",
+"group": "Simulation Parameters",
+"legacy_idd": {
+"alphas": {
+"fields": []
+},
+"field_info": {
+"number_of_timesteps_per_hour": {
+"field_name": "Number of Timesteps per Hour",
+"field_type": "n"
+}
+},
+"fields": [
+"number_of_timesteps_per_hour"
+],
+"numerics": {
+"fields": [
+"number_of_timesteps_per_hour"
+]
+}
+},
+"maxProperties": 1,
+"memo": {
+"$str": "03b6f1447d7ca63b"
+},
+"patternProperties": {
+".*": {
+"properties": {
+"number_of_timesteps_per_hour": {
+"default": 6,
+"maximum": 60,
+"minimum": 1,
+"note": {
+"$str": "dc2498cdbd24f5be"
+},
+"type": "integer"
+}
+},
+"type": "object"
+}
+},
+"type": "object"
+},
+"Version": {
+"format": "singleLine",
+"group": "Simulation Parameters",
+"legacy_idd": {
+"alphas": {
+"fields": [
+"version_identifier"
+]
+},
+"field_info": {
+"version_identifier": {
+"field_name": "Version Identifier",
+"field_type": "a"
+}
+},
+"fields": [
+"version_identifier"
+],
+"numerics": {
+"fields": []
+}
+},
+"maxProperties": 1,
+"memo": "Specifies the EnergyPlus version of the IDF file.",
+"patternProperties": {
+".*": {
+"properties": {
+"version_identifier": {
+"default": 25.2,
+"type": "string"
+}
+},
+"type": "object"
+}
+},
+"type": "object"
+},
+"Zone": {
+"additionalProperties": false,
+"format": "vertices",
+"group": "Thermal Zones and Surfaces",
+"legacy_idd": {
+"alphas": {
+"fields": [
+"name",
+"zone_inside_convection_algorithm",
+"zone_outside_convection_algorithm",
+"part_of_total_floor_area"
+]
+},
+"field_info": {
+"ceiling_height": {
+"field_name": "Ceiling Height",
+"field_type": "n"
+},
+"direction_of_relative_north": {
+"field_name": "Direction of Relative North",
+"field_type": "n"
+},
+"floor_area": {
+"field_name": "Floor Area",
+"field_type": "n"
+},
+"multiplier": {
+"field_name": "Multiplier",
+"field_type": "n"
+},
+"name": {
+"field_name": "Name",
+"field_type": "a"
+},
+"part_of_total_floor_area": {
+"field_name": "Part of Total Floor Area",
+"field_type": "a"
+},
+"type": {
+"field_name": "Type",
+"field_type": "n"
+},
+"volume": {
+"field_name": "Volume",
+"field_type": "n"
+},
+"x_origin": {
+"field_name": "X Origin",
+"field_type": "n"
+},
+"y_origin": {
+"field_name": "Y Origin",
+"field_type": "n"
+},
+"z_origin": {
+"field_name": "Z Origin",
+"field_type": "n"
+},
+"zone_inside_convection_algorithm": {
+"field_name": "Zone Inside Convection Algorithm",
+"field_type": "a"
+},
+"zone_outside_convection_algorithm": {
+"field_name": "Zone Outside Convection Algorithm",
+"field_type": "a"
+}
+},
+"fields": [
+"name",
+"direction_of_relative_north",
+"x_origin",
+"y_origin",
+"z_origin",
+"type",
+"multiplier",
+"ceiling_height",
+"volume",
+"floor_area",
+"zone_inside_convection_algorithm",
+"zone_outside_convection_algorithm",
+"part_of_total_floor_area"
+],
+"numerics": {
+"fields": [
+"direction_of_relative_north",
+"x_origin",
+"y_origin",
+"z_origin",
+"type",
+"multiplier",
+"ceiling_height",
+"volume",
+"floor_area"
+]
+}
+},
+"memo": {
+"$str": "c87dd099ccb5329a"
+},
+"name": {
+"is_required": true,
+"note": "Name of the Zone. This name must be unique across Zone, Space, ZoneList, and SpaceList names.",
+"reference": [
+"AirflowNetworkNodeAndZoneNames",
+"OutFaceEnvNames",
+"ZoneAndZoneListAndSpaceAndSpaceListNames",
+"ZoneAndZoneListNames",
+"ZoneNames"
+],
+"type": "string"
+},
+"patternProperties": {
+"^.*\\S.*$": {
+"properties": {
+"ceiling_height": {
+"anyOf": [
+{
+"type": "number"
+},
+{
+"enum": [
+"",
+"Autocalculate"
+],
+"type": "string"
+}
+],
+"default": "Autocalculate",
+"note": {
+"$str": "0444be4c7973e4d8"
+},
+"units": "m"
+},
+"direction_of_relative_north": {
+"default": 0.0,
+"type": "number",
+"units": "deg"
+},
+"floor_area": {
+"anyOf": [
+{
+"type": "number"
+},
+{
+"enum": [
+"",
+"Autocalculate"
+],
+"type": "string"
+}
+],
+"default": "Autocalculate",
+"note": {
+"$str": "6384ee9dca24408f"
+},
+"units": "m2"
+},
+"multiplier": {
+"default": 1,
+"minimum": 1,
+"type": "integer"
+},
+"part_of_total_floor_area": {
+"default": "Yes",
+"enum": [
+"",
+"No",
+"Yes"
+],
+"type": "string"
+},
+"type": {
+"default": 1,
+"maximum": 1,
+"minimum": 1,
+"type": "integer"
+},
+"volume": {
+"anyOf": [
+{
+"type": "number"
+},
+{
+"enum": [
+"",
+"Autocalculate"
+],
+"type": "string"
+}
+],
+"default": "Autocalculate",
+"note": {
+"$str": "fb6610434570e92c"
+},
+"units": "m3"
+},
+"x_origin": {
+"default": 0.0,
+"type": "number",
+"units": "m"
+},
+"y_origin": {
+"default": 0.0,
+"type": "number",
+"units": "m"
+},
+"z_origin": {
+"default": 0.0,
+"type": "number",
+"units": "m"
+},
+"zone_inside_convection_algorithm": {
+"enum": [
+"",
+"ASTMC1340",
+"AdaptiveConvectionAlgorithm",
+"CeilingDiffuser",
+"Simple",
+"TARP",
+"TrombeWall"
+],
+"note": {
+"$str": "28a0acd20d9ca43b"
+},
+"type": "string"
+},
+"zone_outside_convection_algorithm": {
+"enum": [
+"",
+"AdaptiveConvectionAlgorithm",
+"DOE-2",
+"MoWiTT",
+"SimpleCombined",
+"TARP"
+],
+"note": {
+"$str": "8b4dfc91aff785c8"
+},
+"type": "string"
+}
+},
+"type": "object"
+}
+},
+"type": "object"
+}
+},
+"required": [
+"Building",
+"GlobalGeometryRules"
+]
+},
+"ja00c771407e8c99": {
+"group": "Simulation Parameters",
+"legacy_idd": {
+"alphas": {
+"fields": [
+"do_zone_sizing_calculation",
+"do_system_sizing_calculation",
+"do_plant_sizing_calculation",
+"run_simulation_for_sizing_periods",
+"run_simulation_for_weather_file_run_periods",
+"do_hvac_sizing_simulation_for_sizing_periods"
+]
+},
+"field_info": {
+"do_hvac_sizing_simulation_for_sizing_periods": {
+"field_name": "Do HVAC Sizing Simulation for Sizing Periods",
+"field_type": "a"
+},
+"do_plant_sizing_calculation": {
+"field_name": "Do Plant Sizing Calculation",
+"field_type": "a"
+},
+"do_system_sizing_calculation": {
+"field_name": "Do System Sizing Calculation",
+"field_type": "a"
+},
+"do_zone_sizing_calculation": {
+"field_name": "Do Zone Sizing Calculation",
+"field_type": "a"
+},
+"maximum_number_of_hvac_sizing_simulation_passes": {
+"field_name": "Maximum Number of HVAC Sizing Simulation Passes",
+"field_type": "n"
+},
+"run_simulation_for_sizing_periods": {
+"field_name": "Run Simulation for Sizing Periods",
+"field_type": "a"
+},
+"run_simulation_for_weather_file_run_periods": {
+"field_name": "Run Simulation for Weather File Run Periods",
+"field_type": "a"
+}
+},
+"fields": [
+"do_zone_sizing_calculation",
+"do_system_sizing_calculation",
+"do_plant_sizing_calculation",
+"run_simulation_for_sizing_periods",
+"run_simulation_for_weather_file_run_periods",
+"do_hvac_sizing_simulation_for_sizing_periods",
+"maximum_number_of_hvac_sizing_simulation_passes"
+],
+"numerics": {
+"fields": [
+"maximum_number_of_hvac_sizing_simulation_passes"
+]
+}
+},
+"maxProperties": 1,
+"memo": {
+"$str": "bdfe41967d78b113"
+},
+"min_fields": 7.0,
+"patternProperties": {
+".*": {
+"properties": {
+"do_hvac_sizing_simulation_for_sizing_periods": {
+"default": "No",
+"enum": [
+"",
+"No",
+"Yes"
+],
+"note": {
+"$str": "c78252faf9586b55"
+},
+"type": "string"
+},
+"do_plant_sizing_calculation": {
+"default": "No",
+"enum": [
+"",
+"No",
+"Yes"
+],
+"note": "If Yes, Plant sizing is accomplished from corresponding Sizing:Plant objects and autosize fields.",
+"type": "string"
+},
+"do_system_sizing_calculation": {
+"default": "No",
+"enum": [
+"",
+"No",
+"Yes"
+],
+"note": "If Yes, System sizing is accomplished from corresponding Sizing:System objects and autosize fields. If Yes, Zone sizing (previous field) must also be Yes.",
+"type": "string"
+},
+"do_zone_sizing_calculation": {
+"default": "No",
+"enum": [
+"",
+"No",
+"Yes"
+],
+"note": "If Yes, Zone sizing is accomplished from corresponding Sizing:Zone objects and autosize fields.",
+"type": "string"
+},
+"maximum_number_of_hvac_sizing_simulation_passes": {
+"default": 1,
+"minimum": 1,
+"note": {
+"$str": "6b4806c67c43f525"
+},
+"type": "integer"
+},
+"run_simulation_for_sizing_periods": {
+"default": "Yes",
+"enum": [
+"",
+"No",
+"Yes"
+],
+"note": "If Yes, SizingPeriod:* objects are executed and results from those may be displayed..",
+"type": "string"
+},
+"run_simulation_for_weather_file_run_periods": {
+"default": "Yes",
+"enum": [
+"",
+"No",
+"Yes"
+],
+"note": "If Yes, RunPeriod:* objects are executed and results from those may be displayed..",
+"type": "string"
+}
+},
+"type": "object"
+}
+},
+"type": "object"
+},
+"jb16832551ec725b": {
+"alphas": {
+"fields": [
+"do_zone_sizing_calculation",
+"do_system_sizing_calculation",
+"do_plant_sizing_calculation",
+"run_simulation_for_sizing_periods",
+"run_simulation_for_weather_file_run_periods",
+"do_hvac_sizing_simulation_for_sizing_periods"
+]
+},
+"field_info": {
+"do_hvac_sizing_simulation_for_sizing_periods": {
+"field_name": "Do HVAC Sizing Simulation for Sizing Periods",
+"field_type": "a"
+},
+"do_plant_sizing_calculation": {
+"field_name": "Do Plant Sizing Calculation",
+"field_type": "a"
+},
+"do_system_sizing_calculation": {
+"field_name": "Do System Sizing Calculation",
+"field_type": "a"
+},
+"do_zone_sizing_calculation": {
+"field_name": "Do Zone Sizing Calculation",
+"field_type": "a"
+},
+"maximum_number_of_hvac_sizing_simulation_passes": {
+"field_name": "Maximum Number of HVAC Sizing Simulation Passes",
+"field_type": "n"
+},
+"run_simulation_for_sizing_periods": {
+"field_name": "Run Simulation for Sizing Periods",
+"field_type": "a"
+},
+"run_simulation_for_weather_file_run_periods": {
+"field_name": "Run Simulation for Weather File Run Periods",
+"field_type": "a"
+}
+},
+"fields": [
+"do_zone_sizing_calculation",
+"do_system_sizing_calculation",
+"do_plant_sizing_calculation",
+"run_simulation_for_sizing_periods",
+"run_simulation_for_weather_file_run_periods",
+"do_hvac_sizing_simulation_for_sizing_periods",
+"maximum_number_of_hvac_sizing_simulation_passes"
+],
+"numerics": {
+"fields": [
+"maximum_number_of_hvac_sizing_simulation_passes"
+]
+}
+},
+"jb3997f6c8a09cc2": {
+"alphas": {
+"fields": [
+"name",
+"outside_layer",
+"layer_2",
+"layer_3",
+"layer_4",
+"layer_5",
+"layer_6",
+"layer_7",
+"layer_8",
+"layer_9",
+"layer_10"
+]
+},
+"field_info": {
+"layer_2": {
+"field_name": "Layer 2",
+"field_type": "a"
+},
+"layer_3": {
+"field_name": "Layer 3",
+"field_type": "a"
+},
+"layer_4": {
+"field_name": "Layer 4",
+"field_type": "a"
+},
+"layer_5": {
+"field_name": "Layer 5",
+"field_type": "a"
+},
+"layer_6": {
+"field_name": "Layer 6",
+"field_type": "a"
+},
+"layer_7": {
+"field_name": "Layer 7",
+"field_type": "a"
+},
+"layer_8": {
+"field_name": "Layer 8",
+"field_type": "a"
+},
+"layer_9": {
+"field_name": "Layer 9",
+"field_type": "a"
+},
+"layer_10": {
+"field_name": "Layer 10",
+"field_type": "a"
+},
+"name": {
+"field_name": "Name",
+"field_type": "a"
+},
+"outside_layer": {
+"field_name": "Outside Layer",
+"field_type": "a"
+}
+},
+"fields": [
+"name",
+"outside_layer",
+"layer_2",
+"layer_3",
+"layer_4",
+"layer_5",
+"layer_6",
+"layer_7",
+"layer_8",
+"layer_9",
+"layer_10"
+],
+"numerics": {
+"fields": []
+}
+},
+"jb411159b53cd8b7": {
+"alphas": {
+"fields": [
+"name",
+"numeric_type",
+"unit_type"
+]
+},
+"field_info": {
+"lower_limit_value": {
+"field_name": "Lower Limit Value",
+"field_type": "n"
+},
+"name": {
+"field_name": "Name",
+"field_type": "a"
+},
+"numeric_type": {
+"field_name": "Numeric Type",
+"field_type": "a"
+},
+"unit_type": {
+"field_name": "Unit Type",
+"field_type": "a"
+},
+"upper_limit_value": {
+"field_name": "Upper Limit Value",
+"field_type": "n"
+}
+},
+"fields": [
+"name",
+"lower_limit_value",
+"upper_limit_value",
+"numeric_type",
+"unit_type"
+],
+"numerics": {
+"fields": [
+"lower_limit_value",
+"upper_limit_value"
+]
+}
+},
+"jbff2eb6bdb13889": {
+"additionalProperties": false,
+"extensible_size": 1.0,
+"format": "compactSchedule",
+"group": "Schedules",
+"legacy_idd": {
+"alphas": {
+"extensions": [
+"field"
+],
+"fields": [
+"name",
+"schedule_type_limits_name"
+]
+},
+"extensibles": [
+"field"
+],
+"extension": "data",
+"field_info": {
+"field": {
+"field_name": "Field",
+"field_type": "a"
+},
+"name": {
+"field_name": "Name",
+"field_type": "a"
+},
+"schedule_type_limits_name": {
+"field_name": "Schedule Type Limits Name",
+"field_type": "a"
+}
+},
+"fields": [
+"name",
+"schedule_type_limits_name"
+],
+"numerics": {
+"fields": []
+}
+},
+"memo": {
+"$str": "37a2fc6c81bfa99f"
+},
+"min_fields": 5.0,
+"name": {
+"is_required": true,
+"reference": [
+"ScheduleNames"
+],
+"type": "string"
+},
+"patternProperties": {
+"^.*\\S.*$": {
+"properties": {
+"data": {
+"items": {
+"properties": {
+"field": {
+"anyOf": [
+{
+"type": "number"
+},
+{
+"type": "string"
+}
+]
+}
+},
+"type": "object"
+},
+"type": "array"
+},
+"schedule_type_limits_name": {
+"data_type": "object_list",
+"object_list": [
+"ScheduleTypeLimitsNames"
+],
+"type": "string"
+}
+},
+"type": "object"
+}
+},
+"type": "object"
+},
+"jc8868a410119caf": {
+"group": "Thermal Zones and Surfaces",
+"legacy_idd": {
+"alphas": {
+"fields": [
+"starting_vertex_position",
+"vertex_entry_direction",
+"coordinate_system",
+"daylighting_reference_point_coordinate_system",
+"rectangular_surface_coordinate_system"
+]
+},
+"field_info": {
+"coordinate_system": {
+"field_name": "Coordinate System",
+"field_type": "a"
+},
+"daylighting_reference_point_coordinate_system": {
+"field_name": "Daylighting Reference Point Coordinate System",
+"field_type": "a"
+},
+"rectangular_surface_coordinate_system": {
+"field_name": "Rectangular Surface Coordinate System",
+"field_type": "a"
+},
+"starting_vertex_position": {
+"field_name": "Starting Vertex Position",
+"field_type": "a"
+},
+"vertex_entry_direction": {
+"field_name": "Vertex Entry Direction",
+"field_type": "a"
+}
+},
+"fields": [
+"starting_vertex_position",
+"vertex_entry_direction",
+"coordinate_system",
+"daylighting_reference_point_coordinate_system",
+"rectangular_surface_coordinate_system"
+],
+"numerics": {
+"fields": []
+}
+},
+"maxProperties": 1,
+"memo": "Specifies the geometric rules used to describe the input of surface vertices and daylighting reference points.",
+"minProperties": 1,
+"patternProperties": {
+".*": {
+"properties": {
+"coordinate_system": {
+"enum": [
+"Relative",
+"World"
+],
+"note": "Relative -- coordinates are entered relative to zone origin World -- all coordinates entered are \"absolute\" for this facility",
+"type": "string"
+},
+"daylighting_reference_point_coordinate_system": {
+"default": "Relative",
+"enum": [
+"",
+"Relative",
+"World"
+],
+"note": "Relative -- coordinates are entered relative to zone origin World -- all coordinates entered are \"absolute\" for this facility",
+"type": "string"
+},
+"rectangular_surface_coordinate_system": {
+"default": "Relative",
+"enum": [
+"",
+"Relative",
+"World"
+],
+"note": "Relative -- Starting corner is entered relative to zone origin World -- Starting corner is entered in \"absolute\"",
+"type": "string"
+},
+"starting_vertex_position": {
+"enum": [
+"LowerLeftCorner",
+"LowerRightCorner",
+"UpperLeftCorner",
+"UpperRightCorner"
+],
+"note": {
+"$str": "66a0d429369a2df5"
+},
+"type": "string"
+},
+"vertex_entry_direction": {
+"enum": [
+"Clockwise",
+"Counterclockwise"
+],
+"type": "string"
+}
+},
+"required": [
+"starting_vertex_position",
+"vertex_entry_direction",
+"coordinate_system"
+],
+"type": "object"
+}
+},
+"type": "object"
+},
+"jd02cb9b3acb1234": {
+"SimulationControl": {
+"SimulationControl 1": {
+"do_hvac_sizing_simulation_for_sizing_periods": "No",
+"do_plant_sizing_calculation": "No",
+"do_system_sizing_calculation": "No",
+"do_zone_sizing_calculation": "Yes",
+"idf_max_extensible_fields": 0,
+"idf_max_fields": 7,
+"idf_order": 2,
+"maximum_number_of_hvac_sizing_simulation_passes": 1,
+"run_simulation_for_sizing_periods": "Yes",
+"run_simulation_for_weather_file_run_periods": "Yes"
+}
+},
+"Version": {
+"Version 1": {
+"idf_max_extensible_fields": 0,
+"idf_max_fields": 1,
+"idf_order": 1,
+"version_identifier": "25.2"
+}
+}
+},
+"jdba82caec2c5805": {
+"construction_name": "Wall",
+"idf_max_extensible_fields": 11,
+"idf_max_fields": 22,
+"idf_order": 14,
+"name": "W1",
+"number_of_vertices": 4,
+"outside_boundary_condition": "Outdoors",
+"sun_exposure": "SunExposed",
+"surface_type": "Wall",
+"vertices": [
+{
+"vertex_x_coordinate": 0,
+"vertex_y_coordinate": 0,
+"vertex_z_coordinate": 3
+},
+{
+"vertex_x_coordinate": 0,
+"vertex_y_coordinate": 0,
+"vertex_z_coordinate": 0
+},
+{
+"vertex_x_coordinate": 10,
+"vertex_z_coordinate": 0
+},
+{
+"vertex_x_coordinate": 10,
+"vertex_y_coordinate": 0
+}
+],
+"view_factor_to_ground": 0.5,
+"wind_exposure": "WindExposed",
+"zone_name": "Z1"
+},
+"jfcd4b671a70067c": {
+"alphas": {
+"fields": [
+"starting_vertex_position",
+"vertex_entry_direction",
+"coordinate_system",
+"daylighting_reference_point_coordinate_system",
+"rectangular_surface_coordinate_system"
+]
+},
+"field_info": {
+"coordinate_system": {
+"field_name": "Coordinate System",
+"field_type": "a"
+},
+"daylighting_reference_point_coordinate_system": {
+"field_name": "Daylighting Reference Point Coordinate System",
+"field_type": "a"
+},
+"rectangular_surface_coordinate_system": {
+"field_name": "Rectangular Surface Coordinate System",
+"field_type": "a"
+},
+"starting_vertex_position": {
+"field_name": "Starting Vertex Position",
+"field_type": "a"
+},
+"vertex_entry_direction": {
+"field_name": "Vertex Entry Direction",
+"field_type": "a"
+}
+},
+"fields": [
+"starting_vertex_position",
+"vertex_entry_direction",
+"coordinate_system",
+"daylighting_reference_point_coordinate_system",
+"rectangular_surface_coordinate_system"
+],
+"numerics": {
+"fields": []
+}
+}
+}

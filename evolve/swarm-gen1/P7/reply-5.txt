@@ -1,0 +1,28 @@
+#### FILE u13.mojo
+def A(B: Int, D: Int) -> Int:
+    var E = B // D
+    if B % D != 0 and ((B < 0) != (D < 0)):
+        E += 1
+    var F = B - E * D
+    return E * 10 + (-F if F < 0 else F)
+
+#### FILE u14.mojo
+def A(mut B: Int, D: Int):
+    for E in range(D):
+        B += 1
+
+#### FILE u15.mojo
+trait IntFn(Copyable, Movable):
+    def call(self, E: Int) -> Int:
+        ...
+
+@fieldwise_init
+struct Clamp(IntFn, Copyable, Movable):
+    var B: Int
+    var D: Int
+
+    def call(self, E: Int) -> Int:
+        return self.B if E < self.B else (self.D if E > self.D else E)
+
+def A(B: Int, D: Int) -> Clamp:
+    return Clamp(B, D)

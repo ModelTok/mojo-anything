@@ -1,0 +1,56 @@
+; ModuleID = 'evolve/whole/feasibility/f1-f3/work/cpp/F6.orig.cpp'
+source_filename = "evolve/whole/feasibility/f1-f3/work/cpp/F6.orig.cpp"
+target datalayout = "e-m:e-p270:32:32-p271:32:32-p272:64:64-i64:64-i128:128-f80:128-n8:16:32:64-S128"
+target triple = "x86_64-unknown-linux-gnu"
+
+; Function Attrs: mustprogress noinline nounwind uwtable
+define dso_local double @ep_F6(double noundef %0, double noundef %1, double noundef %2, double noundef %3, double noundef %4, double noundef %5, double noundef %6) #0 {
+  %8 = alloca double, align 8
+  %9 = alloca double, align 8
+  %10 = alloca double, align 8
+  %11 = alloca double, align 8
+  %12 = alloca double, align 8
+  %13 = alloca double, align 8
+  %14 = alloca double, align 8
+  store double %0, ptr %8, align 8
+  store double %1, ptr %9, align 8
+  store double %2, ptr %10, align 8
+  store double %3, ptr %11, align 8
+  store double %4, ptr %12, align 8
+  store double %5, ptr %13, align 8
+  store double %6, ptr %14, align 8
+  %15 = load double, ptr %9, align 8
+  %16 = load double, ptr %8, align 8
+  %17 = load double, ptr %10, align 8
+  %18 = load double, ptr %8, align 8
+  %19 = load double, ptr %11, align 8
+  %20 = load double, ptr %8, align 8
+  %21 = load double, ptr %12, align 8
+  %22 = load double, ptr %8, align 8
+  %23 = load double, ptr %13, align 8
+  %24 = load double, ptr %8, align 8
+  %25 = load double, ptr %14, align 8
+  %26 = fmul double %24, %25
+  %27 = fadd double %23, %26
+  %28 = fmul double %22, %27
+  %29 = fadd double %21, %28
+  %30 = fmul double %20, %29
+  %31 = fadd double %19, %30
+  %32 = fmul double %18, %31
+  %33 = fadd double %17, %32
+  %34 = fmul double %16, %33
+  %35 = fadd double %15, %34
+  ret double %35
+}
+
+attributes #0 = { mustprogress noinline nounwind uwtable "frame-pointer"="all" "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
+
+!llvm.module.flags = !{!0, !1, !2, !3, !4}
+!llvm.ident = !{!5}
+
+!0 = !{i32 1, !"wchar_size", i32 4}
+!1 = !{i32 8, !"PIC Level", i32 2}
+!2 = !{i32 7, !"PIE Level", i32 2}
+!3 = !{i32 7, !"uwtable", i32 2}
+!4 = !{i32 7, !"frame-pointer", i32 2}
+!5 = !{!"clang version 22.1.8 (https://github.com/conda-forge/clangdev-feedstock ea395ac6404d6e02629177af708e8855d6389063)"}

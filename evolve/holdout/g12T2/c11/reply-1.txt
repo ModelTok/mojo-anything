@@ -1,0 +1,44 @@
+#### FILE collatz_steps_capped.mojo
+def collatz(n: Int, cap: Int) -> Int:
+    var x = n
+    var steps = 0
+    while x != 1 and steps < cap:
+        if x % 2 == 0:
+            x //= 2
+        else:
+            x = 3 * x + 1
+        steps += 1
+    return steps
+
+#### FILE running_apply.mojo
+trait IntFn(Copyable, Movable):
+    def call(self, x: Int) -> Int:
+        ...
+
+
+struct DoubleR(IntFn, Copyable, Movable):
+    def call(self, x: Int) -> Int:
+        return 2 * x
+
+
+def running_apply[F: IntFn](f: F, x: Int, n: Int):
+    var cur = x
+    for _ in range(n):
+        cur = f.call(cur)
+
+#### FILE scale_then_offset.mojo
+trait FloatFn(Copyable, Movable):
+    def call(self, x: Float64) -> Float64:
+        ...
+
+
+struct ScaleOffset(FloatFn, Copyable, Movable):
+    var s: Float64
+    var o: Float64
+
+    def call(self, x: Float64) -> Float64:
+        return x * self.s + self.o
+
+
+def scale_then_offset(s: Float64, o: Float64) -> ScaleOffset:
+    return ScaleOffset(s, o)

@@ -1,0 +1,44 @@
+from emberjson import Array, Object, Value
+from std.ffi import c_char
+from std.ffi import c_int
+from std.ffi import c_double
+from std.ffi import c_void_p
+from std.ffi import external_call
+from std.ffi import get_global
+
+def q35(mut self, q24: String, mut q28: Int) raises -> Value:
+    self.q43(q24, q28)
+    var save_i = q28
+    while True:
+        if save_i == self.q14:
+            break
+        var c = q24.as_bytes()[save_i]
+        if c == self.q15 or c == 10 or c == 13:
+            break
+        save_i += 1
+    var diff = save_i - q28
+    var q2 = String(q24[byte=q28:save_i])
+    self.q12 += diff
+    q28 = save_i
+    var plus_sign = 0
+    if q2.as_bytes()[0] == 43:
+        plus_sign = 1
+    var n = q2.byte_length()
+    var buf = q2.as_bytes()
+    var end_ptr = Pointer[UInt8]()
+    var val = external_call["strtod", c_double](buf.unsafe_ptr() + plus_sign, UnsafePointer[UnsafePointer[UInt8]](end_ptr))
+    var consumed = Int(end_ptr - buf.unsafe_ptr())
+    if consumed == plus_sign:
+        return self.q38(q2)
+    if consumed != n:
+        var initial_ptr = consumed
+        while self.q15 != 32 and consumed != n:
+            if q2.as_bytes()[consumed] != 32:
+                break
+            consumed += 1
+        if consumed == n:
+            q28 -= (n - initial_ptr)
+            self.q12 -= (n - initial_ptr)
+            return val
+        return self.q38(q2)
+    return val

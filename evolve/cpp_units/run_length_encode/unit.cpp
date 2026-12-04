@@ -1,0 +1,1 @@
+std::string run_length_encode(std::string s){ int n=(int)s.size(); std::string result=""; int i=0; while(i<n){ char c=s[i]; int run=1; while(i+run<n && s[i+run]==c) run++; result+=c; result+=std::to_string(run); i+=run; } return result; }

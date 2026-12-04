@@ -1,0 +1,12 @@
+def gcd3(a: Int, b: Int) -> Int:
+    var x = a
+    var y = b
+    while y != 0:
+        var t = y
+        y = x % y
+        x = t
+    return x
+
+def reduce_num(num: Int, den: Int) -> Int:
+    var an = -num if num < 0 else num
+    var ad = -

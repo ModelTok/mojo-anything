@@ -1,0 +1,17 @@
+from emberjson import Array, Object, Value
+
+def q37(mut self, q24: String, mut q28: Int) raises -> q1:
+    self.q43(q24, q28)
+    if q28 == self.q14:
+        return q1.q4
+    var c = q24[byte=q28]
+    if c == self.q15:
+        self.q40(q28, self.q12)
+        return q1.q5
+    if c == 10:
+        self.q40(q28, self.q11)
+        self.q13 = q28
+        self.q12 = 0
+        return q1.q6
+    self.q40(q28, self.q12)
+    return q1.q7

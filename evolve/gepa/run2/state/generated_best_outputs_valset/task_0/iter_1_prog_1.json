@@ -1,0 +1,1 @@
+"def binary_search(arr: List[Int], target: Int) -> Int:\n    var lo = 0\n    var hi = len(arr) - 1\n    while lo <= hi:\n        var mid = lo + (hi - lo) // 2\n        if arr[mid] == target:\n            return mid\n        elif arr[mid] < target:\n            lo = mid + 1\n        else:\n            hi = mid - 1\n    return -1\n"

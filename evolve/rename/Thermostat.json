@@ -1,0 +1,18 @@
+{
+ "source": "struct A {\n    double B;\n    double D;\n    A(double E) : B(E), D(E) {}\n    void F(double G) {\n        B = B + G;\n    }\n    void H() {\n        D = D + (B - D) * 0.5;\n    }\n    double I() const {\n        double J = B - D;\n        if (J < 0) J = -J;\n        return J;\n    }\n};",
+ "exports": "struct A(Copyable, Movable)\nvar B: Float64\nvar D: Float64\ndef __init__(out self, E: Float64)\ndef F(mut self, G: Float64)\ndef H(mut self)\ndef I(self) -> Float64",
+ "notes": "Match the C++ exactly.",
+ "map": {
+  "A": "Thermostat",
+  "B": "setpoint",
+  "D": "current",
+  "E": "sp",
+  "F": "adjust",
+  "G": "delta",
+  "H": "step",
+  "I": "error",
+  "J": "e"
+ },
+ "parse_errors": [],
+ "unit": "Thermostat"
+}

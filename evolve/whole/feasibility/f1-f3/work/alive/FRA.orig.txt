@@ -1,0 +1,64 @@
+
+----------------------------------------
+define double @ep_FRA(double noundef %#0, double noundef %#1, double noundef %#2, double noundef %#3, double noundef %#4, double noundef %#5, double noundef %#6, double noundef %#7, double noundef %#8, double noundef %#9, double noundef %#10, double noundef %#11, double noundef %#12) {
+#13:
+  %#14 = fmul double noundef %#4, noundef %#0
+  %#15 = fadd double noundef %#3, %#14
+  %#16 = fmul double noundef %#5, noundef %#0
+  %#17 = fmul double %#16, noundef %#0
+  %#18 = fadd double %#15, %#17
+  %#19 = fmul double noundef %#7, noundef %#0
+  %#20 = fadd double noundef %#6, %#19
+  %#21 = fmul double %#19, noundef %#0
+  %#22 = fadd double %#20, %#21
+  %#23 = fmul double noundef %#10, noundef %#0
+  %#24 = fadd double noundef %#9, %#23
+  %#25 = fmul double %#23, noundef %#0
+  %#26 = fadd double %#24, %#25
+  %#27 = fmul double noundef %#12, 9.807e+00
+  %#28 = fmul double %#27, noundef %#12
+  %#29 = fmul double %#28, noundef %#2
+  %#30 = fmul double %#29, noundef %#1
+  %#31 = fmul double %#30, noundef %#1
+  %#32 = fmul double %#31, noundef %#1
+  %#33 = fmul double %#32, %#22
+  %#34 = fmul double %#26, %#18
+  %#35 = fmul double %#34, noundef %#0
+  %#36 = fdiv double %#33, %#35
+  ret double %#36
+}
+=>
+define double @ep_FRA(double noundef %#0, double noundef %#1, double noundef %#2, double noundef %#3, double noundef %#4, double noundef %#5, double noundef %#6, double noundef %#7, double noundef %#8, double noundef %#9, double noundef %#10, double noundef %#11, double noundef %#12) {
+#13:
+  %#14 = fmul double noundef %#4, noundef %#0
+  %#15 = fadd double noundef %#3, %#14
+  %#16 = fmul double noundef %#5, noundef %#0
+  %#17 = fmul double %#16, noundef %#0
+  %#18 = fadd double %#15, %#17
+  %#19 = fmul double noundef %#7, noundef %#0
+  %#20 = fadd double noundef %#6, %#19
+  %#21 = fmul double %#19, noundef %#0
+  %#22 = fadd double %#20, %#21
+  %#23 = fmul double noundef %#10, noundef %#0
+  %#24 = fadd double noundef %#9, %#23
+  %#25 = fmul double %#23, noundef %#0
+  %#26 = fadd double %#24, %#25
+  %#27 = fmul double noundef %#12, 9.807e+00
+  %#28 = fmul double %#27, noundef %#12
+  %#29 = fmul double %#28, noundef %#2
+  %#30 = fmul double %#29, noundef %#1
+  %#31 = fmul double %#30, noundef %#1
+  %#32 = fmul double %#31, noundef %#1
+  %#33 = fmul double %#32, %#22
+  %#34 = fmul double %#26, %#18
+  %#35 = fmul double %#34, noundef %#0
+  %#36 = fdiv double %#33, %#35
+  ret double %#36
+}
+Transformation seems to be correct! (syntactically equal)
+
+Summary:
+  1 correct transformations
+  0 incorrect transformations
+  0 failed-to-prove transformations
+  0 Alive2 errors

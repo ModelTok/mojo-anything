@@ -1,0 +1,12 @@
+#### FILE gray_code.mojo
+def gray_code(n: Int) -> Int:
+    return n ^ (n >> 1)
+#### FILE int_pow.mojo
+def int_pow(base: Int, exp: Int) -> Int:
+    if exp == 0:
+        return 1
+    var half = int_pow(base, exp // 2)
+    if exp % 2 == 0:
+        return half * half
+    return half * half * base
+#### FILE matrix_d

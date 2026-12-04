@@ -1,0 +1,11 @@
+{
+ "source": "int A(std::string B){ return (int)B.size(); }",
+ "exports": "def A(B: String) -> Int",
+ "notes": "Match the C++ exactly.",
+ "map": {
+  "A": "count_chars",
+  "B": "s"
+ },
+ "parse_errors": [],
+ "unit": "count_chars"
+}

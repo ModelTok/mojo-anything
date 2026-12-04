@@ -1,0 +1,30 @@
+#### FILE mutual_recursion_even_odd.mojo
+def is_even(n: Int) -> Bool
+
+
+def is_odd(n: Int) -> Bool:
+    if n == 0:
+        return False
+    return is_even(n - 1)
+
+
+def is_even(n: Int) -> Bool:
+    if n == 0:
+        return True
+    return is_odd(n - 1)
+
+#### FILE power_rec.mojo
+def power_rec(base: Int, exp: Int) -> Int:
+    if exp == 0:
+        return 1
+    return base * power_rec(base, exp - 1)
+
+#### FILE reverse_number_rec.mojo
+def rev_helper(n: Int, acc: Int) -> Int:
+    if n == 0:
+        return acc
+    return rev_helper(n // 10, acc * 10 + n % 10)
+
+
+def reverse_number_rec(n: Int) -> Int:
+    return rev_helper(n, 0)

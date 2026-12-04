@@ -1,0 +1,40 @@
+from std.math import sqrt
+
+def q39(mut state: q15, q28: Float64, q37: Float64) raises -> Float64:
+    comptime Q = 180.0
+    comptime phi_salt = 0.9
+    comptime Tc = 310.0
+    var Pc = phi_salt * q24(Tc)
+    comptime Za = 60.6 / 17.4
+    comptime Za_bar = 60.6 / 11.6
+    comptime Za_un = 60.6 / 12.3
+    var q29 = q37 * q24(q28)
+    comptime phi = 0.84
+    var q20 = 0.0387
+    var ZsRs = q30(q20)
+    var m = (Pc - q29) / (ZsRs + Za)
+    var m_bar = (Pc - q29) / (ZsRs + Za_bar)
+    var q32: Float64
+    var SolFla: Int
+    var f1 = lambda(q32: Float64) -> Float64: (q32 - q28) / q31(q32, q28) + (Pc - q29) / (ZsRs + Za) - (Tc - q32) / q20
+    q47(state, q22, q23, SolFla, q32, f1, max(0.0, min(Tc, q28) - q20 * abs(m)), max(Tc, q28) + q20 * abs(m))
+    var q34: Float64
+    var f2 = lambda(q34: Float64) -> Float64: (q34 - q28) / q33(q34, q28) + (Pc - q29) / (ZsRs + Za_bar) - (Tc - q34) / q20
+    q47(state, q22, q23, SolFla, q34, f2, max(0.0, min(Tc, q28) - q20 * abs(m_bar)), max(Tc, q28) + q20 * abs(m_bar))
+    var flux1 = Q - q27(q28, q29) - (1.0 - phi) * (Tc - q32) / q20
+    var flux2 = Q - q27(q28, q29) - (1.0 - phi) * (Tc - q32) / q20 - phi * (Tc - q34) / q20
+    var flux3 = Q - q27(q28, q29) - (Tc - q28) / q35(Tc, q28) - (phi_salt * q24(Tc) - q29) / Za_un
+    if flux1 > 0 and flux2 > 0:
+        if flux3 < 0.0:
+            var f3 = lambda(q32: Float64) -> Float64: (q32 - q28) / q35(q32, q28) + (Pc - q29) / (q30((Tc - q32) / (Q - q27(q28, q29))) + Za_un) - (Q - q27(q28, q29))
+            q47(state, q22, q23, SolFla, q32, f3, 0.0, Tc)
+            q20 = (Tc - q32) / (Q - q27(q28, q29))
+            ZsRs = q30(q20)
+            var Ps = Pc - (Pc - q29) * ZsRs / (ZsRs + Za_un)
+            if Ps > phi_salt * q24(q32):
+                var f4 = lambda(q32: Float64) -> Float64: (q32 - q28) / q35(q32, q28) + (phi_salt * q24(q32) - q29) / Za_un - (Q - q27(q28, q29))
+                q47(state, q22, q23, SolFla, q32, f4, 0.0, Tc)
+                q20 = (Tc - q32) / (Q - q27(q28, q29))
+        else:
+            q20 = 0.0
+    return q20

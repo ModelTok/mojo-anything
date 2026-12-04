@@ -1,0 +1,28 @@
+struct Batch:
+    var function: String
+    var param: String
+
+def parse_batch(spec: String) -> Optional[Batch]:
+    var pos = spec.find(":")
+    if pos == -1:
+        return None
+    var func = String(spec[byte=0:pos].strip())
+    var prm = String(spec[byte=pos+1:].strip())
+    var b = Batch()
+    b.function = func
+    b.param = prm
+    return Some(b)
+
+def pascal(name: String) -> String:
+    var out = String("")
+    var up = True
+    for i in range(name.byte_length()):
+        var c = name[byte=i]
+        if c == "_" or c == "-":
+            up = True
+        elif up:
+            out = out + c.to_upper()
+            up = False
+        else:
+            out = out + c
+    return out

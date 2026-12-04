@@ -1,0 +1,102 @@
+#### FILE gray_code.mojo
+def gray_code(n: Int) -> Int:
+    return n ^ (n >> 1)
+
+#### FILE bitwise_abs.mojo
+def bitwise_abs(n: Int) -> Int:
+    var mask = n >> 63
+    return (n + mask) ^ mask
+
+#### FILE clamp_functor.mojo
+trait IntFn(Copyable, Movable):
+    def call(self, x: Int) -> Int:
+        ...
+
+@fieldwise_init
+struct Clamp(IntFn, Copyable, Movable):
+    var lo: Int
+    var hi: Int
+
+    def call(self, x: Int) -> Int:
+        if x < self.lo:
+            return self.lo
+        if x > self.hi:
+            return self.hi
+        return x
+
+def make_clamp(lo: Int, hi: Int) -> Clamp:
+    return Clamp(lo, hi)
+
+#### FILE collatz_steps_capped.mojo
+def collatz(n: Int, cap: Int) -> Int:
+    var x = n
+    var steps = 0
+    while x != 1 and steps < cap:
+        if x % 2 == 0:
+            x //= 2
+        else:
+            x = 3 * x + 1
+        steps += 1
+    return steps
+
+#### FILE lookup_default.mojo
+def lookup_default(m: Dict[String, Int], key: String, dflt: Int) -> Int:
+    if key not in m:
+        return dflt
+    return m[key]
+
+#### FILE identity_build.mojo
+def identity_build(n: Int) -> List[List[Float64]]:
+    var m = List[List[Float64]]()
+    for i in range(n):
+        var row = List[Float64](length=n, fill=0.0)
+        row[i] = 1.0
+        m.append(row^)
+    return m^
+
+#### FILE Matrix2.mojo
+@fieldwise_init
+struct Mat2(Copyable, Movable):
+    var a: Float64
+    var b: Float64
+    var c: Float64
+    var d: Float64
+
+    def __add__(self, o: Mat2) -> Mat2:
+        return Mat2(self.a + o.a, self.b + o.b, self.c + o.c, self.d + o.d)
+
+    def __mul__(self, o: Mat2) -> Mat2:
+        return Mat2(
+            self.a * o.a + self.b * o.c,
+            self.a * o.b + self.b * o.d,
+            self.c * o.a + self.d * o.c,
+            self.c * o.b + self.d * o.d,
+        )
+
+    def det(self) -> Float64:
+        return self.a * self.d - self.b * self.c
+
+#### FILE bump_counter.mojo
+def bump_counter(mut counter: Int, times: Int):
+    for _ in range(times):
+        counter += 1
+
+#### FILE Box3.mojo
+@fieldwise_init
+struct Box3(Copyable, Movable):
+    var lx: Float64
+    var ly: Float64
+    var lz: Float64
+    var ux: Float64
+    var uy: Float64
+    var uz: Float64
+
+    def volume(self) -> Float64:
+        return (self.ux - self.lx) * (self.uy - self.ly) * (self.uz - self.lz)
+
+    def contains(self, x: Float64, y: Float64, z: Float64) -> Bool:
+        return (
+            x >= self.lx and x <= self.ux
+            and y >= self.ly and y <= self.uy
+            and z >= self.lz and z <= self.uz
+        )

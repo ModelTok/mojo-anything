@@ -1,0 +1,191 @@
+{
+  "generation": 8,
+  "spent_usd": 0.08755,
+  "trials": [
+    {
+      "trial": "T1",
+      "params": {
+        "model": "deepseek/deepseek-v4.1-flash",
+        "effort_deepseek": "low",
+        "pack_core": false,
+        "pack_lang": false,
+        "short": false,
+        "repair": 0,
+        "mode": "single",
+        "temp_deepseek": 0.0
+      },
+      "estimate_usd": 0.0101,
+      "values": [
+        6.8111,
+        0.0069,
+        0.7215
+      ],
+      "failed_share": 0.8814,
+      "cost_usd": 0.02354,
+      "samples": 2
+    },
+    {
+      "trial": "T2",
+      "params": {
+        "model": "anthropic/claude-haiku-5.5",
+        "effort_claude": "low",
+        "pack_core": false,
+        "pack_lang": true,
+        "short": false,
+        "repair": 0,
+        "mode": "batch"
+      },
+      "estimate_usd": 0.0131,
+      "values": [
+        10.6795,
+        0.0032,
+        0.885
+      ],
+      "failed_share": 0.3761,
+      "cost_usd": 0.01077,
+      "samples": 2
+    },
+    {
+      "trial": "T3",
+      "params": {
+        "model": "deepseek/deepseek-v4.1-flash",
+        "effort_deepseek": "none",
+        "pack_core": false,
+        "pack_lang": true,
+        "short": true,
+        "repair": 2,
+        "mode": "single",
+        "temp_deepseek": 0.3
+      },
+      "estimate_usd": 0.0101,
+      "values": [
+        7.7252,
+        0.0032,
+        1.222
+      ],
+      "failed_share": 0.1271,
+      "cost_usd": 0.01087,
+      "samples": 2
+    },
+    {
+      "trial": "T4",
+      "params": {
+        "model": "anthropic/claude-haiku-5.5",
+        "effort_claude": "medium",
+        "pack_core": false,
+        "pack_lang": true,
+        "short": false,
+        "repair": 1,
+        "mode": "single"
+      },
+      "estimate_usd": 0.0131,
+      "values": [
+        4.5818,
+        0.0061,
+        1.2655
+      ],
+      "failed_share": 0.0,
+      "cost_usd": 0.02078,
+      "samples": 2
+    },
+    {
+      "trial": "T5",
+      "params": {
+        "model": "minimax/minimax-m3.1-flash",
+        "effort_minimax": "low",
+        "pack_core": false,
+        "pack_lang": false,
+        "short": true,
+        "repair": 0,
+        "mode": "batch",
+        "temp_minimax": 0.7
+      },
+      "estimate_usd": 0.0281,
+      "values": [
+        17.6141,
+        0.0014,
+        1.4185
+      ],
+      "failed_share": 0.9237,
+      "cost_usd": 0.00462,
+      "samples": 2
+    },
+    {
+      "trial": "T6",
+      "params": {
+        "model": "anthropic/claude-haiku-5.5",
+        "effort_claude": "low",
+        "pack_core": false,
+        "pack_lang": false,
+        "short": true,
+        "repair": 2,
+        "mode": "single"
+      },
+      "estimate_usd": 0.0131,
+      "values": [
+        6.6454,
+        0.005,
+        1.178
+      ],
+      "failed_share": 0.0,
+      "cost_usd": 0.01697,
+      "samples": 2
+    }
+  ],
+  "pareto_front": [
+    {
+      "gen": 6,
+      "id": "A1",
+      "params": {
+        "model": "anthropic/claude-haiku-5.5",
+        "effort_claude": "none",
+        "pack_core": true,
+        "pack_lang": true,
+        "short": false,
+        "repair": 2,
+        "mode": "batch"
+      },
+      "values": [
+        15.736462761042322,
+        0.0015376688197298884,
+        1.478
+      ]
+    },
+    {
+      "gen": 6,
+      "id": "A3",
+      "params": {
+        "model": "anthropic/claude-haiku-5.5",
+        "effort_claude": "none",
+        "pack_core": false,
+        "pack_lang": false,
+        "short": false,
+        "repair": 2,
+        "mode": "batch"
+      },
+      "values": [
+        10.382880136568712,
+        0.0022944216089254258,
+        1.247
+      ]
+    },
+    {
+      "gen": 8,
+      "id": "T6",
+      "params": {
+        "model": "anthropic/claude-haiku-5.5",
+        "effort_claude": "low",
+        "pack_core": false,
+        "pack_lang": false,
+        "short": true,
+        "repair": 2,
+        "mode": "single"
+      },
+      "values": [
+        6.645394739940289,
+        0.004981650029359953,
+        1.178
+      ]
+    }
+  ]
+}

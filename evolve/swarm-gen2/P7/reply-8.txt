@@ -1,0 +1,34 @@
+#### FILE u22.mojo
+def B[A: Comparable & Copyable & Movable](D: A, E: A, F: A) -> A:
+    var G = D
+    if G < E:
+        G = E
+    if G < F:
+        G = F
+    return G
+
+#### FILE u23.mojo
+def A(mut B: List[Float64]):
+    var D = 0
+    var E = len(B) - 1
+    while D < E:
+        var F = B[D]
+        B[D] = B[E]
+        B[E] = F
+        D += 1
+        E -= 1
+
+#### FILE u24.mojo
+trait FloatFn(Copyable, Movable):
+    def call(self, E: Float64) -> Float64:
+        ...
+
+struct ScaleOffset(FloatFn, Copyable, Movable):
+    var B: Float64
+    var D: Float64
+
+    def call(self, E: Float64) -> Float64:
+        return E * self.B + self.D
+
+def A(B: Float64, D: Float64) -> ScaleOffset:
+    return ScaleOffset(B, D)

@@ -1,0 +1,27 @@
+from std.math import exp, pow, abs
+
+def q43(mut state: q15, q44: q17, q45: Float64) raises -> Float64:
+    var q25: Float64
+    var SolFla: Int
+    comptime Pa0 = 1.6e3
+    if q44 == q17.q18:
+        @parameter
+        def f(x: Float64) raises -> Float64:
+            return q36(state, x, 1.0) - q45
+        q47(state, q22, q23, SolFla, q25, f, 0.0, 240.0)
+    elif q44 == q17.q19:
+        @parameter
+        def f(x: Float64) raises -> Float64:
+            return q38(state, x, min(1.0, Pa0 / q24(x))) - q45
+        q47(state, q22, q23, SolFla, q25, f, 230.0, 300.0)
+    elif q44 == q17.q20:
+        @parameter
+        def f(x: Float64) raises -> Float64:
+            return q39(state, x, Pa0 / q24(x)) - q45
+        q47(state, q22, q23, SolFla, q25, f, 295.0, 350.0)
+    else:
+        @parameter
+        def f(x: Float64) raises -> Float64:
+            return q40(state, x, Pa0 / q24(x)) - q45
+        q47(state, q22, q23, SolFla, q25, f, 340.0, 1000.0)
+    return q25

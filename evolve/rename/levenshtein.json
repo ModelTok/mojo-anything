@@ -1,0 +1,23 @@
+{
+ "source": "int A(std::string B, std::string D){ int E=(int)B.size(); int F=(int)D.size(); std::vector<int> G(F+1), H(F+1); for(int I=0;I<=F;I++) G[I]=I; for(int J=1;J<=E;J++){ H[0]=J; for(int I=1;I<=F;I++){ int K=(B[J-1]==D[I-1])?0:1; int L=G[I]+1; int M=H[I-1]+1; int N=G[I-1]+K; int O=L; if(M<O) O=M; if(N<O) O=N; H[I]=O; } for(int I=0;I<=F;I++) G[I]=H[I]; } return G[F]; }",
+ "exports": "def A(B: String, D: String) -> Int",
+ "notes": "Match the C++ exactly.",
+ "map": {
+  "A": "levenshtein",
+  "B": "a",
+  "D": "b",
+  "E": "n",
+  "F": "m",
+  "G": "prev",
+  "H": "cur",
+  "I": "j",
+  "J": "i",
+  "K": "cost",
+  "L": "d",
+  "M": "ins",
+  "N": "sub",
+  "O": "mn"
+ },
+ "parse_errors": [],
+ "unit": "levenshtein"
+}

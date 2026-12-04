@@ -1,0 +1,26 @@
+#### FILE bucket_index.mojo
+def bucket_index(x: Int, width: Int) -> Int:
+    var b = x // width
+    var r = x % width
+    return b * 10 + (-r if r < 0 else r)
+
+#### FILE bump_counter.mojo
+def bump_counter(mut counter: Int, times: Int):
+    for i in range(times):
+        counter += 1
+
+#### FILE clamp_functor.mojo
+trait IntFn(Copyable, Movable):
+    def call(self, x: Int) -> Int:
+        ...
+
+@fieldwise_init
+struct Clamp(IntFn, Copyable, Movable):
+    var lo: Int
+    var hi: Int
+
+    def call(self, x: Int) -> Int:
+        return self.lo if x < self.lo else (self.hi if x > self.hi else x)
+
+def make_clamp(lo: Int, hi: Int) -> Clamp:
+    return Clamp(lo, hi)

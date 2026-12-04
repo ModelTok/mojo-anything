@@ -1,0 +1,3 @@
+#### FILE u7.mojo
+@fieldwise_init
+struct A(Copyable, Movable

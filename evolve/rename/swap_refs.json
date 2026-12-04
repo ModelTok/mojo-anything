@@ -1,0 +1,13 @@
+{
+ "source": "void A(long& B, long& D){ long E = B; B = D; D = E; }",
+ "exports": "def A(mut B: Int, mut D: Int)\nvar E = B",
+ "notes": "Match the C++ exactly.",
+ "map": {
+  "A": "swap_refs",
+  "B": "a",
+  "D": "b",
+  "E": "t"
+ },
+ "parse_errors": [],
+ "unit": "swap_refs"
+}

@@ -1,0 +1,21 @@
+#### FILE u16.mojo
+def A(B: Int, D: Int, E: Int) -> Int:
+    if B < D:
+        return D
+    if B > E:
+        return E
+    return B
+#### FILE u17.mojo
+def A(B: Int, D: Int, E: Int) -> Int:
+    if B == 0:
+        return D + E
+    if B == 1:
+        return D - E
+    if B == 2:
+        return D * E
+    if B == 3:
+        return D // E if E != 0 else 0
+    return -1
+#### FILE u18.mojo
+def A(B: Int, D: Int) -> Int:
+    var b = B

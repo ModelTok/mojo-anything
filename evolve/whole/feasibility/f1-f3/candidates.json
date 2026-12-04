@@ -1,0 +1,1561 @@
+[
+ {
+  "id": "F3297",
+  "cpp": "EnergyPlus::Convect::CalcKhalifaEq4CeilingAwayFromHeat",
+  "decl": "def Convect__CalcKhalifaEq4CeilingAwayFromHeat(var p_DeltaTemp: Float64) raises -> Float64:",
+  "calls": [
+   "libm_fabs",
+   "libm_pow"
+  ],
+  "body": {
+   "file": "src/EnergyPlus/ConvectionCoefficients.cc",
+   "start": 5158,
+   "end": 5177
+  },
+  "lines": 1
+ },
+ {
+  "id": "F6358",
+  "cpp": "EnergyPlus::Window::InterpSw",
+  "decl": "def Window__InterpSw(var p_SwitchFac: Float64, var p_A: Float64, var p_B: Float64) raises -> Float64:",
+  "calls": [],
+  "body": {
+   "file": "src/EnergyPlus/WindowManager.hh",
+   "start": 376,
+   "end": 392
+  },
+  "lines": 6
+ },
+ {
+  "id": "F5460",
+  "cpp": "EnergyPlus::SolarShading::neq",
+  "decl": "def SolarShading__neq(var p_a: Float64, var p_b: Float64) raises -> Bool:",
+  "calls": [
+   "libm_fabs"
+  ],
+  "body": {
+   "file": "src/EnergyPlus/SolarShading.cc",
+   "start": 4002,
+   "end": 4005
+  },
+  "lines": 1
+ },
+ {
+  "id": "F3343",
+  "cpp": "EnergyPlus::Convect::CalcMitchell",
+  "decl": "def Convect__CalcMitchell(var p_WindAtZ: Float64, var p_LengthScale: Float64) raises -> Float64:",
+  "calls": [
+   "libm_pow"
+  ],
+  "body": {
+   "file": "src/EnergyPlus/ConvectionCoefficients.cc",
+   "start": 6177,
+   "end": 6195
+  },
+  "lines": 1
+ },
+ {
+  "id": "F3601",
+  "cpp": "EnergyPlus::Dayltg::DayltgGlarePositionFactor",
+  "decl": "def Dayltg__DayltgGlarePositionFactor(var p_X: Float64, var p_Y: Float64) raises -> Float64:",
+  "calls": [
+   "PF.append",
+   "row0.append",
+   "row0.copy",
+   "row1.append",
+   "row1.copy",
+   "row2.append",
+   "row2.copy",
+   "row3.append",
+   "row3.copy",
+   "row4.append",
+   "row4.copy"
+  ],
+  "body": {
+   "file": "src/EnergyPlus/DaylightingManager.cc",
+   "start": 7070,
+   "end": 7115
+  },
+  "lines": 59
+ },
+ {
+  "id": "F3961",
+  "cpp": "EnergyPlus::General::BetweenDateHoursLeftInclusive",
+  "decl": "def General__BetweenDateHoursLeftInclusive(var p_TestDate: Int32, var p_TestHour: Int32, var p_StartDate: Int32, var p_StartHour: Int32, var p_EndDate: Int32, var p_EndHour: Int32) raises -> Bool:",
+  "calls": [],
+  "body": {
+   "file": "src/EnergyPlus/General.cc",
+   "start": 782,
+   "end": 793
+  },
+  "lines": 7
+ },
+ {
+  "id": "F5729",
+  "cpp": "EnergyPlus::TARCOGArgs::GoAhead",
+  "decl": "def TARCOGArgs__GoAhead(var p_nperr: Int32) raises -> Bool:",
+  "calls": [],
+  "body": {
+   "file": "src/EnergyPlus/TARCOGArgs.cc",
+   "start": 706,
+   "end": 709
+  },
+  "lines": 1
+ },
+ {
+  "id": "F3962",
+  "cpp": "EnergyPlus::General::BetweenDates",
+  "decl": "def General__BetweenDates(var p_TestDate: Int32, var p_StartDate: Int32, var p_EndDate: Int32) raises -> Bool:",
+  "calls": [],
+  "body": {
+   "file": "src/EnergyPlus/General.cc",
+   "start": 795,
+   "end": 830
+  },
+  "lines": 10
+ },
+ {
+  "id": "F5162",
+  "cpp": "EnergyPlus::RefrigeratedCase::CalcTransMTActualEnthalpyChange",
+  "decl": "def RefrigeratedCase__CalcTransMTActualEnthalpyChange(var p_hCompInHP: Float64, var p_hGasCoolerOut: Float64, var p_delHSubcoolerDis: Float64) raises -> Float64:",
+  "calls": [],
+  "body": {
+   "file": "src/EnergyPlus/RefrigeratedCase.cc",
+   "start": 13525,
+   "end": 13529
+  },
+  "lines": 1
+ },
+ {
+  "id": "F3163",
+  "cpp": "EnergyPlus::AirflowNetwork::air_dynamic_viscosity",
+  "decl": "def AirflowNetwork__air_dynamic_viscosity(var p_T: Float64) raises -> Float64:",
+  "calls": [],
+  "body": {
+   "file": "src/EnergyPlus/AirflowNetwork/include/AirflowNetwork/Properties.hpp",
+   "start": 71,
+   "end": 75
+  },
+  "lines": 1
+ },
+ {
+  "id": "F3296",
+  "cpp": "EnergyPlus::Convect::CalcKhalifaEq3WallAwayFromHeat",
+  "decl": "def Convect__CalcKhalifaEq3WallAwayFromHeat(var p_DeltaTemp: Float64) raises -> Float64:",
+  "calls": [
+   "libm_fabs",
+   "libm_pow"
+  ],
+  "body": {
+   "file": "src/EnergyPlus/ConvectionCoefficients.cc",
+   "start": 5134,
+   "end": 5156
+  },
+  "lines": 1
+ },
+ {
+  "id": "F4965",
+  "cpp": "EnergyPlus::EIRPlantLoopHeatPumps::Fahrenheit2Celsius",
+  "decl": "def EIRPlantLoopHeatPumps__Fahrenheit2Celsius(var p_F: Float64) raises -> Float64:",
+  "calls": [],
+  "body": {
+   "file": "src/EnergyPlus/PlantLoopHeatPumpEIR.cc",
+   "start": 78,
+   "end": 81
+  },
+  "lines": 1
+ },
+ {
+  "id": "F6255",
+  "cpp": "EnergyPlus::WindowEquivalentLayer::FRA",
+  "decl": "def WindowEquivalentLayer__FRA(var p_TM: Float64, var p_T: Float64, var p_DT: Float64, var p_AK: Float64, var p_BK: Float64, var p_CK: Float64, var p_ACP: Float64, var p_BCP: Float64, var p_CCP: Float64, var p_AVISC: Float64, var p_BVISC: Float64, var p_CVISC: Float64, var p_RHOGAS: Float64) raises -> Float64:",
+  "calls": [],
+  "body": {
+   "file": "src/EnergyPlus/WindowEquivalentLayer.cc",
+   "start": 5748,
+   "end": 5785
+  },
+  "lines": 6
+ },
+ {
+  "id": "F5678",
+  "cpp": "EnergyPlus::SwimmingPool::MakeUpWaterVolFunct",
+  "decl": "def SwimmingPool__MakeUpWaterVolFunct(var p_MakeUpWaterMass: Float64, var p_Density: Float64) raises -> Float64:",
+  "calls": [],
+  "body": {
+   "file": "src/EnergyPlus/SwimmingPool.cc",
+   "start": 1165,
+   "end": 1168
+  },
+  "lines": 1
+ },
+ {
+  "id": "F4464",
+  "cpp": "EnergyPlus::InternalHeatGains::CheckThermalComfortSchedules",
+  "decl": "def InternalHeatGains__CheckThermalComfortSchedules(var p_WorkEffSch: Bool, var p_CloInsSch: Bool, var p_AirVeloSch: Bool) raises -> Bool:",
+  "calls": [],
+  "body": {
+   "file": "src/EnergyPlus/InternalHeatGains.cc",
+   "start": 10402,
+   "end": 10413
+  },
+  "lines": 6
+ },
+ {
+  "id": "F6122",
+  "cpp": "EnergyPlus::Weather::AirMass",
+  "decl": "def Weather__AirMass(var p_CosZen: Float64) raises -> Float64:",
+  "calls": [
+   "libm_asin",
+   "libm_pow"
+  ],
+  "body": {
+   "file": "src/EnergyPlus/WeatherManager.cc",
+   "start": 4025,
+   "end": 4057
+  },
+  "lines": 11
+ },
+ {
+  "id": "F6246",
+  "cpp": "EnergyPlus::WindowEquivalentLayer::VB_SLAT_RADIUS_RATIO",
+  "decl": "def WindowEquivalentLayer__VB_SLAT_RADIUS_RATIO(var p_W: Float64, var p_C: Float64) raises -> Float64:",
+  "calls": [],
+  "body": {
+   "file": "src/EnergyPlus/WindowEquivalentLayer.cc",
+   "start": 3597,
+   "end": 3612
+  },
+  "lines": 7
+ },
+ {
+  "id": "F6116",
+  "cpp": "EnergyPlus::Weather::interpolateWindDirection",
+  "decl": "def Weather__interpolateWindDirection(var p_prevHrWindDir: Float64, var p_curHrWindDir: Float64, var p_curHrWeight: Float64) raises -> Float64:",
+  "calls": [
+   "libm_fabs",
+   "libm_fmod"
+  ],
+  "body": {
+   "file": "src/EnergyPlus/WeatherManager.cc",
+   "start": 3171,
+   "end": 3186
+  },
+  "lines": 10
+ },
+ {
+  "id": "F4721",
+  "cpp": "EnergyPlus::OutputReportTabular::WaterConversionFunct",
+  "decl": "def OutputReportTabular__WaterConversionFunct(var p_WaterTotal: Float64, var p_ConversionFactor: Float64) raises -> Float64:",
+  "calls": [],
+  "body": {
+   "file": "src/EnergyPlus/OutputReportTabular.cc",
+   "start": 9676,
+   "end": 9679
+  },
+  "lines": 1
+ },
+ {
+  "id": "F4516",
+  "cpp": "EnergyPlus::MicroCHPElectricGenerator::FuncDetermineEngineTemp",
+  "decl": "def MicroCHPElectricGenerator__FuncDetermineEngineTemp(var p_TcwOut: Float64, var p_MCeng: Float64, var p_UAHX: Float64, var p_UAskin: Float64, var p_Troom: Float64, var p_Qgenss: Float64, var p_TengLast: Float64, var p_time: Float64) raises -> Float64:",
+  "calls": [
+   "libm_exp"
+  ],
+  "body": {
+   "file": "src/EnergyPlus/MicroCHPElectricGenerator.cc",
+   "start": 1205,
+   "end": 1233
+  },
+  "lines": 4
+ },
+ {
+  "id": "F5348",
+  "cpp": "EnergyPlus::SetPointManager::interpSetPoint",
+  "decl": "def SetPointManager__interpSetPoint(var p_LowVal: Float64, var p_HighVal: Float64, var p_RefVal: Float64, var p_SetptAtLowVal: Float64, var p_SetptAtHighVal: Float64) raises -> Float64:",
+  "calls": [],
+  "body": {
+   "file": "src/EnergyPlus/SetPointManager.cc",
+   "start": 4106,
+   "end": 4118
+  },
+  "lines": 7
+ },
+ {
+  "id": "F4351",
+  "cpp": "EnergyPlus::HeatRecovery::SafeDiv",
+  "decl": "def HeatRecovery__SafeDiv(var p_a: Float64, var p_b: Float64) raises -> Float64:",
+  "calls": [
+   "libm_fabs"
+  ],
+  "body": {
+   "file": "src/EnergyPlus/HeatRecovery.cc",
+   "start": 3146,
+   "end": 3165
+  },
+  "lines": 8
+ },
+ {
+  "id": "F4995",
+  "cpp": "EnergyPlus::PlantPipingSystemsManager::IsInRange_BasementModel",
+  "decl": "def PlantPipingSystemsManager__IsInRange_BasementModel(var p_r: Float64, var p_lower: Float64, var p_upper: Float64) raises -> Bool:",
+  "calls": [],
+  "body": {
+   "file": "src/EnergyPlus/PlantPipingSystemsManager.hh",
+   "start": 1066,
+   "end": 1069
+  },
+  "lines": 1
+ },
+ {
+  "id": "F3821",
+  "cpp": "EnergyPlus::ExtendedHI::Ra_un",
+  "decl": "def ExtendedHI__Ra_un(var p_Ts: Float64, var p_Ta: Float64) raises -> Float64:",
+  "calls": [
+   "libm_pow"
+  ],
+  "body": {
+   "file": "src/EnergyPlus/ExtendedHeatIndex.cc",
+   "start": 163,
+   "end": 171
+  },
+  "lines": 6
+ },
+ {
+  "id": "F3909",
+  "cpp": "EnergyPlus::Fluid::GlycolTempToTempIndex",
+  "decl": "def Fluid__GlycolTempToTempIndex(var p_Temp: Float64) raises -> Int32:",
+  "calls": [],
+  "body": {
+   "file": "src/EnergyPlus/FluidProperties.cc",
+   "start": 118,
+   "end": 121
+  },
+  "lines": 1
+ },
+ {
+  "id": "F3302",
+  "cpp": "EnergyPlus::Convect::CalcAwbiHattonHeatedWall",
+  "decl": "def Convect__CalcAwbiHattonHeatedWall(var p_DeltaTemp: Float64, var p_HydraulicDiameter: Float64) raises -> Float64:",
+  "calls": [
+   "libm_fabs",
+   "libm_pow"
+  ],
+  "body": {
+   "file": "src/EnergyPlus/ConvectionCoefficients.cc",
+   "start": 5269,
+   "end": 5287
+  },
+  "lines": 4
+ },
+ {
+  "id": "F3322",
+  "cpp": "EnergyPlus::Convect::CalcKaradagChilledCeiling",
+  "decl": "def Convect__CalcKaradagChilledCeiling(var p_DeltaTemp: Float64) raises -> Float64:",
+  "calls": [
+   "libm_fabs",
+   "libm_pow"
+  ],
+  "body": {
+   "file": "src/EnergyPlus/ConvectionCoefficients.cc",
+   "start": 5761,
+   "end": 5778
+  },
+  "lines": 1
+ },
+ {
+  "id": "F3466",
+  "cpp": "EnergyPlus::DXCoils::FanSpdResidualCool",
+  "decl": "def DXCoils__FanSpdResidualCool(var p_FanSpdRto: Float64, var p_QCoilSenCoolingLoad: Float64, var p_Ts_1: Float64, var p_Tin: Float64, var p_Garate: Float64, var p_BF: Float64) raises -> Float64:",
+  "calls": [
+   "libm_fabs"
+  ],
+  "body": {
+   "file": "src/EnergyPlus/DXCoils.cc",
+   "start": 18153,
+   "end": 18174
+  },
+  "lines": 9
+ },
+ {
+  "id": "F4797",
+  "cpp": "EnergyPlus::OutputReportTabular::isInTriangle",
+  "decl": "def OutputReportTabular__isInTriangle(var p_qx: Float64, var p_qy: Float64, var p_x1: Float64, var p_y1: Float64, var p_x2: Float64, var p_y2: Float64, var p_x3: Float64, var p_y3: Float64) raises -> Bool:",
+  "calls": [],
+  "body": {
+   "file": "src/EnergyPlus/OutputReportTabular.cc",
+   "start": 18514,
+   "end": 18539
+  },
+  "lines": 4
+ },
+ {
+  "id": "F3426",
+  "cpp": "EnergyPlus::DXCoils::AdjustCBF",
+  "decl": "def DXCoils__AdjustCBF(var p_CBFNom: Float64, var p_AirMassFlowRateNom: Float64, var p_AirMassFlowRate: Float64) raises -> Float64:",
+  "calls": [
+   "libm_exp",
+   "libm_log"
+  ],
+  "body": {
+   "file": "src/EnergyPlus/DXCoils.cc",
+   "start": 12132,
+   "end": 12169
+  },
+  "lines": 15
+ },
+ {
+  "id": "F6164",
+  "cpp": "EnergyPlus::Weather::isLeapYear",
+  "decl": "def Weather__isLeapYear(var p_Year: Int32) raises -> Bool:",
+  "calls": [],
+  "body": {
+   "file": "src/EnergyPlus/WeatherManager.cc",
+   "start": 8507,
+   "end": 8517
+  },
+  "lines": 4
+ },
+ {
+  "id": "F6308",
+  "cpp": "EnergyPlus::WindowEquivalentLayer::FEQX",
+  "decl": "def WindowEquivalentLayer__FEQX(var p_a: Float64, var p_b: Float64, var p_tolF: Float64, var p_tolAbs: Float64) raises -> Bool:",
+  "calls": [
+   "libm_fabs"
+  ],
+  "body": {
+   "file": "src/EnergyPlus/WindowEquivalentLayer.cc",
+   "start": 7857,
+   "end": 7876
+  },
+  "lines": 5
+ },
+ {
+  "id": "F4517",
+  "cpp": "EnergyPlus::MicroCHPElectricGenerator::FuncDetermineCoolantWaterExitTemp",
+  "decl": "def MicroCHPElectricGenerator__FuncDetermineCoolantWaterExitTemp(var p_TcwIn: Float64, var p_MCcw: Float64, var p_UAHX: Float64, var p_MdotCpcw: Float64, var p_Teng: Float64, var p_TcwoutLast: Float64, var p_time: Float64) raises -> Float64:",
+  "calls": [
+   "libm_exp"
+  ],
+  "body": {
+   "file": "src/EnergyPlus/MicroCHPElectricGenerator.cc",
+   "start": 1235,
+   "end": 1265
+  },
+  "lines": 6
+ },
+ {
+  "id": "F5325",
+  "cpp": "EnergyPlus::Sched::isMinuteMultipleOfTimestep",
+  "decl": "def Sched__isMinuteMultipleOfTimestep(var p_minute: Int32, var p_numMinutesPerTimestep: Int32) raises -> Bool:",
+  "calls": [],
+  "body": {
+   "file": "src/EnergyPlus/ScheduleManager.cc",
+   "start": 3462,
+   "end": 3468
+  },
+  "lines": 3
+ },
+ {
+  "id": "F6165",
+  "cpp": "EnergyPlus::Weather::computeJulianDate",
+  "decl": "def Weather__computeJulianDate(var p_gyyyy: Int32, var p_gmm: Int32, var p_gdd: Int32) raises -> Int32:",
+  "calls": [],
+  "body": {
+   "file": "src/EnergyPlus/WeatherManager.cc",
+   "start": 8519,
+   "end": 8544
+  },
+  "lines": 5
+ },
+ {
+  "id": "F5677",
+  "cpp": "EnergyPlus::SwimmingPool::MakeUpWaterVolFlowFunct",
+  "decl": "def SwimmingPool__MakeUpWaterVolFlowFunct(var p_MakeUpWaterMassFlowRate: Float64, var p_Density: Float64) raises -> Float64:",
+  "calls": [],
+  "body": {
+   "file": "src/EnergyPlus/SwimmingPool.cc",
+   "start": 1160,
+   "end": 1163
+  },
+  "lines": 1
+ },
+ {
+  "id": "F4889",
+  "cpp": "EnergyPlus::Photovoltaics::SandiaModuleTemperature",
+  "decl": "def Photovoltaics__SandiaModuleTemperature(var p_Ibc: Float64, var p_Idc: Float64, var p_Ws: Float64, var p_Ta: Float64, var p_fd: Float64, var p_a: Float64, var p_b: Float64) raises -> Float64:",
+  "calls": [
+   "libm_exp"
+  ],
+  "body": {
+   "file": "src/EnergyPlus/Photovoltaics.cc",
+   "start": 1771,
+   "end": 1810
+  },
+  "lines": 5
+ },
+ {
+  "id": "F4994",
+  "cpp": "EnergyPlus::PlantPipingSystemsManager::IsInRangeReal",
+  "decl": "def PlantPipingSystemsManager__IsInRangeReal(var p_r: Float64, var p_lower: Float64, var p_upper: Float64) raises -> Bool:",
+  "calls": [],
+  "body": {
+   "file": "src/EnergyPlus/PlantPipingSystemsManager.hh",
+   "start": 1061,
+   "end": 1064
+  },
+  "lines": 1
+ },
+ {
+  "id": "F3978",
+  "cpp": "EnergyPlus::Interp",
+  "decl": "def Interp(var p_Lower: Float64, var p_Upper: Float64, var p_InterpFac: Float64) raises -> Float64:",
+  "calls": [],
+  "body": {
+   "file": "src/EnergyPlus/General.hh",
+   "start": 262,
+   "end": 265
+  },
+  "lines": 1
+ },
+ {
+  "id": "F3819",
+  "cpp": "EnergyPlus::ExtendedHI::Ra",
+  "decl": "def ExtendedHI__Ra(var p_Ts: Float64, var p_Ta: Float64) raises -> Float64:",
+  "calls": [
+   "libm_pow"
+  ],
+  "body": {
+   "file": "src/EnergyPlus/ExtendedHeatIndex.cc",
+   "start": 141,
+   "end": 149
+  },
+  "lines": 6
+ },
+ {
+  "id": "F6170",
+  "cpp": "EnergyPlus::Weather::validMonthDay",
+  "decl": "def Weather__validMonthDay(var p_month: Int32, var p_day: Int32, var p_leapYearAdd: Int32) raises -> Bool:",
+  "calls": [],
+  "body": {
+   "file": "src/EnergyPlus/WeatherManager.cc",
+   "start": 8622,
+   "end": 8661
+  },
+  "lines": 12
+ },
+ {
+  "id": "F3965",
+  "cpp": "EnergyPlus::General::SafeDivide",
+  "decl": "def General__SafeDivide(var p_a: Float64, var p_b: Float64) raises -> Float64:",
+  "calls": [
+   "libm_fabs"
+  ],
+  "body": {
+   "file": "src/EnergyPlus/General.cc",
+   "start": 905,
+   "end": 917
+  },
+  "lines": 9
+ },
+ {
+  "id": "F5097",
+  "cpp": "EnergyPlus::Psychrometrics::PsyHFnTdbW_fast",
+  "decl": "def Psychrometrics__PsyHFnTdbW_fast(var p_TDB: Float64, var p_dW: Float64) raises -> Float64:",
+  "calls": [],
+  "body": {
+   "file": "src/EnergyPlus/Psychrometrics.hh",
+   "start": 667,
+   "end": 676
+  },
+  "lines": 1
+ },
+ {
+  "id": "F5025",
+  "cpp": "EnergyPlus::PlantUtilities::IntegerIsWithinTwoValues",
+  "decl": "def PlantUtilities__IntegerIsWithinTwoValues(var p_ValueToCheck: Int32, var p_LowerBound: Int32, var p_UpperBound: Int32) raises -> Bool:",
+  "calls": [],
+  "body": {
+   "file": "src/EnergyPlus/PlantUtilities.cc",
+   "start": 1543,
+   "end": 1561
+  },
+  "lines": 1
+ },
+ {
+  "id": "F4901",
+  "cpp": "EnergyPlus::Photovoltaics::SandiaVoc",
+  "decl": "def Photovoltaics__SandiaVoc(var p_Tc: Float64, var p_Ee: Float64, var p_Voc0: Float64, var p_NcellSer: Float64, var p_DiodeFactor: Float64, var p_BVoc0: Float64, var p_mBVoc: Float64) raises -> Float64:",
+  "calls": [
+   "libm_log"
+  ],
+  "body": {
+   "file": "src/EnergyPlus/Photovoltaics.cc",
+   "start": 2223,
+   "end": 2257
+  },
+  "lines": 13
+ },
+ {
+  "id": "F3300",
+  "cpp": "EnergyPlus::Convect::CalcKhalifaEq7Ceiling",
+  "decl": "def Convect__CalcKhalifaEq7Ceiling(var p_DeltaTemp: Float64) raises -> Float64:",
+  "calls": [
+   "libm_fabs",
+   "libm_pow"
+  ],
+  "body": {
+   "file": "src/EnergyPlus/ConvectionCoefficients.cc",
+   "start": 5221,
+   "end": 5240
+  },
+  "lines": 1
+ },
+ {
+  "id": "F4418",
+  "cpp": "EnergyPlus::IceThermalStorage::TempSItoIP",
+  "decl": "def IceThermalStorage__TempSItoIP(var p_Temp: Float64) raises -> Float64:",
+  "calls": [],
+  "body": {
+   "file": "src/EnergyPlus/IceThermalStorage.cc",
+   "start": 2058,
+   "end": 2061
+  },
+  "lines": 1
+ },
+ {
+  "id": "F5098",
+  "cpp": "EnergyPlus::Psychrometrics::PsyCpAirFnW",
+  "decl": "def Psychrometrics__PsyCpAirFnW(var p_dw: Float64) raises -> Float64:",
+  "calls": [],
+  "body": {
+   "file": "src/EnergyPlus/Psychrometrics.hh",
+   "start": 678,
+   "end": 715
+  },
+  "lines": 15
+ },
+ {
+  "id": "F3817",
+  "cpp": "EnergyPlus::ExtendedHI::Qv",
+  "decl": "def ExtendedHI__Qv(var p_Ta: Float64, var p_Pa: Float64) raises -> Float64:",
+  "calls": [
+   "ExtendedHI__Le",
+   "ExtendedHI__pvstar"
+  ],
+  "body": {
+   "file": "src/EnergyPlus/ExtendedHeatIndex.cc",
+   "start": 114,
+   "end": 132
+  },
+  "lines": 13
+ },
+ {
+  "id": "F3816",
+  "cpp": "EnergyPlus::ExtendedHI::Le",
+  "decl": "def ExtendedHI__Le(var p_T: Float64) raises -> Float64:",
+  "calls": [],
+  "body": {
+   "file": "src/EnergyPlus/ExtendedHeatIndex.cc",
+   "start": 102,
+   "end": 111
+  },
+  "lines": 6
+ },
+ {
+  "id": "F5096",
+  "cpp": "EnergyPlus::Psychrometrics::PsyHFnTdbW",
+  "decl": "def Psychrometrics__PsyHFnTdbW(var p_TDB: Float64, var p_dW: Float64) raises -> Float64:",
+  "calls": [],
+  "body": {
+   "file": "src/EnergyPlus/Psychrometrics.hh",
+   "start": 647,
+   "end": 665
+  },
+  "lines": 4
+ },
+ {
+  "id": "F6256",
+  "cpp": "EnergyPlus::WindowEquivalentLayer::FNU",
+  "decl": "def WindowEquivalentLayer__FNU(var p_RA: Float64) raises -> Float64:",
+  "calls": [
+   "libm_fabs",
+   "libm_pow"
+  ],
+  "body": {
+   "file": "src/EnergyPlus/WindowEquivalentLayer.cc",
+   "start": 5787,
+   "end": 5809
+  },
+  "lines": 6
+ },
+ {
+  "id": "F3298",
+  "cpp": "EnergyPlus::Convect::CalcKhalifaEq5WallsNearHeat",
+  "decl": "def Convect__CalcKhalifaEq5WallsNearHeat(var p_DeltaTemp: Float64) raises -> Float64:",
+  "calls": [
+   "libm_fabs",
+   "libm_pow"
+  ],
+  "body": {
+   "file": "src/EnergyPlus/ConvectionCoefficients.cc",
+   "start": 5179,
+   "end": 5198
+  },
+  "lines": 1
+ },
+ {
+  "id": "F3341",
+  "cpp": "EnergyPlus::Convect::CalcNusseltJurges",
+  "decl": "def Convect__CalcNusseltJurges(var p_WindAtZ: Float64) raises -> Float64:",
+  "calls": [],
+  "body": {
+   "file": "src/EnergyPlus/ConvectionCoefficients.cc",
+   "start": 6136,
+   "end": 6155
+  },
+  "lines": 1
+ },
+ {
+  "id": "F5095",
+  "cpp": "EnergyPlus::Psychrometrics::PsyHgAirFnWTdb",
+  "decl": "def Psychrometrics__PsyHgAirFnWTdb(var p_w: Float64, var p_T: Float64) raises -> Float64:",
+  "calls": [],
+  "body": {
+   "file": "src/EnergyPlus/Psychrometrics.hh",
+   "start": 622,
+   "end": 645
+  },
+  "lines": 1
+ },
+ {
+  "id": "F3345",
+  "cpp": "EnergyPlus::Convect::CalcWindSurfaceTheta",
+  "decl": "def Convect__CalcWindSurfaceTheta(var p_WindDir: Float64, var p_SurfAzimuth: Float64) raises -> Float64:",
+  "calls": [
+   "libm_fabs",
+   "libm_fmod"
+  ],
+  "body": {
+   "file": "src/EnergyPlus/ConvectionCoefficients.cc",
+   "start": 6214,
+   "end": 6226
+  },
+  "lines": 6
+ },
+ {
+  "id": "F5100",
+  "cpp": "EnergyPlus::Psychrometrics::PsyTdbFnHW",
+  "decl": "def Psychrometrics__PsyTdbFnHW(var p_H: Float64, var p_dW: Float64) raises -> Float64:",
+  "calls": [],
+  "body": {
+   "file": "src/EnergyPlus/Psychrometrics.hh",
+   "start": 742,
+   "end": 761
+  },
+  "lines": 2
+ },
+ {
+  "id": "F5120",
+  "cpp": "EnergyPlus::Psychrometrics::F7",
+  "decl": "def Psychrometrics__F7(var p_X: Float64, var p_A0: Float64, var p_A1: Float64, var p_A2: Float64, var p_A3: Float64, var p_A4: Float64, var p_A5: Float64, var p_A6: Float64) raises -> Float64:",
+  "calls": [],
+  "body": {
+   "file": "src/EnergyPlus/Psychrometrics.hh",
+   "start": 1604,
+   "end": 1608
+  },
+  "lines": 1
+ },
+ {
+  "id": "F5520",
+  "cpp": "EnergyPlus::StandardRatings::GetIEEREquationResult",
+  "decl": "def StandardRatings__GetIEEREquationResult(var p_A: Float64, var p_B: Float64, var p_C: Float64, var p_D: Float64) raises -> Float64:",
+  "calls": [],
+  "body": {
+   "file": "src/EnergyPlus/StandardRatings.cc",
+   "start": 2287,
+   "end": 2290
+  },
+  "lines": 1
+ },
+ {
+  "id": "F3977",
+  "cpp": "EnergyPlus::General::epexp",
+  "decl": "def General__epexp(var p_numerator: Float64, var p_denominator: Float64) raises -> Float64:",
+  "calls": [
+   "libm_exp"
+  ],
+  "body": {
+   "file": "src/EnergyPlus/General.hh",
+   "start": 253,
+   "end": 259
+  },
+  "lines": 3
+ },
+ {
+  "id": "F4891",
+  "cpp": "EnergyPlus::Photovoltaics::SandiaCellTemperature",
+  "decl": "def Photovoltaics__SandiaCellTemperature(var p_Ibc: Float64, var p_Idc: Float64, var p_Ws: Float64, var p_Ta: Float64, var p_fd: Float64, var p_a: Float64, var p_b: Float64, var p_DT0: Float64) raises -> Float64:",
+  "calls": [
+   "libm_exp"
+  ],
+  "body": {
+   "file": "src/EnergyPlus/Photovoltaics.cc",
+   "start": 1856,
+   "end": 1898
+  },
+  "lines": 10
+ },
+ {
+  "id": "F5094",
+  "cpp": "EnergyPlus::Psychrometrics::PsyHfgAirFnWTdb",
+  "decl": "def Psychrometrics__PsyHfgAirFnWTdb(var p_w: Float64, var p_T: Float64) raises -> Float64:",
+  "calls": [],
+  "body": {
+   "file": "src/EnergyPlus/Psychrometrics.hh",
+   "start": 592,
+   "end": 620
+  },
+  "lines": 4
+ },
+ {
+  "id": "F4798",
+  "cpp": "EnergyPlus::OutputReportTabular::isInQuadrilateral",
+  "decl": "def OutputReportTabular__isInQuadrilateral(var p_qx: Float64, var p_qy: Float64, var p_ax: Float64, var p_ay: Float64, var p_bx: Float64, var p_by: Float64, var p_cx: Float64, var p_cy: Float64, var p_dx: Float64, var p_dy: Float64) raises -> Bool:",
+  "calls": [
+   "OutputReportTabular__isInTriangle"
+  ],
+  "body": {
+   "file": "src/EnergyPlus/OutputReportTabular.cc",
+   "start": 18541,
+   "end": 18573
+  },
+  "lines": 3
+ },
+ {
+  "id": "F6291",
+  "cpp": "EnergyPlus::WindowEquivalentLayer::VB_CriticalSlatAngle",
+  "decl": "def WindowEquivalentLayer__VB_CriticalSlatAngle(var p_OMEGA_DEG: Float64) raises -> Float64:",
+  "calls": [],
+  "body": {
+   "file": "src/EnergyPlus/WindowEquivalentLayer.cc",
+   "start": 7392,
+   "end": 7413
+  },
+  "lines": 3
+ },
+ {
+  "id": "F5092",
+  "cpp": "EnergyPlus::Psychrometrics::PsyRhoAirFnPbTdbW",
+  "decl": "def Psychrometrics__PsyRhoAirFnPbTdbW(var p_pb: Float64, var p_tdb: Float64, var p_dw: Float64) raises -> Float64:",
+  "calls": [],
+  "body": {
+   "file": "src/EnergyPlus/Psychrometrics.hh",
+   "start": 548,
+   "end": 573
+  },
+  "lines": 4
+ },
+ {
+  "id": "F3335",
+  "cpp": "EnergyPlus::Convect::CalcMoWITTForcedLeeward",
+  "decl": "def Convect__CalcMoWITTForcedLeeward(var p_WindAtZ: Float64) raises -> Float64:",
+  "calls": [
+   "libm_pow"
+  ],
+  "body": {
+   "file": "src/EnergyPlus/ConvectionCoefficients.cc",
+   "start": 6038,
+   "end": 6043
+  },
+  "lines": 3
+ },
+ {
+  "id": "F5101",
+  "cpp": "EnergyPlus::Psychrometrics::PsyRhovFnTdbRhLBnd0C",
+  "decl": "def Psychrometrics__PsyRhovFnTdbRhLBnd0C(var p_Tdb: Float64, var p_RH: Float64) raises -> Float64:",
+  "calls": [
+   "libm_exp"
+  ],
+  "body": {
+   "file": "src/EnergyPlus/Psychrometrics.hh",
+   "start": 763,
+   "end": 786
+  },
+  "lines": 1
+ },
+ {
+  "id": "F5024",
+  "cpp": "EnergyPlus::PlantUtilities::BoundValueToWithinTwoValues",
+  "decl": "def PlantUtilities__BoundValueToWithinTwoValues(var p_ValueToBound: Float64, var p_LowerBound: Float64, var p_UpperBound: Float64) raises -> Float64:",
+  "calls": [],
+  "body": {
+   "file": "src/EnergyPlus/PlantUtilities.cc",
+   "start": 1518,
+   "end": 1541
+  },
+  "lines": 5
+ },
+ {
+  "id": "F5737",
+  "cpp": "EnergyPlus::TARCOGCommon::pos",
+  "decl": "def TARCOGCommon__pos(var p_x: Float64) raises -> Float64:",
+  "calls": [
+   "libm_fabs"
+  ],
+  "body": {
+   "file": "src/EnergyPlus/TARCOGCommon.cc",
+   "start": 407,
+   "end": 410
+  },
+  "lines": 1
+ },
+ {
+  "id": "F5125",
+  "cpp": "EnergyPlus::Psychrometrics::PsyDeltaHSenFnTdb2W2Tdb1W1",
+  "decl": "def Psychrometrics__PsyDeltaHSenFnTdb2W2Tdb1W1(var p_TDB2: Float64, var p_W2: Float64, var p_TDB1: Float64, var p_W1: Float64) raises -> Float64:",
+  "calls": [
+   "Psychrometrics__PsyDeltaHSenFnTdb2Tdb1W"
+  ],
+  "body": {
+   "file": "src/EnergyPlus/Psychrometrics.hh",
+   "start": 1678,
+   "end": 1696
+  },
+  "lines": 6
+ },
+ {
+  "id": "F4893",
+  "cpp": "EnergyPlus::Photovoltaics::AbsoluteAirMass",
+  "decl": "def Photovoltaics__AbsoluteAirMass(var p_SolZen: Float64, var p_Altitude: Float64) raises -> Float64:",
+  "calls": [
+   "libm_cos",
+   "libm_exp",
+   "libm_pow"
+  ],
+  "body": {
+   "file": "src/EnergyPlus/Photovoltaics.cc",
+   "start": 1927,
+   "end": 1952
+  },
+  "lines": 8
+ },
+ {
+  "id": "F3815",
+  "cpp": "EnergyPlus::ExtendedHI::pvstar",
+  "decl": "def ExtendedHI__pvstar(var p_T: Float64) raises -> Float64:",
+  "calls": [
+   "libm_exp",
+   "libm_pow"
+  ],
+  "body": {
+   "file": "src/EnergyPlus/ExtendedHeatIndex.cc",
+   "start": 76,
+   "end": 99
+  },
+  "lines": 15
+ },
+ {
+  "id": "F5124",
+  "cpp": "EnergyPlus::Psychrometrics::PsyDeltaHSenFnTdb2Tdb1W",
+  "decl": "def Psychrometrics__PsyDeltaHSenFnTdb2Tdb1W(var p_TDB2: Float64, var p_TDB1: Float64, var p_W: Float64) raises -> Float64:",
+  "calls": [],
+  "body": {
+   "file": "src/EnergyPlus/Psychrometrics.hh",
+   "start": 1653,
+   "end": 1676
+  },
+  "lines": 4
+ },
+ {
+  "id": "F3818",
+  "cpp": "EnergyPlus::ExtendedHI::Zs",
+  "decl": "def ExtendedHI__Zs(var p_Rs: Float64) raises -> Float64:",
+  "calls": [
+   "libm_pow"
+  ],
+  "body": {
+   "file": "src/EnergyPlus/ExtendedHeatIndex.cc",
+   "start": 135,
+   "end": 138
+  },
+  "lines": 3
+ },
+ {
+  "id": "F3997",
+  "cpp": "EnergyPlus::calcZoneSensibleOutput",
+  "decl": "def calcZoneSensibleOutput(var p_MassFlow: Float64, var p_TDBEquip: Float64, var p_TDBZone: Float64, var p_WZone: Float64) raises -> Float64:",
+  "calls": [
+   "Psychrometrics__PsyDeltaHSenFnTdb2Tdb1W"
+  ],
+  "body": {
+   "file": "src/EnergyPlus/GeneralRoutines.cc",
+   "start": 1671,
+   "end": 1693
+  },
+  "lines": 4
+ },
+ {
+  "id": "F5099",
+  "cpp": "EnergyPlus::Psychrometrics::PsyCpAirFnW_fast",
+  "decl": "def Psychrometrics__PsyCpAirFnW_fast(var p_dw: Float64) raises -> Float64:",
+  "calls": [
+   "assert"
+  ],
+  "body": {
+   "file": "src/EnergyPlus/Psychrometrics.hh",
+   "start": 717,
+   "end": 740
+  },
+  "lines": 19
+ },
+ {
+  "id": "F4897",
+  "cpp": "EnergyPlus::Photovoltaics::SandiaIsc",
+  "decl": "def Photovoltaics__SandiaIsc(var p_Tc: Float64, var p_Isc0: Float64, var p_Ibc: Float64, var p_Idc: Float64, var p_F1: Float64, var p_F2: Float64, var p_fd: Float64, var p_aIsc: Float64) raises -> Float64:",
+  "calls": [],
+  "body": {
+   "file": "src/EnergyPlus/Photovoltaics.cc",
+   "start": 2075,
+   "end": 2110
+  },
+  "lines": 3
+ },
+ {
+  "id": "F3299",
+  "cpp": "EnergyPlus::Convect::CalcKhalifaEq6NonHeatedWalls",
+  "decl": "def Convect__CalcKhalifaEq6NonHeatedWalls(var p_DeltaTemp: Float64) raises -> Float64:",
+  "calls": [
+   "libm_fabs",
+   "libm_pow"
+  ],
+  "body": {
+   "file": "src/EnergyPlus/ConvectionCoefficients.cc",
+   "start": 5200,
+   "end": 5219
+  },
+  "lines": 1
+ },
+ {
+  "id": "F3301",
+  "cpp": "EnergyPlus::Convect::CalcAwbiHattonHeatedFloor",
+  "decl": "def Convect__CalcAwbiHattonHeatedFloor(var p_DeltaTemp: Float64, var p_HydraulicDiameter: Float64) raises -> Float64:",
+  "calls": [
+   "libm_fabs",
+   "libm_pow"
+  ],
+  "body": {
+   "file": "src/EnergyPlus/ConvectionCoefficients.cc",
+   "start": 5242,
+   "end": 5267
+  },
+  "lines": 4
+ },
+ {
+  "id": "F3347",
+  "cpp": "EnergyPlus::Convect::CalcEmmelVertical",
+  "decl": "def Convect__CalcEmmelVertical(var p_WindAt10m: Float64, var p_WindDir: Float64, var p_SurfAzimuth: Float64) raises -> Float64:",
+  "calls": [
+   "Convect__CalcWindSurfaceTheta",
+   "libm_pow"
+  ],
+  "body": {
+   "file": "src/EnergyPlus/ConvectionCoefficients.cc",
+   "start": 6273,
+   "end": 6306
+  },
+  "lines": 10
+ },
+ {
+  "id": "F3474",
+  "cpp": "EnergyPlus::DXFEarClipping::angle_2dvector",
+  "decl": "def DXFEarClipping__angle_2dvector(var p_xa: Float64, var p_ya: Float64, var p_xb: Float64, var p_yb: Float64, var p_xc: Float64, var p_yc: Float64) raises -> Float64:",
+  "calls": [
+   "libm_acos",
+   "libm_fabs",
+   "libm_sqrt"
+  ],
+  "body": {
+   "file": "src/EnergyPlus/DXFEarClipping.cc",
+   "start": 304,
+   "end": 358
+  },
+  "lines": 25
+ },
+ {
+  "id": "F4518",
+  "cpp": "EnergyPlus::MicroCHPElectricGenerator::CheckMicroCHPThermalBalance",
+  "decl": "def MicroCHPElectricGenerator__CheckMicroCHPThermalBalance(var p_NomHeatGen: Float64, var p_TcwIn: Float64, var p_TcwOut: Float64, var p_Teng: Float64, var p_Troom: Float64, var p_UAHX: Float64, var p_UAskin: Float64, var p_Qgenss: Float64, var p_MCeng: Float64, var p_MCcw: Float64, var p_MdotCpcw: Float64) raises -> Bool:",
+  "calls": [],
+  "body": {
+   "file": "src/EnergyPlus/MicroCHPElectricGenerator.cc",
+   "start": 1267,
+   "end": 1315
+  },
+  "lines": 15
+ },
+ {
+  "id": "F6309",
+  "cpp": "EnergyPlus::WindowEquivalentLayer::TRadC",
+  "decl": "def WindowEquivalentLayer__TRadC(var p_J: Float64, var p_Emiss: Float64) raises -> Float64:",
+  "calls": [
+   "libm_pow"
+  ],
+  "body": {
+   "file": "src/EnergyPlus/WindowEquivalentLayer.cc",
+   "start": 7878,
+   "end": 7888
+  },
+  "lines": 4
+ },
+ {
+  "id": "F6101",
+  "cpp": "EnergyPlus::Weather::calculateWaterBoundaryConvectionCoefficient",
+  "decl": "def Weather__calculateWaterBoundaryConvectionCoefficient(var p_curWaterTemp: Float64, var p_freeStreamVelocity: Float64, var p_distanceFromLeadingEdge: Float64) raises -> Float64:",
+  "calls": [
+   "libm_fabs",
+   "libm_pow"
+  ],
+  "body": {
+   "file": "src/EnergyPlus/WeatherManager.cc",
+   "start": 225,
+   "end": 250
+  },
+  "lines": 16
+ },
+ {
+  "id": "F6340",
+  "cpp": "EnergyPlus::Window::InterpolateBetweenFourValues",
+  "decl": "def Window__InterpolateBetweenFourValues(var p_X: Float64, var p_Y: Float64, var p_X1: Float64, var p_X2: Float64, var p_Y1: Float64, var p_Y2: Float64, var p_Fx1y1: Float64, var p_Fx1y2: Float64, var p_Fx2y1: Float64, var p_Fx2y2: Float64) raises -> Float64:",
+  "calls": [],
+  "body": {
+   "file": "src/EnergyPlus/WindowManager.cc",
+   "start": 5395,
+   "end": 5428
+  },
+  "lines": 3
+ },
+ {
+  "id": "F6339",
+  "cpp": "EnergyPlus::Window::InterpolateBetweenTwoValues",
+  "decl": "def Window__InterpolateBetweenTwoValues(var p_X: Float64, var p_X0: Float64, var p_X1: Float64, var p_F0: Float64, var p_F1: Float64) raises -> Float64:",
+  "calls": [],
+  "body": {
+   "file": "src/EnergyPlus/WindowManager.cc",
+   "start": 5374,
+   "end": 5393
+  },
+  "lines": 3
+ },
+ {
+  "id": "F3647",
+  "cpp": "EnergyPlus::RoomAir::calculateThirdOrderFloorTemperature",
+  "decl": "def RoomAir__calculateThirdOrderFloorTemperature(var p_temperatureHistoryTerm: Float64, var p_HAT_floor: Float64, var p_HA_floor: Float64, var p_MCpT_Total: Float64, var p_MCp_Total: Float64, var p_occupiedTemp: Float64, var p_nonAirSystemResponse: Float64, var p_zoneMultiplier: Float64, var p_airCap: Float64) raises -> Float64:",
+  "calls": [],
+  "body": {
+   "file": "src/EnergyPlus/DisplacementVentMgr.cc",
+   "start": 484,
+   "end": 497
+  },
+  "lines": 2
+ },
+ {
+  "id": "F5239",
+  "cpp": "EnergyPlus::RoomAir::OutdoorDryBulbGrad",
+  "decl": "def RoomAir__OutdoorDryBulbGrad(var p_DryBulbTemp: Float64, var p_UpperBound: Float64, var p_HiGradient: Float64, var p_LowerBound: Float64, var p_LowGradient: Float64) raises -> Float64:",
+  "calls": [],
+  "body": {
+   "file": "src/EnergyPlus/RoomAirModelUserTempPattern.cc",
+   "start": 474,
+   "end": 491
+  },
+  "lines": 7
+ },
+ {
+  "id": "F5119",
+  "cpp": "EnergyPlus::Psychrometrics::F6",
+  "decl": "def Psychrometrics__F6(var p_X: Float64, var p_A0: Float64, var p_A1: Float64, var p_A2: Float64, var p_A3: Float64, var p_A4: Float64, var p_A5: Float64) raises -> Float64:",
+  "calls": [],
+  "body": {
+   "file": "src/EnergyPlus/Psychrometrics.hh",
+   "start": 1599,
+   "end": 1602
+  },
+  "lines": 1
+ },
+ {
+  "id": "F4892",
+  "cpp": "EnergyPlus::Photovoltaics::SandiaEffectiveIrradiance",
+  "decl": "def Photovoltaics__SandiaEffectiveIrradiance(var p_Tc: Float64, var p_Isc: Float64, var p_Isc0: Float64, var p_aIsc: Float64) raises -> Float64:",
+  "calls": [],
+  "body": {
+   "file": "src/EnergyPlus/Photovoltaics.cc",
+   "start": 1902,
+   "end": 1923
+  },
+  "lines": 3
+ },
+ {
+  "id": "F3342",
+  "cpp": "EnergyPlus::Convect::CalcMcAdams",
+  "decl": "def Convect__CalcMcAdams(var p_WindAtZ: Float64) raises -> Float64:",
+  "calls": [],
+  "body": {
+   "file": "src/EnergyPlus/ConvectionCoefficients.cc",
+   "start": 6157,
+   "end": 6175
+  },
+  "lines": 1
+ },
+ {
+  "id": "F3820",
+  "cpp": "EnergyPlus::ExtendedHI::Ra_bar",
+  "decl": "def ExtendedHI__Ra_bar(var p_Tf: Float64, var p_Ta: Float64) raises -> Float64:",
+  "calls": [
+   "libm_pow"
+  ],
+  "body": {
+   "file": "src/EnergyPlus/ExtendedHeatIndex.cc",
+   "start": 152,
+   "end": 160
+  },
+  "lines": 6
+ },
+ {
+  "id": "F4416",
+  "cpp": "EnergyPlus::IceThermalStorage::CalcDetIceStorLMTDstar",
+  "decl": "def IceThermalStorage__CalcDetIceStorLMTDstar(var p_Tin: Float64, var p_Tout: Float64, var p_Tfr: Float64) raises -> Float64:",
+  "calls": [
+   "libm_fabs",
+   "libm_log"
+  ],
+  "body": {
+   "file": "src/EnergyPlus/IceThermalStorage.cc",
+   "start": 1988,
+   "end": 2030
+  },
+  "lines": 14
+ },
+ {
+  "id": "F5122",
+  "cpp": "EnergyPlus::Psychrometrics::CPHW",
+  "decl": "def Psychrometrics__CPHW(var p_Temperature: Float64) raises -> Float64:",
+  "calls": [],
+  "body": {
+   "file": "src/EnergyPlus/Psychrometrics.hh",
+   "start": 1623,
+   "end": 1634
+  },
+  "lines": 1
+ },
+ {
+  "id": "F5461",
+  "cpp": "EnergyPlus::SolarShading::d_eq",
+  "decl": "def SolarShading__d_eq(var p_a: Float64, var p_b: Float64) raises -> Bool:",
+  "calls": [
+   "libm_fabs"
+  ],
+  "body": {
+   "file": "src/EnergyPlus/SolarShading.cc",
+   "start": 4007,
+   "end": 4010
+  },
+  "lines": 1
+ },
+ {
+  "id": "F3976",
+  "cpp": "EnergyPlus::General::rotAzmDiffDeg",
+  "decl": "def General__rotAzmDiffDeg(var p_AzmA: Float64, var p_AzmB: Float64) raises -> Float64:",
+  "calls": [
+   "libm_fabs"
+  ],
+  "body": {
+   "file": "src/EnergyPlus/General.cc",
+   "start": 1559,
+   "end": 1571
+  },
+  "lines": 6
+ },
+ {
+  "id": "F5103",
+  "cpp": "EnergyPlus::Psychrometrics::PsyRhovFnTdbWPb_fast",
+  "decl": "def Psychrometrics__PsyRhovFnTdbWPb_fast(var p_Tdb: Float64, var p_dW: Float64, var p_PB: Float64) raises -> Float64:",
+  "calls": [],
+  "body": {
+   "file": "src/EnergyPlus/Psychrometrics.hh",
+   "start": 814,
+   "end": 822
+  },
+  "lines": 1
+ },
+ {
+  "id": "F5102",
+  "cpp": "EnergyPlus::Psychrometrics::PsyRhovFnTdbWPb",
+  "decl": "def Psychrometrics__PsyRhovFnTdbWPb(var p_Tdb: Float64, var p_dW: Float64, var p_PB: Float64) raises -> Float64:",
+  "calls": [],
+  "body": {
+   "file": "src/EnergyPlus/Psychrometrics.hh",
+   "start": 788,
+   "end": 812
+  },
+  "lines": 2
+ },
+ {
+  "id": "F3357",
+  "cpp": "EnergyPlus::Convect::CalcWaltonStableHorizontalOrTilt",
+  "decl": "def Convect__CalcWaltonStableHorizontalOrTilt(var p_DeltaTemp: Float64, var p_CosineTilt: Float64) raises -> Float64:",
+  "calls": [
+   "libm_fabs",
+   "libm_pow"
+  ],
+  "body": {
+   "file": "src/EnergyPlus/ConvectionCoefficients.hh",
+   "start": 432,
+   "end": 452
+  },
+  "lines": 1
+ },
+ {
+  "id": "F3356",
+  "cpp": "EnergyPlus::Convect::CalcWaltonUnstableHorizontalOrTilt",
+  "decl": "def Convect__CalcWaltonUnstableHorizontalOrTilt(var p_DeltaTemp: Float64, var p_CosineTilt: Float64) raises -> Float64:",
+  "calls": [
+   "libm_fabs",
+   "libm_pow"
+  ],
+  "body": {
+   "file": "src/EnergyPlus/ConvectionCoefficients.hh",
+   "start": 408,
+   "end": 430
+  },
+  "lines": 1
+ },
+ {
+  "id": "F3333",
+  "cpp": "EnergyPlus::Convect::CalcMoWITTNatural",
+  "decl": "def Convect__CalcMoWITTNatural(var p_DeltaTemp: Float64) raises -> Float64:",
+  "calls": [
+   "libm_fabs",
+   "libm_pow"
+  ],
+  "body": {
+   "file": "src/EnergyPlus/ConvectionCoefficients.cc",
+   "start": 6025,
+   "end": 6029
+  },
+  "lines": 2
+ },
+ {
+  "id": "F3467",
+  "cpp": "EnergyPlus::DXCoils::FanSpdResidualHeat",
+  "decl": "def DXCoils__FanSpdResidualHeat(var p_FanSpdRto: Float64, var p_QCoilSenHeatingLoad: Float64, var p_Ts_1: Float64, var p_Tin: Float64, var p_Garate: Float64, var p_BF: Float64) raises -> Float64:",
+  "calls": [
+   "libm_fabs"
+  ],
+  "body": {
+   "file": "src/EnergyPlus/DXCoils.cc",
+   "start": 18176,
+   "end": 18198
+  },
+  "lines": 9
+ },
+ {
+  "id": "F4419",
+  "cpp": "EnergyPlus::IceThermalStorage::TempIPtoSI",
+  "decl": "def IceThermalStorage__TempIPtoSI(var p_Temp: Float64) raises -> Float64:",
+  "calls": [],
+  "body": {
+   "file": "src/EnergyPlus/IceThermalStorage.cc",
+   "start": 2063,
+   "end": 2066
+  },
+  "lines": 1
+ },
+ {
+  "id": "F3327",
+  "cpp": "EnergyPlus::Convect::CalcGoldsteinNovoselacCeilingDiffuserFloor",
+  "decl": "def Convect__CalcGoldsteinNovoselacCeilingDiffuserFloor(var p_AirSystemFlowRate: Float64, var p_ZoneExtPerimLength: Float64) raises -> Float64:",
+  "calls": [
+   "libm_pow"
+  ],
+  "body": {
+   "file": "src/EnergyPlus/ConvectionCoefficients.cc",
+   "start": 5904,
+   "end": 5925
+  },
+  "lines": 3
+ },
+ {
+  "id": "F5121",
+  "cpp": "EnergyPlus::Psychrometrics::CPCW",
+  "decl": "def Psychrometrics__CPCW(var p_Temperature: Float64) raises -> Float64:",
+  "calls": [],
+  "body": {
+   "file": "src/EnergyPlus/Psychrometrics.hh",
+   "start": 1610,
+   "end": 1621
+  },
+  "lines": 1
+ },
+ {
+  "id": "F3928",
+  "cpp": "EnergyPlus::Fluid::GetInterpValue",
+  "decl": "def Fluid__GetInterpValue(var p_Tact: Float64, var p_Tlo: Float64, var p_Thi: Float64, var p_Xlo: Float64, var p_Xhi: Float64) raises -> Float64:",
+  "calls": [],
+  "body": {
+   "file": "src/EnergyPlus/FluidProperties.hh",
+   "start": 526,
+   "end": 534
+  },
+  "lines": 1
+ },
+ {
+  "id": "F3348",
+  "cpp": "EnergyPlus::Convect::CalcEmmelRoof",
+  "decl": "def Convect__CalcEmmelRoof(var p_WindAt10m: Float64, var p_WindDir: Float64, var p_LongAxisOutwardAzimuth: Float64) raises -> Float64:",
+  "calls": [
+   "Convect__CalcWindSurfaceTheta",
+   "libm_pow"
+  ],
+  "body": {
+   "file": "src/EnergyPlus/ConvectionCoefficients.cc",
+   "start": 6308,
+   "end": 6341
+  },
+  "lines": 10
+ },
+ {
+  "id": "F5767",
+  "cpp": "EnergyPlus::ThermalComfort::CalcRelativeAirVelocity",
+  "decl": "def ThermalComfort__CalcRelativeAirVelocity(var p_AirVel: Float64, var p_ActMet: Float64) raises -> Float64:",
+  "calls": [],
+  "body": {
+   "file": "src/EnergyPlus/ThermalComfort.cc",
+   "start": 815,
+   "end": 821
+  },
+  "lines": 3
+ },
+ {
+  "id": "F4890",
+  "cpp": "EnergyPlus::Photovoltaics::SandiaTcellFromTmodule",
+  "decl": "def Photovoltaics__SandiaTcellFromTmodule(var p_Tm: Float64, var p_Ibc: Float64, var p_Idc: Float64, var p_fd: Float64, var p_DT0: Float64) raises -> Float64:",
+  "calls": [],
+  "body": {
+   "file": "src/EnergyPlus/Photovoltaics.cc",
+   "start": 1815,
+   "end": 1852
+  },
+  "lines": 5
+ },
+ {
+  "id": "F5943",
+  "cpp": "EnergyPlus::fclamp",
+  "decl": "def fclamp(var p_v: Float64, var p_min_: Float64, var p_max_: Float64) raises -> Float64:",
+  "calls": [],
+  "body": {
+   "file": "src/EnergyPlus/UtilityRoutines.hh",
+   "start": 654,
+   "end": 657
+  },
+  "lines": 6
+ },
+ {
+  "id": "F3334",
+  "cpp": "EnergyPlus::Convect::CalcMoWITTForcedWindward",
+  "decl": "def Convect__CalcMoWITTForcedWindward(var p_WindAtZ: Float64) raises -> Float64:",
+  "calls": [
+   "libm_pow"
+  ],
+  "body": {
+   "file": "src/EnergyPlus/ConvectionCoefficients.cc",
+   "start": 6031,
+   "end": 6036
+  },
+  "lines": 3
+ },
+ {
+  "id": "F6232",
+  "cpp": "EnergyPlus::WindowEquivalentLayer::IS_DSRATIO",
+  "decl": "def WindowEquivalentLayer__IS_DSRATIO(var p_OPENNESS: Float64) raises -> Float64:",
+  "calls": [
+   "libm_sqrt"
+  ],
+  "body": {
+   "file": "src/EnergyPlus/WindowEquivalentLayer.cc",
+   "start": 1274,
+   "end": 1285
+  },
+  "lines": 3
+ },
+ {
+  "id": "F4969",
+  "cpp": "EnergyPlus::PlantPipingSystemsManager::calcFluxWeightingFactor",
+  "decl": "def PlantPipingSystemsManager__calcFluxWeightingFactor(var p_weightedHeatFlux: Float64, var p_uniformHeatFlux: Float64) raises -> Float64:",
+  "calls": [
+   "libm_fabs"
+  ],
+  "body": {
+   "file": "src/EnergyPlus/PlantPipingSystemsManager.cc",
+   "start": 394,
+   "end": 404
+  },
+  "lines": 7
+ },
+ {
+  "id": "F4245",
+  "cpp": "EnergyPlus::HeatBalanceHAMTManager::WVDC",
+  "decl": "def HeatBalanceHAMTManager__WVDC(var p_Temperature: Float64, var p_ambp: Float64) raises -> Float64:",
+  "calls": [
+   "libm_pow"
+  ],
+  "body": {
+   "file": "src/EnergyPlus/HeatBalanceHAMTManager.cc",
+   "start": 1679,
+   "end": 1701
+  },
+  "lines": 3
+ },
+ {
+  "id": "F5781",
+  "cpp": "EnergyPlus::ThermalComfort::CalcSatVapPressFromTempTorr",
+  "decl": "def ThermalComfort__CalcSatVapPressFromTempTorr(var p_Temp: Float64) raises -> Float64:",
+  "calls": [
+   "libm_exp"
+  ],
+  "body": {
+   "file": "src/EnergyPlus/ThermalComfort.cc",
+   "start": 2190,
+   "end": 2194
+  },
+  "lines": 1
+ },
+ {
+  "id": "F3984",
+  "cpp": "EnergyPlus::BBConvergeCheck",
+  "decl": "def BBConvergeCheck(var p_SimCompNum: Int32, var p_MaxFlow: Float64, var p_MinFlow: Float64) raises -> Bool:",
+  "calls": [],
+  "body": {
+   "file": "src/EnergyPlus/GeneralRoutines.cc",
+   "start": 582,
+   "end": 618
+  },
+  "lines": 10
+ },
+ {
+  "id": "F6158",
+  "cpp": "EnergyPlus::Weather::GetSTM",
+  "decl": "def Weather__GetSTM(var p_Longitude: Float64) raises -> Float64:",
+  "calls": [
+   "libm_fmod",
+   "range"
+  ],
+  "body": {
+   "file": "src/EnergyPlus/WeatherManager.cc",
+   "start": 7429,
+   "end": 7472
+  },
+  "lines": 26
+ }
+]

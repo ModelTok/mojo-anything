@@ -1,0 +1,28 @@
+{
+ "source": "struct A {\n    double B, D, E, F, G, H;\n    A(double I, double J, double K, double L, double M, double N)\n        : B(I), D(J), E(K), F(L), G(M), H(N) {}\n    double O() const {\n        double P = (E-B)*(H-D) - (G-B)*(F-D);\n        return (P < 0.0 ? -P : P) * 0.5;\n    }\n    double Q() const {\n        double R = sqrt((E-B)*(E-B) + (F-D)*(F-D));\n        double S = sqrt((G-E)*(G-E) + (H-F)*(H-F));\n        double T = sqrt((B-G)*(B-G) + (D-H)*(D-H));\n        return R + S + T;\n    }\n};",
+ "exports": "struct A(Copyable, Movable), built as A(B, D, E, F, G, H) from six Float64 values, with methods O(self) -> Float64 and Q(self) -> Float64",
+ "notes": "Match the C++ exactly.",
+ "map": {
+  "A": "Triangle",
+  "B": "ax",
+  "D": "ay",
+  "E": "bx",
+  "F": "by",
+  "G": "cx",
+  "H": "cy",
+  "I": "ax_",
+  "J": "ay_",
+  "K": "bx_",
+  "L": "by_",
+  "M": "cx_",
+  "N": "cy_",
+  "O": "area",
+  "P": "v",
+  "Q": "perimeter",
+  "R": "d1",
+  "S": "d2",
+  "T": "d3"
+ },
+ "parse_errors": [],
+ "unit": "Triangle"
+}

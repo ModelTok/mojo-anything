@@ -1,0 +1,42 @@
+
+----------------------------------------
+define double @ep_InterpSw(double noundef %#0, double noundef %#1, double noundef %#2) {
+_ZSt3maxIdERKT_S2_S2_.exit.i:
+  %#3 = fcmp olt double noundef %#0, 0e+00
+  %#4 = select i1 %#3, double 0e+00, double noundef %#0
+  %#5 = fcmp ogt double %#4, 1e+00
+  %.sroa.speculated = select i1 %#5, double 1e+00, double %#4
+  %#6 = fsub ninf double 1e+00, %.sroa.speculated
+  %#7 = fmul double %#6, noundef %#1
+  %#8 = fmul double %.sroa.speculated, noundef %#2
+  %#9 = fadd double %#7, %#8
+  ret double %#9
+}
+=>
+define double @ep_InterpSw(double noundef %#0, double noundef %#1, double noundef %#2) {
+#3:
+  %#7 = fcmp olt double noundef %#0, 0e+00
+  br i1 %#7, label %#6, label %#4
+
+#4:
+  %#8 = fcmp ogt double noundef %#0, 1e+00
+  br i1 %#8, label %#5, label %#6
+
+#5:
+  br label %#6
+
+#6:
+  %#9 = phi double [ 1e+00, %#5 ], [ 0e+00, %#3 ], [ noundef %#0, %#4 ]
+  %#10 = fsub double 1e+00, %#9
+  %#11 = fmul double %#10, noundef %#1
+  %#12 = fmul double %#9, noundef %#2
+  %#13 = fadd double %#11, %#12
+  ret double %#13
+}
+ERROR: Timeout
+
+Summary:
+  0 correct transformations
+  0 incorrect transformations
+  1 failed-to-prove transformations
+  0 Alive2 errors

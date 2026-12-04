@@ -1,0 +1,61 @@
+from emberjson import Array, Object, Value
+from std.math import isnan, isinf
+
+
+def q35(mut self, q24: String, mut q28: Int) raises -> Value:
+    self.q43(q24, q28)
+    var save_i = q28
+    while True:
+        if save_i == self.q14:
+            break
+        var c = q24.as_bytes()[save_i]
+        if c == self.q15 or c == 10 or c == 13:
+            break
+        save_i += 1
+    var diff = save_i - q28
+    var q2 = String(q24[byte=q28:save_i])
+    self.q12 += diff
+    q28 = save_i
+    var plus_sign = 0
+    if q2.as_bytes()[0] == 43:
+        plus_sign = 1
+    var val: Float64
+    try:
+        val = atof(String(q2[byte=plus_sign:q2.byte_length()]))
+    except:
+        return self.q38(q2)
+    var consumed = plus_sign
+    var i = plus_sign
+    var seen_digit = False
+    var seen_dot = False
+    var seen_exp = False
+    while i < q2.byte_length():
+        var b = q2.as_bytes()[i]
+        if b >= 48 and b <= 57:
+            seen_digit = True
+            i += 1
+        elif b == 46 and not seen_dot and not seen_exp:
+            seen_dot = True
+            i += 1
+        elif (b == 101 or b == 69) and seen_digit and not seen_exp:
+            seen_exp = True
+            i += 1
+            if i < q2.byte_length() and (q2.as_bytes()[i] == 43 or q2.as_bytes()[i] == 45):
+                i += 1
+        else:
+            break
+    consumed = i
+    if not seen_digit:
+        return self.q38(q2)
+    if consumed != q2.byte_length():
+        var initial_ptr = consumed
+        while self.q15 != 32 and consumed != q2.byte_length():
+            if q2.as_bytes()[consumed] != 32:
+                break
+            consumed += 1
+        if consumed == q2.byte_length():
+            q28 -= q2.byte_length() - initial_ptr
+            self.q12 -= q2.byte_length() - initial_ptr
+            return val
+        return self.q38(q2)
+    return val

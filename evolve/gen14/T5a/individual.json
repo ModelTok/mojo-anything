@@ -1,0 +1,1453 @@
+{
+  "generation": 14,
+  "id": "T5a",
+  "unit": "mcp_prompts+codegen_py+codegen_batch+levenshtein+Triangle+parse_positive+Box3+Calculator+Maybe_generic+Pair_generic+Stack_generic+bitwise_abs+bucket_index+bump_counter+clamp_functor+clamp_int+dispatch_op+fraction_reduce_num+gray_code+int_pow+matrix_determinant_3x3+max_of3+reverse_in_place+scale_then_offset+split_minutes+stock_after",
+  "genome": {
+    "agent": "openrouter",
+    "model": "deepseek/deepseek-v4.1-flash",
+    "context": "inline",
+    "verify": "external",
+    "channel": "reply",
+    "style": "short",
+    "batch": 1,
+    "batch_size": null,
+    "rules_in_brief": false,
+    "rules": true,
+    "short_rules": true,
+    "pack_core": false,
+    "pack_lang": true,
+    "packs": [
+      {
+        "name": "from-cpp.md",
+        "sha256": "b7a12826b3a3be81"
+      },
+      {
+        "name": "from-rust.md",
+        "sha256": "cdbd56a4321f1798"
+      }
+    ],
+    "effort": "none",
+    "repair": 2,
+    "max_tokens": 8000,
+    "structured": false,
+    "budget_usd": 0.0973,
+    "settings_sent": {
+      "temperature": 0.0,
+      "seed": 0
+    },
+    "settings_ignored": [],
+    "provider": {
+      "max_price": null,
+      "sort": "price"
+    }
+  },
+  "brief": {
+    "system": {
+      "cpp": "You translate code to Mojo 1.2. Reply with the code only: no prose, no markdown fence, no comments, no docstrings, and no note after the code.\n\nMojo 1.2 rules:\n- Functions are `def`; type aliases are `comptime`. No f-strings: build text with `+`.\n- No `len()` on a `String`: use `s.byte_length()`. `String(s[byte=a:b])` slices bytes; `s.find(x)` is -1 when absent; `String(s.strip())`.\n- A `List` is not implicitly copyable: use `.copy()` or move with `^`; build lists with `append`.\n- `--Werror` rejects a variable assigned and then overwritten before use: declare `var x: String`.\n- `raise Error(\"...\")` for errors; bind an error before raising a call result (`var e = f(); raise e^`).\n\nFewest lines: one literal over concatenation, no helper used once, parse inputs once.\n\nShortest code wins, as long as every case still matches:\n- Let Mojo infer local types (`var x = ...`); annotate only parameters, results and fields.\n- No blank lines inside a function, no type the compiler does not need, no helper called once.\n- `return a if c else b` over an if/else that only returns; `x += 1` over `x = x + 1`.\n- `@fieldwise_init` instead of an `__init__` that only copies its arguments into fields.\n\nC++ to Mojo 1.2:\n- A class or struct becomes `struct Name(Copyable, Movable):` with typed `var` fields; a constructor that only sets fields becomes `@fieldwise_init`, otherwise `def __init__(out self, ...)`.\n- A `const` method takes `self`; a method that changes fields takes `mut self`.\n- `throw X(\"msg\")` becomes `raise Error(\"msg\")`, and the function says `raises`; a `catch` becomes `except:`.\n- `int`, `long`, `size_t` become `Int`; `double` becomes `Float64`; `bool` becomes `Bool`; `std::string` becomes `String`; a `char` comparison compares bytes (`s.as_bytes()[i]`).\n- `std::vector<T>` becomes `List[T]` (`len(v)`, `v.append(x)`, `List[Int](length=n, fill=0)`); `std::map<K, V>` becomes `Dict[K, V]` (`m.get(k, default)`).\n- A non-const reference parameter `T&` becomes `mut v: T`; `const T&` becomes a plain parameter.\n- Operator overloads become dunders (`operator+` is `__add__`, `operator==` is `__eq__`); a template becomes a parameter list (`def f[T: Copyable & Movable](x: T)`).\n- `printf` and `std::cout` output in the original is the caller's business: port the functions, not the printing.\n\nExample. C++:\nstruct Account {\n    std::string owner; double balance;\n    Account(std::string o, double b) : owner(o), balance(b) {}\n    double withdraw(double x) { if (x > balance) throw std::runtime_error(\"insufficient\"); balance -= x; return balance; }\n};\nint count_words(const std::string& s) {\n    int n = 0; bool in = false;\n    for (char c : s) { if (c == ' ') in = false; else if (!in) { in = true; n++; } }\n    return n;\n}\nstd::map<std::string, int> tally(const std::vector<std::string>& xs) {\n    std::map<std::string, int> m; for (auto& x : xs) m[x]++; return m;\n}\nvoid scale(std::vector<double>& v, double k) { for (auto& x : v) x *= k; }\n\nMojo 1.2:\n@fieldwise_init\nstruct Account(Copyable, Movable):\n    var owner: String\n    var balance: Float64\n\n    def withdraw(mut self, x: Float64) raises -> Float64:\n        if x > self.balance:\n            raise Error(\"insufficient\")\n        self.balance -= x\n        return self.balance\n\n\ndef count_words(s: String) -> Int:\n    var n = 0\n    var inside = False\n    for b in s.as_bytes():\n        if b == 32:\n            inside = False\n        elif not inside:\n            inside = True\n            n += 1\n    return n\n\n\ndef tally(xs: List[String]) -> Dict[String, Int]:\n    var m = Dict[String, Int]()\n    for x in xs:\n        m[x] = m.get(x, 0) + 1\n    return m^\n\n\ndef scale(mut v: List[Float64], k: Float64):\n    for i in range(len(v)):\n        v[i] *= k",
+      "rust": "You translate code to Mojo 1.2. Reply with the code only: no prose, no markdown fence, no comments, no docstrings, and no note after the code.\n\nMojo 1.2 rules:\n- Functions are `def`; type aliases are `comptime`. No f-strings: build text with `+`.\n- No `len()` on a `String`: use `s.byte_length()`. `String(s[byte=a:b])` slices bytes; `s.find(x)` is -1 when absent; `String(s.strip())`.\n- A `List` is not implicitly copyable: use `.copy()` or move with `^`; build lists with `append`.\n- `--Werror` rejects a variable assigned and then overwritten before use: declare `var x: String`.\n- `raise Error(\"...\")` for errors; bind an error before raising a call result (`var e = f(); raise e^`).\n\nFewest lines: one literal over concatenation, no helper used once, parse inputs once.\n\nShortest code wins, as long as every case still matches:\n- Let Mojo infer local types (`var x = ...`); annotate only parameters, results and fields.\n- No blank lines inside a function, no type the compiler does not need, no helper called once.\n- `return a if c else b` over an if/else that only returns; `x += 1` over `x = x + 1`.\n- `@fieldwise_init` instead of an `__init__` that only copies its arguments into fields.\n\nRust to Mojo 1.2:\n- `Option<T>` becomes `Optional[T]`; `Some(x)` is `x`; `None` is `None`; `?` on an Option becomes `if not x: return None`.\n- `Result<T, E>` becomes a function that `raises` and returns T; `Err(e)` is `raise Error(...)`; `?` on a Result is a plain call inside a function that `raises`.\n- `&str` and `String` become `String`; `i64`, `usize`, `i32` become `Int`; `f64` becomes `Float64`.\n- `Vec<T>` becomes `List[T]`; `HashMap<K, V>` becomes `Dict[K, V]`.\n- `match` becomes `if`/`elif`; `format!(\"a{x}\")` becomes `\"a\" + String(x)`.\n- `&mut` parameters become `mut` parameters.\n\nExample. Rust:\npub struct Pair { pub key: String, pub value: i64 }\npub fn parse_pair(s: &str) -> Option<Pair> {\n    let (k, v) = s.split_once('=')?;\n    Some(Pair { key: k.trim().to_string(), value: v.trim().parse().ok()? })\n}\npub fn parse_all(text: &str) -> Result<Vec<Pair>, String> {\n    let mut out = Vec::new();\n    for p in text.split(';').filter(|p| !p.is_empty()) {\n        out.push(parse_pair(p).ok_or(format!(\"bad pair `{p}`\"))?);\n    }\n    Ok(out)\n}\npub fn totals(pairs: &[Pair]) -> HashMap<String, i64> {\n    let mut d = HashMap::new();\n    for p in pairs { *d.entry(p.key.clone()).or_insert(0) += p.value; }\n    d\n}\npub fn snake(name: &str) -> String {\n    let mut out = String::new();\n    for c in name.chars() {\n        if c.is_uppercase() { if !out.is_empty() { out.push('_'); } out.extend(c.to_lowercase()); } else { out.push(c); }\n    }\n    out\n}\n\nMojo 1.2:\nstruct Pair(Copyable, Movable):\n    var key: String\n    var value: Int\n\n    def __init__(out self, key: String, value: Int):\n        self.key = key\n        self.value = value\n\n\ndef parse_pair(s: String) -> Optional[Pair]:\n    var i = s.find(\"=\")\n    if i < 0:\n        return None\n    try:\n        return Pair(String(s[byte=:i].strip()), atol(String(s[byte = i + 1 :].strip())))\n    except:\n        return None\n\n\ndef parse_all(text: String) raises -> List[Pair]:\n    var out = List[Pair]()\n    for part in text.split(\";\"):\n        var p = String(part)\n        if p.byte_length() == 0:\n            continue\n        var got = parse_pair(p)\n        if not got:\n            raise Error(\"bad pair `\" + p + \"`\")\n        out.append(got.value().copy())\n    return out^\n\n\ndef totals(pairs: List[Pair]) -> Dict[String, Int]:\n    var d = Dict[String, Int]()\n    for p in pairs:\n        d[p.key] = d.get(p.key, 0) + p.value\n    return d^\n\n\ndef snake(name: String) -> String:\n    var out = String()\n    for c in name.codepoints():\n        var s = String(c)\n        if s != s.lower():\n            if out.byte_length() > 0:\n                out += \"_\"\n            out += s.lower()\n        else:\n            out += s\n    return out"
+    },
+    "user": [
+      "Port this Rust to one Mojo file, `mojo_anything/mcp_prompts.mojo`.\n\nExports:\ndef list() raises -> String  (the JSON text)\ndef get(name: String, arguments_json: String) raises -> String  (the result JSON text; raise Error(msg) where Rust returns Err(msg); arguments_json may be any JSON value, e.g. an array or a string, and then no key is found)\n\nYou can import:\nfrom mojo_anything.json import Value, parse_json  -- parse_json(text: String) raises -> Value; v.is_object(), v.object() (a dict: key in v.object(), ref item = v.object()[key]), item.is_string(), item.string() -> String\nfrom mojo_anything.json_text import write_string  -- write_string(s: String) -> String: a JSON string literal escaped as serde_json does\nfrom mojo_anything.skill_files import skill_file_text  -- skill_file_text(\"SKILL.md\"), skill_file_text(\"whole-app.md\") return the markdown\n\nserde_json has preserve_order: keys print in source order; output is compact JSON.\n\nRust:\nuse serde_json::{Value, json};\nconst SKILL: &str = include_str!(\"../skills/mojo-anything/SKILL.md\");\nconst WHOLE_APP: &str = include_str!(\"../skills/mojo-anything/whole-app.md\");\npub fn list() -> Value {\n    json!({ \"prompts\": [\n        {\n            \"name\": \"port_unit\",\n            \"title\": \"Port one unit to Mojo\",\n            \"description\": \"Port one unit of a repository to Mojo: analyze, bridge, record, port it in port.mojo, build, diff, shadow, gate.\",\n            \"arguments\": [\n                { \"name\": \"path\", \"description\": \"Repository root.\", \"required\": true },\n                { \"name\": \"unit\", \"description\": \"Unit id from analyze; the best first port from `start_here` when omitted.\", \"required\": false },\n            ],\n        },\n        {\n            \"name\": \"port_whole_app\",\n            \"title\": \"Port a whole app to Mojo\",\n            \"description\": \"Rewrite a whole app (CLI, server or library) as a pure Mojo app: grill the decisions, record the app, put a Mojo front door in mojo/app, port every unit, lift.\",\n            \"arguments\": [\n                { \"name\": \"path\", \"description\": \"Repository root.\", \"required\": true },\n            ],\n        },\n    ] })\n}\npub fn get(name: &str, arguments: &Value) -> Result<Value, String> {\n    let arg = |key: &str| arguments[key].as_str().filter(|s| !s.trim().is_empty());\n    let path = arg(\"path\").ok_or_else(|| format!(\"prompt `{name}` needs the `path` argument\"))?;\n    let (description, text) = match name {\n        \"port_unit\" => {\n            let target = match arg(\"unit\") {\n                Some(unit) => format!(\n                    \"Port the unit `{unit}` of the repository at {path} to Mojo with mojo-anything.\"\n                ),\n                None => format!(\n                    \"Port one unit of the repository at {path} to Mojo with mojo-anything: run \\\n                     analyze on it first and take the best first port from `start_here`.\"\n                ),\n            };\n            (\n                \"Port one unit to Mojo\",\n                format!(\n                    \"{}\\n\\n---\\n\\nFollow the guide above. {target} Call the port done only when \\\n                     gate passes.\",\n                    body(SKILL)\n                ),\n            )\n        }\n        \"port_whole_app\" => (\n            \"Port a whole app to Mojo\",\n            format!(\n                \"{}\\n\\n---\\n\\nEach unit goes through the per-unit loop:\\n\\n{}\\n\\n---\\n\\nFollow the \\\n                 guides above. Rewrite the app at {path} as a pure Mojo app with mojo-anything, \\\n                 keeping the original only as reference.\",\n                body(WHOLE_APP),\n                body(SKILL)\n            ),\n        ),\n        _ => return Err(format!(\"unknown prompt `{name}`\")),\n    };\n    Ok(json!({\n        \"description\": description,\n        \"messages\": [{ \"role\": \"user\", \"content\": { \"type\": \"text\", \"text\": text } }],\n    }))\n}\npub(crate) fn body(markdown: &str) -> &str {\n    markdown\n        .strip_prefix(\"---\\n\")\n        .and_then(|rest| rest.split_once(\"\\n---\\n\"))\n        .map_or(markdown, |(_, body)| body)\n        .trim()\n}",
+      "Port this Rust to one Mojo file, `mojo_anything/codegen_py.mojo`.\n\nExports:\ndef rust_literal(default: String) -> Optional[String]\n\nMatch Rust's parse::<i64>() and parse::<f64>() exactly, including what they reject.\n\nRust:\nuse crate::ts::exports::Param;\npub fn rust_literal(default: &str) -> Option<String> {\n    let d = default.trim();\n    match d {\n        \"True\" | \"true\" => return Some(\"true\".into()),\n        \"False\" | \"false\" => return Some(\"false\".into()),\n        \"None\" => return None,\n        _ => {}\n    }\n    let digits = d.replace('_', \"\");\n    if digits.parse::<i64>().is_ok() {\n        return Some(digits);\n    }\n    if (digits.contains('.') || digits.contains('e')) && digits.parse::<f64>().is_ok() {\n        return Some(if digits.contains('.') {\n            digits\n        } else {\n            format!(\"{digits}_f64\")\n        });\n    }\n    let quote = d.chars().next().filter(|c| *c == '\"' || *c == '\\'')?;\n    let inner = d.strip_prefix(quote)?.strip_suffix(quote)?;\n    if inner.contains('\\\\') || inner.contains('\"') || inner.contains('\\'') {\n        return None;\n    }\n    Some(format!(\"String::from(\\\"{inner}\\\")\"))\n}",
+      "Port this Rust to one Mojo file, `mojo_anything/codegen_batch.mojo`.\n\nExports:\nstruct Batch(Copyable, Movable) with fields function: String, param: String\ndef parse_batch(spec: String) -> Optional[Batch]  (Rust's Batch::parse)\ndef pascal(name: String) -> String\n\nRust:\nuse serde::{Deserialize, Serialize};\n#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]\npub struct Batch {\n    pub function: String,\n    pub param: String,\n}\nimpl Batch {\n    pub fn parse(spec: &str) -> Option<Self> {\n        let (function, param) = spec.split_once(':')?;\n        Some(Self {\n            function: function.trim().into(),\n            param: param.trim().into(),\n        })\n    }\n}\npub fn pascal(name: &str) -> String {\n    let mut out = String::new();\n    let mut up = true;\n    for c in name.chars() {\n        if c == '_' || c == '-' {\n            up = true;\n        } else if up {\n            out.extend(c.to_uppercase());\n            up = false;\n        } else {\n            out.push(c);\n        }\n    }\n    out\n}",
+      "Port this C++ to one Mojo file, `mojo_anything/levenshtein.mojo`.\n\nExports:\ndef levenshtein(a: String, b: String) -> Int\n\nMatch the C++ exactly.\n\nC++:\nint levenshtein(std::string a, std::string b){ int n=(int)a.size(); int m=(int)b.size(); std::vector<int> prev(m+1), cur(m+1); for(int j=0;j<=m;j++) prev[j]=j; for(int i=1;i<=n;i++){ cur[0]=i; for(int j=1;j<=m;j++){ int cost=(a[i-1]==b[j-1])?0:1; int d=prev[j]+1; int ins=cur[j-1]+1; int sub=prev[j-1]+cost; int mn=d; if(ins<mn) mn=ins; if(sub<mn) mn=sub; cur[j]=mn; } for(int j=0;j<=m;j++) prev[j]=cur[j]; } return prev[m]; }",
+      "Port this C++ to one Mojo file, `mojo_anything/Triangle.mojo`.\n\nExports:\nstruct Triangle(Copyable, Movable), built as Triangle(ax, ay, bx, by, cx, cy) from six Float64 values, with methods area(self) -> Float64 and perimeter(self) -> Float64\n\nMatch the C++ exactly.\n\nC++:\nstruct Triangle {\n    double ax, ay, bx, by, cx, cy;\n    Triangle(double ax_, double ay_, double bx_, double by_, double cx_, double cy_)\n        : ax(ax_), ay(ay_), bx(bx_), by(by_), cx(cx_), cy(cy_) {}\n    double area() const {\n        double v = (bx-ax)*(cy-ay) - (cx-ax)*(by-ay);\n        return (v < 0.0 ? -v : v) * 0.5;\n    }\n    double perimeter() const {\n        double d1 = sqrt((bx-ax)*(bx-ax) + (by-ay)*(by-ay));\n        double d2 = sqrt((cx-bx)*(cx-bx) + (cy-by)*(cy-by));\n        double d3 = sqrt((ax-cx)*(ax-cx) + (ay-cy)*(ay-cy));\n        return d1 + d2 + d3;\n    }\n};",
+      "Port this C++ to one Mojo file, `mojo_anything/parse_positive.mojo`.\n\nExports:\ndef parse_positive(n: Int) raises -> Int  (raise where the C++ throws)\n\nMatch the C++ exactly.\n\nC++:\nlong parse_positive(long n){\n    if (n <= 0) throw std::runtime_error(\"must be positive\");\n    long total = 0;\n    for (long i = 1; i <= n; ++i) total += i;\n    return total;\n}",
+      "Port this C++ to one Mojo file, `mojo_anything/Box3.mojo`.\n\nExports:\nstruct Box3(Copyable, Movable)\nvar lx: Float64\nvar ly: Float64\nvar lz: Float64\nvar ux: Float64\nvar uy: Float64\nvar uz: Float64\ndef volume(self) -> Float64\ndef contains(self, x: Float64, y: Float64, z: Float64) -> Bool\n\nMatch the C++ exactly.\n\nC++:\nstruct Box3 {\n    double lx, ly, lz, ux, uy, uz;\n    Box3(double lx_, double ly_, double lz_, double ux_, double uy_, double uz_)\n        : lx(lx_), ly(ly_), lz(lz_), ux(ux_), uy(uy_), uz(uz_) {}\n    double volume() const { return (ux-lx)*(uy-ly)*(uz-lz); }\n    bool contains(double x, double y, double z) const {\n        return x >= lx && x <= ux && y >= ly && y <= uy && z >= lz && z <= uz;\n    }\n};",
+      "Port this C++ to one Mojo file, `mojo_anything/Calculator.mojo`.\n\nExports:\nstruct Calculator(Copyable, Movable)\nvar acc: Float64\ndef __init__(out self)\ndef add(mut self, x: Float64)\ndef sub(mut self, x: Float64)\ndef mul(mut self, x: Float64)\ndef clear(mut self)\ndef result(self) -> Float64\n\nMatch the C++ exactly.\n\nC++:\nstruct Calculator {\n    double acc;\n    Calculator() : acc(0.0) {}\n    Calculator& add(double x) { acc += x; return *this; }\n    Calculator& sub(double x) { acc -= x; return *this; }\n    Calculator& mul(double x) { acc *= x; return *this; }\n    Calculator& clear() { acc = 0.0; return *this; }\n    double result() const { return acc; }\n};",
+      "Port this C++ to one Mojo file, `mojo_anything/Maybe_generic.mojo`.\n\nExports:\nstruct Maybe[dt: DType](Copyable, Movable)\nvar present: Bool\nvar value: Scalar[Self.dt]\ndef get_or(self, fallback: Scalar[Self.dt]) -> Scalar[Self.dt]\ndef has(self) -> Bool\n\nMatch the C++ exactly.\n\nC++:\ntemplate <typename T>\nstruct Maybe {\n    bool present;\n    T value;\n    Maybe() : present(false), value(T(0)) {}\n    Maybe(T v) : present(true), value(v) {}\n    T get_or(T fallback) const { return present ? value : fallback; }\n    bool has() const { return present; }\n};",
+      "Port this C++ to one Mojo file, `mojo_anything/Pair_generic.mojo`.\n\nExports:\nstruct Pair[T: ...](Copyable, Movable), built as Pair[Int](3, 1), Pair[Float64](...), Pair[String](\"b\", \"a\"), with methods smaller(self) -> T and swapped(self) -> Pair[T]; fields first and second\n\nMatch the C++ exactly.\n\nC++:\ntemplate <typename T>\nstruct Pair {\n    T first; T second;\n    Pair(T a, T b) : first(a), second(b) {}\n    T smaller() const { return second < first ? second : first; }\n    Pair<T> swapped() const { return Pair<T>(second, first); }\n};",
+      "Port this C++ to one Mojo file, `mojo_anything/Stack_generic.mojo`.\n\nExports:\nstruct Stack[T: ...](Copyable, Movable), built as Stack[Int]() and Stack[String](), with mut methods push(x: T) and pop() raises -> T, and size(self) -> Int, top(self) raises -> T\n\nMatch the C++ exactly.\n\nC++:\ntemplate <typename T>\nstruct Stack {\n    std::vector<T> items;\n    void push(T x) { items.push_back(x); }\n    T pop() { if (items.empty()) throw std::runtime_error(\"empty\"); T x = items.back(); items.pop_back(); return x; }\n    T top() const { if (items.empty()) throw std::runtime_error(\"empty\"); return items.back(); }\n    int size() const { return (int)items.size(); }\n};",
+      "Port this C++ to one Mojo file, `mojo_anything/bitwise_abs.mojo`.\n\nExports:\ndef bitwise_abs(n: Int) -> Int\nvar mask = n >> 63\n\nMatch the C++ exactly.\n\nC++:\nlong bitwise_abs(long n){ long mask = n >> 63; return (n + mask) ^ mask; }",
+      "Port this C++ to one Mojo file, `mojo_anything/bucket_index.mojo`.\n\nExports:\ndef bucket_index(x: Int, width: Int) -> Int\n\nMatch the C++ exactly.\n\nC++:\nint bucket_index(int x, int width){\n    int b = x / width;\n    int r = x % width;\n    return b * 10 + (r < 0 ? -r : r);\n}",
+      "Port this C++ to one Mojo file, `mojo_anything/bump_counter.mojo`.\n\nExports:\ndef bump_counter(mut counter: Int, times: Int)\n\nMatch the C++ exactly.\n\nC++:\nvoid bump_counter(long& counter, long times){\n    for (long i = 0; i < times; ++i) counter += 1;\n}",
+      "Port this C++ to one Mojo file, `mojo_anything/clamp_functor.mojo`.\n\nExports:\ntrait IntFn(Copyable, Movable)\ndef call(self, x: Int) -> Int\nstruct Clamp(IntFn, Copyable, Movable)\nvar lo: Int\nvar hi: Int\ndef call(self, x: Int) -> Int\ndef make_clamp(lo: Int, hi: Int) -> Clamp\n\nMatch the C++ exactly.\n\nC++:\n#include <functional>\nfunction<int(int)> make_clamp(int lo, int hi){\n    return [lo,hi](int x){ return x < lo ? lo : (x > hi ? hi : x); }; }",
+      "Port this C++ to one Mojo file, `mojo_anything/clamp_int.mojo`.\n\nExports:\ndef clamp_int(x: Int, lo: Int, hi: Int) -> Int\n\nMatch the C++ exactly.\n\nC++:\nlong clamp_int(long x, long lo, long hi){ if(x<lo) return lo; if(x>hi) return hi; return x; }",
+      "Port this C++ to one Mojo file, `mojo_anything/dispatch_op.mojo`.\n\nExports:\ndef dispatch_op(op: Int, a: Int, b: Int) -> Int\n\nMatch the C++ exactly.\n\nC++:\nlong dispatch_op(int op, long a, long b){ switch(op){ case 0: return a+b; case 1: return a-b; case 2: return a*b; case 3: return (b!=0)? a/b : 0; default: return -1; } }",
+      "Port this C++ to one Mojo file, `mojo_anything/fraction_reduce_num.mojo`.\n\nExports:\ndef gcd3(a: Int, b: Int) -> Int\nvar x = a\nvar y = b\ndef reduce_num(num: Int, den: Int) -> Int\nvar an = -num if num < 0 else num\nvar ad = -den if den < 0 else den\nvar g = gcd3(an, ad)\n\nMatch the C++ exactly.\n\nC++:\nlong gcd3(long a, long b){ while(b!=0){ long t=b; b=a%b; a=t; } return a; }\nlong reduce_num(long num, long den){ long g=gcd3(num<0?-num:num, den<0?-den:den); if(g==0) return num; return num/g; }",
+      "Port this C++ to one Mojo file, `mojo_anything/gray_code.mojo`.\n\nExports:\ndef gray_code(n: Int) -> Int\n\nMatch the C++ exactly.\n\nC++:\nlong gray_code(long n){ return n ^ (n >> 1); }",
+      "Port this C++ to one Mojo file, `mojo_anything/int_pow.mojo`.\n\nExports:\ndef int_pow(base: Int, exp: Int) -> Int\nvar half = int_pow(base, exp // 2)\n\nMatch the C++ exactly.\n\nC++:\nlong int_pow(long base, long exp){\n  if(exp==0) return 1;\n  long half=int_pow(base, exp/2);\n  if(exp%2==0) return half*half;\n  return half*half*base;\n}",
+      "Port this C++ to one Mojo file, `mojo_anything/matrix_determinant_3x3.mojo`.\n\nExports:\ndef det3x3(m: List[List[Float64]]) -> Float64\n\nMatch the C++ exactly.\n\nC++:\ndouble det3x3(const std::vector<std::vector<double>>& m){\n    return m[0][0]*(m[1][1]*m[2][2]-m[1][2]*m[2][1])\n         - m[0][1]*(m[1][0]*m[2][2]-m[1][2]*m[2][0])\n         + m[0][2]*(m[1][0]*m[2][1]-m[1][1]*m[2][0]);\n}",
+      "Port this C++ to one Mojo file, `mojo_anything/max_of3.mojo`.\n\nExports:\ndef max_of3[T: ...](a: T, b: T, c: T) -> T  (called as max_of3[Int](...), max_of3[Float64](...), max_of3[String](...))\n\nMatch the C++ exactly.\n\nC++:\ntemplate <typename T>\nT max_of3(T a, T b, T c){ T m = a; if (m < b) m = b; if (m < c) m = c; return m; }",
+      "Port this C++ to one Mojo file, `mojo_anything/reverse_in_place.mojo`.\n\nExports:\ndef reverse_in_place(mut v: List[Float64])\nvar i = 0\nvar j = len(v) - 1\n\nMatch the C++ exactly.\n\nC++:\nvoid reverse_in_place(std::vector<double>& v){\n    size_t i = 0;\n    size_t j = v.size() - 1;\n    while (i < j){\n        double tmp = v[i];\n        v[i] = v[j];\n        v[j] = tmp;\n        ++i; --j;\n    }\n}",
+      "Port this C++ to one Mojo file, `mojo_anything/scale_then_offset.mojo`.\n\nExports:\ntrait FloatFn(Copyable, Movable)\ndef call(self, x: Float64) -> Float64\nstruct ScaleOffset(FloatFn, Copyable, Movable)\nvar s: Float64\nvar o: Float64\ndef call(self, x: Float64) -> Float64\ndef scale_then_offset(s: Float64, o: Float64) -> ScaleOffset\n\nMatch the C++ exactly.\n\nC++:\n#include <functional>\nfunction<double(double)> scale_then_offset(double s, double o){\n    return [s,o](double x){ return x * s + o; }; }",
+      "Port this C++ to one Mojo file, `mojo_anything/split_minutes.mojo`.\n\nExports:\ndef split_minutes(total: Int) -> Int  (hours * 1000 + minutes, C++ arithmetic)\n\nMatch the C++ exactly.\n\nC++:\nlong split_minutes(long total){\n    long h = total / 60;\n    long m = total % 60;\n    return h * 1000 + m;\n}",
+      "Port this C++ to one Mojo file, `mojo_anything/stock_after.mojo`.\n\nExports:\ndef stock_after(items: List[String], counts: List[Int], ask: List[String]) raises -> Int\n\nMatch the C++ exactly.\n\nC++:\nint stock_after(const std::vector<std::string>& items, const std::vector<int>& counts, const std::vector<std::string>& ask){\n    std::map<std::string,int> stock;\n    for (size_t i = 0; i < items.size(); ++i) stock[items[i]] = counts[i];\n    int missing = 0;\n    for (auto& a : ask) { if (stock[a] == 0) missing++; else stock[a] -= 1; }\n    return missing * 1000 + (int)stock.size();\n}"
+    ]
+  },
+  "runs": [
+    {
+      "agent_tokens": 2988,
+      "tool_calls": 0,
+      "seconds": 3.6,
+      "build": "fail",
+      "stop_reason": "stop",
+      "usage": {
+        "prompt": 2194,
+        "completion": 794,
+        "cached": 0,
+        "cache_write": 0,
+        "reasoning": 0,
+        "cost_usd": 0.000562092,
+        "provider": "Wafer",
+        "model": "deepseek/deepseek-v4.1-flash"
+      },
+      "units": [
+        "mcp_prompts"
+      ],
+      "lang": "rust"
+    },
+    {
+      "agent_tokens": 2217,
+      "tool_calls": 0,
+      "seconds": 2.8,
+      "build": "fail",
+      "stop_reason": "stop",
+      "usage": {
+        "prompt": 1496,
+        "completion": 721,
+        "cached": 1152,
+        "cache_write": 0,
+        "reasoning": 0,
+        "cost_usd": 0.000447087,
+        "provider": "Wafer",
+        "model": "deepseek/deepseek-v4.1-flash"
+      },
+      "units": [
+        "codegen_py"
+      ],
+      "lang": "rust"
+    },
+    {
+      "agent_tokens": 1649,
+      "tool_calls": 0,
+      "seconds": 1.1,
+      "build": "pass",
+      "stop_reason": "stop",
+      "usage": {
+        "prompt": 1448,
+        "completion": 201,
+        "cached": 1152,
+        "cache_write": 0,
+        "reasoning": 0,
+        "cost_usd": 0.000149799,
+        "provider": "Wafer",
+        "model": "deepseek/deepseek-v4.1-flash"
+      },
+      "units": [
+        "codegen_batch"
+      ],
+      "lang": "rust"
+    },
+    {
+      "agent_tokens": 1587,
+      "tool_calls": 0,
+      "seconds": 1.2,
+      "build": "pass",
+      "stop_reason": "stop",
+      "usage": {
+        "prompt": 1342,
+        "completion": 245,
+        "cached": 0,
+        "cache_write": 0,
+        "reasoning": 0,
+        "cost_usd": 0.000207357,
+        "provider": "Wafer",
+        "model": "deepseek/deepseek-v4.1-flash"
+      },
+      "units": [
+        "levenshtein"
+      ],
+      "lang": "cpp"
+    },
+    {
+      "agent_tokens": 1686,
+      "tool_calls": 0,
+      "seconds": 1.2,
+      "build": "fail",
+      "stop_reason": "stop",
+      "usage": {
+        "prompt": 1398,
+        "completion": 288,
+        "cached": 1024,
+        "cache_write": 0,
+        "reasoning": 0,
+        "cost_usd": 0.000200802,
+        "provider": "Wafer",
+        "model": "deepseek/deepseek-v4.1-flash"
+      },
+      "units": [
+        "Triangle"
+      ],
+      "lang": "cpp"
+    },
+    {
+      "agent_tokens": 1276,
+      "tool_calls": 0,
+      "seconds": 0.7,
+      "build": "pass",
+      "stop_reason": "stop",
+      "usage": {
+        "prompt": 1220,
+        "completion": 56,
+        "cached": 1024,
+        "cache_write": 0,
+        "reasoning": 0,
+        "cost_usd": 6.018e-05,
+        "provider": "Wafer",
+        "model": "deepseek/deepseek-v4.1-flash"
+      },
+      "units": [
+        "parse_positive"
+      ],
+      "lang": "cpp"
+    },
+    {
+      "agent_tokens": 1528,
+      "tool_calls": 0,
+      "seconds": 1.0,
+      "build": "pass",
+      "stop_reason": "stop",
+      "usage": {
+        "prompt": 1368,
+        "completion": 160,
+        "cached": 1024,
+        "cache_write": 0,
+        "reasoning": 0,
+        "cost_usd": 0.000126696,
+        "provider": "Wafer",
+        "model": "deepseek/deepseek-v4.1-flash"
+      },
+      "units": [
+        "Box3"
+      ],
+      "lang": "cpp"
+    },
+    {
+      "agent_tokens": 1436,
+      "tool_calls": 0,
+      "seconds": 1.2,
+      "build": "pass",
+      "stop_reason": "stop",
+      "usage": {
+        "prompt": 1308,
+        "completion": 128,
+        "cached": 1024,
+        "cache_write": 0,
+        "reasoning": 0,
+        "cost_usd": 0.000105492,
+        "provider": "Wafer",
+        "model": "deepseek/deepseek-v4.1-flash"
+      },
+      "units": [
+        "Calculator"
+      ],
+      "lang": "cpp"
+    },
+    {
+      "agent_tokens": 1431,
+      "tool_calls": 0,
+      "seconds": 1.1,
+      "build": "fail",
+      "stop_reason": "stop",
+      "usage": {
+        "prompt": 1275,
+        "completion": 156,
+        "cached": 1024,
+        "cache_write": 0,
+        "reasoning": 0,
+        "cost_usd": 0.000119685,
+        "provider": "Wafer",
+        "model": "deepseek/deepseek-v4.1-flash"
+      },
+      "units": [
+        "Maybe_generic"
+      ],
+      "lang": "cpp"
+    },
+    {
+      "agent_tokens": 1345,
+      "tool_calls": 0,
+      "seconds": 0.9,
+      "build": "fail",
+      "stop_reason": "stop",
+      "usage": {
+        "prompt": 1269,
+        "completion": 76,
+        "cached": 1024,
+        "cache_write": 0,
+        "reasoning": 0,
+        "cost_usd": 7.4019e-05,
+        "provider": "Wafer",
+        "model": "deepseek/deepseek-v4.1-flash"
+      },
+      "units": [
+        "Pair_generic"
+      ],
+      "lang": "cpp"
+    },
+    {
+      "agent_tokens": 1451,
+      "tool_calls": 0,
+      "seconds": 1.0,
+      "build": "fail",
+      "stop_reason": "stop",
+      "usage": {
+        "prompt": 1298,
+        "completion": 153,
+        "cached": 1024,
+        "cache_write": 0,
+        "reasoning": 0,
+        "cost_usd": 0.000119157,
+        "provider": "Wafer",
+        "model": "deepseek/deepseek-v4.1-flash"
+      },
+      "units": [
+        "Stack_generic"
+      ],
+      "lang": "cpp"
+    },
+    {
+      "agent_tokens": 1221,
+      "tool_calls": 0,
+      "seconds": 0.7,
+      "build": "pass",
+      "stop_reason": "stop",
+      "usage": {
+        "prompt": 1190,
+        "completion": 31,
+        "cached": 1024,
+        "cache_write": 0,
+        "reasoning": 0,
+        "cost_usd": 4.4475e-05,
+        "provider": "Wafer",
+        "model": "deepseek/deepseek-v4.1-flash"
+      },
+      "units": [
+        "bitwise_abs"
+      ],
+      "lang": "cpp"
+    },
+    {
+      "agent_tokens": 1248,
+      "tool_calls": 0,
+      "seconds": 0.6,
+      "build": "pass",
+      "stop_reason": "stop",
+      "usage": {
+        "prompt": 1200,
+        "completion": 48,
+        "cached": 1024,
+        "cache_write": 0,
+        "reasoning": 0,
+        "cost_usd": 5.4624e-05,
+        "provider": "Wafer",
+        "model": "deepseek/deepseek-v4.1-flash"
+      },
+      "units": [
+        "bucket_index"
+      ],
+      "lang": "cpp"
+    },
+    {
+      "agent_tokens": 1214,
+      "tool_calls": 0,
+      "seconds": 0.6,
+      "build": "pass",
+      "stop_reason": "stop",
+      "usage": {
+        "prompt": 1187,
+        "completion": 27,
+        "cached": 1024,
+        "cache_write": 0,
+        "reasoning": 0,
+        "cost_usd": 4.2054e-05,
+        "provider": "Wafer",
+        "model": "deepseek/deepseek-v4.1-flash"
+      },
+      "units": [
+        "bump_counter"
+      ],
+      "lang": "cpp"
+    },
+    {
+      "agent_tokens": 1387,
+      "tool_calls": 0,
+      "seconds": 0.9,
+      "build": "pass",
+      "stop_reason": "stop",
+      "usage": {
+        "prompt": 1262,
+        "completion": 125,
+        "cached": 1024,
+        "cache_write": 0,
+        "reasoning": 0,
+        "cost_usd": 0.000101445,
+        "provider": "Wafer",
+        "model": "deepseek/deepseek-v4.1-flash"
+      },
+      "units": [
+        "clamp_functor"
+      ],
+      "lang": "cpp"
+    },
+    {
+      "agent_tokens": 1234,
+      "tool_calls": 0,
+      "seconds": 1.0,
+      "build": "pass",
+      "stop_reason": "stop",
+      "usage": {
+        "prompt": 1192,
+        "completion": 42,
+        "cached": 1024,
+        "cache_write": 0,
+        "reasoning": 0,
+        "cost_usd": 5.0814e-05,
+        "provider": "Wafer",
+        "model": "deepseek/deepseek-v4.1-flash"
+      },
+      "units": [
+        "clamp_int"
+      ],
+      "lang": "cpp"
+    },
+    {
+      "agent_tokens": 1309,
+      "tool_calls": 0,
+      "seconds": 0.8,
+      "build": "pass",
+      "stop_reason": "stop",
+      "usage": {
+        "prompt": 1223,
+        "completion": 86,
+        "cached": 1024,
+        "cache_write": 0,
+        "reasoning": 0,
+        "cost_usd": 7.7343e-05,
+        "provider": "Wafer",
+        "model": "deepseek/deepseek-v4.1-flash"
+      },
+      "units": [
+        "dispatch_op"
+      ],
+      "lang": "cpp"
+    },
+    {
+      "agent_tokens": 1416,
+      "tool_calls": 0,
+      "seconds": 0.9,
+      "build": "pass",
+      "stop_reason": "stop",
+      "usage": {
+        "prompt": 1291,
+        "completion": 125,
+        "cached": 1024,
+        "cache_write": 0,
+        "reasoning": 0,
+        "cost_usd": 0.000102924,
+        "provider": "Wafer",
+        "model": "deepseek/deepseek-v4.1-flash"
+      },
+      "units": [
+        "fraction_reduce_num"
+      ],
+      "lang": "cpp"
+    },
+    {
+      "agent_tokens": 1189,
+      "tool_calls": 0,
+      "seconds": 0.5,
+      "build": "pass",
+      "stop_reason": "stop",
+      "usage": {
+        "prompt": 1168,
+        "completion": 21,
+        "cached": 1024,
+        "cache_write": 0,
+        "reasoning": 0,
+        "cost_usd": 3.7683e-05,
+        "provider": "Wafer",
+        "model": "deepseek/deepseek-v4.1-flash"
+      },
+      "units": [
+        "gray_code"
+      ],
+      "lang": "cpp"
+    },
+    {
+      "agent_tokens": 1291,
+      "tool_calls": 0,
+      "seconds": 0.8,
+      "build": "pass",
+      "stop_reason": "stop",
+      "usage": {
+        "prompt": 1226,
+        "completion": 65,
+        "cached": 1024,
+        "cache_write": 0,
+        "reasoning": 0,
+        "cost_usd": 6.5589e-05,
+        "provider": "Wafer",
+        "model": "deepseek/deepseek-v4.1-flash"
+      },
+      "units": [
+        "int_pow"
+      ],
+      "lang": "cpp"
+    },
+    {
+      "agent_tokens": 1397,
+      "tool_calls": 0,
+      "seconds": 2.0,
+      "build": "pass",
+      "stop_reason": "stop",
+      "usage": {
+        "prompt": 1282,
+        "completion": 115,
+        "cached": 1024,
+        "cache_write": 0,
+        "reasoning": 0,
+        "cost_usd": 9.6795e-05,
+        "provider": "Wafer",
+        "model": "deepseek/deepseek-v4.1-flash"
+      },
+      "units": [
+        "matrix_determinant_3x3"
+      ],
+      "lang": "cpp"
+    },
+    {
+      "agent_tokens": 1296,
+      "tool_calls": 0,
+      "seconds": 0.9,
+      "build": "fail",
+      "stop_reason": "stop",
+      "usage": {
+        "prompt": 1241,
+        "completion": 55,
+        "cached": 1024,
+        "cache_write": 0,
+        "reasoning": 0,
+        "cost_usd": 6.0684e-05,
+        "provider": "Wafer",
+        "model": "deepseek/deepseek-v4.1-flash"
+      },
+      "units": [
+        "max_of3"
+      ],
+      "lang": "cpp"
+    },
+    {
+      "agent_tokens": 1317,
+      "tool_calls": 0,
+      "seconds": 1.0,
+      "build": "pass",
+      "stop_reason": "stop",
+      "usage": {
+        "prompt": 1245,
+        "completion": 72,
+        "cached": 1024,
+        "cache_write": 0,
+        "reasoning": 0,
+        "cost_usd": 7.0527e-05,
+        "provider": "Wafer",
+        "model": "deepseek/deepseek-v4.1-flash"
+      },
+      "units": [
+        "reverse_in_place"
+      ],
+      "lang": "cpp"
+    },
+    {
+      "agent_tokens": 1379,
+      "tool_calls": 0,
+      "seconds": 0.8,
+      "build": "pass",
+      "stop_reason": "stop",
+      "usage": {
+        "prompt": 1262,
+        "completion": 117,
+        "cached": 1024,
+        "cache_write": 0,
+        "reasoning": 0,
+        "cost_usd": 9.6909e-05,
+        "provider": "Wafer",
+        "model": "deepseek/deepseek-v4.1-flash"
+      },
+      "units": [
+        "scale_then_offset"
+      ],
+      "lang": "cpp"
+    },
+    {
+      "agent_tokens": 1242,
+      "tool_calls": 0,
+      "seconds": 0.7,
+      "build": "pass",
+      "stop_reason": "stop",
+      "usage": {
+        "prompt": 1203,
+        "completion": 39,
+        "cached": 1024,
+        "cache_write": 0,
+        "reasoning": 0,
+        "cost_usd": 4.9674e-05,
+        "provider": "Wafer",
+        "model": "deepseek/deepseek-v4.1-flash"
+      },
+      "units": [
+        "split_minutes"
+      ],
+      "lang": "cpp"
+    },
+    {
+      "agent_tokens": 1402,
+      "tool_calls": 0,
+      "seconds": 0.7,
+      "build": "pass",
+      "stop_reason": "stop",
+      "usage": {
+        "prompt": 1291,
+        "completion": 111,
+        "cached": 1024,
+        "cache_write": 0,
+        "reasoning": 0,
+        "cost_usd": 9.4986e-05,
+        "provider": "Wafer",
+        "model": "deepseek/deepseek-v4.1-flash"
+      },
+      "units": [
+        "stock_after"
+      ],
+      "lang": "cpp"
+    },
+    {
+      "agent_tokens": 3880,
+      "tool_calls": 0,
+      "seconds": 2.4,
+      "build": "pass",
+      "stop_reason": "stop",
+      "usage": {
+        "prompt": 3086,
+        "completion": 794,
+        "cached": 1152,
+        "cache_write": 0,
+        "reasoning": 0,
+        "cost_usd": 0.000569568,
+        "provider": "Wafer",
+        "model": "deepseek/deepseek-v4.1-flash"
+      },
+      "units": [
+        "mcp_prompts"
+      ],
+      "repair_round": 1,
+      "lang": "rust"
+    },
+    {
+      "agent_tokens": 3004,
+      "tool_calls": 0,
+      "seconds": 2.2,
+      "build": "fail",
+      "stop_reason": "stop",
+      "usage": {
+        "prompt": 2295,
+        "completion": 709,
+        "cached": 1152,
+        "cache_write": 0,
+        "reasoning": 0,
+        "cost_usd": 0.000481032,
+        "provider": "Wafer",
+        "model": "deepseek/deepseek-v4.1-flash"
+      },
+      "units": [
+        "codegen_py"
+      ],
+      "repair_round": 1,
+      "lang": "rust"
+    },
+    {
+      "agent_tokens": 2048,
+      "tool_calls": 0,
+      "seconds": 1.3,
+      "build": "pass",
+      "stop_reason": "stop",
+      "usage": {
+        "prompt": 1762,
+        "completion": 286,
+        "cached": 0,
+        "cache_write": 0,
+        "reasoning": 0,
+        "cost_usd": 0.000252024,
+        "provider": "Wafer",
+        "model": "deepseek/deepseek-v4.1-flash"
+      },
+      "units": [
+        "Triangle"
+      ],
+      "repair_round": 1,
+      "lang": "cpp"
+    },
+    {
+      "agent_tokens": 1659,
+      "tool_calls": 0,
+      "seconds": 1.0,
+      "build": "fail",
+      "stop_reason": "stop",
+      "usage": {
+        "prompt": 1503,
+        "completion": 156,
+        "cached": 1024,
+        "cache_write": 0,
+        "reasoning": 0,
+        "cost_usd": 0.000131313,
+        "provider": "Wafer",
+        "model": "deepseek/deepseek-v4.1-flash"
+      },
+      "units": [
+        "Maybe_generic"
+      ],
+      "repair_round": 1,
+      "lang": "cpp"
+    },
+    {
+      "agent_tokens": 1698,
+      "tool_calls": 0,
+      "seconds": 0.9,
+      "build": "fail",
+      "stop_reason": "stop",
+      "usage": {
+        "prompt": 1621,
+        "completion": 77,
+        "cached": 1024,
+        "cache_write": 0,
+        "reasoning": 0,
+        "cost_usd": 9.2538e-05,
+        "provider": "Wafer",
+        "model": "deepseek/deepseek-v4.1-flash"
+      },
+      "units": [
+        "Pair_generic"
+      ],
+      "repair_round": 1,
+      "lang": "cpp"
+    },
+    {
+      "agent_tokens": 1879,
+      "tool_calls": 0,
+      "seconds": 0.9,
+      "build": "fail",
+      "stop_reason": "stop",
+      "usage": {
+        "prompt": 1724,
+        "completion": 155,
+        "cached": 1024,
+        "cache_write": 0,
+        "reasoning": 0,
+        "cost_usd": 0.000142017,
+        "provider": "Wafer",
+        "model": "deepseek/deepseek-v4.1-flash"
+      },
+      "units": [
+        "Stack_generic"
+      ],
+      "repair_round": 1,
+      "lang": "cpp"
+    },
+    {
+      "agent_tokens": 1384,
+      "tool_calls": 0,
+      "seconds": 0.8,
+      "build": "pass",
+      "stop_reason": "stop",
+      "usage": {
+        "prompt": 1336,
+        "completion": 48,
+        "cached": 1024,
+        "cache_write": 0,
+        "reasoning": 0,
+        "cost_usd": 6.156e-05,
+        "provider": "Wafer",
+        "model": "deepseek/deepseek-v4.1-flash"
+      },
+      "units": [
+        "bucket_index"
+      ],
+      "repair_round": 1,
+      "lang": "cpp"
+    },
+    {
+      "agent_tokens": 1588,
+      "tool_calls": 0,
+      "seconds": 0.6,
+      "build": "fail",
+      "stop_reason": "stop",
+      "usage": {
+        "prompt": 1526,
+        "completion": 62,
+        "cached": 1024,
+        "cache_write": 0,
+        "reasoning": 0,
+        "cost_usd": 7.9188e-05,
+        "provider": "Wafer",
+        "model": "deepseek/deepseek-v4.1-flash"
+      },
+      "units": [
+        "max_of3"
+      ],
+      "repair_round": 1,
+      "lang": "cpp"
+    },
+    {
+      "agent_tokens": 1398,
+      "tool_calls": 0,
+      "seconds": 0.8,
+      "build": "pass",
+      "stop_reason": "stop",
+      "usage": {
+        "prompt": 1335,
+        "completion": 63,
+        "cached": 1024,
+        "cache_write": 0,
+        "reasoning": 0,
+        "cost_usd": 7.0014e-05,
+        "provider": "Wafer",
+        "model": "deepseek/deepseek-v4.1-flash"
+      },
+      "units": [
+        "split_minutes"
+      ],
+      "repair_round": 1,
+      "lang": "cpp"
+    },
+    {
+      "agent_tokens": 1569,
+      "tool_calls": 0,
+      "seconds": 0.7,
+      "build": "pass",
+      "stop_reason": "stop",
+      "usage": {
+        "prompt": 1458,
+        "completion": 111,
+        "cached": 1024,
+        "cache_write": 0,
+        "reasoning": 0,
+        "cost_usd": 0.000103503,
+        "provider": "Wafer",
+        "model": "deepseek/deepseek-v4.1-flash"
+      },
+      "units": [
+        "stock_after"
+      ],
+      "repair_round": 1,
+      "lang": "cpp"
+    },
+    {
+      "agent_tokens": 3881,
+      "tool_calls": 0,
+      "seconds": 3.0,
+      "build": "pass",
+      "stop_reason": "stop",
+      "usage": {
+        "prompt": 3087,
+        "completion": 794,
+        "cached": 1920,
+        "cache_write": 0,
+        "reasoning": 0,
+        "cost_usd": 0.000544275,
+        "provider": "Wafer",
+        "model": "deepseek/deepseek-v4.1-flash"
+      },
+      "units": [
+        "mcp_prompts"
+      ],
+      "repair_round": 2,
+      "lang": "rust"
+    },
+    {
+      "agent_tokens": 3010,
+      "tool_calls": 0,
+      "seconds": 2.8,
+      "build": "fail",
+      "stop_reason": "stop",
+      "usage": {
+        "prompt": 2301,
+        "completion": 709,
+        "cached": 1152,
+        "cache_write": 0,
+        "reasoning": 0,
+        "cost_usd": 0.000481338,
+        "provider": "Wafer",
+        "model": "deepseek/deepseek-v4.1-flash"
+      },
+      "units": [
+        "codegen_py"
+      ],
+      "repair_round": 2,
+      "lang": "rust"
+    },
+    {
+      "agent_tokens": 2168,
+      "tool_calls": 0,
+      "seconds": 1.2,
+      "build": "pass",
+      "stop_reason": "stop",
+      "usage": {
+        "prompt": 1879,
+        "completion": 289,
+        "cached": 1024,
+        "cache_write": 0,
+        "reasoning": 0,
+        "cost_usd": 0.0002259,
+        "provider": "Wafer",
+        "model": "deepseek/deepseek-v4.1-flash"
+      },
+      "units": [
+        "Triangle"
+      ],
+      "repair_round": 2,
+      "lang": "cpp"
+    },
+    {
+      "agent_tokens": 1665,
+      "tool_calls": 0,
+      "seconds": 1.0,
+      "build": "fail",
+      "stop_reason": "stop",
+      "usage": {
+        "prompt": 1509,
+        "completion": 156,
+        "cached": 1024,
+        "cache_write": 0,
+        "reasoning": 0,
+        "cost_usd": 0.000131619,
+        "provider": "Wafer",
+        "model": "deepseek/deepseek-v4.1-flash"
+      },
+      "units": [
+        "Maybe_generic"
+      ],
+      "repair_round": 2,
+      "lang": "cpp"
+    },
+    {
+      "agent_tokens": 1512,
+      "tool_calls": 0,
+      "seconds": 1.1,
+      "build": "fail",
+      "stop_reason": "stop",
+      "usage": {
+        "prompt": 1429,
+        "completion": 83,
+        "cached": 1024,
+        "cache_write": 0,
+        "reasoning": 0,
+        "cost_usd": 8.6148e-05,
+        "provider": "Wafer",
+        "model": "deepseek/deepseek-v4.1-flash"
+      },
+      "units": [
+        "Pair_generic"
+      ],
+      "repair_round": 2,
+      "lang": "cpp"
+    },
+    {
+      "agent_tokens": 1727,
+      "tool_calls": 0,
+      "seconds": 1.0,
+      "build": "fail",
+      "stop_reason": "stop",
+      "usage": {
+        "prompt": 1575,
+        "completion": 152,
+        "cached": 1024,
+        "cache_write": 0,
+        "reasoning": 0,
+        "cost_usd": 0.000132717,
+        "provider": "Wafer",
+        "model": "deepseek/deepseek-v4.1-flash"
+      },
+      "units": [
+        "Stack_generic"
+      ],
+      "repair_round": 2,
+      "lang": "cpp"
+    },
+    {
+      "agent_tokens": 1384,
+      "tool_calls": 0,
+      "seconds": 0.6,
+      "build": "pass",
+      "stop_reason": "stop",
+      "usage": {
+        "prompt": 1336,
+        "completion": 48,
+        "cached": 1280,
+        "cache_write": 0,
+        "reasoning": 0,
+        "cost_usd": 5.3112e-05,
+        "provider": "Wafer",
+        "model": "deepseek/deepseek-v4.1-flash"
+      },
+      "units": [
+        "bucket_index"
+      ],
+      "repair_round": 2,
+      "lang": "cpp"
+    },
+    {
+      "agent_tokens": 1445,
+      "tool_calls": 0,
+      "seconds": 0.6,
+      "build": "fail",
+      "stop_reason": "stop",
+      "usage": {
+        "prompt": 1386,
+        "completion": 59,
+        "cached": 1024,
+        "cache_write": 0,
+        "reasoning": 0,
+        "cost_usd": 7.0347e-05,
+        "provider": "Wafer",
+        "model": "deepseek/deepseek-v4.1-flash"
+      },
+      "units": [
+        "max_of3"
+      ],
+      "repair_round": 2,
+      "lang": "cpp"
+    },
+    {
+      "agent_tokens": 1569,
+      "tool_calls": 0,
+      "seconds": 0.8,
+      "build": "pass",
+      "stop_reason": "stop",
+      "usage": {
+        "prompt": 1458,
+        "completion": 111,
+        "cached": 1408,
+        "cache_write": 0,
+        "reasoning": 0,
+        "cost_usd": 9.0831e-05,
+        "provider": "Wafer",
+        "model": "deepseek/deepseek-v4.1-flash"
+      },
+      "units": [
+        "stock_after"
+      ],
+      "repair_round": 2,
+      "lang": "cpp"
+    }
+  ],
+  "candidate": [
+    "evolve/gen14/T5a/mcp_prompts.mojo",
+    "evolve/gen14/T5a/codegen_py.mojo",
+    "evolve/gen14/T5a/codegen_batch.mojo",
+    "evolve/gen14/T5a/levenshtein.mojo",
+    "evolve/gen14/T5a/Triangle.mojo",
+    "evolve/gen14/T5a/parse_positive.mojo",
+    "evolve/gen14/T5a/Box3.mojo",
+    "evolve/gen14/T5a/Calculator.mojo",
+    "evolve/gen14/T5a/Maybe_generic.mojo",
+    "evolve/gen14/T5a/Pair_generic.mojo",
+    "evolve/gen14/T5a/Stack_generic.mojo",
+    "evolve/gen14/T5a/bitwise_abs.mojo",
+    "evolve/gen14/T5a/bucket_index.mojo",
+    "evolve/gen14/T5a/bump_counter.mojo",
+    "evolve/gen14/T5a/clamp_functor.mojo",
+    "evolve/gen14/T5a/clamp_int.mojo",
+    "evolve/gen14/T5a/dispatch_op.mojo",
+    "evolve/gen14/T5a/fraction_reduce_num.mojo",
+    "evolve/gen14/T5a/gray_code.mojo",
+    "evolve/gen14/T5a/int_pow.mojo",
+    "evolve/gen14/T5a/matrix_determinant_3x3.mojo",
+    "evolve/gen14/T5a/max_of3.mojo",
+    "evolve/gen14/T5a/reverse_in_place.mojo",
+    "evolve/gen14/T5a/scale_then_offset.mojo",
+    "evolve/gen14/T5a/split_minutes.mojo",
+    "evolve/gen14/T5a/stock_after.mojo"
+  ],
+  "cases_passed": 137,
+  "notes": "Messages API, no harness",
+  "results": {
+    "mcp_prompts": {
+      "candidate": "evolve/gen14/T5a/mcp_prompts.mojo",
+      "code_lines": 45,
+      "code_tokens": 868,
+      "compiles": true,
+      "passed": 15,
+      "total": 16,
+      "fails": [
+        {
+          "case": {
+            "method": "get",
+            "name": "port_unit",
+            "arguments": {
+              "path": "zażółć 😀 \"q\"\n"
+            }
+          },
+          "want": "ok: {\"description\":\"Port one unit to Mojo\",\"messages\":[{\"role\":\"user\",\"content\":{\"type\":\"text\",\"text\":\"# Migration to Mojo w",
+          "got": "ok: {\"description\":\"Port one unit to Mojo\",\"messages\":[{\"role\":\"user\",\"content\":{\"type\":\"text\",\"text\":\"# Migration to Mojo w"
+        }
+      ],
+      "agent_tokens": 76604,
+      "efficiency_pct": 1.13
+    },
+    "codegen_py": {
+      "candidate": "evolve/gen14/T5a/codegen_py.mojo",
+      "code_lines": 78,
+      "code_tokens": 655,
+      "compiles": false,
+      "build_error": "/tmp/evolve-4qaj00_9/src/mojo_anything/codegen_py.mojo:73:17: error: cannot implicitly convert 'String' value to 'StringSpan[origin_of(d[\"bytes\"])]'\n/home/bart/github/mojo-anything/.pixi/envs/default/bin/mojo: error: failed to parse the provided Mojo source module",
+      "passed": 0,
+      "total": 47,
+      "fails": [],
+      "agent_tokens": 76604
+    },
+    "codegen_batch": {
+      "candidate": "evolve/gen14/T5a/codegen_batch.mojo",
+      "code_lines": 24,
+      "code_tokens": 202,
+      "compiles": true,
+      "passed": 21,
+      "total": 21,
+      "fails": [],
+      "agent_tokens": 38136
+    },
+    "levenshtein": {
+      "candidate": "evolve/gen14/T5a/levenshtein.mojo",
+      "code_lines": 23,
+      "code_tokens": 211,
+      "passed": 11,
+      "total": 11,
+      "fails": [],
+      "compiles": true,
+      "agent_tokens": 38136
+    },
+    "Triangle": {
+      "candidate": "evolve/gen14/T5a/Triangle.mojo",
+      "code_lines": 17,
+      "code_tokens": 219,
+      "passed": 14,
+      "total": 14,
+      "fails": [],
+      "compiles": true,
+      "agent_tokens": 76604
+    },
+    "parse_positive": {
+      "candidate": "evolve/gen14/T5a/parse_positive.mojo",
+      "code_lines": 7,
+      "code_tokens": 52,
+      "passed": 9,
+      "total": 9,
+      "fails": [],
+      "compiles": true,
+      "agent_tokens": 38136
+    },
+    "Box3": {
+      "candidate": "evolve/gen14/T5a/Box3.mojo",
+      "code_lines": 12,
+      "code_tokens": 132,
+      "passed": 3,
+      "total": 3,
+      "fails": [],
+      "compiles": true,
+      "agent_tokens": 38136
+    },
+    "Calculator": {
+      "candidate": "evolve/gen14/T5a/Calculator.mojo",
+      "code_lines": 15,
+      "code_tokens": 115,
+      "passed": 3,
+      "total": 3,
+      "fails": [],
+      "compiles": true,
+      "agent_tokens": 38136
+    },
+    "Maybe_generic": {
+      "candidate": "evolve/gen14/T5a/Maybe_generic.mojo",
+      "code_lines": 15,
+      "code_tokens": 151,
+      "passed": 0,
+      "total": 5,
+      "fails": [],
+      "compiles": false,
+      "build_error": "/tmp/evolve-yaknzf0a/unit.mojo:2:25: error: package 'builtin' does not contain 'DType'\n/home/bart/github/mojo-anything/.pixi/envs/default/bin/mojo: error: failed to parse the provided Mojo source module",
+      "agent_tokens": 76604
+    },
+    "Pair_generic": {
+      "candidate": "evolve/gen14/T5a/Pair_generic.mojo",
+      "code_lines": 8,
+      "code_tokens": 89,
+      "passed": 0,
+      "total": 6,
+      "fails": [],
+      "compiles": false,
+      "build_error": "/tmp/evolve-33m_wiv_/unit.mojo:2:25: error: redundant trait composition: 'Copyable' already implies 'Movable'\n/tmp/evolve-33m_wiv_/unit.mojo:3:5: error: field 'first' has non-'Deinitable' type 'T'\n/home/bart/github/mojo-anything/.pixi/envs/default/bin/mojo: error: failed to parse the provided Mojo source module",
+      "agent_tokens": 76604
+    },
+    "Stack_generic": {
+      "candidate": "evolve/gen14/T5a/Stack_generic.mojo",
+      "code_lines": 17,
+      "code_tokens": 162,
+      "passed": 0,
+      "total": 6,
+      "fails": [],
+      "compiles": false,
+      "build_error": "/tmp/evolve-4s5wasms/unit.mojo:1:26: error: redundant trait composition: 'Copyable' already implies 'Movable'\n/tmp/evolve-4s5wasms/unit.mojo:2:5: error: field 'items' has non-'Deinitable' type 'List[T]'\n/home/bart/github/mojo-anything/.pixi/envs/default/bin/mojo: error: failed to parse the provided Mojo source module",
+      "agent_tokens": 76604
+    },
+    "bitwise_abs": {
+      "candidate": "evolve/gen14/T5a/bitwise_abs.mojo",
+      "code_lines": 3,
+      "code_tokens": 24,
+      "passed": 4,
+      "total": 4,
+      "fails": [],
+      "compiles": true,
+      "agent_tokens": 38136
+    },
+    "bucket_index": {
+      "candidate": "evolve/gen14/T5a/bucket_index.mojo",
+      "code_lines": 4,
+      "code_tokens": 37,
+      "passed": 6,
+      "total": 10,
+      "fails": [
+        {
+          "line": 2,
+          "want": "-8",
+          "got": "-17"
+        },
+        {
+          "line": 5,
+          "want": "-19",
+          "got": "-26"
+        },
+        {
+          "line": 8,
+          "want": "-37",
+          "got": "-48"
+        },
+        {
+          "line": 10,
+          "want": "-29",
+          "got": "-39"
+        }
+      ],
+      "compiles": true,
+      "agent_tokens": 76604
+    },
+    "bump_counter": {
+      "candidate": "evolve/gen14/T5a/bump_counter.mojo",
+      "code_lines": 3,
+      "code_tokens": 27,
+      "passed": 1,
+      "total": 1,
+      "fails": [],
+      "compiles": true,
+      "agent_tokens": 38136
+    },
+    "clamp_functor": {
+      "candidate": "evolve/gen14/T5a/clamp_functor.mojo",
+      "code_lines": 11,
+      "code_tokens": 99,
+      "passed": 3,
+      "total": 3,
+      "fails": [],
+      "compiles": true,
+      "agent_tokens": 38136
+    },
+    "clamp_int": {
+      "candidate": "evolve/gen14/T5a/clamp_int.mojo",
+      "code_lines": 6,
+      "code_tokens": 36,
+      "passed": 4,
+      "total": 4,
+      "fails": [],
+      "compiles": true,
+      "agent_tokens": 38136
+    },
+    "dispatch_op": {
+      "candidate": "evolve/gen14/T5a/dispatch_op.mojo",
+      "code_lines": 11,
+      "code_tokens": 71,
+      "passed": 6,
+      "total": 6,
+      "fails": [],
+      "compiles": true,
+      "agent_tokens": 38136
+    },
+    "fraction_reduce_num": {
+      "candidate": "evolve/gen14/T5a/fraction_reduce_num.mojo",
+      "code_lines": 15,
+      "code_tokens": 97,
+      "passed": 4,
+      "total": 4,
+      "fails": [],
+      "compiles": true,
+      "agent_tokens": 38136
+    },
+    "gray_code": {
+      "candidate": "evolve/gen14/T5a/gray_code.mojo",
+      "code_lines": 2,
+      "code_tokens": 15,
+      "passed": 8,
+      "total": 8,
+      "fails": [],
+      "compiles": true,
+      "agent_tokens": 38136
+    },
+    "int_pow": {
+      "candidate": "evolve/gen14/T5a/int_pow.mojo",
+      "code_lines": 7,
+      "code_tokens": 55,
+      "passed": 4,
+      "total": 4,
+      "fails": [],
+      "compiles": true,
+      "agent_tokens": 38136
+    },
+    "matrix_determinant_3x3": {
+      "candidate": "evolve/gen14/T5a/matrix_determinant_3x3.mojo",
+      "code_lines": 2,
+      "code_tokens": 53,
+      "passed": 2,
+      "total": 2,
+      "fails": [],
+      "compiles": true,
+      "agent_tokens": 38136
+    },
+    "max_of3": {
+      "candidate": "evolve/gen14/T5a/max_of3.mojo",
+      "code_lines": 7,
+      "code_tokens": 42,
+      "passed": 0,
+      "total": 5,
+      "fails": [],
+      "compiles": false,
+      "build_error": "/tmp/evolve-ff_z66b5/unit.mojo:2:13: error: value of type 'T' cannot be implicitly copied, it does not conform to 'ImplicitlyCopyable'\n/tmp/evolve-ff_z66b5/unit.mojo:4:13: error: value of type 'T' cannot be implicitly copied, it does not conform to 'ImplicitlyCopyable'\n/tmp/evolve-ff_z66b5/unit.mojo:6:13: error: value of type 'T' cannot be implicitly copied, it does not conform to 'ImplicitlyCopyable'\n/home/bart/github/mojo-anything/.pixi/envs/default/bin/mojo: error: failed to parse the provided Mojo source module",
+      "agent_tokens": 76604
+    },
+    "reverse_in_place": {
+      "candidate": "evolve/gen14/T5a/reverse_in_place.mojo",
+      "code_lines": 9,
+      "code_tokens": 54,
+      "passed": 5,
+      "total": 5,
+      "fails": [],
+      "compiles": true,
+      "agent_tokens": 38136
+    },
+    "scale_then_offset": {
+      "candidate": "evolve/gen14/T5a/scale_then_offset.mojo",
+      "code_lines": 11,
+      "code_tokens": 103,
+      "passed": 2,
+      "total": 2,
+      "fails": [],
+      "compiles": true,
+      "agent_tokens": 38136
+    },
+    "split_minutes": {
+      "candidate": "evolve/gen14/T5a/split_minutes.mojo",
+      "code_lines": 7,
+      "code_tokens": 48,
+      "passed": 10,
+      "total": 10,
+      "fails": [],
+      "compiles": true,
+      "agent_tokens": 58243
+    },
+    "stock_after": {
+      "candidate": "evolve/gen14/T5a/stock_after.mojo",
+      "code_lines": 11,
+      "code_tokens": 105,
+      "passed": 2,
+      "total": 4,
+      "fails": [
+        {
+          "line": 1,
+          "want": "3003",
+          "got": "3002"
+        },
+        {
+          "line": 2,
+          "want": "1001",
+          "got": "1000"
+        }
+      ],
+      "compiles": true,
+      "agent_tokens": 76604
+    }
+  },
+  "stopped": null,
+  "kpis": {
+    "agent_tokens": 76604,
+    "tool_calls": 0,
+    "repair_rounds": 2,
+    "first_try_build": false,
+    "first_try_recorded": true,
+    "quality_pass": false,
+    "code_tokens": 3722,
+    "rust_tokens": 2810,
+    "source_tokens": 2810,
+    "by_lang": {
+      "rust": {
+        "units": [
+          "mcp_prompts",
+          "codegen_py",
+          "codegen_batch"
+        ],
+        "source_tokens": 1363,
+        "passed": 36,
+        "total": 84,
+        "quality_pass": false
+      },
+      "cpp": {
+        "units": [
+          "levenshtein",
+          "Triangle",
+          "parse_positive",
+          "Box3",
+          "Calculator",
+          "Maybe_generic",
+          "Pair_generic",
+          "Stack_generic",
+          "bitwise_abs",
+          "bucket_index",
+          "bump_counter",
+          "clamp_functor",
+          "clamp_int",
+          "dispatch_op",
+          "fraction_reduce_num",
+          "gray_code",
+          "int_pow",
+          "matrix_determinant_3x3",
+          "max_of3",
+          "reverse_in_place",
+          "scale_then_offset",
+          "split_minutes",
+          "stock_after"
+        ],
+        "source_tokens": 1447,
+        "passed": 101,
+        "total": 129,
+        "quality_pass": false
+      }
+    },
+    "length_vs_rust": 1.325,
+    "efficiency_rust_ported_pct": 3.668,
+    "efficiency_source_ported_pct": 3.668,
+    "usage": {
+      "prompt": 67685,
+      "completion": 8919,
+      "cached": 45184,
+      "cache_write": 0,
+      "reasoning": 0,
+      "cost_usd": 0.007017936
+    }
+  }
+}

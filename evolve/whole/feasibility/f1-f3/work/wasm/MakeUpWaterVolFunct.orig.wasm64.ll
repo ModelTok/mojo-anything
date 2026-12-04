@@ -1,0 +1,15 @@
+; ModuleID = 'MakeUpWaterVolFunct.orig.mojo'
+source_filename = "MakeUpWaterVolFunct.orig.mojo"
+target datalayout = "e-m:e-p:64:64-p10:8:8-p20:8:8-i64:64-i128:128-n32:64-S128-ni:1:10:20"
+target triple = "wasm64-unknown-unknown"
+
+define dso_local double @ep_MakeUpWaterVolFunct(double noundef %0, double noundef %1) #0 {
+  %3 = fdiv double %0, %1
+  ret double %3
+}
+
+attributes #0 = { nounwind }
+
+!llvm.module.flags = !{!0}
+
+!0 = !{i32 2, !"Debug Info Version", i32 3}

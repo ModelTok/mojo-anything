@@ -1,0 +1,4 @@
+def gcd3(a: Int, b: Int) -> Int:
+    var x = a
+    var y = b
+    while y !=

@@ -1,0 +1,48 @@
+{"name": "binary_search", "category": "algo", "ok": true, "passed": 4, "total": 4, "error": ""}
+{"name": "int_pow", "category": "algo", "ok": true, "passed": 4, "total": 4, "error": ""}
+{"name": "gray_code", "category": "algo", "ok": true, "passed": 8, "total": 8, "error": ""}
+{"name": "reverse_in_place", "category": "array", "ok": true, "passed": 5, "total": 5, "error": ""}
+{"name": "median_of_array", "category": "array", "ok": false, "passed": null, "total": null, "error": " does not build:\n/tmp/evolve-cpp-z8o1_n1b/main.cpp: In function \u2018double median_of_array(std::vector<double>)\u2019:\n/tmp/evolve-cpp-z8o1_n1b/main.cpp:9:10: error: \u2018s"}
+{"name": "range_sum", "category": "array", "ok": true, "passed": 2, "total": 2, "error": ""}
+{"name": "Calculator", "category": "class", "ok": true, "passed": 3, "total": 3, "error": ""}
+{"name": "StringBuilder", "category": "class", "ok": false, "passed": 0, "total": 2, "error": "/tmp/evolve-_dmax8i0/unit.mojo:14:16: error: `len(String/StringSlice)` is not supported because Mojo strings are UTF-8 encoded, so a single length is ambiguous:"}
+{"name": "Thermostat", "category": "class", "ok": true, "passed": 4, "total": 4, "error": ""}
+{"name": "day_kind", "category": "enum", "ok": false, "passed": 0, "total": 7, "error": "/tmp/evolve-mqku3zjh/driver.mojo:5:17: error: use of unknown declaration 'MON'\n/home/bart/github/mojo-anything/.pixi/envs/default/bin/mojo: error: failed to par"}
+{"name": "turn_right", "category": "enum", "ok": false, "passed": 0, "total": 8, "error": "/tmp/evolve-oepv5t1e/driver.mojo:5:13: error: use of unknown declaration 'D_NORTH'\n/home/bart/github/mojo-anything/.pixi/envs/default/bin/mojo: error: failed to"}
+{"name": "severity_order", "category": "enum", "ok": false, "passed": 0, "total": 5, "error": "/tmp/evolve-ww5ljwzh/driver.mojo:5:23: error: use of unknown declaration 'DEBUG'\n/tmp/evolve-ww5ljwzh/driver.mojo:6:23: error: use of unknown declaration 'ERROR"}
+{"name": "parse_bool_checked", "category": "error", "ok": true, "passed": 3, "total": 3, "error": ""}
+{"name": "checked_log2", "category": "error", "ok": true, "passed": 4, "total": 4, "error": ""}
+{"name": "lookup_default", "category": "map", "ok": true, "passed": 3, "total": 3, "error": ""}
+{"name": "min_value_key", "category": "map", "ok": true, "passed": 1, "total": 1, "error": ""}
+{"name": "matrix_determinant_3x3", "category": "matrix", "ok": true, "passed": 2, "total": 2, "error": ""}
+{"name": "transpose", "category": "matrix", "ok": true, "passed": 6, "total": 6, "error": ""}
+{"name": "identity_build", "category": "matrix", "ok": true, "passed": 9, "total": 9, "error": ""}
+{"name": "Matrix2", "category": "operator", "ok": true, "passed": 4, "total": 4, "error": ""}
+{"name": "Interval2", "category": "operator", "ok": true, "passed": 10, "total": 10, "error": ""}
+{"name": "run_length_encode", "category": "string", "ok": true, "passed": 3, "total": 3, "error": ""}
+{"name": "count_chars", "category": "string", "ok": true, "passed": 3, "total": 3, "error": ""}
+{"name": "Date", "category": "struct", "ok": true, "passed": 4, "total": 4, "error": ""}
+{"name": "Box3", "category": "struct", "ok": true, "passed": 3, "total": 3, "error": ""}
+{"name": "Maybe_generic", "category": "template", "ok": true, "passed": 5, "total": 5, "error": ""}
+{"name": "swap_pair_generic", "category": "template", "ok": false, "passed": 0, "total": 4, "error": "/tmp/evolve-ko9lfe9b/unit.mojo:1:37: error: redundant trait composition: 'ImplicitlyCopyable' already implies 'Movable'\n/home/bart/github/mojo-anything/.pixi/en"}
+{"name": "mutual_recursion_even_odd", "category": "recursion", "ok": true, "passed": 4, "total": 4, "error": ""}
+{"name": "power_rec", "category": "recursion", "ok": true, "passed": 4, "total": 4, "error": ""}
+{"name": "reverse_number_rec", "category": "recursion", "ok": true, "passed": 4, "total": 4, "error": ""}
+{"name": "is_power_of_two", "category": "bitops", "ok": true, "passed": 4, "total": 4, "error": ""}
+{"name": "swap_nibbles", "category": "bitops", "ok": false, "passed": null, "total": null, "error": "long long)swap_nibbles(0x12ULL)); printf(\"%llu\\n\", (unsigned long long)swap_nibbles(0xABULL)); printf(\"%llu\\n\", (unsigned long long)swap_nibbles(0x0FULL)); prin"}
+{"name": "bitwise_abs", "category": "bitops", "ok": true, "passed": 4, "total": 4, "error": ""}
+{"name": "fraction_reduce_num", "category": "math", "ok": true, "passed": 4, "total": 4, "error": ""}
+{"name": "angle_between2d", "category": "math", "ok": false, "passed": 0, "total": 3, "error": ""}
+{"name": "factorial_iter", "category": "math", "ok": true, "passed": 4, "total": 4, "error": ""}
+{"name": "clamp_int", "category": "control", "ok": true, "passed": 4, "total": 4, "error": ""}
+{"name": "dispatch_op", "category": "control", "ok": true, "passed": 6, "total": 6, "error": ""}
+{"name": "collatz_steps_capped", "category": "control", "ok": true, "passed": 4, "total": 4, "error": ""}
+{"name": "log_interp", "category": "numeric", "ok": false, "passed": 1, "total": 2, "error": ""}
+{"name": "cosine_similarity2d", "category": "numeric", "ok": false, "passed": 2, "total": 3, "error": ""}
+{"name": "weighted_mean3", "category": "numeric", "ok": false, "passed": 1, "total": 2, "error": ""}
+{"name": "running_apply", "category": "closure", "ok": true, "passed": 5, "total": 5, "error": ""}
+{"name": "scale_then_offset", "category": "closure", "ok": true, "passed": 2, "total": 2, "error": ""}
+{"name": "clamp_functor", "category": "closure", "ok": true, "passed": 3, "total": 3, "error": ""}
+{"name": "bump_counter", "category": "reference", "ok": true, "passed": 1, "total": 1, "error": ""}
+{"name": "min_max_out", "category": "reference", "ok": false, "passed": 0, "total": 2, "error": "/tmp/evolve-0p21wdio/driver.mojo:8:17: error: invalid call to 'min_max_out': value passed to 'xs' cannot be converted from 'Array[Int, Int(5)]' to 'List[Int]'\n/"}
+{"name": "swap_refs", "category": "reference", "ok": true, "passed": 2, "total": 2, "error": ""}

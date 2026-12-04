@@ -1,0 +1,13 @@
+{
+ "source": "std::vector<std::vector<double>> A(int B){\n    std::vector<std::vector<double>> D(B, std::vector<double>(B, 0.0));\n    for (int E = 0; E < B; ++E) D[E][E] = 1.0;\n    return D;\n}",
+ "exports": "def A(B: Int) -> List[List[Float64]]\nvar D = List[List[Float64]]()",
+ "notes": "Match the C++ exactly.",
+ "map": {
+  "A": "identity_build",
+  "B": "n",
+  "D": "m",
+  "E": "i"
+ },
+ "parse_errors": [],
+ "unit": "identity_build"
+}

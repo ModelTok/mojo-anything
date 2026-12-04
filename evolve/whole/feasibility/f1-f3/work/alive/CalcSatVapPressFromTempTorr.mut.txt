@@ -1,0 +1,30 @@
+
+----------------------------------------
+declare double @exp(noundef double)
+
+define double @ep_CalcSatVapPressFromTempTorr(double noundef %#0) {
+#1:
+  %#2 = fadd double noundef %#0, 2.35e+02
+  %#3 = fdiv double 4.030183e+03, %#2
+  %#4 = fsub double 1.86686e+01, %#3
+  %#5 = call double @exp(noundef double %#4)
+  ret double %#5
+}
+=>
+declare double @exp(double)
+
+define double @ep_CalcSatVapPressFromTempTorr(double noundef %#0) {
+#1:
+  %#2 = fadd double noundef %#0, -2.35e+02
+  %#3 = fdiv double 4.030183e+03, %#2
+  %#4 = fsub double 1.86686e+01, %#3
+  %#5 = call double @exp(double %#4)
+  ret double %#5
+}
+ERROR: Timeout
+
+Summary:
+  0 correct transformations
+  0 incorrect transformations
+  1 failed-to-prove transformations
+  0 Alive2 errors

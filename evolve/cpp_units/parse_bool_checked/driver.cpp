@@ -1,0 +1,1 @@
+int main(){ printf("%d\n", parse_bool_checked("true")); printf("%d\n", parse_bool_checked("false")); try { parse_bool_checked("maybe"); } catch(const std::runtime_error& e){ printf("bad\n"); } return 0; }

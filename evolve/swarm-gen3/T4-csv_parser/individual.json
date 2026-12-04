@@ -1,0 +1,702 @@
+{
+ "generation": 3,
+ "id": "T4-csv_parser",
+ "slice": "csv_parser",
+ "genome": {
+  "model": "deepseek/deepseek-v4.1-flash",
+  "effort": "none",
+  "pack_core": false,
+  "pack_lang": true,
+  "cpp_pack": "from-cpp.md",
+  "short": false,
+  "sort": null,
+  "rename": false,
+  "context": "contract",
+  "contract_style": "summary",
+  "repair": 0,
+  "final_agent": true,
+  "temperature": 0.0,
+  "seed": 0,
+  "budget_usd": 0.013
+ },
+ "rounds": [
+  {
+   "round": "swarm",
+   "calls": 17,
+   "seconds": 192.0,
+   "usage": {
+    "prompt": 39069,
+    "completion": 2905,
+    "cached": 11242,
+    "reasoning": 0,
+    "cost_usd": 0.0064016802
+   },
+   "cost_usd": 0.006402,
+   "isolated": {
+    "CsvParser::errors": [
+     21,
+     21
+    ],
+    "CsvParser::hasErrors": [
+     21,
+     21
+    ],
+    "CsvParser::warnings": [
+     0,
+     21
+    ],
+    "CsvParser::hasWarnings": [
+     21,
+     21
+    ],
+    "CsvParser::decode": [
+     22,
+     22
+    ],
+    "CsvParser::skip_rows": [
+     4,
+     4
+    ],
+    "CsvParser::find_number_columns": [
+     20,
+     20
+    ],
+    "CsvParser::parse_csv": [
+     0,
+     21
+    ],
+    "CsvParser::parse_header": [
+     0,
+     16
+    ],
+    "CsvParser::parse_line": [
+     0,
+     32
+    ],
+    "CsvParser::parse_value": [
+     0,
+     32
+    ],
+    "CsvParser::look_ahead": [
+     32,
+     32
+    ],
+    "CsvParser::next_token": [
+     32,
+     32
+    ],
+    "CsvParser::rtrim": [
+     22,
+     22
+    ],
+    "CsvParser::increment_both_index": [
+     32,
+     32
+    ],
+    "CsvParser::decrement_both_index": [
+     3,
+     3
+    ],
+    "CsvParser::eat_whitespace": [
+     32,
+     32
+    ]
+   },
+   "glued": {
+    "CsvParser::errors": [
+     21,
+     21
+    ],
+    "CsvParser::hasErrors": [
+     21,
+     21
+    ],
+    "CsvParser::warnings": [
+     0,
+     21
+    ],
+    "CsvParser::hasWarnings": [
+     21,
+     21
+    ],
+    "CsvParser::decode": [
+     22,
+     22
+    ],
+    "CsvParser::skip_rows": [
+     4,
+     4
+    ],
+    "CsvParser::find_number_columns": [
+     20,
+     20
+    ],
+    "CsvParser::parse_csv": [
+     0,
+     21
+    ],
+    "CsvParser::parse_header": [
+     0,
+     16
+    ],
+    "CsvParser::parse_line": [
+     0,
+     32
+    ],
+    "CsvParser::parse_value": [
+     0,
+     32
+    ],
+    "CsvParser::look_ahead": [
+     32,
+     32
+    ],
+    "CsvParser::next_token": [
+     32,
+     32
+    ],
+    "CsvParser::rtrim": [
+     22,
+     22
+    ],
+    "CsvParser::increment_both_index": [
+     32,
+     32
+    ],
+    "CsvParser::decrement_both_index": [
+     3,
+     3
+    ],
+    "CsvParser::eat_whitespace": [
+     32,
+     32
+    ]
+   },
+   "swapped": [
+    "CsvParser::warnings",
+    "CsvParser::parse_csv",
+    "CsvParser::parse_header",
+    "CsvParser::parse_line",
+    "CsvParser::parse_value"
+   ],
+   "entry": [
+    22,
+    22
+   ],
+   "failing": [
+    "CsvParser::warnings",
+    "CsvParser::parse_csv",
+    "CsvParser::parse_header",
+    "CsvParser::parse_line",
+    "CsvParser::parse_value"
+   ]
+  },
+  {
+   "round": "final",
+   "calls": 1,
+   "seconds": 371.1,
+   "usage": {
+    "prompt": 6894,
+    "completion": 1638,
+    "cached": 896,
+    "reasoning": 0,
+    "cost_usd": 0.0022622256
+   },
+   "cost_usd": 0.002262,
+   "isolated": {
+    "CsvParser::errors": [
+     21,
+     21
+    ],
+    "CsvParser::hasErrors": [
+     21,
+     21
+    ],
+    "CsvParser::warnings": [
+     21,
+     21
+    ],
+    "CsvParser::hasWarnings": [
+     21,
+     21
+    ],
+    "CsvParser::decode": [
+     22,
+     22
+    ],
+    "CsvParser::skip_rows": [
+     4,
+     4
+    ],
+    "CsvParser::find_number_columns": [
+     20,
+     20
+    ],
+    "CsvParser::parse_csv": [
+     0,
+     21
+    ],
+    "CsvParser::parse_header": [
+     0,
+     16
+    ],
+    "CsvParser::parse_line": [
+     0,
+     32
+    ],
+    "CsvParser::parse_value": [
+     0,
+     32
+    ],
+    "CsvParser::look_ahead": [
+     32,
+     32
+    ],
+    "CsvParser::next_token": [
+     32,
+     32
+    ],
+    "CsvParser::rtrim": [
+     22,
+     22
+    ],
+    "CsvParser::increment_both_index": [
+     32,
+     32
+    ],
+    "CsvParser::decrement_both_index": [
+     3,
+     3
+    ],
+    "CsvParser::eat_whitespace": [
+     32,
+     32
+    ]
+   },
+   "glued": {
+    "CsvParser::errors": [
+     21,
+     21
+    ],
+    "CsvParser::hasErrors": [
+     21,
+     21
+    ],
+    "CsvParser::warnings": [
+     21,
+     21
+    ],
+    "CsvParser::hasWarnings": [
+     21,
+     21
+    ],
+    "CsvParser::decode": [
+     22,
+     22
+    ],
+    "CsvParser::skip_rows": [
+     4,
+     4
+    ],
+    "CsvParser::find_number_columns": [
+     20,
+     20
+    ],
+    "CsvParser::parse_csv": [
+     0,
+     21
+    ],
+    "CsvParser::parse_header": [
+     0,
+     16
+    ],
+    "CsvParser::parse_line": [
+     0,
+     32
+    ],
+    "CsvParser::parse_value": [
+     0,
+     32
+    ],
+    "CsvParser::look_ahead": [
+     32,
+     32
+    ],
+    "CsvParser::next_token": [
+     32,
+     32
+    ],
+    "CsvParser::rtrim": [
+     22,
+     22
+    ],
+    "CsvParser::increment_both_index": [
+     32,
+     32
+    ],
+    "CsvParser::decrement_both_index": [
+     3,
+     3
+    ],
+    "CsvParser::eat_whitespace": [
+     32,
+     32
+    ]
+   },
+   "swapped": [
+    "CsvParser::parse_csv",
+    "CsvParser::parse_header",
+    "CsvParser::parse_line",
+    "CsvParser::parse_value"
+   ],
+   "entry": [
+    22,
+    22
+   ],
+   "failing": [
+    "CsvParser::parse_csv",
+    "CsvParser::parse_header",
+    "CsvParser::parse_line",
+    "CsvParser::parse_value"
+   ]
+  }
+ ],
+ "stopped": null,
+ "calls": [
+  {
+   "key": "CsvParser::parse_header",
+   "round": "r0",
+   "usage": {
+    "prompt": 2240,
+    "completion": 120,
+    "cached": 896,
+    "cache_write": 0,
+    "reasoning": 0,
+    "cost_usd": 0.000552576,
+    "provider": "Together",
+    "model": "deepseek/deepseek-v4.1-flash"
+   },
+   "finish": "stop",
+   "brief_tokens": 1300,
+   "seconds": 0.96
+  },
+  {
+   "key": "CsvParser::warnings",
+   "round": "r0",
+   "usage": {
+    "prompt": 2149,
+    "completion": 35,
+    "cached": 896,
+    "cache_write": 0,
+    "reasoning": 0,
+    "cost_usd": 0.000157227,
+    "provider": "InferenceNet",
+    "model": "deepseek/deepseek-v4.1-flash"
+   },
+   "finish": "stop",
+   "brief_tokens": 1195,
+   "seconds": 1.2
+  },
+  {
+   "key": "CsvParser::increment_both_index",
+   "round": "r0",
+   "usage": {
+    "prompt": 2155,
+    "completion": 43,
+    "cached": 896,
+    "cache_write": 0,
+    "reasoning": 0,
+    "cost_usd": 0.000162645,
+    "provider": "InferenceNet",
+    "model": "deepseek/deepseek-v4.1-flash"
+   },
+   "finish": "stop",
+   "brief_tokens": 1201,
+   "seconds": 0.87
+  },
+  {
+   "key": "CsvParser::decrement_both_index",
+   "round": "r0",
+   "usage": {
+    "prompt": 2155,
+    "completion": 44,
+    "cached": 884,
+    "cache_write": 0,
+    "reasoning": 0,
+    "cost_usd": 0.000219702,
+    "provider": "Fireworks",
+    "model": "deepseek/deepseek-v4.1-flash"
+   },
+   "finish": "stop",
+   "brief_tokens": 1201,
+   "seconds": 0.87
+  },
+  {
+   "key": "CsvParser::hasErrors",
+   "round": "r0",
+   "usage": {
+    "prompt": 2139,
+    "completion": 32,
+    "cached": 0,
+    "cache_write": 0,
+    "reasoning": 0,
+    "cost_usd": 0.00027716,
+    "provider": "Reka",
+    "model": "deepseek/deepseek-v4.1-flash"
+   },
+   "finish": "stop",
+   "brief_tokens": 1185,
+   "seconds": 1.36
+  },
+  {
+   "key": "CsvParser::hasWarnings",
+   "round": "r0",
+   "usage": {
+    "prompt": 2142,
+    "completion": 34,
+    "cached": 896,
+    "cache_write": 0,
+    "reasoning": 0,
+    "cost_usd": 0.000178448,
+    "provider": "Reka",
+    "model": "deepseek/deepseek-v4.1-flash"
+   },
+   "finish": "stop",
+   "brief_tokens": 1187,
+   "seconds": 1.43
+  },
+  {
+   "key": "CsvParser::look_ahead",
+   "round": "r0",
+   "usage": {
+    "prompt": 2248,
+    "completion": 138,
+    "cached": 896,
+    "cache_write": 0,
+    "reasoning": 0,
+    "cost_usd": 0.000229224,
+    "provider": "InferenceNet",
+    "model": "deepseek/deepseek-v4.1-flash"
+   },
+   "finish": "stop",
+   "brief_tokens": 1302,
+   "seconds": 1.32
+  },
+  {
+   "key": "CsvParser::next_token",
+   "round": "r0",
+   "usage": {
+    "prompt": 2286,
+    "completion": 185,
+    "cached": 886,
+    "cache_write": 0,
+    "reasoning": 0,
+    "cost_usd": 0.000323658,
+    "provider": "Fireworks",
+    "model": "deepseek/deepseek-v4.1-flash"
+   },
+   "finish": "stop",
+   "brief_tokens": 1339,
+   "seconds": 1.41
+  },
+  {
+   "key": "CsvParser::rtrim",
+   "round": "r0",
+   "usage": {
+    "prompt": 2243,
+    "completion": 126,
+    "cached": 896,
+    "cache_write": 0,
+    "reasoning": 0,
+    "cost_usd": 0.000348513,
+    "provider": "Cohere",
+    "model": "deepseek/deepseek-v4.1-flash"
+   },
+   "finish": "stop",
+   "brief_tokens": 1289,
+   "seconds": 1.36
+  },
+  {
+   "key": "CsvParser::find_number_columns",
+   "round": "r0",
+   "usage": {
+    "prompt": 2383,
+    "completion": 238,
+    "cached": 512,
+    "cache_write": 0,
+    "reasoning": 0,
+    "cost_usd": 0.000345056,
+    "provider": "Relace",
+    "model": "deepseek/deepseek-v4.1-flash"
+   },
+   "finish": "stop",
+   "brief_tokens": 1456,
+   "seconds": 1.62
+  },
+  {
+   "key": "CsvParser::decode",
+   "round": "r0",
+   "usage": {
+    "prompt": 2258,
+    "completion": 168,
+    "cached": 0,
+    "cache_write": 0,
+    "reasoning": 0,
+    "cost_usd": 0.000879,
+    "provider": "Modal",
+    "model": "deepseek/deepseek-v4.1-flash"
+   },
+   "finish": "stop",
+   "brief_tokens": 1303,
+   "seconds": 1.74
+  },
+  {
+   "key": "CsvParser::errors",
+   "round": "r0",
+   "usage": {
+    "prompt": 2147,
+    "completion": 36,
+    "cached": 896,
+    "cache_write": 0,
+    "reasoning": 0,
+    "cost_usd": 0.0002543256,
+    "provider": "Alibaba",
+    "model": "deepseek/deepseek-v4.1-flash"
+   },
+   "finish": "stop",
+   "brief_tokens": 1193,
+   "seconds": 1.78
+  },
+  {
+   "key": "CsvParser::eat_whitespace",
+   "round": "r0",
+   "usage": {
+    "prompt": 2224,
+    "completion": 117,
+    "cached": 896,
+    "cache_write": 0,
+    "reasoning": 0,
+    "cost_usd": 0.0003265056,
+    "provider": "Alibaba",
+    "model": "deepseek/deepseek-v4.1-flash"
+   },
+   "finish": "stop",
+   "brief_tokens": 1267,
+   "seconds": 1.67
+  },
+  {
+   "key": "CsvParser::parse_csv",
+   "round": "r0",
+   "usage": {
+    "prompt": 2502,
+    "completion": 333,
+    "cached": 896,
+    "cache_write": 0,
+    "reasoning": 0,
+    "cost_usd": 0.000535638,
+    "provider": "Cohere",
+    "model": "deepseek/deepseek-v4.1-flash"
+   },
+   "finish": "stop",
+   "brief_tokens": 1569,
+   "seconds": 2.36
+  },
+  {
+   "key": "CsvParser::skip_rows",
+   "round": "r0",
+   "usage": {
+    "prompt": 2231,
+    "completion": 104,
+    "cached": 0,
+    "cache_write": 0,
+    "reasoning": 0,
+    "cost_usd": 0.00019626,
+    "provider": "OpenInference",
+    "model": "deepseek/deepseek-v4.1-flash"
+   },
+   "finish": "stop",
+   "brief_tokens": 1284,
+   "seconds": 2.67
+  },
+  {
+   "key": "CsvParser::parse_value",
+   "round": "r0",
+   "usage": {
+    "prompt": 2520,
+    "completion": 366,
+    "cached": 0,
+    "cache_write": 0,
+    "reasoning": 0,
+    "cost_usd": 0.0004854,
+    "provider": "Relace",
+    "model": "deepseek/deepseek-v4.1-flash"
+   },
+   "finish": "stop",
+   "brief_tokens": 1587,
+   "seconds": 2.52
+  },
+  {
+   "key": "CsvParser::parse_line",
+   "round": "r0",
+   "usage": {
+    "prompt": 3047,
+    "completion": 786,
+    "cached": 896,
+    "cache_write": 0,
+    "reasoning": 0,
+    "cost_usd": 0.000930342,
+    "provider": "Wafer",
+    "model": "deepseek/deepseek-v4.1-flash"
+   },
+   "finish": "stop",
+   "brief_tokens": 2440,
+   "seconds": 3.25
+  },
+  {
+   "key": "final",
+   "round": "final",
+   "usage": {
+    "prompt": 6894,
+    "completion": 1638,
+    "cached": 896,
+    "cache_write": 0,
+    "reasoning": 0,
+    "cost_usd": 0.0022622256,
+    "provider": "Alibaba",
+    "model": "deepseek/deepseek-v4.1-flash"
+   },
+   "finish": "stop",
+   "brief_tokens": 6813,
+   "seconds": 6.02
+  }
+ ],
+ "kpis": {
+  "glued_share": 0.7647,
+  "functions_passing": 13,
+  "functions": 17,
+  "cases_passed": 283,
+  "cases": 384,
+  "case_share": 0.737,
+  "isolated_share": 0.7647,
+  "entry": [
+   22,
+   22
+  ],
+  "correct_tokens": 1342,
+  "output_tokens": 4543,
+  "usd_per_1k_correct": 0.006456,
+  "efficiency": 0.2954,
+  "cost_usd": 0.008664,
+  "seconds": 371.1,
+  "failures_by_cause": {
+   "CsvParser::parse_csv": "build",
+   "CsvParser::parse_header": "build",
+   "CsvParser::parse_line": "build",
+   "CsvParser::parse_value": "build"
+  },
+  "failing_after_round": [
+   5,
+   4
+  ]
+ }
+}

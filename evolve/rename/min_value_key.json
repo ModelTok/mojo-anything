@@ -1,0 +1,16 @@
+{
+ "source": "int A(const std::vector<int>& B, const std::vector<int>& D){\n    std::map<int,int> E;\n    for (size_t F = 0; F < B.size(); ++F) E[B[F]] = D[F];\n    int G = B[0];\n    int H = E[B[0]];\n    for (size_t F = 0; F < B.size(); ++F){\n        if (E[B[F]] < H){ H = E[B[F]]; G = B[F]; }\n    }\n    return G;\n}",
+ "exports": "def A(B: List[Int], D: List[Int]) raises -> Int\nvar E = Dict[Int, Int]()\nvar G = B[0]\nvar H = E[B[0]]",
+ "notes": "Match the C++ exactly.",
+ "map": {
+  "A": "min_value_key",
+  "B": "keys",
+  "D": "vals",
+  "E": "m",
+  "F": "i",
+  "G": "best_key",
+  "H": "best_val"
+ },
+ "parse_errors": [],
+ "unit": "min_value_key"
+}

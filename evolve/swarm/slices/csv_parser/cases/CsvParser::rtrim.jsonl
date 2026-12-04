@@ -1,0 +1,22 @@
+{"caller": "CsvParser::parse_value", "args": ["Hour"], "self": null, "args_after": [null], "self_after": null, "state": null, "state_after": null, "out": "Hour", "raised": null, "evals": [], "calls": []}
+{"caller": "CsvParser::parse_value", "args": ["Value1"], "self": null, "args_after": [null], "self_after": null, "state": null, "state_after": null, "out": "Value1", "raised": null, "evals": [], "calls": []}
+{"caller": "CsvParser::parse_value", "args": ["Value2"], "self": null, "args_after": [null], "self_after": null, "state": null, "state_after": null, "out": "Value2", "raised": null, "evals": [], "calls": []}
+{"caller": "CsvParser::parse_value", "args": ["a"], "self": null, "args_after": [null], "self_after": null, "state": null, "state_after": null, "out": "a", "raised": null, "evals": [], "calls": []}
+{"caller": "CsvParser::parse_value", "args": ["b"], "self": null, "args_after": [null], "self_after": null, "state": null, "state_after": null, "out": "b", "raised": null, "evals": [], "calls": []}
+{"caller": "CsvParser::parse_value", "args": ["x"], "self": null, "args_after": [null], "self_after": null, "state": null, "state_after": null, "out": "x", "raised": null, "evals": [], "calls": []}
+{"caller": "CsvParser::parse_value", "args": ["y"], "self": null, "args_after": [null], "self_after": null, "state": null, "state_after": null, "out": "y", "raised": null, "evals": [], "calls": []}
+{"caller": "CsvParser::parse_value", "args": ["p"], "self": null, "args_after": [null], "self_after": null, "state": null, "state_after": null, "out": "p", "raised": null, "evals": [], "calls": []}
+{"caller": "CsvParser::parse_value", "args": ["q"], "self": null, "args_after": [null], "self_after": null, "state": null, "state_after": null, "out": "q", "raised": null, "evals": [], "calls": []}
+{"caller": "CsvParser::parse_value", "args": ["1,5"], "self": null, "args_after": [null], "self_after": null, "state": null, "state_after": null, "out": "1,5", "raised": null, "evals": [], "calls": []}
+{"caller": "CsvParser::parse_value", "args": ["abc"], "self": null, "args_after": [null], "self_after": null, "state": null, "state_after": null, "out": "abc", "raised": null, "evals": [], "calls": []}
+{"caller": "CsvParser::parse_value", "args": ["v"], "self": null, "args_after": [null], "self_after": null, "state": null, "state_after": null, "out": "v", "raised": null, "evals": [], "calls": []}
+{"caller": "CsvParser::parse_value", "args": ["w"], "self": null, "args_after": [null], "self_after": null, "state": null, "state_after": null, "out": "w", "raised": null, "evals": [], "calls": []}
+{"caller": "CsvParser::parse_value", "args": ["1.5abc"], "self": null, "args_after": [null], "self_after": null, "state": null, "state_after": null, "out": "1.5abc", "raised": null, "evals": [], "calls": []}
+{"caller": "CsvParser::parse_value", "args": ["text  "], "self": null, "args_after": [null], "self_after": null, "state": null, "state_after": null, "out": "text", "raised": null, "evals": [], "calls": []}
+{"caller": "CsvParser::parse_value", "args": ["-"], "self": null, "args_after": [null], "self_after": null, "state": null, "state_after": null, "out": "-", "raised": null, "evals": [], "calls": []}
+{"caller": "CsvParser::parse_value", "args": ["+"], "self": null, "args_after": [null], "self_after": null, "state": null, "state_after": null, "out": "+", "raised": null, "evals": [], "calls": []}
+{"caller": null, "args": ["abc  "], "self": null, "args_after": [null], "self_after": null, "state": null, "state_after": null, "out": "abc", "raised": null, "evals": [], "calls": []}
+{"caller": null, "args": ["\t x \t"], "self": null, "args_after": [null], "self_after": null, "state": null, "state_after": null, "out": "\t x", "raised": null, "evals": [], "calls": []}
+{"caller": null, "args": ["   "], "self": null, "args_after": [null], "self_after": null, "state": null, "state_after": null, "out": "", "raised": null, "evals": [], "calls": []}
+{"caller": null, "args": [""], "self": null, "args_after": [null], "self_after": null, "state": null, "state_after": null, "out": "", "raised": null, "evals": [], "calls": []}
+{"caller": null, "args": ["a b"], "self": null, "args_after": [null], "self_after": null, "state": null, "state_after": null, "out": "a b", "raised": null, "evals": [], "calls": []}

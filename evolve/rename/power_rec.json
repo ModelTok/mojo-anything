@@ -1,0 +1,12 @@
+{
+ "source": "long A(long B, long D){ if(D==0) return 1; return B*A(B, D-1); }",
+ "exports": "def A(B: Int, D: Int) -> Int",
+ "notes": "Match the C++ exactly.",
+ "map": {
+  "A": "power_rec",
+  "B": "base",
+  "D": "exp"
+ },
+ "parse_errors": [],
+ "unit": "power_rec"
+}

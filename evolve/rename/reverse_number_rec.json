@@ -1,0 +1,13 @@
+{
+ "source": "long A(long B, long D){ if(B==0) return D; return A(B/10, D*10 + B%10); } long E(long B){ return A(B, 0); }",
+ "exports": "def A(B: Int, D: Int) -> Int\ndef E(B: Int) -> Int",
+ "notes": "Match the C++ exactly.",
+ "map": {
+  "A": "rev_helper",
+  "B": "n",
+  "D": "acc",
+  "E": "reverse_number_rec"
+ },
+ "parse_errors": [],
+ "unit": "reverse_number_rec"
+}

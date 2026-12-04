@@ -1,0 +1,11 @@
+{
+ "source": "double A(double B){ if(B<=0.0) throw std::runtime_error(\"non-positive\"); return std::log2(B); }",
+ "exports": "def A(B: Float64) raises -> Float64",
+ "notes": "Match the C++ exactly.",
+ "map": {
+  "A": "checked_log2",
+  "B": "x"
+ },
+ "parse_errors": [],
+ "unit": "checked_log2"
+}

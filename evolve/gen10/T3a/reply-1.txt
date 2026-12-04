@@ -1,0 +1,184 @@
+#### FILE mcp_prompts.mojo
+from mojo_anything.json import Value, parse_json
+from mojo_anything.json_text import write_string
+from mojo_anything.skill_files import skill_file_text
+
+comptime SKILL = skill_file_text("SKILL.md")
+comptime WHOLE_APP = skill_file_text("whole-app.md")
+
+def list() raises -> String:
+    return "{\"prompts\":[{\"name\":\"port_unit\",\"title\":\"Port one unit to Mojo\",\"description\":\"Port one unit of a repository to Mojo: analyze, bridge, record, port it in port.mojo, build, diff, shadow, gate.\",\"arguments\":[{\"name\":\"path\",\"description\":\"Repository root.\",\"required\":true},{\"name\":\"unit\",\"description\":\"Unit id from analyze; the best first port from `start_here` when omitted.\",\"required\":false}]},{\"name\":\"port_whole_app\",\"title\":\"Port a whole app to Mojo\",\"description\":\"Rewrite a whole app (CLI, server or library) as a pure Mojo app: grill the decisions, record the app, put a Mojo front door in mojo/app, port every unit, lift.\",\"arguments\":[{\"name\":\"path\",\"description\":\"Repository root.\",\"required\":true}]}]}"
+
+def get(name: String, arguments_json: String) raises -> String:
+    var arguments = parse_json(arguments_json)
+    var path: String
+    if arguments.is_object() and "path" in arguments.object():
+        var item = arguments.object()["path"]
+        if item.is_string() and String(item.string().strip()).byte_length() > 0:
+            path = String(item.string().strip())
+        else:
+            raise Error("prompt `" + name + "` needs the `path` argument")
+    else:
+        raise Error("prompt `" + name + "` needs the `path` argument")
+    var description: String
+    var text: String
+    if name == "port_unit":
+        description = "Port one unit to Mojo"
+        var unit: String = ""
+        if arguments.is_object() and "unit" in arguments.object():
+            var item = arguments.object()["unit"]
+            if item.is_string() and String(item.string().strip()).byte_length() > 0:
+                unit = String(item.string().strip())
+        var target: String
+        if unit.byte_length() > 0:
+            target = "Port the unit `" + unit + "` of the repository at " + path + " to Mojo with mojo-anything."
+        else:
+            target = "Port one unit of the repository at " + path + " to Mojo with mojo-anything: run analyze on it first and take the best first port from `start_here`."
+        text = body(SKILL) + "\n\n---\n\nFollow the guide above. " + target + " Call the port done only when gate passes."
+    elif name == "port_whole_app":
+        description = "Port a whole app to Mojo"
+        text = body(WHOLE_APP) + "\n\n---\n\nEach unit goes through the per-unit loop:\n\n" + body(SKILL) + "\n\n---\n\nFollow the guides above. Rewrite the app at " + path + " as a pure Mojo app with mojo-anything, keeping the original only as reference."
+    else:
+        raise Error("unknown prompt `" + name + "`")
+    return "{\"description\":" + write_string(description) + ",\"messages\":[{\"role\":\"user\",\"content\":{\"type\":\"text\",\"text\":" + write_string(text) + "}}]}"
+
+def body(markdown: String) -> String:
+    if markdown.byte_length() >= 4 and String(markdown[byte=0:4]) == "---\n":
+        var rest = String(markdown[byte=4:markdown.byte_length()])
+        var marker = rest.find("\n---\n")
+        if marker != -1:
+            return String(String(rest[byte=marker + 5:rest.byte_length()]).strip())
+    return String(markdown.strip())
+
+#### FILE codegen_py.mojo
+from memory import Optional
+
+def rust_literal(default: String) -> Optional[String]:
+    var d = String(default.strip())
+    if d == "True" or d == "true":
+        return String("true")
+    if d == "False" or d == "false":
+        return String("false")
+    if d == "None":
+        return None
+    var digits: String = ""
+    for i in range(d.byte_length()):
+        var c = String(d[byte=i:i + 1])
+        if c != "_":
+            digits += c
+    if is_i64(digits):
+        return digits
+    if (digits.find(".") != -1 or digits.find("e") != -1) and is_f64(digits):
+        if digits.find(".") != -1:
+            return digits
+        return digits + "_f64"
+    if d.byte_length() < 2:
+        return None
+    var quote = String(d[byte=0:1])
+    if quote != "\"" and quote != "'":
+        return None
+    if String(d[byte=d.byte_length() - 1:d.byte_length()]) != quote:
+        return None
+    var inner = String(d[byte=1:d.byte_length() - 1])
+    if inner.find("\\") != -1 or inner.find("\"") != -1 or inner.find("'") != -1:
+        return None
+    return String("String::from(\"" + inner + "\")")
+
+def is_i64(s: String) -> Bool:
+    if s.byte_length() == 0:
+        return False
+    var i = 0
+    var negative = False
+    if String(s[byte=0:1]) == "-" or String(s[byte=0:1]) == "+":
+        i = 1
+        negative = String(s[byte=0:1]) == "-"
+    if i == s.byte_length():
+        return False
+    var value: UInt64 = 0
+    var limit: UInt64 = 9223372036854775808 if negative else 9223372036854775807
+    while i < s.byte_length():
+        var c = String(s[byte=i:i + 1])
+        if c < "0" or c > "9":
+            return False
+        var digit: UInt64 = UInt64(ord(c)) - 48
+        if value > (limit - digit) // 10:
+            return False
+        value = value * 10 + digit
+        i += 1
+    return True
+
+def is_f64(s: String) -> Bool:
+    if s.byte_length() == 0:
+        return False
+    var i = 0
+    if String(s[byte=i:i + 1]) == "-" or String(s[byte=i:i + 1]) == "+":
+        i += 1
+    var mantissa_digits = 0
+    var exponent_digits = 0
+    var dot = False
+    var exponent = False
+    var exponent_sign = False
+    while i < s.byte_length():
+        var c = String(s[byte=i:i + 1])
+        if c >= "0" and c <= "9":
+            if exponent:
+                exponent_digits += 1
+            else:
+                mantissa_digits += 1
+        elif c == "." and not dot and not exponent and mantissa_digits > 0:
+            dot = True
+        elif c == "e" and not exponent and mantissa_digits > 0:
+            exponent = True
+            if i + 1 < s.byte_length() and (String(s[byte=i + 1:i + 2]) == "-" or String(s[byte=i + 1:i + 2]) == "+"):
+                exponent_sign = True
+                i += 1
+        else:
+            return False
+        i += 1
+    if mantissa_digits == 0 or (exponent and exponent_digits == 0):
+        return False
+    return True
+
+#### FILE codegen_batch.mojo
+from memory import Optional
+
+struct Batch(Copyable, Movable):
+    var function: String
+    var param: String
+
+    fn __init__(inout self, function: String, param: String):
+        self.function = function
+        self.param = param
+
+    fn __copyinit__(inout self, existing: Self):
+        self.function = existing.function.copy()
+        self.param = existing.param.copy()
+
+    fn __moveinit__(inout self, owned existing: Self):
+        self.function = existing.function^
+        self.param = existing.param^
+
+def parse_batch(spec: String) -> Optional[Batch]:
+    var colon = spec.find(":")
+    if colon == -1:
+        return None
+    return Batch(String(String(spec[byte=0:colon]).strip()), String(String(spec[byte=colon + 1:spec.byte_length()]).strip()))
+
+def pascal(name: String) -> String:
+    var out: String = ""
+    var up = True
+    for i in range(name.byte_length()):
+        var c = String(name[byte=i:i + 1])
+        if c == "_" or c == "-":
+            up = True
+        elif up:
+            out += upper_ascii(c)
+            up = False
+        else:
+            out += c
+    return out
+
+def upper_ascii(c: String) -> String:
+    if c >= "a" and c <= "z":
+        return String(chr(ord(c) - 32))
+    return c

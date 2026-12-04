@@ -1,0 +1,21 @@
+from std.math import pow, abs
+
+def find_eqvar_rs(mut state: EnergyPlusData, Ta: Float64, RH: Float64) raises -> Float64:
+    var Q = 180.0
+    var phi_salt = 0.9
+    var Tc = 310.0
+    var Pc = phi_salt * pvstar(Tc)
+    var Za = 60.6 / 17.4
+    var Za_bar = 60.6 / 11.6
+    var Za_un = 60.6 / 12.3
+    var Pa = RH * pvstar(Ta)
+    var phi = 0.84
+    var Rs = 0.0387
+    var ZsRs = Zs(Rs)
+    var m = (Pc - Pa) / (ZsRs + Za)
+    var m_bar = (Pc - Pa) / (ZsRs + Za_bar)
+    var Ts = 0.0
+    var SolFla = 0
+    var Tf = 0.0
+    SolveRoot(state, tol, maxIter, SolFla, Ts, Ta, pvstar(Ta) if False else 0.0, 0.0)
+    return Rs

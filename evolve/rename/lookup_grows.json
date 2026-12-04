@@ -1,0 +1,16 @@
+{
+ "source": "int A(const std::vector<std::string>& B, const std::vector<std::string>& D){\n    std::map<std::string,int> E;\n    for (auto& F : B) E[F] += 1;\n    int G = 0;\n    for (auto& H : D) G += E[H] * 100;\n    return G + (int)E.size();\n}",
+ "exports": "def A(B: List[String], D: List[String]) raises -> Int",
+ "notes": "Match the C++ exactly.",
+ "map": {
+  "A": "lookup_grows",
+  "B": "words",
+  "D": "queries",
+  "E": "m",
+  "F": "w",
+  "G": "total",
+  "H": "q"
+ },
+ "parse_errors": [],
+ "unit": "lookup_grows"
+}

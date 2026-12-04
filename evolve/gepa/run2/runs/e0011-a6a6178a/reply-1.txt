@@ -1,0 +1,24 @@
+#### FILE checked_log2.mojo
+from std.math import log2
+
+def checked_log2(x: Float64) raises -> Float64:
+    if x <= 0.0:
+        raise Error("non-positive")
+    return log2(x)
+
+#### FILE reverse_in_place.mojo
+def reverse_in_place(mut v: List[Float64]):
+    var i = 0
+    var j = len(v) - 1
+    while i < j:
+        var tmp = v[i]
+        v[i] = v[j]
+        v[j] = tmp
+        i += 1
+        j -= 1
+
+#### FILE power_rec.mojo
+def power_rec(base: Int, exp: Int) -> Int:
+    if exp == 0:
+        return 1
+    return base * power_rec(base, exp - 1)

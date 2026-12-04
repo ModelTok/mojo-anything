@@ -1,0 +1,45 @@
+#### FILE u7.mojo
+struct A(Copyable, Movable):
+    var B: Float64
+    var D: Float64
+    var E: Float64
+    var F: Float64
+    var G: Float64
+    var H: Float64
+
+    def __init__(out self, I: Float64, J: Float64, K: Float64, L: Float64, M: Float64, N: Float64):
+        self.B = I
+        self.D = J
+        self.E = K
+        self.F = L
+        self.G = M
+        self.H = N
+
+    def O(self) -> Float64:
+        return (self.F - self.B) * (self.G - self.D) * (self.H - self.E)
+
+    def P(self, Q: Float64, R: Float64, S: Float64) -> Bool:
+        return Q >= self.B and Q <= self.F and R >= self.D and R <= self.G and S >= self.E and S <= self.H
+
+#### FILE u8.mojo
+struct A(Copyable, Movable):
+    var B: Float64
+
+    def __init__(out self):
+        self.B = 0.0
+
+    def D(mut self, E: Float64) -> Self:
+        self.B += E
+        return self
+
+    def F(mut self, E: Float64) -> Self:
+        self.B -= E
+        return self
+
+    def G(mut self, E: Float64) -> Self:
+        self.B *= E
+        return self
+
+    def H(mut self) -> Self:
+        self.B = 0.0
+        return

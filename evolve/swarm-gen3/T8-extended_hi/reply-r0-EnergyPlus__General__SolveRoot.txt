@@ -1,0 +1,76 @@
+from std.math import abs
+
+def q47[F: def(Float64) raises -> Float64](state: q15, q48: Float64, q49: Int, mut q50: Int, mut q51: Float64, q52: F, q53: Float64, q54: Float64) raises:
+    comptime SMALL = 1e-10
+    var X0 = q53
+    var X1 = q54
+    var XTemp = X0
+    var NIte = 0
+    var AltIte = 0
+    var Y0 = q52(X0)
+    var Y1 = q52(X1)
+    if Y0 * Y1 > 0:
+        q50 = -2
+        q51 = X0
+        return
+    q51 = XTemp
+    while True:
+        var DY = Y0 - Y1
+        if abs(DY) < SMALL:
+            DY = SMALL
+        if abs(X1 - X0) < SMALL:
+            break
+        var mode = state.q16.q14
+        if mode == q1.q4:
+            XTemp = (Y0 * X1 - Y1 * X0) / DY
+        elif mode == q1.q5:
+            XTemp = (X1 + X0) / 2.0
+        elif mode == q1.q6:
+            if NIte > state.q16.q13:
+                XTemp = (X1 + X0) / 2.0
+            else:
+                XTemp = (Y0 * X1 - Y1 * X0) / DY
+        elif mode == q1.q7:
+            if NIte <= state.q16.q13:
+                XTemp = (X1 + X0) / 2.0
+            else:
+                XTemp = (Y0 * X1 - Y1 * X0) / DY
+        elif mode == q1.q8:
+            if AltIte > state.q16.q13:
+                XTemp = (X1 + X0) / 2.0
+                if AltIte >= 2 * state.q16.q13:
+                    AltIte = 0
+            else:
+                XTemp = (Y0 * X1 - Y1 * X0) / DY
+        elif mode == q1.q9:
+            if NIte < 3:
+                XTemp = (X1 + X0) / 2.0
+            else:
+                XTemp = (Y0 * X1 - Y1 * X0) / DY
+        else:
+            XTemp = (Y0 * X1 - Y1 * X0) / DY
+        var YTemp = q52(XTemp)
+        NIte += 1
+        AltIte += 1
+        if abs(YTemp) < q48:
+            q50 = NIte
+            q51 = XTemp
+            return
+        if NIte > q49:
+            break
+        if Y0 < 0.0:
+            if YTemp < 0.0:
+                X0 = XTemp
+                Y0 = YTemp
+            else:
+                X1 = XTemp
+                Y1 = YTemp
+        else:
+            if YTemp < 0.0:
+                X1 = XTemp
+                Y1 = YTemp
+            else:
+                X0 = XTemp
+                Y0 = YTemp
+    q50 = -1
+    q51 = XTemp

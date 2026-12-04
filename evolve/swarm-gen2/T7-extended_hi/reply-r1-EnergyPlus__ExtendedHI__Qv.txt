@@ -1,0 +1,15 @@
+from std.math import exp, pow
+
+def q27(q28: Float64, q29: Float64) raises -> Float64:
+    comptime Q = 180.0
+    comptime phi_salt = 0.9
+    comptime Tc = 310.0
+    var Pc = phi_salt * q24(Tc)
+    comptime eta = 1.43e-6
+    var L = q26(310.0)
+    comptime p = 1.013e5
+    comptime rgasa = 287.04
+    comptime rgasv = 461.0
+    comptime cva = 719.0
+    comptime cpa = cva + rgasa
+    return eta * Q * (cpa * (Tc - q28) + L * rgasa / (p * rgasv) * (Pc - q29))

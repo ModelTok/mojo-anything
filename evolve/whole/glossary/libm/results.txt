@@ -1,0 +1,37 @@
+floor      tested    4031234  mismatches 0
+ceil       tested    4031234  mismatches 0
+round      tested    4031234  mismatches 0
+lround     tested    5031346  mismatches 0
+frexp      tested    3004452  mismatches 0
+frexpf     tested 4294967296  mismatches 0
+frexpl     tested    2000160  mismatches 0
+ldexp      tested    3146916  mismatches 0
+nextafter  tested    4179844  mismatches 0
+fmax       tested    4179844  mismatches 0
+fmin       tested    4179844  mismatches 0
+fma        tested    3004096  mismatches 0
+sqrt       tested    4031108  mismatches 0
+fmod       tested    8181444  mismatches 0
+remainder  tested    8181444  mismatches 0
+exp        tested    6031388  mismatches 0
+expm1      tested    6031388  mismatches 0
+log        tested    8031388  mismatches 0
+log1p      tested    8031388  mismatches 0
+log10      tested    8031388  mismatches 0
+pow        tested   11182436  mismatches 0
+sin        tested    9031514  mismatches 0
+cos        tested    9031514  mismatches 0
+tan        tested    9031514  mismatches 0
+sincos     tested    9004886  mismatches 0
+asin       tested    7031332  mismatches 0
+acos       tested    7031332  mismatches 0
+atan       tested    5031234  mismatches 0
+atan2      tested    8181444  mismatches 0
+erf        tested    6031304  mismatches 0
+erfc       tested    6031304  mismatches 0
+tanh       tested    6031304  mismatches 0
+TOTAL      tested 4484989554  mismatches 0
+
+real	0m59.571s
+user	0m59.270s
+sys	0m0.324s

@@ -1,0 +1,16 @@
+#### FILE u19.mojo
+def A(B: Int) -> Int:
+    return B ^ (B >> 1)
+
+#### FILE u20.mojo
+def A(B: Int, D: Int) -> Int:
+    if D == 0:
+        return 1
+    var E = A(B, D // 2)
+    if D % 2 == 0:
+        return E * E
+    return E * E * B
+
+#### FILE u21.mojo
+def A(B: List[List[Float64]]) -> Float64:
+    return B[0][0] * (B[1][1] * B[2][2] - B[1][2] * B[2][1]) - B[0][1] * (B[1][0] * B[2][2] - B[1][2] * B[2][0]) + B[0][2] * (B[1][0] * B[2][1] - B[1][1] * B[2][0])

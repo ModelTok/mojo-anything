@@ -1,0 +1,231 @@
+{
+  "generation": 13,
+  "spent_usd": 0.02256,
+  "trials": [
+    {
+      "trial": "T7",
+      "params": {
+        "model": "tencent/hy4",
+        "effort_hy4": "none",
+        "pack_core": true,
+        "pack_lang": true,
+        "short": false,
+        "repair": 1,
+        "mode": "batch",
+        "sort": "price",
+        "cpp_pack": "v1"
+      },
+      "estimate_usd": 0.0738,
+      "skipped": "would pass the generation cap (0.0000 spent, 0.1841 running, of 0.2)"
+    },
+    {
+      "trial": "T8",
+      "params": {
+        "model": "deepseek/deepseek-v4.1-flash",
+        "effort_deepseek": "low",
+        "pack_core": true,
+        "pack_lang": false,
+        "short": false,
+        "repair": 1,
+        "mode": "batch",
+        "sort": "default"
+      },
+      "estimate_usd": 0.0339,
+      "skipped": "would pass the generation cap (0.0000 spent, 0.1841 running, of 0.2)"
+    },
+    {
+      "trial": "T10",
+      "params": {
+        "model": "deepseek/deepseek-v4.1-flash",
+        "effort_deepseek": "none",
+        "pack_core": false,
+        "pack_lang": false,
+        "short": true,
+        "repair": 2,
+        "mode": "batch",
+        "sort": "price"
+      },
+      "estimate_usd": 0.0339,
+      "skipped": "would pass the generation cap (0.0000 spent, 0.1985 running, of 0.2)"
+    },
+    {
+      "trial": "T6",
+      "params": {
+        "model": "deepseek/deepseek-v4.1-flash",
+        "effort_deepseek": "none",
+        "pack_core": true,
+        "pack_lang": true,
+        "short": false,
+        "repair": 0,
+        "mode": "batch",
+        "sort": "price",
+        "cpp_pack": "v1"
+      },
+      "estimate_usd": 0.0339,
+      "values": [
+        22.6222,
+        0.0003
+      ],
+      "failed_share": 0.5339,
+      "length": 1.404,
+      "cost_usd": 0.00053,
+      "samples": 1
+    },
+    {
+      "trial": "T9",
+      "params": {
+        "model": "minimax/minimax-m3.1-flash",
+        "effort_minimax": "low",
+        "pack_core": true,
+        "pack_lang": true,
+        "short": false,
+        "repair": 1,
+        "mode": "batch",
+        "sort": "default",
+        "cpp_pack": "v1"
+      },
+      "estimate_usd": 0.0144,
+      "values": [
+        12.2412,
+        0.0029
+      ],
+      "failed_share": 0.0,
+      "length": 0.292,
+      "cost_usd": 0.00494,
+      "samples": 1
+    },
+    {
+      "trial": "T1",
+      "params": {
+        "model": "deepseek/deepseek-v4.1-flash",
+        "effort_deepseek": "none",
+        "pack_core": true,
+        "pack_lang": true,
+        "short": true,
+        "repair": 1,
+        "mode": "single",
+        "sort": "price",
+        "cpp_pack": "v1"
+      },
+      "estimate_usd": 0.0339,
+      "values": [
+        7.9632,
+        0.0007
+      ],
+      "failed_share": 0.1356,
+      "length": 1.326,
+      "cost_usd": 0.00123,
+      "samples": 1
+    },
+    {
+      "trial": "T4",
+      "params": {
+        "model": "deepseek/deepseek-v4.1-flash",
+        "effort_deepseek": "none",
+        "pack_core": true,
+        "pack_lang": false,
+        "short": false,
+        "repair": 2,
+        "mode": "batch",
+        "sort": "price"
+      },
+      "estimate_usd": 0.0339,
+      "values": [
+        9.561,
+        0.0009
+      ],
+      "failed_share": 0.5339,
+      "length": 1.419,
+      "cost_usd": 0.00161,
+      "samples": 1
+    },
+    {
+      "trial": "T3",
+      "params": {
+        "model": "deepseek/deepseek-v4.1-flash",
+        "effort_deepseek": "none",
+        "pack_core": true,
+        "pack_lang": false,
+        "short": false,
+        "repair": 1,
+        "mode": "single",
+        "sort": "price"
+      },
+      "estimate_usd": 0.0339,
+      "values": [
+        11.5075,
+        0.0007
+      ],
+      "failed_share": 0.1356,
+      "length": 1.469,
+      "cost_usd": 0.00123,
+      "samples": 1
+    },
+    {
+      "trial": "T5",
+      "params": {
+        "model": "deepseek/deepseek-v4.1-flash",
+        "effort_deepseek": "none",
+        "pack_core": true,
+        "pack_lang": true,
+        "short": false,
+        "repair": 1,
+        "mode": "single",
+        "sort": "default",
+        "cpp_pack": "v1"
+      },
+      "estimate_usd": 0.0339,
+      "values": [
+        7.32,
+        0.0034
+      ],
+      "failed_share": 0.0,
+      "length": 1.418,
+      "cost_usd": 0.00585,
+      "samples": 1
+    },
+    {
+      "trial": "T2",
+      "params": {
+        "model": "minimax/minimax-m3.1-flash",
+        "effort_minimax": "low",
+        "pack_core": true,
+        "pack_lang": true,
+        "short": false,
+        "repair": 1,
+        "mode": "single",
+        "sort": "price",
+        "cpp_pack": "v1"
+      },
+      "estimate_usd": 0.0144,
+      "values": [
+        4.1588,
+        0.0042
+      ],
+      "failed_share": 0.5339,
+      "length": 1.04,
+      "cost_usd": 0.00717,
+      "samples": 1
+    }
+  ],
+  "pareto_front": [
+    {
+      "gen": 11,
+      "id": "T6",
+      "params": {
+        "model": "deepseek/deepseek-v4.1-flash",
+        "effort_deepseek": "none",
+        "pack_core": true,
+        "pack_lang": false,
+        "short": true,
+        "repair": 1,
+        "mode": "batch",
+        "sort": "price"
+      },
+      "values": [
+        18.769976854403176,
+        0.00048370360305343514
+      ]
+    }
+  ]
+}

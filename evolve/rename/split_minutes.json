@@ -1,0 +1,13 @@
+{
+ "source": "long A(long B){\n    long D = B / 60;\n    long E = B % 60;\n    return D * 1000 + E;\n}",
+ "exports": "def A(B: Int) -> Int  (hours * 1000 + minutes, C++ arithmetic)",
+ "notes": "Match the C++ exactly.",
+ "map": {
+  "A": "split_minutes",
+  "B": "total",
+  "D": "h",
+  "E": "m"
+ },
+ "parse_errors": [],
+ "unit": "split_minutes"
+}

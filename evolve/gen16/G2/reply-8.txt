@@ -1,0 +1,33 @@
+#### FILE max_of3.mojo
+def max_of3[T: intrinsic](a: T, b: T, c: T) -> T:
+    var m: T = a
+    if m < b:
+        m = b
+    if m < c:
+        m = c
+    return m
+
+#### FILE reverse_in_place.mojo
+def reverse_in_place(mut v: List[Float64]):
+    var i: Int = 0
+    var j: Int = v.byte_length() - 1
+    while i < j:
+        var tmp: Float64 = v[i]
+        v[i] = v[j]
+        v[j] = tmp
+        i += 1
+        j -= 1
+
+#### FILE scale_then_offset.mojo
+struct ScaleOffset(Copyable, Movable):
+    var s: Float64
+    var o: Float64
+    def __init__(out self, s: Float64, o: Float64):
+        self.s = s
+        self.o = o
+    def call(self, x: Float64) -> Float64:
+        return x * self.s + self.o
+
+def scale_then_offset(s: Float64, o: Float64) -> ScaleOffset:
+    var res = ScaleOffset(s, o)
+    return res^

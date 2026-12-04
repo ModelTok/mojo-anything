@@ -1,0 +1,9 @@
+from std.math import pow
+
+def q35(q32: Float64, q28: Float64) raises -> Float64:
+    comptime sigma: Float64 = 5.67e-8
+    comptime epsilon: Float64 = 0.97
+    comptime hc: Float64 = 12.3
+    comptime phi_rad: Float64 = 0.80
+    var hr: Float64 = epsilon * phi_rad * sigma * (pow(q32, 2.0) + pow(q28, 2.0)) * (q32 + q28)
+    return 1.0 / (hc + hr)

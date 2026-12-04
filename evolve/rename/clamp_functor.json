@@ -1,0 +1,16 @@
+{
+ "source": "#include <functional>\nfunction<int(int)> A(int B, int D){\n    return [B,D](int E){ return E < B ? B : (E > D ? D : E); }; }",
+ "exports": "trait IntFn(Copyable, Movable)\ndef call(self, E: Int) -> Int\nstruct Clamp(IntFn, Copyable, Movable)\nvar B: Int\nvar D: Int\ndef call(self, E: Int) -> Int\ndef A(B: Int, D: Int) -> Clamp",
+ "notes": "Match the C++ exactly.",
+ "map": {
+  "A": "make_clamp",
+  "B": "lo",
+  "D": "hi",
+  "E": "x"
+ },
+ "parse_errors": [
+  "/home/bart/github/mojo-anything/evolve/cpp_units/clamp_functor/unit.cpp:2:1: error: no template named 'function'",
+  "/home/bart/github/mojo-anything/evolve/cpp_units/clamp_functor/unit.cpp:3:12: error: no viable conversion from returned value of type '(lambda at /home/bart/github/mojo-anything/evolve/cpp_units/clamp_functor/unit.cpp:3:12)' to function return type 'int'"
+ ],
+ "unit": "clamp_functor"
+}

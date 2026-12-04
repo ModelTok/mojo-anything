@@ -1,0 +1,17 @@
+{
+ "source": "template <typename A>\nstruct B {\n    bool D;\n    A E;\n    B() : D(false), E(A(0)) {}\n    B(A F) : D(true), E(F) {}\n    A G(A H) const { return D ? E : H; }\n    bool I() const { return D; }\n};",
+ "exports": "struct B[dt: DType](Copyable, Movable)\nvar D: Bool\nvar E: Scalar[Self.dt]\ndef G(self, H: Scalar[Self.dt]) -> Scalar[Self.dt]\ndef I(self) -> Bool",
+ "notes": "Match the C++ exactly.",
+ "map": {
+  "A": "T",
+  "B": "Maybe",
+  "D": "present",
+  "E": "value",
+  "F": "v",
+  "G": "get_or",
+  "H": "fallback",
+  "I": "has"
+ },
+ "parse_errors": [],
+ "unit": "Maybe_generic"
+}

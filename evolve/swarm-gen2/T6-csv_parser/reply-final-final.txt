@@ -1,0 +1,165 @@
+#### FUNCTION q9.q21
+def q21(self) -> List[Tuple[String, Bool]]:
+    return self.q18.copy()
+
+#### FUNCTION q9.q30
+def q30(mut self, q24: String, mut q28: Int) raises -> Value:
+    var root = Object()
+    root["q32"] = Value(Array())
+    root["values"] = Value(Array())
+    var check_first_row = True
+    var has_header = self.q16 == 1
+    if self.q14 > 3:
+        var b = q24.as_bytes()
+        if b[0] == 0xEF and b[1] == 0xBB and b[2] == 0xBF:
+            q28 += 3
+            self.q12 += 3
+    if self.q16 > 1:
+        self.q27(q24, q28)
+    while True:
+        if q28 == self.q14:
+            break
+        if check_first_row:
+            if has_header:
+                self.q31(q24, q28, root["q32"])
+            var num_columns = self.q29(q24, q28)
+            check_first_row = False
+            for _ in range(num_columns):
+                root["values"].append(Value(Array()))
+            continue
+        self.q33(q24, q28, root["values"])
+        if not self.q10:
+            break
+    return root^
+
+#### FUNCTION q9.q31
+def q31(mut self, q24: String, mut q28: Int, mut q32: Value) raises:
+    while True:
+        var token = self.q36(q24, q28)
+        if token == q1.q6 or token == q1.q4:
+            _ = self.q37(q24, q28)
+            return
+        if token == q1.q5:
+            _ = self.q37(q24, q28)
+        else:
+            q32.append(self.q35(q24, q28))
+
+#### FUNCTION q9.q33
+def q33(mut self, q24: String, mut q28: Int, mut q34: Value) raises:
+    var token: q1
+    var column_num = 0
+    var parsed_values = 0
+    var num_columns = len(q34)
+    var has_extra_columns = False
+    var this_cur_line_num = self.q11
+    var this_beginning_of_line_index = self.q13
+
+    def getCurrentLine() -> String:
+        var found_index = q24.find("\r\n", this_beginning_of_line_index)
+        if found_index != -1:
+            return String(q24[byte=this_beginning_of_line_index:found_index])
+        return String()
+
+    while True:
+        token = self.q36(q24, q28)
+        if token == q1.q6 or token == q1.q4:
+            if has_extra_columns:
+                self.q18.append(("q9 - Line " + String(this_cur_line_num) + " - Expected " + String(num_columns) + " q34, got " + String(parsed_values) + ". Ignored extra q34. Error in following line.", False))
+                self.q18.append((getCurrentLine(), True))
+            elif parsed_values != num_columns:
+                var found_index = q24.find("\r\n", this_beginning_of_line_index)
+                var line: String
+                if found_index != -1:
+                    line = String(q24[byte=this_beginning_of_line_index:found_index])
+                var last_line = False
+                if token == q1.q4 or (found_index + 1 == self.q14) or (found_index + 2 == self.q14):
+                    last_line = True
+                if line.byte_length() != 0 or not last_line:
+                    self.q10 = False
+                    self.q17.append(("q9 - Line " + String(this_cur_line_num) + " - Expected " + String(num_columns) + " q34, got " + String(parsed_values) + ". Error in following line.", False))
+                    self.q17.append((line, True))
+            _ = self.q37(q24, q28)
+            return
+        if token == q1.q5:
+            _ = self.q37(q24, q28)
+            token = self.q36(q24, q28)
+            if token == q1.q5:
+                var next_col = column_num + 1
+                if next_col < num_columns:
+                    q34[next_col].append(Value())
+                    self.q18.append(("q9 - Line " + String(this_cur_line_num) + " Column " + String(next_col + 1) + " - Blank q2 found, setting to null. Error in following line.", False))
+                    self.q18.append((getCurrentLine(), True))
+                else:
+                    has_extra_columns = True
+                parsed_values += 1
+            column_num += 1
+        else:
+            if column_num < num_columns:
+                q34[column_num].append(self.q35(q24, q28))
+            else:
+                _ = self.q35(q24, q28)
+                has_extra_columns = True
+            parsed_values += 1
+
+#### FUNCTION q9.q35
+def q35(mut self, q24: String, mut q28: Int) raises -> Value:
+    self.q43(q24, q28)
+    var save_i = q28
+    while True:
+        if save_i == self.q14:
+            break
+        var c = q24.as_bytes()[save_i]
+        if c == self.q15 or c == 10 or c == 13:
+            break
+        save_i += 1
+    var diff = save_i - q28
+    var q2 = String(q24[byte=q28:save_i])
+    self.q12 += diff
+    q28 = save_i
+    var plus_sign = 0
+    if q2.as_bytes()[0] == 43:
+        plus_sign = 1
+    var n = q2.byte_length()
+    var buf = q2.as_bytes()
+    var end_ptr = Pointer[UInt8]()
+    var val = external_call["strtod", c_double](buf.unsafe_ptr() + plus_sign, UnsafePointer[UnsafePointer[UInt8]](end_ptr))
+    var consumed = Int(end_ptr - buf.unsafe_ptr())
+    if consumed == plus_sign:
+        return self.q38(q2)
+    if consumed != n:
+        var initial_ptr = consumed
+        while self.q15 != 32 and consumed != n:
+            if q2.as_bytes()[consumed] != 32:
+                break
+            consumed += 1
+        if consumed == n:
+            q28 -= (n - initial_ptr)
+            self.q12 -= (n - initial_ptr)
+            return val
+        return self.q38(q2)
+    return val
+
+#### FUNCTION q9.q38
+def q38(q39: String) raises -> String:
+    if q39.byte_length() == 0:
+        return q39
+    var last = -1
+    for i in range(q39.byte_length()):
+        var b = q39.as_bytes()[i]
+        if b != 32 and b != 9:
+            last = i
+    if last == -1:
+        return String()
+    if last + 1 < q39.byte_length():
+        return String(q39[byte=0:last + 1])
+    return q39
+
+#### FUNCTION q9.q40
+def q40(mut q28: Int, mut q41: Int):
+    q28 += 1
+    q41 += 1
+
+#### FUNCTION q9.q42
+def q42(mut q28: Int, mut q41: Int) raises:
+    q28 -= 1
+    q41 -= 1

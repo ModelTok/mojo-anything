@@ -1,0 +1,1 @@
+"def collatz(n: Int, cap: Int) -> Int:\n    var x = n\n    var steps = 0\n    while x != 1 and steps < cap:\n        if x % 2 == 0:\n            x = x // 2\n        else:\n            x = 3 * x + 1\n        steps += 1\n    return steps\n"

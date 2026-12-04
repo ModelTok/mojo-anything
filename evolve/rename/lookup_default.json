@@ -1,0 +1,14 @@
+{
+ "source": "int A(const std::map<std::string,int>& B, const std::string& D, int E){\n    std::map<std::string,int>::const_iterator F = B.find(D);\n    if (F == B.end()) return E;\n    return F->second;\n}",
+ "exports": "def A(B: Dict[String, Int], D: String, E: Int) -> Int",
+ "notes": "Match the C++ exactly.",
+ "map": {
+  "A": "lookup_default",
+  "B": "m",
+  "D": "key",
+  "E": "dflt",
+  "F": "it"
+ },
+ "parse_errors": [],
+ "unit": "lookup_default"
+}

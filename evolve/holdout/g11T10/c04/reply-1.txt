@@ -1,0 +1,18 @@
+#### FILE lookup_default.mojo
+def lookup_default(m: Dict[String, Int], key: String, dflt: Int) -> Int:
+    return m.get(key, dflt)
+#### FILE min_value_key.mojo
+def min_value_key(keys: List[Int], vals: List[Int]) raises -> Int:
+    var m = Dict[Int, Int]()
+    for i in range(len(keys)):
+        m[keys[i]] = vals[i]
+    var best_key = keys[0]
+    var best_val = m[keys[0]]
+    for i in range(len(keys)):
+        if m[keys[i]] < best_val:
+            best_val = m[keys[i]]
+            best_key = keys[i]
+    return best_key
+#### FILE matrix_determinant_3x3.mojo
+def det3x3(m: List[List[Float64]]) -> Float64:
+    return m[0][0]*(m[1][1]*m[2][2]-m[1][2]*m[2][1]) - m[0][1]*(m[1][0]*m[2][2]-m[1][2]*m[2][0]) + m[0][2]*(m[1][0]*m[2][1]-m[1][1]*m[2][0])

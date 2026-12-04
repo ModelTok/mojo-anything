@@ -1,0 +1,25 @@
+#### FILE power_rec.mojo
+def power_rec(base: Int, exp: Int) -> Int:
+    if exp == 0:
+        return 1
+    return base * power_rec(base, exp - 1)
+
+#### FILE bitwise_abs.mojo
+def bitwise_abs(n: Int) -> Int:
+    var mask = n >> 63
+    return (n + mask) ^ mask
+
+#### FILE Pair_generic.mojo
+struct Pair[T: Copyable & Movable & Comparable](Copyable, Movable):
+    var first: Self.T
+    var second: Self.T
+
+    def __init__(out self, a: Self.T, b: Self.T):
+        self.first = a
+        self.second = b
+
+    def smaller(self) -> Self.T:
+        return self.second if self.second < self.first else self.first
+
+    def swapped(self) -> Pair[Self.T]:
+        return Pair[Self.T](self.second, self.first)

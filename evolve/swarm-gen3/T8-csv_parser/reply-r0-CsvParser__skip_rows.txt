@@ -1,0 +1,12 @@
+from emberjson import Array, Object, Value
+
+def q27(mut self, q24: String, mut q28: Int) raises:
+    var rows_skipped = 0
+    while True:
+        var token = self.q37(q24, q28)
+        if token == q1.q4:
+            break
+        if token == q1.q6:
+            rows_skipped += 1
+            if rows_skipped == self.q16:
+                break

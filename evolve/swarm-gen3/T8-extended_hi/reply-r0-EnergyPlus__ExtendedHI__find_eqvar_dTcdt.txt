@@ -1,0 +1,35 @@
+from std.math import pow, exp, abs, min, max
+
+def q40(mut state: q15, q28: Float64, q37: Float64) raises -> Float64:
+    var M = 83.6
+    var H = 1.69
+    var A = 0.202 * pow(M, 0.425) * pow(H, 0.725)
+    var cpc = 3492.0
+    var C = M * cpc / A
+    var Q = 180.0
+    var phi_salt = 0.9
+    var Tc = 310.0
+    var Pc = phi_salt * q24(Tc)
+    var Za = 60.6 / 17.4
+    var Za_bar = 60.6 / 11.6
+    var Za_un = 60.6 / 12.3
+    var dTcdt = 0.0
+    var q29 = q37 * q24(q28)
+    var q20 = 0.0387
+    var ZsRs = q30(q20)
+    var phi = 0.84
+    var m = (Pc - q29) / (ZsRs + Za)
+    var m_bar = (Pc - q29) / (ZsRs + Za_bar)
+    var q32: Float64
+    var SolFla: Int
+    var f1 = lambda(q32: Float64) -> Float64: (q32 - q28) / q31(q32, q28) + (Pc - q29) / (ZsRs + Za) - (Tc - q32) / q20
+    q47(state, q22, q23, SolFla, q32, f1, max(0.0, min(Tc, q28) - q20 * abs(m)), max(Tc, q28) + q20 * abs(m))
+    var q34: Float64
+    var f2 = lambda(q34: Float64) -> Float64: (q34 - q28) / q33(q34, q28) + (Pc - q29) / (ZsRs + Za_bar) - (Tc - q34) / q20
+    q47(state, q22, q23, SolFla, q34, f2, max(0.0, min(Tc, q28) - q20 * abs(m_bar)), max(Tc, q28) + q20 * abs(m_bar))
+    var flux1 = Q - q27(q28, q29) - (1.0 - phi) * (Tc - q32) / q20
+    var flux2 = Q - q27(q28, q29) - (1.0 - phi) * (Tc - q32) / q20 - phi * (Tc - q34) / q20
+    var flux3 = Q - q27(q28, q29) - (Tc - q28) / q35(Tc, q28) - (phi_salt * q24(Tc) - q29) / Za_un
+    if flux1 > 0.0 and flux2 > 0.0 and flux3 >= 0.0:
+        dTcdt = (1.0 / C) * flux3
+    return dTcdt

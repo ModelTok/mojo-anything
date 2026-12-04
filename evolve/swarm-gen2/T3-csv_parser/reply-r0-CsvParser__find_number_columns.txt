@@ -1,0 +1,25 @@
+from emberjson import Array, Object, Value
+
+def q29(mut self, q24: String, mut q28: Int) raises -> Int:
+    var token: q1
+    var prev_token = q1.q3
+    var num_columns = 0
+    var save_index = q28
+    var save_line_num = self.q11
+    var save_line_index = self.q12
+    var save_beginning_of_line_index = self.q13
+    while True:
+        token = self.q37(q24, save_index)
+        if token == q1.q4:
+            break
+        if token == q1.q5:
+            num_columns += 1
+        elif token == q1.q6:
+            if prev_token != q1.q5:
+                num_columns += 1
+            break
+        prev_token = token
+    self.q11 = save_line_num
+    self.q12 = save_line_index
+    self.q13 = save_beginning_of_line_index
+    return num_columns

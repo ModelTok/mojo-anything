@@ -1,0 +1,40 @@
+#### FILE fraction_reduce_num.mojo
+def gcd3(a: Int, b: Int) -> Int:
+    var x = a
+    var y = b
+    while y != 0:
+        var t = y
+        y = x % y
+        x = t
+    return x
+
+def reduce_num(num: Int, den: Int) -> Int:
+    var an = -num if num < 0 else num
+    var ad = -den if den < 0 else den
+    var g = gcd3(an, ad)
+    if g == 0:
+        return num
+    return num // g
+
+#### FILE factorial_iter.mojo
+def factorial_iter(n: Int) -> Int:
+    var r = 1
+    for i in range(2, n + 1):
+        r *= i
+    return r
+
+#### FILE run_length_encode.mojo
+def run_length_encode(s: String) -> String:
+    var n = s.byte_length()
+    var result = String("")
+    var i = 0
+    var bytes = s.as_bytes()
+    while i < n:
+        var c = bytes[i]
+        var run = 1
+        while i + run < n and bytes[i + run] == c:
+            run += 1
+        result += String(chr(Int(c)))
+        result += String(run)
+        i += run
+    return result

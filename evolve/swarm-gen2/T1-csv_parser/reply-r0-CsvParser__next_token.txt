@@ -1,0 +1,26 @@
+from emberjson import Array, Object, Value
+
+def next_token(mut self, csv: String, mut index: Int) raises -> Token:
+    while index < self.csv_size:
+        var c = csv[byte=index]
+        if (self.delimiter != 32 and c == 32) or (self.delimiter != 9 and c == 9) or c == 13:
+            index += 1
+            self.index_into_cur_line += 1
+            continue
+        break
+    if index == self.csv_size:
+        return Token.FILE_END
+    var ch = csv[byte=index]
+    if ch == self.delimiter:
+        index += 1
+        self.index_into_cur_line += 1
+        return Token.DELIMITER
+    if ch == 10:
+        index += 1
+        self.cur_line_num += 1
+        self.beginning_of_line_index = index
+        self.index_into_cur_line = 0
+        return Token.LINE_END
+    index += 1
+    self.index_into_cur_line += 1
+    return Token.VALUE

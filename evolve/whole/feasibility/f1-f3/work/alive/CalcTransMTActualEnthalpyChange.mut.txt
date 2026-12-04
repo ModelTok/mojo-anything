@@ -1,0 +1,22 @@
+
+----------------------------------------
+define double @ep_CalcTransMTActualEnthalpyChange(double noundef %#0, double noundef %#1, double noundef %#2) {
+#3:
+  %#4 = fadd double noundef %#1, noundef %#2
+  %#5 = fsub double noundef %#0, %#4
+  ret double %#5
+}
+=>
+define double @ep_CalcTransMTActualEnthalpyChange(double noundef %#0, double noundef %#1, double noundef %#2) {
+#3:
+  %#4 = fsub double noundef %#1, noundef %#2
+  %#5 = fsub double noundef %#0, %#4
+  ret double %#5
+}
+ERROR: Timeout
+
+Summary:
+  0 correct transformations
+  0 incorrect transformations
+  1 failed-to-prove transformations
+  0 Alive2 errors

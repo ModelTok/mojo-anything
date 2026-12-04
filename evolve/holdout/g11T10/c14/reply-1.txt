@@ -1,0 +1,30 @@
+#### FILE bucket_index.mojo
+def bucket_index(x: Int, width: Int) -> Int:
+    var b = x / width
+    var r = x - b * width
+    if r < 0:
+        r = -r
+    return b * 10 + r
+
+#### FILE Pair_generic.mojo
+@fieldwise_init
+struct Pair[T: Comparable & Copyable & Movable](Copyable, Movable):
+    var first: T
+    var second: T
+
+    def smaller(self) -> T:
+        if self.second < self.first:
+            return self.second.copy()
+        return self.first.copy()
+
+    def swapped(self) -> Pair[T]:
+        return Pair[T](self.second.copy(), self.first.copy())
+
+#### FILE max_of3.mojo
+def max_of3[T: Comparable & Copyable & Movable](a: T, b: T, c: T) -> T:
+    var m = a
+    if m < b:
+        m = b
+    if m < c:
+        m = c
+    return m^

@@ -1,0 +1,18 @@
+301 units, 5974 bodies planned, 182 header bodies with no same-stem unit
+20/247 units, 54 s
+40/247 units, 99 s
+60/247 units, 142 s
+80/247 units, 179 s
+100/247 units, 239 s
+120/247 units, 285 s
+140/247 units, 335 s
+160/247 units, 380 s
+180/247 units, 434 s
+200/247 units, 488 s
+220/247 units, 539 s
+240/247 units, 595 s
+done in 616 s
+
+real	10m16.808s
+user	40m13.878s
+sys	0m20.368s

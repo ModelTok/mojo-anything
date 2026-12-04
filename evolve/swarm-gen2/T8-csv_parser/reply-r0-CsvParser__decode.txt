@@ -1,0 +1,16 @@
+from emberjson import Array, Object, Value
+
+def q23(mut self, q24: String, q25: UInt8, q26: Int) raises -> Value:
+    if q24.byte_length() == 0:
+        self.q17.append(("CSV File is empty", False))
+        self.q10 = False
+        return None
+    self.q10 = True
+    self.q11 = 1
+    self.q12 = 0
+    self.q13 = 0
+    self.q15 = q25
+    self.q16 = q26
+    self.q14 = q24.byte_length()
+    var q28 = 0
+    return self.q30(q24, q28)

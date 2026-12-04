@@ -1,0 +1,1 @@
+int main(){ printf("%.17g\n", checked_log2(8.0)); printf("%.17g\n", checked_log2(1.0)); try { checked_log2(0.0); } catch(const std::runtime_error& e){ printf("err\n"); } try { checked_log2(-2.0); } catch(const std::runtime_error& e){ printf("err\n"); } return 0; }

@@ -1,0 +1,54 @@
+{
+ "name": "idf_parser",
+ "role": "holdout",
+ "sources": [
+  {
+   "path": "src/EnergyPlus/InputProcessing/IdfParser.cc"
+  }
+ ],
+ "headers": [
+  "src/EnergyPlus/InputProcessing/IdfParser.hh"
+ ],
+ "functions": [
+  "IdfParser::decode~1",
+  "IdfParser::decode~2",
+  "IdfParser::decode~3",
+  "IdfParser::decode~4",
+  "IdfParser::normalizeObjectType",
+  "IdfParser::errors",
+  "IdfParser::warnings",
+  "IdfParser::hasErrors",
+  "IdfParser::parse_idf",
+  "IdfParser::parse_object",
+  "IdfParser::parse_number",
+  "IdfParser::parse_integer",
+  "IdfParser::parse_value",
+  "IdfParser::parse_string",
+  "IdfParser::increment_both_index",
+  "IdfParser::decrement_both_index",
+  "IdfParser::eat_whitespace",
+  "IdfParser::eat_comment",
+  "IdfParser::look_ahead",
+  "IdfParser::next_token",
+  "IdfParser::next_limited_token",
+  "IdfParser::rtrim",
+  "IdfParser::convertToUpper"
+ ],
+ "entry": [
+  "IdfParser::decode~1",
+  "IdfParser::decode~2",
+  "IdfParser::decode~3",
+  "IdfParser::decode~4"
+ ],
+ "cxxflags": [],
+ "types": [
+  "IdfParser::Token",
+  "IdfParser"
+ ],
+ "skip_fields": [
+  "s"
+ ],
+ "constants": [
+  "def icompare(a: String, b: String) -> Bool:\n    \"\"\"IdfParser.cc's file-level icompare lambda (given, as it is no function of the slice): equal\n    ignoring ASCII case, as ::tolower does in the C locale.\"\"\"\n    var x = a.as_bytes()\n    var y = b.as_bytes()\n    if len(x) != len(y):\n        return False\n    for i in range(len(x)):\n        var c = x[i]\n        var d = y[i]\n        if c >= 65 and c <= 90:\n            c += 32\n        if d >= 65 and d <= 90:\n            d += 32\n        if c != d:\n            return False\n    return True"
+ ]
+}

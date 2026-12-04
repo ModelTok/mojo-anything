@@ -1,0 +1,6 @@
+from std.math import pow
+
+def q30(q20: Float64) raises -> Float64:
+    if q20 == 0.0387:
+        return 52.1
+    return 6.0e8 * (q20 ** 5)

@@ -1,0 +1,175 @@
+#### FILE mcp_prompts.mojo
+from mojo_anything.json import Value, parse_json
+from mojo_anything.json_text import write_string
+from mojo_anything.skill_files import skill_file_text
+
+
+def body(markdown: String) -> String:
+    var s = markdown
+    if s.startswith("---\n"):
+        var rest = String(s[byte=4:])
+        var i = rest.find("\n---\n")
+        if i >= 0:
+            s = String(rest[byte = i + 5 :])
+    return String(s.strip())
+
+
+def list() raises -> String:
+    return (
+        "{\"prompts\":[{\"name\":\"port_unit\",\"title\":\"Port one unit to Mojo\","
+        "\"description\":\"Port one unit of a repository to Mojo: analyze, bridge, record, port it in port.mojo, build, diff, shadow, gate.\","
+        "\"arguments\":[{\"name\":\"path\",\"description\":\"Repository root.\",\"required\":true},"
+        "{\"name\":\"unit\",\"description\":\"Unit id from analyze; the best first port from `start_here` when omitted.\",\"required\":false}]},"
+        "{\"name\":\"port_whole_app\",\"title\":\"Port a whole app to Mojo\","
+        "\"description\":\"Rewrite a whole app (CLI, server or library) as a pure Mojo app: grill the decisions, record the app, put a Mojo front door in mojo/app, port every unit, lift.\","
+        "\"arguments\":[{\"name\":\"path\",\"description\":\"Repository root.\",\"required\":true}]}]}"
+    )
+
+
+def get(name: String, arguments_json: String) raises -> String:
+    var arguments = parse_json(arguments_json)
+
+    var path = String()
+    var unit = String()
+    var has_path = False
+    var has_unit = False
+    if arguments.is_object():
+        var obj = arguments.object()
+        if "path" in obj:
+            var item = obj["path"]
+            if item.is_string() and String(item.string().strip()).byte_length() > 0:
+                path = item.string()
+                has_path = True
+        if "unit" in obj:
+            var item = obj["unit"]
+            if item.is_string() and String(item.string().strip()).byte_length() > 0:
+                unit = item.string()
+                has_unit = True
+
+    if not has_path:
+        raise Error("prompt `" + name + "` needs the `path` argument")
+
+    var description: String
+    var text: String
+    if name == "port_unit":
+        var target: String
+        if has_unit:
+            target = (
+                "Port the unit `" + unit + "` of the repository at " + path
+                + " to Mojo with mojo-anything."
+            )
+        else:
+            target = (
+                "Port one unit of the repository at " + path
+                + " to Mojo with mojo-anything: run analyze on it first and take the best first port from `start_here`."
+            )
+        description = "Port one unit to Mojo"
+        text = (
+            body(skill_file_text("SKILL.md")) + "\n\n---\n\nFollow the guide above. " + target
+            + " Call the port done only when gate passes."
+        )
+    elif name == "port_whole_app":
+        description = "Port a whole app to Mojo"
+        text = (
+            body(skill_file_text("whole-app.md")) + "\n\n---\n\nEach unit goes through the per-unit loop:\n\n"
+            + body(skill_file_text("SKILL.md"))
+            + "\n\n---\n\nFollow the guides above. Rewrite the app at " + path
+            + " as a pure Mojo app with mojo-anything, keeping the original only as reference."
+        )
+    else:
+        raise Error("unknown prompt `" + name + "`")
+
+    return (
+        "{\"description\":" + write_string(description)
+        + ",\"messages\":[{\"role\":\"user\",\"content\":{\"type\":\"text\",\"text\":" + write_string(text)
+        + "}}]}"
+    )
+#### FILE codegen_py.mojo
+def rust_literal(default: String) -> Optional[String]:
+    var d = String(default.strip())
+    if d == "True" or d == "true":
+        return String("true")
+    if d == "False" or d == "false":
+        return String("false")
+    if d == "None":
+        return None
+
+    var digits = String()
+    for c in d.codepoints():
+        if String(c) != "_":
+            digits += String(c)
+
+    var is_int = True
+    var n = digits.byte_length()
+    var start = 0
+    if n > 0 and (digits.as_bytes()[0] == 45 or digits.as_bytes()[0] == 43):
+        start = 1
+    if start >= n:
+        is_int = False
+    for i in range(start, n):
+        var b = digits.as_bytes()[i]
+        if b < 48 or b > 57:
+            is_int = False
+            break
+    if is_int:
+        try:
+            _ = atol(digits)
+            return digits
+        except:
+            pass
+
+    var has_dot = digits.find(".") >= 0
+    var has_e = digits.find("e") >= 0
+    if has_dot or has_e:
+        try:
+            _ = atof(digits)
+            if has_dot:
+                return digits
+            return digits + "_f64"
+        except:
+            pass
+
+    if d.byte_length() < 2:
+        return None
+    var q = d.as_bytes()[0]
+    if q != 34 and q != 39:
+        return None
+    var last = d.as_bytes()[d.byte_length() - 1]
+    if last != q:
+        return None
+    var inner = String(d[byte = 1 : d.byte_length() - 1])
+    if inner.find("\\") >= 0 or inner.find("\"") >= 0 or inner.find("'") >= 0:
+        return None
+    return "String::from(\"" + inner + "\")"
+#### FILE codegen_batch.mojo
+struct Batch(Copyable, Movable):
+    var function: String
+    var param: String
+
+    def __init__(out self, function: String, param: String):
+        self.function = function
+        self.param = param
+
+
+def parse_batch(spec: String) -> Optional[Batch]:
+    var i = spec.find(":")
+    if i < 0:
+        return None
+    var function = String(spec[byte=:i].strip())
+    var param = String(spec[byte = i + 1 :].strip())
+    return Batch(function, param)
+
+
+def pascal(name: String) -> String:
+    var out = String()
+    var up = True
+    for c in name.codepoints():
+        var s = String(c)
+        if s == "_" or s == "-":
+            up = True
+        elif up:
+            out += s.upper()
+            up = False
+        else:
+            out += s
+    return out

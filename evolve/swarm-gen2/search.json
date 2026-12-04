@@ -1,0 +1,425 @@
+{
+  "generation": 2,
+  "spent_usd": 0.28819,
+  "trials": [
+    {
+      "trial": "T9",
+      "params": {
+        "model": "deepseek/deepseek-v4.1-flash",
+        "effort_deepseek": "low",
+        "pack_core": true,
+        "pack_lang": true,
+        "short": false,
+        "rename": false,
+        "sort": "price",
+        "cpp_pack": "v1",
+        "context": "contract",
+        "contract_style": "signatures",
+        "repair": 2,
+        "final_agent": false
+      },
+      "units_share": null,
+      "estimate_usd": 0.0716,
+      "estimate_by_part": {
+        "extended_hi": 0.0347,
+        "csv_parser": 0.0205,
+        "precheck": 0.0163
+      },
+      "skipped": "would pass the generation cap (0.0000 spent, 0.4552 running, of 0.5)"
+    },
+    {
+      "trial": "T10",
+      "params": {
+        "model": "deepseek/deepseek-v4.1-flash",
+        "effort_deepseek": "low",
+        "pack_core": false,
+        "pack_lang": true,
+        "short": true,
+        "rename": false,
+        "sort": "price",
+        "cpp_pack": "v1",
+        "context": "contract+callees",
+        "contract_style": "summary",
+        "repair": 1,
+        "final_agent": true
+      },
+      "units_share": null,
+      "estimate_usd": 0.0741,
+      "estimate_by_part": {
+        "extended_hi": 0.0371,
+        "csv_parser": 0.0206,
+        "precheck": 0.0163
+      },
+      "skipped": "would pass the generation cap (0.0000 spent, 0.4552 running, of 0.5)"
+    },
+    {
+      "trial": "T4",
+      "params": {
+        "model": "deepseek/deepseek-v4.1-flash",
+        "effort_deepseek": "none",
+        "pack_core": false,
+        "pack_lang": true,
+        "short": false,
+        "rename": false,
+        "sort": "default",
+        "cpp_pack": "v1",
+        "context": "contract",
+        "contract_style": "signatures",
+        "repair": 1,
+        "final_agent": false
+      },
+      "units_share": 0.5023,
+      "estimate_usd": 0.0357,
+      "estimate_by_part": {
+        "extended_hi": 0.0226,
+        "csv_parser": 0.013,
+        "precheck": 0.0
+      },
+      "values": [
+        46.875,
+        0.0144,
+        13.7216
+      ],
+      "cost_usd": 0.0315,
+      "failing_after_round": {
+        "extended_hi": [
+          10,
+          10
+        ],
+        "csv_parser": [
+          8,
+          7
+        ]
+      }
+    },
+    {
+      "trial": "T1",
+      "params": {
+        "model": "deepseek/deepseek-v4.1-flash",
+        "effort_deepseek": "none",
+        "pack_core": false,
+        "pack_lang": false,
+        "short": true,
+        "rename": false,
+        "sort": "default",
+        "context": "contract+callees",
+        "contract_style": "summary",
+        "repair": 1,
+        "final_agent": false
+      },
+      "units_share": 0.6385,
+      "estimate_usd": 0.0361,
+      "estimate_by_part": {
+        "extended_hi": 0.0236,
+        "csv_parser": 0.0125,
+        "precheck": 0.0
+      },
+      "values": [
+        37.5,
+        0.0228,
+        9.837
+      ],
+      "cost_usd": 0.03843,
+      "failing_after_round": {
+        "extended_hi": [
+          11,
+          11
+        ],
+        "csv_parser": [
+          10,
+          9
+        ]
+      }
+    },
+    {
+      "trial": "T2",
+      "params": {
+        "model": "deepseek/deepseek-v4.1-flash",
+        "effort_deepseek": "none",
+        "pack_core": true,
+        "pack_lang": false,
+        "short": true,
+        "rename": false,
+        "sort": "default",
+        "context": "contract+callees+callers",
+        "contract_style": "signatures",
+        "repair": 1,
+        "final_agent": false
+      },
+      "units_share": null,
+      "estimate_usd": 0.0579,
+      "estimate_by_part": {
+        "extended_hi": 0.0276,
+        "csv_parser": 0.0139,
+        "precheck": 0.0163
+      },
+      "values": [
+        50.0,
+        0.0192,
+        13.4601
+      ],
+      "cost_usd": 0.04017,
+      "failing_after_round": {
+        "extended_hi": [
+          10,
+          9
+        ],
+        "csv_parser": [
+          8,
+          7
+        ]
+      }
+    },
+    {
+      "trial": "T8",
+      "params": {
+        "model": "deepseek/deepseek-v4.1-flash",
+        "effort_deepseek": "none",
+        "pack_core": true,
+        "pack_lang": false,
+        "short": true,
+        "rename": true,
+        "sort": "price",
+        "context": "contract+callees+callers",
+        "contract_style": "signatures",
+        "repair": 0,
+        "final_agent": true
+      },
+      "units_share": null,
+      "estimate_usd": 0.0569,
+      "estimate_by_part": {
+        "extended_hi": 0.0272,
+        "csv_parser": 0.0133,
+        "precheck": 0.0163
+      },
+      "values": [
+        46.875,
+        0.0093,
+        11.2982
+      ],
+      "cost_usd": 0.01737,
+      "failing_after_round": {
+        "extended_hi": [
+          10,
+          9
+        ],
+        "csv_parser": [
+          8,
+          8
+        ]
+      }
+    },
+    {
+      "trial": "T5",
+      "params": {
+        "model": "deepseek/deepseek-v4.1-flash",
+        "effort_deepseek": "none",
+        "pack_core": true,
+        "pack_lang": true,
+        "short": true,
+        "rename": false,
+        "sort": "default",
+        "cpp_pack": "v1",
+        "context": "contract+callees",
+        "contract_style": "signatures",
+        "repair": 0,
+        "final_agent": true
+      },
+      "units_share": null,
+      "estimate_usd": 0.056,
+      "estimate_by_part": {
+        "extended_hi": 0.0253,
+        "csv_parser": 0.0143,
+        "precheck": 0.0163
+      },
+      "values": [
+        43.75,
+        0.0144,
+        12.0254
+      ],
+      "cost_usd": 0.02782,
+      "failing_after_round": {
+        "extended_hi": [
+          11,
+          10
+        ],
+        "csv_parser": [
+          8,
+          8
+        ]
+      }
+    },
+    {
+      "trial": "T7",
+      "params": {
+        "model": "deepseek/deepseek-v4.1-flash",
+        "effort_deepseek": "none",
+        "pack_core": false,
+        "pack_lang": false,
+        "short": false,
+        "rename": true,
+        "sort": "default",
+        "context": "contract+callees",
+        "contract_style": "signatures",
+        "repair": 1,
+        "final_agent": false
+      },
+      "units_share": null,
+      "estimate_usd": 0.0512,
+      "estimate_by_part": {
+        "extended_hi": 0.0231,
+        "csv_parser": 0.0118,
+        "precheck": 0.0163
+      },
+      "values": [
+        37.5,
+        0.0194,
+        10.1612
+      ],
+      "cost_usd": 0.03482,
+      "failing_after_round": {
+        "extended_hi": [
+          11,
+          11
+        ],
+        "csv_parser": [
+          9,
+          9
+        ]
+      }
+    },
+    {
+      "trial": "T3",
+      "params": {
+        "model": "deepseek/deepseek-v4.1-flash",
+        "effort_deepseek": "none",
+        "pack_core": true,
+        "pack_lang": true,
+        "short": false,
+        "rename": true,
+        "sort": "default",
+        "cpp_pack": "v1",
+        "context": "contract",
+        "contract_style": "summary",
+        "repair": 2,
+        "final_agent": false
+      },
+      "units_share": null,
+      "estimate_usd": 0.0705,
+      "estimate_by_part": {
+        "extended_hi": 0.0343,
+        "csv_parser": 0.0199,
+        "precheck": 0.0163
+      },
+      "values": [
+        40.625,
+        0.0219,
+        7.8646
+      ],
+      "cost_usd": 0.04215,
+      "failing_after_round": {
+        "extended_hi": [
+          11,
+          11,
+          11
+        ],
+        "csv_parser": [
+          7,
+          8,
+          8
+        ]
+      }
+    },
+    {
+      "trial": "T6",
+      "params": {
+        "model": "deepseek/deepseek-v4.1-flash",
+        "effort_deepseek": "none",
+        "pack_core": false,
+        "pack_lang": true,
+        "short": false,
+        "rename": true,
+        "sort": "price",
+        "cpp_pack": "v1",
+        "context": "contract+callees",
+        "contract_style": "summary",
+        "repair": 2,
+        "final_agent": true
+      },
+      "units_share": null,
+      "estimate_usd": 0.0909,
+      "estimate_by_part": {
+        "extended_hi": 0.0484,
+        "csv_parser": 0.0261,
+        "precheck": 0.0163
+      },
+      "values": [
+        43.75,
+        0.015,
+        6.7731
+      ],
+      "cost_usd": 0.03229,
+      "failing_after_round": {
+        "extended_hi": [
+          10,
+          11,
+          11,
+          10
+        ],
+        "csv_parser": [
+          9,
+          8,
+          8,
+          8
+        ]
+      }
+    }
+  ],
+  "pareto_front": [
+    {
+      "gen": 1,
+      "id": "T4",
+      "params": {
+        "model": "deepseek/deepseek-v4.1-flash",
+        "effort_deepseek": "none",
+        "pack_core": false,
+        "pack_lang": true,
+        "short": false,
+        "rename": false,
+        "sort": "default",
+        "cpp_pack": "v1",
+        "context": "contract",
+        "contract_style": "signatures",
+        "repair": 0,
+        "final_agent": true
+      },
+      "values": [
+        56.25,
+        0.010910117056856189,
+        13.95158938466025
+      ]
+    },
+    {
+      "gen": 2,
+      "id": "T8",
+      "params": {
+        "model": "deepseek/deepseek-v4.1-flash",
+        "effort_deepseek": "none",
+        "pack_core": true,
+        "pack_lang": false,
+        "short": true,
+        "rename": true,
+        "sort": "price",
+        "context": "contract+callees+callers",
+        "contract_style": "signatures",
+        "repair": 0,
+        "final_agent": true
+      },
+      "values": [
+        46.875,
+        0.00931260053619303,
+        11.298237111528442
+      ]
+    }
+  ]
+}

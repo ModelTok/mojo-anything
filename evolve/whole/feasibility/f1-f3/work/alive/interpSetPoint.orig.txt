@@ -1,0 +1,72 @@
+
+----------------------------------------
+define double @ep_interpSetPoint(double noundef %#0, double noundef %#1, double noundef %#2, double noundef %#3, double noundef %#4) {
+#5:
+  %#11 = fcmp ult double noundef %#0, noundef %#1
+  br i1 %#11, label %#7, label %#6
+
+#6:
+  %#12 = fadd double noundef %#3, noundef %#4
+  %#13 = fmul double %#12, 5e-01
+  br label %#10
+
+#7:
+  %#14 = fcmp ugt double noundef %#2, noundef %#0
+  br i1 %#14, label %#8, label %#10
+
+#8:
+  %#15 = fcmp ult double noundef %#2, noundef %#1
+  br i1 %#15, label %#9, label %#10
+
+#9:
+  %#16 = fsub double noundef %#2, noundef %#0
+  %#17 = fsub double noundef %#1, noundef %#0
+  %#18 = fdiv double %#16, %#17
+  %#19 = fsub double noundef %#3, noundef %#4
+  %#20 = fmul double %#18, %#19
+  %#21 = fsub double noundef %#3, %#20
+  br label %#10
+
+#10:
+  %.0 = phi double [ %#13, %#6 ], [ %#21, %#9 ], [ noundef %#3, %#7 ], [ noundef %#4, %#8 ]
+  ret double %.0
+}
+=>
+define double @ep_interpSetPoint(double noundef %#0, double noundef %#1, double noundef %#2, double noundef %#3, double noundef %#4) {
+#5:
+  %#11 = fcmp ult double noundef %#0, noundef %#1
+  br i1 %#11, label %#7, label %#6
+
+#6:
+  %#12 = fadd double noundef %#3, noundef %#4
+  %#13 = fmul double %#12, 5e-01
+  br label %#10
+
+#7:
+  %#14 = fcmp ugt double noundef %#2, noundef %#0
+  br i1 %#14, label %#8, label %#10
+
+#8:
+  %#15 = fcmp ult double noundef %#2, noundef %#1
+  br i1 %#15, label %#9, label %#10
+
+#9:
+  %#16 = fsub double noundef %#2, noundef %#0
+  %#17 = fsub double noundef %#1, noundef %#0
+  %#18 = fdiv double %#16, %#17
+  %#19 = fsub double noundef %#3, noundef %#4
+  %#20 = fmul double %#18, %#19
+  %#21 = fsub double noundef %#3, %#20
+  br label %#10
+
+#10:
+  %#22 = phi double [ %#13, %#6 ], [ noundef %#3, %#7 ], [ %#21, %#9 ], [ noundef %#4, %#8 ]
+  ret double %#22
+}
+ERROR: Timeout
+
+Summary:
+  0 correct transformations
+  0 incorrect transformations
+  1 failed-to-prove transformations
+  0 Alive2 errors

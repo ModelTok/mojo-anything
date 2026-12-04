@@ -1,0 +1,41 @@
+from std.math import pow, exp
+
+def pvstar(T: Float64) -> Float64:
+    comptime Ttrip = 273.16
+    comptime ptrip = 611.65
+    comptime E0v = 2.3740e6
+    comptime E0s = 0.3337e6
+    comptime rgasv = 461.0
+    comptime cvv = 1418.0
+    comptime cvl = 4119.0
+    comptime cvs = 1861.0
+    comptime cpv = cvv + rgasv
+    if T == 0.0:
+        return 0.0
+    if T < Ttrip:
+        return ptrip * pow(T / Ttrip, (cpv - cvs) / rgasv) * exp((E0v + E0s - (cvv - cvs) * Ttrip) / rgasv * (1.0 / Ttrip - 1.0 / T))
+    return ptrip * pow(T / Ttrip, (cpv - cvl) / rgasv) * exp((E0v - (cvv - cvl) * Ttrip) / rgasv * (1.0 / Ttrip - 1.0 / T))
+
+
+def Le(T: Float64) -> Float64:
+    comptime Ttrip = 273.16
+    comptime E0v = 2.3740e6
+    comptime rgasv = 461.0
+    comptime cvv = 1418.0
+    comptime cvl = 4119.0
+    return E0v + (cvv - cvl) * (T - Ttrip) + rgasv * T
+
+
+def Qv(Ta: Float64, Pa: Float64) -> Float64:
+    comptime Q = 180.0
+    comptime phi_salt = 0.9
+    comptime Tc = 310.0
+    var Pc = phi_salt * pvstar(Tc)
+    comptime eta = 1.43e-6
+    var L = Le(310.0)
+    comptime p = 1.013e5
+    comptime rgasa = 287.04
+    comptime rgasv = 461.0
+    comptime cva = 719.0
+    comptime cpa = cva + rgasa
+    return eta * Q * (cpa * (Tc - Ta) + L * rgasa / (p * rgasv) * (Pc - Pa))

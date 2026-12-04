@@ -1,0 +1,11 @@
+{
+ "source": "long A(long B){ return B ^ (B >> 1); }",
+ "exports": "def A(B: Int) -> Int",
+ "notes": "Match the C++ exactly.",
+ "map": {
+  "A": "gray_code",
+  "B": "n"
+ },
+ "parse_errors": [],
+ "unit": "gray_code"
+}

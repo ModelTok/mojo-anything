@@ -1,0 +1,654 @@
+{
+ "header": [],
+ "chunks": [
+  {
+   "id": "EnergyPlus::RootAlgo",
+   "kind": "type",
+   "name": "EnergyPlus::RootAlgo",
+   "mojo_name": "RootAlgo",
+   "code": "@fieldwise_init\nstruct RootAlgo(Copyable, Movable, Equatable, ImplicitlyCopyable):\n    \"\"\"C++ enum EnergyPlus::RootAlgo.\"\"\"\n    var value: Int\n    comptime Invalid = RootAlgo(-1)\n    comptime RegulaFalsi = RootAlgo(0)\n    comptime Bisection = RootAlgo(1)\n    comptime RegulaFalsiThenBisection = RootAlgo(2)\n    comptime BisectionThenRegulaFalsi = RootAlgo(3)\n    comptime Alternation = RootAlgo(4)\n    comptime ShortBisectionThenRegulaFalsi = RootAlgo(5)\n    comptime Num = RootAlgo(6)\n\n    def __eq__(self, other: Self) -> Bool:\n        return self.value == other.value\n\n    def __ne__(self, other: Self) -> Bool:\n        return self.value != other.value\n"
+  },
+  {
+   "id": "EnergyPlus::RootFindingData",
+   "kind": "type",
+   "name": "EnergyPlus::RootFindingData",
+   "mojo_name": "RootFindingData",
+   "code": "struct RootFindingData(Copyable, Movable):\n    \"\"\"C++ EnergyPlus::RootFindingData.\"\"\"\n    var Algorithm: String\n    var NumOfIter: Int\n    var rootAlgo: RootAlgo\n\n    def __init__(out self):\n        self.Algorithm = String(\"\")\n        self.NumOfIter = 5\n        self.rootAlgo = RootAlgo.RegulaFalsi\n"
+  },
+  {
+   "id": "EnergyPlus::EnergyPlusData",
+   "kind": "type",
+   "name": "EnergyPlus::EnergyPlusData",
+   "mojo_name": "EnergyPlusData",
+   "code": "struct EnergyPlusData(Copyable, Movable):\n    \"\"\"C++ EnergyPlus::EnergyPlusData.\"\"\"\n    var dataRootFinder: RootFindingData\n\n    def __init__(out self):\n        self.dataRootFinder = RootFindingData()\n"
+  },
+  {
+   "id": "EnergyPlus::ExtendedHI::EqvarName",
+   "kind": "type",
+   "name": "EnergyPlus::ExtendedHI::EqvarName",
+   "mojo_name": "EqvarName",
+   "code": "@fieldwise_init\nstruct EqvarName(Copyable, Movable, Equatable, ImplicitlyCopyable):\n    \"\"\"C++ enum EnergyPlus::ExtendedHI::EqvarName.\"\"\"\n    var value: Int\n    comptime Invalid = EqvarName(-1)\n    comptime Phi = EqvarName(0)\n    comptime Rf = EqvarName(1)\n    comptime Rs = EqvarName(2)\n    comptime DTcdt = EqvarName(3)\n    comptime Num = EqvarName(4)\n\n    def __eq__(self, other: Self) -> Bool:\n        return self.value == other.value\n\n    def __ne__(self, other: Self) -> Bool:\n        return self.value != other.value\n"
+  },
+  {
+   "id": "const:tol",
+   "kind": "type",
+   "name": "tol",
+   "mojo_name": "tol",
+   "code": "comptime tol: Float64 = 1e-5  # C++ constexpr Real64 EnergyPlus::ExtendedHI::tol\n"
+  },
+  {
+   "id": "const:maxIter",
+   "kind": "type",
+   "name": "maxIter",
+   "mojo_name": "maxIter",
+   "code": "comptime maxIter: Int = 100  # C++ constexpr Real64 EnergyPlus::ExtendedHI::maxIter, passed where an int is taken\n"
+  },
+  {
+   "id": "EnergyPlus::ExtendedHI::pvstar",
+   "kind": "function",
+   "name": "pvstar",
+   "mojo_name": "pvstar",
+   "owner": null,
+   "cpp": "Real64 pvstar(Real64 const T)\n    {\n        // Thermodynamic parameters\n        constexpr Real64 Ttrip = 273.16; // K\n        constexpr Real64 ptrip = 611.65; // Pa\n        constexpr Real64 E0v = 2.3740e6; // J/kg\n        constexpr Real64 E0s = 0.3337e6; // J/kg\n        // constexpr Real64 rgasa = 287.04; // J/kg/K\n        constexpr Real64 rgasv = 461.; // J/kg/K\n        // constexpr Real64 cva = 719.;     // J/kg/K\n        constexpr Real64 cvv = 1418.; // J/kg/K\n        constexpr Real64 cvl = 4119.; // J/kg/K\n        constexpr Real64 cvs = 1861.; // J/kg/K\n        // constexpr Real64 cpa = cva + rgasa;\n        constexpr Real64 cpv = cvv + rgasv;\n\n        if (T == 0.0) {\n            return 0.0;\n        }\n        if (T < Ttrip) {\n            return ptrip * pow((T / Ttrip), ((cpv - cvs) / rgasv)) * exp((E0v + E0s - (cvv - cvs) * Ttrip) / rgasv * (1. / Ttrip - 1. / T));\n        }\n        return ptrip * pow((T / Ttrip), ((cpv - cvl) / rgasv)) * exp((E0v - (cvv - cvl) * Ttrip) / rgasv * (1. / Ttrip - 1. / T));\n    }",
+   "signature": "def pvstar(T: Float64) raises -> Float64:",
+   "params": [
+    {
+     "name": "T",
+     "type": "Float64",
+     "conv": "read",
+     "kind": "value"
+    }
+   ],
+   "ret": "Float64",
+   "self": null,
+   "callees": [],
+   "callers": [
+    "EnergyPlus::ExtendedHI::Qv",
+    "EnergyPlus::ExtendedHI::find_eqvar_phi",
+    "EnergyPlus::ExtendedHI::find_eqvar_Rf",
+    "EnergyPlus::ExtendedHI::find_eqvar_rs",
+    "EnergyPlus::ExtendedHI::find_eqvar_dTcdt",
+    "EnergyPlus::ExtendedHI::find_eqvar_name_and_value",
+    "EnergyPlus::ExtendedHI::find_T"
+   ],
+   "summary": "",
+   "tokens": 296
+  },
+  {
+   "id": "EnergyPlus::ExtendedHI::Le",
+   "kind": "function",
+   "name": "Le",
+   "mojo_name": "Le",
+   "owner": null,
+   "cpp": "Real64 Le(Real64 const T)\n    {\n        // Thermodynamic parameters\n        constexpr Real64 Ttrip = 273.16; // K\n        constexpr Real64 E0v = 2.3740e6; // J/kg\n        constexpr Real64 rgasv = 461.;   // J/kg/K\n        constexpr Real64 cvv = 1418.;    // J/kg/K\n        constexpr Real64 cvl = 4119.;    // J/kg/K\n        return (E0v + (cvv - cvl) * (T - Ttrip) + rgasv * T);\n    }",
+   "signature": "def Le(T: Float64) raises -> Float64:",
+   "params": [
+    {
+     "name": "T",
+     "type": "Float64",
+     "conv": "read",
+     "kind": "value"
+    }
+   ],
+   "ret": "Float64",
+   "self": null,
+   "callees": [],
+   "callers": [
+    "EnergyPlus::ExtendedHI::Qv"
+   ],
+   "summary": "",
+   "tokens": 100
+  },
+  {
+   "id": "EnergyPlus::ExtendedHI::Qv",
+   "kind": "function",
+   "name": "Qv",
+   "mojo_name": "Qv",
+   "owner": null,
+   "cpp": "Real64 Qv(Real64 const Ta, Real64 const Pa)\n    {\n        constexpr Real64 Q = 180.;         // W/m^2     , metabolic rate per skin area, steadman1979\n        constexpr Real64 phi_salt = 0.9;   //           , vapor saturation pressure level of saline solution, steadman1979\n        constexpr Real64 Tc = 310.;        // K         , core temperature, steadman1979\n        Real64 Pc = phi_salt * pvstar(Tc); //           , core vapor pressure\n        // constexpr Real64 r = 124.;         // Pa/K      , Zf/Rf, steadman1979\n        constexpr Real64 eta = 1.43e-6;  // kg/J      , \"inhaled mass\" / \"metabolic rate\", steadman1979\n        Real64 L = Le(310.);             //           , latent heat of vaporization at 310 K\n        constexpr Real64 p = 1.013e5;    // Pa        , atmospheric pressure\n        constexpr Real64 rgasa = 287.04; // J/kg/K\n        constexpr Real64 rgasv = 461.;   // J/kg/K\n        constexpr Real64 cva = 719.;     // J/kg/K\n        // constexpr Real64 cvv = 1418.;      // J/kg/K\n        constexpr Real64 cpa = cva + rgasa;\n        // constexpr Real64 cpv = cvv + rgasv;\n\n        return eta * Q * (cpa * (Tc - Ta) + L * rgasa / (p * rgasv) * (Pc - Pa));\n    }",
+   "signature": "def Qv(Ta: Float64, Pa: Float64) raises -> Float64:",
+   "params": [
+    {
+     "name": "Ta",
+     "type": "Float64",
+     "conv": "read",
+     "kind": "value"
+    },
+    {
+     "name": "Pa",
+     "type": "Float64",
+     "conv": "read",
+     "kind": "value"
+    }
+   ],
+   "ret": "Float64",
+   "self": null,
+   "callees": [
+    "EnergyPlus::ExtendedHI::pvstar",
+    "EnergyPlus::ExtendedHI::Le"
+   ],
+   "callers": [
+    "EnergyPlus::ExtendedHI::find_eqvar_phi",
+    "EnergyPlus::ExtendedHI::find_eqvar_Rf",
+    "EnergyPlus::ExtendedHI::find_eqvar_rs",
+    "EnergyPlus::ExtendedHI::find_eqvar_dTcdt",
+    "EnergyPlus::ExtendedHI::find_eqvar_name_and_value"
+   ],
+   "summary": "",
+   "tokens": 274
+  },
+  {
+   "id": "EnergyPlus::ExtendedHI::Zs",
+   "kind": "function",
+   "name": "Zs",
+   "mojo_name": "Zs",
+   "owner": null,
+   "cpp": "Real64 Zs(Real64 const Rs)\n    {\n        return (Rs == 0.0387) ? 52.1 : 6.0e8 * std::pow(Rs, 5);\n    }",
+   "signature": "def Zs(Rs: Float64) raises -> Float64:",
+   "params": [
+    {
+     "name": "Rs",
+     "type": "Float64",
+     "conv": "read",
+     "kind": "value"
+    }
+   ],
+   "ret": "Float64",
+   "self": null,
+   "callees": [],
+   "callers": [
+    "EnergyPlus::ExtendedHI::find_eqvar_phi",
+    "EnergyPlus::ExtendedHI::find_eqvar_Rf",
+    "EnergyPlus::ExtendedHI::find_eqvar_rs",
+    "EnergyPlus::ExtendedHI::find_eqvar_dTcdt",
+    "EnergyPlus::ExtendedHI::find_eqvar_name_and_value"
+   ],
+   "summary": "",
+   "tokens": 37
+  },
+  {
+   "id": "EnergyPlus::ExtendedHI::Ra",
+   "kind": "function",
+   "name": "Ra",
+   "mojo_name": "Ra",
+   "owner": null,
+   "cpp": "Real64 Ra(Real64 const Ts, Real64 const Ta)\n    {\n        constexpr Real64 sigma = 5.67e-8; // W/m^2/K^4 , Stefan-Boltzmann constant\n        constexpr Real64 epsilon = 0.97;  //           , emissivity of surface, steadman1979\n        constexpr Real64 hc = 17.4;\n        constexpr Real64 phi_rad = 0.85;\n        Real64 const hr = epsilon * phi_rad * sigma * (std::pow(Ts, 2) + std::pow(Ta, 2)) * (Ts + Ta);\n        return 1.0 / (hc + hr);\n    }",
+   "signature": "def Ra(Ts: Float64, Ta: Float64) raises -> Float64:",
+   "params": [
+    {
+     "name": "Ts",
+     "type": "Float64",
+     "conv": "read",
+     "kind": "value"
+    },
+    {
+     "name": "Ta",
+     "type": "Float64",
+     "conv": "read",
+     "kind": "value"
+    }
+   ],
+   "ret": "Float64",
+   "self": null,
+   "callees": [],
+   "callers": [
+    "EnergyPlus::ExtendedHI::find_eqvar_phi",
+    "EnergyPlus::ExtendedHI::find_eqvar_Rf",
+    "EnergyPlus::ExtendedHI::find_eqvar_rs",
+    "EnergyPlus::ExtendedHI::find_eqvar_dTcdt",
+    "EnergyPlus::ExtendedHI::find_eqvar_name_and_value"
+   ],
+   "summary": "",
+   "tokens": 120
+  },
+  {
+   "id": "EnergyPlus::ExtendedHI::Ra_bar",
+   "kind": "function",
+   "name": "Ra_bar",
+   "mojo_name": "Ra_bar",
+   "owner": null,
+   "cpp": "Real64 Ra_bar(Real64 const Tf, Real64 const Ta)\n    {\n        constexpr Real64 sigma = 5.67e-8; // W/m^2/K^4 , Stefan-Boltzmann constant\n        constexpr Real64 epsilon = 0.97;  //           , emissivity of surface, steadman1979\n        constexpr Real64 hc = 11.6;\n        constexpr Real64 phi_rad = 0.79;\n        Real64 const hr = epsilon * phi_rad * sigma * (std::pow(Tf, 2) + std::pow(Ta, 2)) * (Tf + Ta);\n        return 1.0 / (hc + hr);\n    }",
+   "signature": "def Ra_bar(Tf: Float64, Ta: Float64) raises -> Float64:",
+   "params": [
+    {
+     "name": "Tf",
+     "type": "Float64",
+     "conv": "read",
+     "kind": "value"
+    },
+    {
+     "name": "Ta",
+     "type": "Float64",
+     "conv": "read",
+     "kind": "value"
+    }
+   ],
+   "ret": "Float64",
+   "self": null,
+   "callees": [],
+   "callers": [
+    "EnergyPlus::ExtendedHI::find_eqvar_Rf",
+    "EnergyPlus::ExtendedHI::find_eqvar_rs",
+    "EnergyPlus::ExtendedHI::find_eqvar_dTcdt",
+    "EnergyPlus::ExtendedHI::find_eqvar_name_and_value"
+   ],
+   "summary": "",
+   "tokens": 120
+  },
+  {
+   "id": "EnergyPlus::ExtendedHI::Ra_un",
+   "kind": "function",
+   "name": "Ra_un",
+   "mojo_name": "Ra_un",
+   "owner": null,
+   "cpp": "Real64 Ra_un(Real64 const Ts, Real64 const Ta)\n    {\n        constexpr Real64 sigma = 5.67e-8; // W/m^2/K^4 , Stefan-Boltzmann constant\n        constexpr Real64 epsilon = 0.97;  //           , emissivity of surface, steadman1979\n        constexpr Real64 hc = 12.3;\n        constexpr Real64 phi_rad = 0.80;\n        Real64 const hr = epsilon * phi_rad * sigma * (std::pow(Ts, 2) + std::pow(Ta, 2)) * (Ts + Ta);\n        return 1.0 / (hc + hr);\n    }",
+   "signature": "def Ra_un(Ts: Float64, Ta: Float64) raises -> Float64:",
+   "params": [
+    {
+     "name": "Ts",
+     "type": "Float64",
+     "conv": "read",
+     "kind": "value"
+    },
+    {
+     "name": "Ta",
+     "type": "Float64",
+     "conv": "read",
+     "kind": "value"
+    }
+   ],
+   "ret": "Float64",
+   "self": null,
+   "callees": [],
+   "callers": [
+    "EnergyPlus::ExtendedHI::find_eqvar_rs",
+    "EnergyPlus::ExtendedHI::find_eqvar_dTcdt",
+    "EnergyPlus::ExtendedHI::find_eqvar_name_and_value"
+   ],
+   "summary": "",
+   "tokens": 120
+  },
+  {
+   "id": "EnergyPlus::ExtendedHI::find_eqvar_phi",
+   "kind": "function",
+   "name": "find_eqvar_phi",
+   "mojo_name": "find_eqvar_phi",
+   "owner": null,
+   "cpp": "Real64 find_eqvar_phi(EnergyPlusData &state, Real64 const Ta, Real64 const RH)\n    {\n        constexpr Real64 Q = 180.;         // W/m^2     , metabolic rate per skin area, steadman1979\n        constexpr Real64 phi_salt = 0.9;   //           , vapor saturation pressure level of saline solution, steadman1979\n        constexpr Real64 Tc = 310.;        // K         , core temperature, steadman1979\n        Real64 Pc = phi_salt * pvstar(Tc); //           , core vapor pressure\n        constexpr Real64 Za = 60.6 / 17.4; // Pa m^2/W, mass transfer resistance through air, exposed part of skin\n\n        Real64 phi = 0.84;\n        Real64 const Pa = RH * pvstar(Ta);\n        constexpr Real64 Rs = 0.0387;\n        Real64 const ZsRs = Zs(Rs);\n        Real64 const m = (Pc - Pa) / (ZsRs + Za);\n        Real64 Ts;\n        int SolFla;\n        General::SolveRoot(\n            state,\n            tol,\n            maxIter,\n            SolFla,\n            Ts,\n            [&](Real64 Ts) { return (Ts - Ta) / Ra(Ts, Ta) + (Pc - Pa) / (ZsRs + Za) - (Tc - Ts) / Rs; },\n            std::max(0.0, std::min(Tc, Ta) - Rs * std::abs(m)),\n            std::max(Tc, Ta) + Rs * std::abs(m));\n        Real64 const flux1 = Q - Qv(Ta, Pa) - (1.0 - phi) * (Tc - Ts) / Rs;\n        if (flux1 <= 0.0) {\n            phi = 1.0 - (Q - Qv(Ta, Pa)) * Rs / (Tc - Ts);\n        }\n        return phi;\n    }",
+   "signature": "def find_eqvar_phi(mut state: EnergyPlusData, Ta: Float64, RH: Float64) raises -> Float64:",
+   "params": [
+    {
+     "name": "state",
+     "type": "EnergyPlusData",
+     "conv": "mut",
+     "kind": "state"
+    },
+    {
+     "name": "Ta",
+     "type": "Float64",
+     "conv": "read",
+     "kind": "value"
+    },
+    {
+     "name": "RH",
+     "type": "Float64",
+     "conv": "read",
+     "kind": "value"
+    }
+   ],
+   "ret": "Float64",
+   "self": null,
+   "callees": [
+    "EnergyPlus::ExtendedHI::pvstar",
+    "EnergyPlus::ExtendedHI::Zs",
+    "EnergyPlus::General::SolveRoot",
+    "EnergyPlus::ExtendedHI::Ra",
+    "EnergyPlus::ExtendedHI::Qv"
+   ],
+   "callers": [
+    "EnergyPlus::ExtendedHI::find_T"
+   ],
+   "summary": "",
+   "tokens": 356
+  },
+  {
+   "id": "EnergyPlus::ExtendedHI::find_eqvar_Rf",
+   "kind": "function",
+   "name": "find_eqvar_Rf",
+   "mojo_name": "find_eqvar_Rf",
+   "owner": null,
+   "cpp": "Real64 find_eqvar_Rf(EnergyPlusData &state, Real64 const Ta, Real64 const RH)\n    {\n        constexpr Real64 Q = 180.;             // W/m^2     , metabolic rate per skin area, steadman1979\n        constexpr Real64 phi_salt = 0.9;       //           , vapor saturation pressure level of saline solution, steadman1979\n        constexpr Real64 Tc = 310.;            // K         , core temperature, steadman1979\n        Real64 Pc = phi_salt * pvstar(Tc);     //           , core vapor pressure\n        constexpr Real64 r = 124.;             // Pa/K      , Zf/Rf, steadman1979\n        constexpr Real64 Za = 60.6 / 17.4;     // Pa m^2/W, mass transfer resistance through air, exposed part of skin\n        constexpr Real64 Za_bar = 60.6 / 11.6; // Pa m^2/W, mass transfer resistance through air, clothed part of skin\n\n        Real64 Pa = RH * pvstar(Ta);\n        constexpr Real64 Rs = 0.0387;\n        constexpr Real64 phi = 0.84;\n        Real64 const ZsRs = Zs(Rs);\n        Real64 const m_bar = (Pc - Pa) / (ZsRs + Za_bar);\n        Real64 const m = (Pc - Pa) / (ZsRs + Za);\n        Real64 Ts;\n        int SolFla;\n        General::SolveRoot(\n            state,\n            tol,\n            maxIter,\n            SolFla,\n            Ts,\n            [&](Real64 Ts) { return (Ts - Ta) / Ra(Ts, Ta) + (Pc - Pa) / (ZsRs + Za) - (Tc - Ts) / Rs; },\n            std::max(0.0, std::min(Tc, Ta) - Rs * std::abs(m)),\n            std::max(Tc, Ta) + Rs * std::abs(m));\n        Real64 Tf;\n        General::SolveRoot(\n            state,\n            tol,\n            maxIter,\n            SolFla,\n            Tf,\n            [&](Real64 Tf) { return (Tf - Ta) / Ra_bar(Tf, Ta) + (Pc - Pa) / (ZsRs + Za_bar) - (Tc - Tf) / Rs; },\n            std::max(0.0, std::min(Tc, Ta) - Rs * std::abs(m_bar)),\n            std::max(Tc, Ta) + Rs * std::abs(m_bar));\n        Real64 const flux1 = Q - Qv(Ta, Pa) - (1.0 - phi) * (Tc - Ts) / Rs;\n        Real64 const flux2 = Q - Qv(Ta, Pa) - (1.0 - phi) * (Tc - Ts) / Rs - phi * (Tc - Tf) / Rs;\n        Real64 Rf;\n        if (flux1 <= 0.0) {\n            Rf = std::numeric_limits<Real64>::infinity();\n        } else if (flux2 <= 0.0) {\n            Real64 const Ts_bar = Tc - (Q - Qv(Ta, Pa)) * Rs / phi + (1.0 / phi - 1.0) * (Tc - Ts);\n            General::SolveRoot(\n                state,\n                tol,\n                maxIter,\n                SolFla,\n                Tf,\n                [&](Real64 Tf) {\n                    return (Tf - Ta) / Ra_bar(Tf, Ta) + (Pc - Pa) * (Tf - Ta) / ((ZsRs + Za_bar) * (Tf - Ta) + r * Ra_bar(Tf, Ta) * (Ts_bar - Tf)) -\n                           (Tc - Ts_bar) / Rs;\n                },\n                Ta,\n                Ts_bar);\n            Rf = Ra_bar(Tf, Ta) * (Ts_bar - Tf) / (Tf - Ta);\n        } else {\n            Rf = 0.0;\n        }\n        return Rf;\n    }",
+   "signature": "def find_eqvar_Rf(mut state: EnergyPlusData, Ta: Float64, RH: Float64) raises -> Float64:",
+   "params": [
+    {
+     "name": "state",
+     "type": "EnergyPlusData",
+     "conv": "mut",
+     "kind": "state"
+    },
+    {
+     "name": "Ta",
+     "type": "Float64",
+     "conv": "read",
+     "kind": "value"
+    },
+    {
+     "name": "RH",
+     "type": "Float64",
+     "conv": "read",
+     "kind": "value"
+    }
+   ],
+   "ret": "Float64",
+   "self": null,
+   "callees": [
+    "EnergyPlus::ExtendedHI::pvstar",
+    "EnergyPlus::ExtendedHI::Zs",
+    "EnergyPlus::General::SolveRoot",
+    "EnergyPlus::ExtendedHI::Ra",
+    "EnergyPlus::ExtendedHI::Ra_bar",
+    "EnergyPlus::ExtendedHI::Qv"
+   ],
+   "callers": [
+    "EnergyPlus::ExtendedHI::find_T"
+   ],
+   "summary": "",
+   "tokens": 740
+  },
+  {
+   "id": "EnergyPlus::ExtendedHI::find_eqvar_rs",
+   "kind": "function",
+   "name": "find_eqvar_rs",
+   "mojo_name": "find_eqvar_rs",
+   "owner": null,
+   "cpp": "Real64 find_eqvar_rs(EnergyPlusData &state, Real64 const Ta, Real64 const RH)\n    {\n        // constexpr Real64 M = 83.6;                        // kg        , mass of average US adults, fryar2018\n        // constexpr Real64 H = 1.69;                        // m         , height of average US adults, fryar2018\n        // Real64 A = 0.202 * pow(M, 0.425) * pow(H, 0.725); // m^2       , DuBois formula, parson2014\n        // constexpr Real64 cpc = 3492.;                     // J/kg/K    , specific heat capacity of core, gagge1972\n        // Real64 C = M * cpc / A;                           //           , heat capacity of core\n        constexpr Real64 Q = 180.;             // W/m^2     , metabolic rate per skin area, steadman1979\n        constexpr Real64 phi_salt = 0.9;       //           , vapor saturation pressure level of saline solution, steadman1979\n        constexpr Real64 Tc = 310.;            // K         , core temperature, steadman1979\n        Real64 Pc = phi_salt * pvstar(Tc);     //           , core vapor pressure\n        constexpr Real64 Za = 60.6 / 17.4;     // Pa m^2/W, mass transfer resistance through air, exposed part of skin\n        constexpr Real64 Za_bar = 60.6 / 11.6; // Pa m^2/W, mass transfer resistance through air, clothed part of skin\n        constexpr Real64 Za_un = 60.6 / 12.3;  // Pa m^2/W, mass transfer resistance through air, when being naked\n\n        Real64 Pa = RH * pvstar(Ta);\n        constexpr Real64 phi = 0.84;\n        Real64 Rs = 0.0387;\n        Real64 ZsRs = Zs(Rs);\n        Real64 const m = (Pc - Pa) / (ZsRs + Za);\n        Real64 const m_bar = (Pc - Pa) / (ZsRs + Za_bar);\n        Real64 Ts;\n        int SolFla;\n        General::SolveRoot(\n            state,\n            tol,\n            maxIter,\n            SolFla,\n            Ts,\n            [&](Real64 Ts) { return (Ts - Ta) / Ra(Ts, Ta) + (Pc - Pa) / (ZsRs + Za) - (Tc - Ts) / Rs; },\n            std::max(0.0, std::min(Tc, Ta) - Rs * std::abs(m)),\n            std::max(Tc, Ta) + Rs * std::abs(m));\n        Real64 Tf;\n        General::SolveRoot(\n            state,\n            tol,\n            maxIter,\n            SolFla,\n            Tf,\n            [&](Real64 Tf) { return (Tf - Ta) / Ra_bar(Tf, Ta) + (Pc - Pa) / (ZsRs + Za_bar) - (Tc - Tf) / Rs; },\n            std::max(0.0, std::min(Tc, Ta) - Rs * std::abs(m_bar)),\n            std::max(Tc, Ta) + Rs * std::abs(m_bar));\n        Real64 const flux1 = Q - Qv(Ta, Pa) - (1.0 - phi) * (Tc - Ts) / Rs;\n        Real64 const flux2 = Q - Qv(Ta, Pa) - (1.0 - phi) * (Tc - Ts) / Rs - phi * (Tc - Tf) / Rs;\n        Real64 const flux3 = Q - Qv(Ta, Pa) - (Tc - Ta) / Ra_un(Tc, Ta) - (phi_salt * pvstar(Tc) - Pa) / Za_un;\n        if (flux1 > 0 && flux2 > 0) {\n            if (flux3 < 0.0) {\n                General::SolveRoot(\n                    state,\n                    tol,\n                    maxIter,\n                    SolFla,\n                    Ts,\n                    [&](Real64 Ts) { return (Ts - Ta) / Ra_un(Ts, Ta) + (Pc - Pa) / (Zs((Tc - Ts) / (Q - Qv(Ta, Pa))) + Za_un) - (Q - Qv(Ta, Pa)); },\n                    0.0,\n                    Tc);\n                Rs = (Tc - Ts) / (Q - Qv(Ta, Pa));\n                ZsRs = Zs(Rs);\n                Real64 Ps = Pc - (Pc - Pa) * ZsRs / (ZsRs + Za_un);\n                if (Ps > phi_salt * pvstar(Ts)) {\n                    General::SolveRoot(\n                        state,\n                        tol,\n                        maxIter,\n                        SolFla,\n                        Ts,\n                        [&](Real64 Ts) { return (Ts - Ta) / Ra_un(Ts, Ta) + (phi_salt * pvstar(Ts) - Pa) / Za_un - (Q - Qv(Ta, Pa)); },\n                        0.0,\n                        Tc);\n                    Rs = (Tc - Ts) / (Q - Qv(Ta, Pa));\n                }\n            } else {\n                Rs = 0.0;\n            }\n        }\n        return Rs;\n    }",
+   "signature": "def find_eqvar_rs(mut state: EnergyPlusData, Ta: Float64, RH: Float64) raises -> Float64:",
+   "params": [
+    {
+     "name": "state",
+     "type": "EnergyPlusData",
+     "conv": "mut",
+     "kind": "state"
+    },
+    {
+     "name": "Ta",
+     "type": "Float64",
+     "conv": "read",
+     "kind": "value"
+    },
+    {
+     "name": "RH",
+     "type": "Float64",
+     "conv": "read",
+     "kind": "value"
+    }
+   ],
+   "ret": "Float64",
+   "self": null,
+   "callees": [
+    "EnergyPlus::ExtendedHI::pvstar",
+    "EnergyPlus::ExtendedHI::Zs",
+    "EnergyPlus::General::SolveRoot",
+    "EnergyPlus::ExtendedHI::Ra",
+    "EnergyPlus::ExtendedHI::Ra_bar",
+    "EnergyPlus::ExtendedHI::Qv",
+    "EnergyPlus::ExtendedHI::Ra_un"
+   ],
+   "callers": [
+    "EnergyPlus::ExtendedHI::find_T"
+   ],
+   "summary": "",
+   "tokens": 973
+  },
+  {
+   "id": "EnergyPlus::ExtendedHI::find_eqvar_dTcdt",
+   "kind": "function",
+   "name": "find_eqvar_dTcdt",
+   "mojo_name": "find_eqvar_dTcdt",
+   "owner": null,
+   "cpp": "Real64 find_eqvar_dTcdt(EnergyPlusData &state, Real64 const Ta, Real64 const RH)\n    {\n        constexpr Real64 M = 83.6;                        // kg        , mass of average US adults, fryar2018\n        constexpr Real64 H = 1.69;                        // m         , height of average US adults, fryar2018\n        Real64 A = 0.202 * pow(M, 0.425) * pow(H, 0.725); // m^2       , DuBois formula, parson2014\n        constexpr Real64 cpc = 3492.;                     // J/kg/K    , specific heat capacity of core, gagge1972\n        Real64 C = M * cpc / A;                           //           , heat capacity of core\n        constexpr Real64 Q = 180.;                        // W/m^2     , metabolic rate per skin area, steadman1979\n        constexpr Real64 phi_salt = 0.9;                  //           , vapor saturation pressure level of saline solution, steadman1979\n        constexpr Real64 Tc = 310.;                       // K         , core temperature, steadman1979\n        Real64 Pc = phi_salt * pvstar(Tc);                //           , core vapor pressure\n        constexpr Real64 Za = 60.6 / 17.4;                // Pa m^2/W, mass transfer resistance through air, exposed part of skin\n        constexpr Real64 Za_bar = 60.6 / 11.6;            // Pa m^2/W, mass transfer resistance through air, clothed part of skin\n        constexpr Real64 Za_un = 60.6 / 12.3;             // Pa m^2/W, mass transfer resistance through air, when being naked\n\n        Real64 dTcdt = 0.0;\n        Real64 const Pa = RH * pvstar(Ta);\n        constexpr Real64 Rs = 0.0387;\n        Real64 const ZsRs = Zs(Rs);\n        constexpr Real64 phi = 0.84;\n        Real64 const m = (Pc - Pa) / (ZsRs + Za);\n        Real64 const m_bar = (Pc - Pa) / (ZsRs + Za_bar);\n        Real64 Ts;\n        int SolFla;\n        General::SolveRoot(\n            state,\n            tol,\n            maxIter,\n            SolFla,\n            Ts,\n            [&](Real64 Ts) { return (Ts - Ta) / Ra(Ts, Ta) + (Pc - Pa) / (ZsRs + Za) - (Tc - Ts) / Rs; },\n            std::max(0.0, std::min(Tc, Ta) - Rs * std::abs(m)),\n            std::max(Tc, Ta) + Rs * std::abs(m));\n        Real64 Tf;\n        General::SolveRoot(\n            state,\n            tol,\n            maxIter,\n            SolFla,\n            Tf,\n            [&](Real64 Tf) { return (Tf - Ta) / Ra_bar(Tf, Ta) + (Pc - Pa) / (ZsRs + Za_bar) - (Tc - Tf) / Rs; },\n            std::max(0.0, std::min(Tc, Ta) - Rs * std::abs(m_bar)),\n            std::max(Tc, Ta) + Rs * std::abs(m_bar));\n        Real64 const flux1 = Q - Qv(Ta, Pa) - (1.0 - phi) * (Tc - Ts) / Rs;\n        Real64 const flux2 = Q - Qv(Ta, Pa) - (1.0 - phi) * (Tc - Ts) / Rs - phi * (Tc - Tf) / Rs;\n        Real64 const flux3 = Q - Qv(Ta, Pa) - (Tc - Ta) / Ra_un(Tc, Ta) - (phi_salt * pvstar(Tc) - Pa) / Za_un;\n        if (flux1 > 0.0 && flux2 > 0.0 && flux3 >= 0.0) {\n            dTcdt = (1.0 / C) * flux3;\n        }\n        return dTcdt;\n    }",
+   "signature": "def find_eqvar_dTcdt(mut state: EnergyPlusData, Ta: Float64, RH: Float64) raises -> Float64:",
+   "params": [
+    {
+     "name": "state",
+     "type": "EnergyPlusData",
+     "conv": "mut",
+     "kind": "state"
+    },
+    {
+     "name": "Ta",
+     "type": "Float64",
+     "conv": "read",
+     "kind": "value"
+    },
+    {
+     "name": "RH",
+     "type": "Float64",
+     "conv": "read",
+     "kind": "value"
+    }
+   ],
+   "ret": "Float64",
+   "self": null,
+   "callees": [
+    "EnergyPlus::ExtendedHI::pvstar",
+    "EnergyPlus::ExtendedHI::Zs",
+    "EnergyPlus::General::SolveRoot",
+    "EnergyPlus::ExtendedHI::Ra",
+    "EnergyPlus::ExtendedHI::Ra_bar",
+    "EnergyPlus::ExtendedHI::Qv",
+    "EnergyPlus::ExtendedHI::Ra_un"
+   ],
+   "callers": [
+    "EnergyPlus::ExtendedHI::find_T"
+   ],
+   "summary": "",
+   "tokens": 744
+  },
+  {
+   "id": "EnergyPlus::ExtendedHI::find_eqvar_name_and_value",
+   "kind": "function",
+   "name": "find_eqvar_name_and_value",
+   "mojo_name": "find_eqvar_name_and_value",
+   "owner": null,
+   "cpp": "Real64 find_eqvar_name_and_value(EnergyPlusData &state, Real64 const Ta, Real64 const RH, EqvarName &varname)\n    {\n        constexpr Real64 M = 83.6;                        // kg        , mass of average US adults, fryar2018\n        constexpr Real64 H = 1.69;                        // m         , height of average US adults, fryar2018\n        Real64 A = 0.202 * pow(M, 0.425) * pow(H, 0.725); // m^2       , DuBois formula, parson2014\n        constexpr Real64 cpc = 3492.;                     // J/kg/K    , specific heat capacity of core, gagge1972\n        Real64 C = M * cpc / A;                           //           , heat capacity of core\n        constexpr Real64 Q = 180.;                        // W/m^2     , metabolic rate per skin area, steadman1979\n        constexpr Real64 phi_salt = 0.9;                  //           , vapor saturation pressure level of saline solution, steadman1979\n        constexpr Real64 Tc = 310.;                       // K         , core temperature, steadman1979\n        Real64 Pc = phi_salt * pvstar(Tc);                //           , core vapor pressure\n        constexpr Real64 r = 124.;                        // Pa/K      , Zf/Rf, steadman1979\n        constexpr Real64 Za = 60.6 / 17.4;                // Pa m^2/W, mass transfer resistance through air, exposed part of skin\n        constexpr Real64 Za_bar = 60.6 / 11.6;            // Pa m^2/W, mass transfer resistance through air, clothed part of skin\n        constexpr Real64 Za_un = 60.6 / 12.3;             // Pa m^2/W, mass transfer resistance through air, when being naked\n\n        Real64 Pa = RH * pvstar(Ta);\n        Real64 Rs = 0.0387;\n        Real64 phi = 0.84;\n        Real64 dTcdt = 0.0;\n        Real64 ZsRs = Zs(Rs);\n        Real64 const m = (Pc - Pa) / (ZsRs + Za);\n        Real64 const m_bar = (Pc - Pa) / (ZsRs + Za_bar);\n\n        int SolFla;\n        Real64 Ts;\n        General::SolveRoot(\n            state,\n            tol,\n            maxIter,\n            SolFla,\n            Ts,\n            [&](Real64 Ts) { return (Ts - Ta) / Ra(Ts, Ta) + (Pc - Pa) / (ZsRs + Za) - (Tc - Ts) / Rs; },\n            std::max(0.0, std::min(Tc, Ta) - Rs * std::abs(m)),\n            std::max(Tc, Ta) + Rs * std::abs(m));\n\n        Real64 Tf;\n        General::SolveRoot(\n            state,\n            tol,\n            maxIter,\n            SolFla,\n            Tf,\n            [&](Real64 Tf) { return (Tf - Ta) / Ra_bar(Tf, Ta) + (Pc - Pa) / (ZsRs + Za_bar) - (Tc - Tf) / Rs; },\n            std::max(0.0, std::min(Tc, Ta) - Rs * std::abs(m_bar)),\n            std::max(Tc, Ta) + Rs * std::abs(m_bar));\n        Real64 const flux1 = Q - Qv(Ta, Pa) - (1.0 - phi) * (Tc - Ts) / Rs;\n        Real64 const flux2 = Q - Qv(Ta, Pa) - (1.0 - phi) * (Tc - Ts) / Rs - phi * (Tc - Tf) / Rs;\n        Real64 Rf;\n\n        if (flux1 <= 0.0) {\n            varname = EqvarName::Phi;\n            phi = 1.0 - (Q - Qv(Ta, Pa)) * Rs / (Tc - Ts);\n            return phi;\n        }\n        if (flux2 <= 0.0) {\n            varname = EqvarName::Rf;\n            Real64 const Ts_bar = Tc - (Q - Qv(Ta, Pa)) * Rs / phi + (1.0 / phi - 1.0) * (Tc - Ts);\n            General::SolveRoot(\n                state,\n                tol,\n                maxIter,\n                SolFla,\n                Tf,\n                [&](Real64 Tf) {\n                    return (Tf - Ta) / Ra_bar(Tf, Ta) + (Pc - Pa) * (Tf - Ta) / ((ZsRs + Za_bar) * (Tf - Ta) + r * Ra_bar(Tf, Ta) * (Ts_bar - Tf)) -\n                           (Tc - Ts_bar) / Rs;\n                },\n                Ta,\n                Ts_bar);\n            Rf = Ra_bar(Tf, Ta) * (Ts_bar - Tf) / (Tf - Ta);\n            return Rf;\n        }\n        Real64 const flux3 = Q - Qv(Ta, Pa) - (Tc - Ta) / Ra_un(Tc, Ta) - (phi_salt * pvstar(Tc) - Pa) / Za_un;\n        if (flux3 < 0.0) {\n            varname = EqvarName::Rs;\n            General::SolveRoot(\n                state,\n                tol,\n                maxIter,\n                SolFla,\n                Ts,\n                [&](Real64 Ts) { return (Ts - Ta) / Ra_un(Ts, Ta) + (Pc - Pa) / (Zs((Tc - Ts) / (Q - Qv(Ta, Pa))) + Za_un) - (Q - Qv(Ta, Pa)); },\n                0.0,\n                Tc);\n            Rs = (Tc - Ts) / (Q - Qv(Ta, Pa));\n            ZsRs = Zs(Rs);\n            Real64 const Ps = Pc - (Pc - Pa) * ZsRs / (ZsRs + Za_un);\n            if (Ps > phi_salt * pvstar(Ts)) {\n                General::SolveRoot(\n                    state,\n                    tol,\n                    maxIter,\n                    SolFla,\n                    Ts,\n                    [&](Real64 Ts) { return (Ts - Ta) / Ra_un(Ts, Ta) + (phi_salt * pvstar(Ts) - Pa) / Za_un - (Q - Qv(Ta, Pa)); },\n                    0.0,\n                    Tc);\n                Rs = (Tc - Ts) / (Q - Qv(Ta, Pa));\n            }\n            return Rs;\n        }\n        varname = EqvarName::DTcdt;\n        Rs = 0.0;\n        dTcdt = (1.0 / C) * flux3;\n        return dTcdt;\n    }",
+   "signature": "def find_eqvar_name_and_value(mut state: EnergyPlusData, Ta: Float64, RH: Float64, mut varname: EqvarName) raises -> Float64:",
+   "params": [
+    {
+     "name": "state",
+     "type": "EnergyPlusData",
+     "conv": "mut",
+     "kind": "state"
+    },
+    {
+     "name": "Ta",
+     "type": "Float64",
+     "conv": "read",
+     "kind": "value"
+    },
+    {
+     "name": "RH",
+     "type": "Float64",
+     "conv": "read",
+     "kind": "value"
+    },
+    {
+     "name": "varname",
+     "type": "EqvarName",
+     "conv": "mut",
+     "kind": "value"
+    }
+   ],
+   "ret": "Float64",
+   "self": null,
+   "callees": [
+    "EnergyPlus::ExtendedHI::pvstar",
+    "EnergyPlus::ExtendedHI::Zs",
+    "EnergyPlus::General::SolveRoot",
+    "EnergyPlus::ExtendedHI::Ra",
+    "EnergyPlus::ExtendedHI::Ra_bar",
+    "EnergyPlus::ExtendedHI::Qv",
+    "EnergyPlus::ExtendedHI::Ra_un"
+   ],
+   "callers": [
+    "EnergyPlus::ExtendedHI::heatindex"
+   ],
+   "summary": "",
+   "tokens": 1228
+  },
+  {
+   "id": "EnergyPlus::ExtendedHI::find_T",
+   "kind": "function",
+   "name": "find_T",
+   "mojo_name": "find_T",
+   "owner": null,
+   "cpp": "Real64 find_T(EnergyPlusData &state, EqvarName const eqvar_name, Real64 const eqvar)\n    {\n        Real64 T;\n        int SolFla;\n        constexpr Real64 Pa0 = 1.6e3; // Pa        , reference air vapor pressure in regions III, IV, V, VI, steadman1979\n\n        if (eqvar_name == EqvarName::Phi) {\n            General::SolveRoot(state, tol, maxIter, SolFla, T, [&](Real64 T) { return find_eqvar_phi(state, T, 1.0) - eqvar; }, 0.0, 240.0);\n        } else if (eqvar_name == EqvarName::Rf) {\n            General::SolveRoot(\n                state,\n                tol,\n                maxIter,\n                SolFla,\n                T,\n                [&](Real64 T) { return (find_eqvar_Rf(state, T, std::min(1.0, Pa0 / pvstar(T)))) - eqvar; },\n                230.0,\n                300.0);\n        } else if (eqvar_name == EqvarName::Rs) {\n            General::SolveRoot(\n                state, tol, maxIter, SolFla, T, [&](Real64 T) { return find_eqvar_rs(state, T, Pa0 / pvstar(T)) - eqvar; }, 295.0, 350.0);\n        } else {\n            General::SolveRoot(\n                state, tol, maxIter, SolFla, T, [&](Real64 T) { return find_eqvar_dTcdt(state, T, Pa0 / pvstar(T)) - eqvar; }, 340.0, 1000.0);\n        }\n\n        return T;\n    }",
+   "signature": "def find_T(mut state: EnergyPlusData, eqvar_name: EqvarName, eqvar: Float64) raises -> Float64:",
+   "params": [
+    {
+     "name": "state",
+     "type": "EnergyPlusData",
+     "conv": "mut",
+     "kind": "state"
+    },
+    {
+     "name": "eqvar_name",
+     "type": "EqvarName",
+     "conv": "read",
+     "kind": "value"
+    },
+    {
+     "name": "eqvar",
+     "type": "Float64",
+     "conv": "read",
+     "kind": "value"
+    }
+   ],
+   "ret": "Float64",
+   "self": null,
+   "callees": [
+    "EnergyPlus::General::SolveRoot",
+    "EnergyPlus::ExtendedHI::find_eqvar_phi",
+    "EnergyPlus::ExtendedHI::find_eqvar_Rf",
+    "EnergyPlus::ExtendedHI::pvstar",
+    "EnergyPlus::ExtendedHI::find_eqvar_rs",
+    "EnergyPlus::ExtendedHI::find_eqvar_dTcdt"
+   ],
+   "callers": [
+    "EnergyPlus::ExtendedHI::heatindex"
+   ],
+   "summary": "",
+   "tokens": 307
+  },
+  {
+   "id": "EnergyPlus::ExtendedHI::heatindex",
+   "kind": "function",
+   "name": "heatindex",
+   "mojo_name": "heatindex",
+   "owner": null,
+   "cpp": "Real64 heatindex(EnergyPlusData &state, Real64 const Ta, Real64 const RH)\n    {\n\n        // Ta: temperature in Kelvin\n        // RH: relative humidity in range of 0.0 to 1.0\n        // The function computes the extended heat index, in Kelvinn\n\n        RootAlgo rootAlgoBackup = state.dataRootFinder->rootAlgo;\n        state.dataRootFinder->rootAlgo = RootAlgo::ShortBisectionThenRegulaFalsi;\n        EqvarName eqvar_name = EqvarName::Invalid;\n        Real64 const eqvar_value = find_eqvar_name_and_value(state, Ta, RH, eqvar_name);\n\n        Real64 T = find_T(state, eqvar_name, eqvar_value);\n\n        if (Ta == 0.0) {\n            T = 0.0;\n        }\n\n        state.dataRootFinder->rootAlgo = rootAlgoBackup;\n        return T;\n    }",
+   "signature": "def heatindex(mut state: EnergyPlusData, Ta: Float64, RH: Float64) raises -> Float64:",
+   "params": [
+    {
+     "name": "state",
+     "type": "EnergyPlusData",
+     "conv": "mut",
+     "kind": "state"
+    },
+    {
+     "name": "Ta",
+     "type": "Float64",
+     "conv": "read",
+     "kind": "value"
+    },
+    {
+     "name": "RH",
+     "type": "Float64",
+     "conv": "read",
+     "kind": "value"
+    }
+   ],
+   "ret": "Float64",
+   "self": null,
+   "callees": [
+    "EnergyPlus::ExtendedHI::find_eqvar_name_and_value",
+    "EnergyPlus::ExtendedHI::find_T"
+   ],
+   "callers": [],
+   "summary": "",
+   "tokens": 138
+  },
+  {
+   "id": "EnergyPlus::General::SolveRoot",
+   "kind": "function",
+   "name": "SolveRoot",
+   "mojo_name": "SolveRoot",
+   "owner": null,
+   "cpp": "void SolveRoot(const EnergyPlusData &state,\n               Real64 Eps,   // required absolute accuracy\n               int MaxIte,   // maximum number of allowed iterations\n               int &Flag,    // integer storing exit status\n               Real64 &XRes, // value of x that solves f(x,Par) = 0\n               const std::function<Real64(Real64)> &f,\n               Real64 X_0, // 1st bound of interval that contains the solution\n               Real64 X_1) // 2nd bound of interval that contains the solution\n{\n    // SUBROUTINE INFORMATION:\n    //       AUTHOR         Michael Wetter\n    //       DATE WRITTEN   March 1999\n    //       MODIFIED       Fred Buhl November 2000, R. Raustad October 2006 - made subroutine RECURSIVE\n    //                      L. Gu, May 2017 - allow both Bisection and RegulaFalsi\n\n    // PURPOSE OF THIS SUBROUTINE:\n    // Find the value of x between x0 and x1 such that f(x,Par)\n    // is equal to zero.\n\n    // METHODOLOGY EMPLOYED:\n    // Uses the Regula Falsi (false position) method (similar to secant method)\n\n    // REFERENCES:\n    // See Press et al., Numerical Recipes in Fortran, Cambridge University Press,\n    // 2nd edition, 1992. Page 347 ff.\n\n    // SUBROUTINE ARGUMENT DEFINITIONS:\n    // = -2: f(x0) and f(x1) have the same sign\n    // = -1: no convergence\n    // >  0: number of iterations performed\n\n    Real64 constexpr SMALL(1.e-10);\n    Real64 X0 = X_0;   // present 1st bound\n    Real64 X1 = X_1;   // present 2nd bound\n    Real64 XTemp = X0; // new estimate\n    int NIte = 0;      // number of iterations\n    int AltIte = 0;    // an accounter used for Alternation choice\n\n    Real64 Y0 = f(X0); // f at X0\n    Real64 Y1 = f(X1); // f at X1\n    // check initial values\n    if (Y0 * Y1 > 0) {\n        Flag = SOLVEROOT_ERROR_INIT;\n        XRes = X0;\n        return;\n    }\n    XRes = XTemp;\n\n    while (true) {\n\n        Real64 DY = Y0 - Y1;\n        if (std::abs(DY) < SMALL) {\n            DY = SMALL;\n        }\n        if (std::abs(X1 - X0) < SMALL) {\n            break;\n        }\n        // new estimation\n        switch (state.dataRootFinder->rootAlgo) {\n        case RootAlgo::RegulaFalsi: {\n            XTemp = (Y0 * X1 - Y1 * X0) / DY;\n            break;\n        }\n        case RootAlgo::Bisection: {\n            XTemp = (X1 + X0) / 2.0;\n            break;\n        }\n        case RootAlgo::RegulaFalsiThenBisection: {\n            if (NIte > state.dataRootFinder->NumOfIter) {\n                XTemp = (X1 + X0) / 2.0;\n            } else {\n                XTemp = (Y0 * X1 - Y1 * X0) / DY;\n            }\n            break;\n        }\n        case RootAlgo::BisectionThenRegulaFalsi: {\n            if (NIte <= state.dataRootFinder->NumOfIter) {\n                XTemp = (X1 + X0) / 2.0;\n            } else {\n                XTemp = (Y0 * X1 - Y1 * X0) / DY;\n            }\n            break;\n        }\n        case RootAlgo::Alternation: {\n            if (AltIte > state.dataRootFinder->NumOfIter) {\n                XTemp = (X1 + X0) / 2.0;\n\n                if (AltIte >= 2 * state.dataRootFinder->NumOfIter) {\n                    AltIte = 0;\n                }\n            } else {\n                XTemp = (Y0 * X1 - Y1 * X0) / DY;\n            }\n            break;\n        }\n        case RootAlgo::ShortBisectionThenRegulaFalsi: {\n            if (NIte < 3) {\n                XTemp = (X1 + X0) / 2.0;\n            } else {\n                XTemp = (Y0 * X1 - Y1 * X0) / DY;\n            }\n            break;\n        }\n        default: {\n            XTemp = (Y0 * X1 - Y1 * X0) / DY;\n        }\n        }\n\n        Real64 const YTemp = f(XTemp);\n\n        ++NIte;\n        ++AltIte;\n\n        // check convergence\n        if (std::abs(YTemp) < Eps) {\n            Flag = NIte;\n            XRes = XTemp;\n            return;\n        };\n\n#ifdef GET_OUT\n        if (NIte > 20) {\n            assert(false);\n            Flag = NIte;\n            XRes = XTemp;\n            return;\n        }\n#endif // GET_OUT\n\n        // OK, so we didn't converge, lets check max iterations to see if we should break early\n        if (NIte > MaxIte) {\n            break;\n        }\n\n        // Finally, if we make it here, we have not converged, and we still have iterations left, so continue\n        // and reassign values (only if further iteration required)\n        if (Y0 < 0.0) {\n            if (YTemp < 0.0) {\n                X0 = XTemp;\n                Y0 = YTemp;\n            } else {\n                X1 = XTemp;\n                Y1 = YTemp;\n            }\n        } else {\n            if (YTemp < 0.0) {\n                X1 = XTemp;\n                Y1 = YTemp;\n            } else {\n                X0 = XTemp;\n                Y0 = YTemp;\n            }\n        } // ( Y0 < 0 )\n    } // Cont\n\n    // if we make it here we haven't converged, so just set the flag and leave\n    Flag = SOLVEROOT_ERROR_ITER;\n    XRes = XTemp;\n}",
+   "signature": "def SolveRoot[F: def(Float64) raises -> Float64](state: EnergyPlusData, Eps: Float64, MaxIte: Int, mut Flag: Int, mut XRes: Float64, f: F, X_0: Float64, X_1: Float64) raises:",
+   "params": [
+    {
+     "name": "state",
+     "type": "EnergyPlusData",
+     "conv": "read",
+     "kind": "state"
+    },
+    {
+     "name": "Eps",
+     "type": "Float64",
+     "conv": "read",
+     "kind": "value"
+    },
+    {
+     "name": "MaxIte",
+     "type": "Int",
+     "conv": "read",
+     "kind": "value"
+    },
+    {
+     "name": "Flag",
+     "type": "Int",
+     "conv": "mut",
+     "kind": "value"
+    },
+    {
+     "name": "XRes",
+     "type": "Float64",
+     "conv": "mut",
+     "kind": "value"
+    },
+    {
+     "name": "f",
+     "type": "F",
+     "conv": "read",
+     "kind": "function"
+    },
+    {
+     "name": "X_0",
+     "type": "Float64",
+     "conv": "read",
+     "kind": "value"
+    },
+    {
+     "name": "X_1",
+     "type": "Float64",
+     "conv": "read",
+     "kind": "value"
+    }
+   ],
+   "ret": null,
+   "self": null,
+   "callees": [],
+   "callers": [
+    "EnergyPlus::ExtendedHI::find_eqvar_phi",
+    "EnergyPlus::ExtendedHI::find_eqvar_Rf",
+    "EnergyPlus::ExtendedHI::find_eqvar_rs",
+    "EnergyPlus::ExtendedHI::find_eqvar_dTcdt",
+    "EnergyPlus::ExtendedHI::find_eqvar_name_and_value",
+    "EnergyPlus::ExtendedHI::find_T"
+   ],
+   "summary": "",
+   "tokens": 997
+  }
+ ]
+}

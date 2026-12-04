@@ -1,0 +1,717 @@
+{
+  "mcp_prompts": {
+    "lines": null,
+    "judge": [
+      "evolve/eval.py"
+    ],
+    "exports": "def list() raises -> String  (the JSON text)\ndef get(name: String, arguments_json: String) raises -> String  (the result JSON text; raise Error(msg) where Rust returns Err(msg); arguments_json may be any JSON value, e.g. an array or a string, and then no key is found)",
+    "imports": "from mojo_anything.json import Value, parse_json  -- parse_json(text: String) raises -> Value; v.is_object(), v.object() (a dict: key in v.object(), ref item = v.object()[key]), item.is_string(), item.string() -> String\nfrom mojo_anything.json_text import write_string  -- write_string(s: String) -> String: a JSON string literal escaped as serde_json does\nfrom mojo_anything.skill_files import skill_file_text  -- skill_file_text(\"SKILL.md\"), skill_file_text(\"whole-app.md\") return the markdown",
+    "notes": "serde_json has preserve_order: keys print in source order; output is compact JSON.",
+    "source": "src/mcp_prompts.rs",
+    "lang": "rust"
+  },
+  "codegen_py": {
+    "lines": [
+      1,
+      38
+    ],
+    "judge": [
+      "evolve/eval2.py",
+      "py"
+    ],
+    "exports": "def rust_literal(default: String) -> Optional[String]",
+    "imports": "",
+    "notes": "Match Rust's parse::<i64>() and parse::<f64>() exactly, including what they reject.",
+    "source": "src/codegen_py.rs",
+    "lang": "rust"
+  },
+  "codegen_batch": {
+    "lines": [
+      1,
+      47
+    ],
+    "judge": [
+      "evolve/eval2.py",
+      "batch"
+    ],
+    "exports": "struct Batch(Copyable, Movable) with fields function: String, param: String\ndef parse_batch(spec: String) -> Optional[Batch]  (Rust's Batch::parse)\ndef pascal(name: String) -> String",
+    "imports": "",
+    "notes": "",
+    "source": "src/codegen_batch.rs",
+    "lang": "rust"
+  },
+  "levenshtein": {
+    "source": "evolve/cpp_units/levenshtein/unit.cpp",
+    "lines": null,
+    "lang": "cpp",
+    "judge": [
+      "evolve/eval_cpp.py",
+      "levenshtein"
+    ],
+    "exports": "def levenshtein(a: String, b: String) -> Int",
+    "imports": "",
+    "notes": "Match the C++ exactly."
+  },
+  "Triangle": {
+    "source": "evolve/cpp_units/Triangle/unit.cpp",
+    "lines": null,
+    "lang": "cpp",
+    "judge": [
+      "evolve/eval_cpp.py",
+      "Triangle"
+    ],
+    "exports": "struct Triangle(Copyable, Movable), built as Triangle(ax, ay, bx, by, cx, cy) from six Float64 values, with methods area(self) -> Float64 and perimeter(self) -> Float64",
+    "imports": "",
+    "notes": "Match the C++ exactly."
+  },
+  "parse_positive": {
+    "source": "evolve/cpp_units/parse_positive/unit.cpp",
+    "lines": null,
+    "lang": "cpp",
+    "judge": [
+      "evolve/eval_cpp.py",
+      "parse_positive"
+    ],
+    "exports": "def parse_positive(n: Int) raises -> Int  (raise where the C++ throws)",
+    "imports": "",
+    "notes": "Match the C++ exactly."
+  },
+  "merge_sum": {
+    "source": "evolve/cpp_units/merge_sum/unit.cpp",
+    "lines": null,
+    "lang": "cpp",
+    "judge": [
+      "evolve/eval_cpp.py",
+      "merge_sum"
+    ],
+    "exports": "def merge_sum(k1: List[String], v1: List[Int], k2: List[String], v2: List[Int], target: String) raises -> Int",
+    "imports": "",
+    "notes": "Match the C++ exactly."
+  },
+  "Triple": {
+    "source": "evolve/cpp_units/Triple/unit.cpp",
+    "lines": null,
+    "lang": "cpp",
+    "judge": [
+      "evolve/eval_cpp.py",
+      "Triple"
+    ],
+    "exports": "struct Triple[T: ...](Copyable, Movable), generic over the element type, built as Triple[Int](5, 2, 8), Triple[Float64](3.5, 9.0, 1.5) and Triple[String](\"pear\", \"apple\", \"fig\"), with method mid(self) -> T",
+    "imports": "",
+    "notes": "Match the C++ exactly."
+  },
+  "TimeSpan": {
+    "source": "evolve/cpp_units/TimeSpan/unit.cpp",
+    "lines": null,
+    "lang": "cpp",
+    "judge": [
+      "evolve/eval_cpp.py",
+      "TimeSpan"
+    ],
+    "exports": "struct TimeSpan(Copyable, Movable), built as TimeSpan(h, m, s) from three Int values, with field secs: Int, operators + and - (TimeSpan), * (Int), < and == (Bool), and methods hours(self), minutes(self), seconds(self) -> Int",
+    "imports": "",
+    "notes": "Match the C++ exactly, including negative spans (long is 64-bit)."
+  },
+  "binary_search": {
+    "source": "evolve/cpp_units/binary_search/unit.cpp",
+    "lines": null,
+    "lang": "cpp",
+    "judge": [
+      "evolve/eval_cpp.py",
+      "binary_search"
+    ],
+    "exports": "def binary_search(arr: List[Int], target: Int) -> Int\nvar lo = 0\nvar hi = len(arr) - 1",
+    "imports": "",
+    "notes": "Match the C++ exactly.",
+    "pool": "gepa",
+    "category": "algo"
+  },
+  "int_pow": {
+    "source": "evolve/cpp_units/int_pow/unit.cpp",
+    "lines": null,
+    "lang": "cpp",
+    "judge": [
+      "evolve/eval_cpp.py",
+      "int_pow"
+    ],
+    "exports": "def int_pow(base: Int, exp: Int) -> Int\nvar half = int_pow(base, exp // 2)",
+    "imports": "",
+    "notes": "Match the C++ exactly.",
+    "pool": "gepa",
+    "category": "algo"
+  },
+  "gray_code": {
+    "source": "evolve/cpp_units/gray_code/unit.cpp",
+    "lines": null,
+    "lang": "cpp",
+    "judge": [
+      "evolve/eval_cpp.py",
+      "gray_code"
+    ],
+    "exports": "def gray_code(n: Int) -> Int",
+    "imports": "",
+    "notes": "Match the C++ exactly.",
+    "pool": "gepa",
+    "category": "algo"
+  },
+  "reverse_in_place": {
+    "source": "evolve/cpp_units/reverse_in_place/unit.cpp",
+    "lines": null,
+    "lang": "cpp",
+    "judge": [
+      "evolve/eval_cpp.py",
+      "reverse_in_place"
+    ],
+    "exports": "def reverse_in_place(mut v: List[Float64])\nvar i = 0\nvar j = len(v) - 1",
+    "imports": "",
+    "notes": "Match the C++ exactly.",
+    "pool": "gepa",
+    "category": "array"
+  },
+  "range_sum": {
+    "source": "evolve/cpp_units/range_sum/unit.cpp",
+    "lines": null,
+    "lang": "cpp",
+    "judge": [
+      "evolve/eval_cpp.py",
+      "range_sum"
+    ],
+    "exports": "def range_sum(v: List[Int], lo: Int, hi: Int) -> Int\nvar s = 0",
+    "imports": "",
+    "notes": "Match the C++ exactly.",
+    "pool": "gepa",
+    "category": "array"
+  },
+  "Calculator": {
+    "source": "evolve/cpp_units/Calculator/unit.cpp",
+    "lines": null,
+    "lang": "cpp",
+    "judge": [
+      "evolve/eval_cpp.py",
+      "Calculator"
+    ],
+    "exports": "struct Calculator(Copyable, Movable)\nvar acc: Float64\ndef __init__(out self)\ndef add(mut self, x: Float64)\ndef sub(mut self, x: Float64)\ndef mul(mut self, x: Float64)\ndef clear(mut self)\ndef result(self) -> Float64",
+    "imports": "",
+    "notes": "Match the C++ exactly.",
+    "pool": "gepa",
+    "category": "class"
+  },
+  "Thermostat": {
+    "source": "evolve/cpp_units/Thermostat/unit.cpp",
+    "lines": null,
+    "lang": "cpp",
+    "judge": [
+      "evolve/eval_cpp.py",
+      "Thermostat"
+    ],
+    "exports": "struct Thermostat(Copyable, Movable)\nvar setpoint: Float64\nvar current: Float64\ndef __init__(out self, sp: Float64)\ndef adjust(mut self, delta: Float64)\ndef step(mut self)\ndef error(self) -> Float64",
+    "imports": "",
+    "notes": "Match the C++ exactly.",
+    "pool": "gepa",
+    "category": "class"
+  },
+  "parse_bool_checked": {
+    "source": "evolve/cpp_units/parse_bool_checked/unit.cpp",
+    "lines": null,
+    "lang": "cpp",
+    "judge": [
+      "evolve/eval_cpp.py",
+      "parse_bool_checked"
+    ],
+    "exports": "def parse_bool_checked(s: String) raises -> Int",
+    "imports": "",
+    "notes": "Match the C++ exactly.",
+    "pool": "gepa",
+    "category": "error"
+  },
+  "checked_log2": {
+    "source": "evolve/cpp_units/checked_log2/unit.cpp",
+    "lines": null,
+    "lang": "cpp",
+    "judge": [
+      "evolve/eval_cpp.py",
+      "checked_log2"
+    ],
+    "exports": "def checked_log2(x: Float64) raises -> Float64",
+    "imports": "",
+    "notes": "Match the C++ exactly.",
+    "pool": "gepa",
+    "category": "error"
+  },
+  "lookup_default": {
+    "source": "evolve/cpp_units/lookup_default/unit.cpp",
+    "lines": null,
+    "lang": "cpp",
+    "judge": [
+      "evolve/eval_cpp.py",
+      "lookup_default"
+    ],
+    "exports": "def lookup_default(m: Dict[String, Int], key: String, dflt: Int) -> Int",
+    "imports": "",
+    "notes": "Match the C++ exactly.",
+    "pool": "gepa",
+    "category": "map"
+  },
+  "min_value_key": {
+    "source": "evolve/cpp_units/min_value_key/unit.cpp",
+    "lines": null,
+    "lang": "cpp",
+    "judge": [
+      "evolve/eval_cpp.py",
+      "min_value_key"
+    ],
+    "exports": "def min_value_key(keys: List[Int], vals: List[Int]) raises -> Int\nvar m = Dict[Int, Int]()\nvar best_key = keys[0]\nvar best_val = m[keys[0]]",
+    "imports": "",
+    "notes": "Match the C++ exactly.",
+    "pool": "gepa",
+    "category": "map"
+  },
+  "matrix_determinant_3x3": {
+    "source": "evolve/cpp_units/matrix_determinant_3x3/unit.cpp",
+    "lines": null,
+    "lang": "cpp",
+    "judge": [
+      "evolve/eval_cpp.py",
+      "matrix_determinant_3x3"
+    ],
+    "exports": "def det3x3(m: List[List[Float64]]) -> Float64",
+    "imports": "",
+    "notes": "Match the C++ exactly.",
+    "pool": "gepa",
+    "category": "matrix"
+  },
+  "transpose": {
+    "source": "evolve/cpp_units/transpose/unit.cpp",
+    "lines": null,
+    "lang": "cpp",
+    "judge": [
+      "evolve/eval_cpp.py",
+      "transpose"
+    ],
+    "exports": "def transpose(m: List[List[Float64]]) -> List[List[Float64]]\nvar rows = len(m)\nvar cols = len(m[0])\nvar t = List[List[Float64]]()",
+    "imports": "",
+    "notes": "Match the C++ exactly.",
+    "pool": "gepa",
+    "category": "matrix"
+  },
+  "identity_build": {
+    "source": "evolve/cpp_units/identity_build/unit.cpp",
+    "lines": null,
+    "lang": "cpp",
+    "judge": [
+      "evolve/eval_cpp.py",
+      "identity_build"
+    ],
+    "exports": "def identity_build(n: Int) -> List[List[Float64]]\nvar m = List[List[Float64]]()",
+    "imports": "",
+    "notes": "Match the C++ exactly.",
+    "pool": "gepa",
+    "category": "matrix"
+  },
+  "Matrix2": {
+    "source": "evolve/cpp_units/Matrix2/unit.cpp",
+    "lines": null,
+    "lang": "cpp",
+    "judge": [
+      "evolve/eval_cpp.py",
+      "Matrix2"
+    ],
+    "exports": "struct Mat2(Copyable, Movable)\nvar a: Float64\nvar b: Float64\nvar c: Float64\nvar d: Float64\ndef __add__(self, o: Mat2) -> Mat2\ndef __mul__(self, o: Mat2) -> Mat2\ndef det(self) -> Float64",
+    "imports": "",
+    "notes": "Match the C++ exactly.",
+    "pool": "gepa",
+    "category": "operator"
+  },
+  "Interval2": {
+    "source": "evolve/cpp_units/Interval2/unit.cpp",
+    "lines": null,
+    "lang": "cpp",
+    "judge": [
+      "evolve/eval_cpp.py",
+      "Interval2"
+    ],
+    "exports": "struct Interval2(Copyable, Movable)\nvar lo: Float64\nvar hi: Float64\ndef __add__(self, o: Interval2) -> Interval2\ndef __mul__(self, s: Float64) -> Interval2\ndef __eq__(self, o: Interval2) -> Bool\ndef width(self) -> Float64\ndef contains(self, x: Float64) -> Bool\ndef overlaps(self, o: Interval2) -> Bool",
+    "imports": "",
+    "notes": "Match the C++ exactly.",
+    "pool": "gepa",
+    "category": "operator"
+  },
+  "run_length_encode": {
+    "source": "evolve/cpp_units/run_length_encode/unit.cpp",
+    "lines": null,
+    "lang": "cpp",
+    "judge": [
+      "evolve/eval_cpp.py",
+      "run_length_encode"
+    ],
+    "exports": "def run_length_encode(s: String) -> String\nvar n = s.byte_length()\nvar result = String(\"\")\nvar i = 0",
+    "imports": "",
+    "notes": "Match the C++ exactly.",
+    "pool": "gepa",
+    "category": "string"
+  },
+  "count_chars": {
+    "source": "evolve/cpp_units/count_chars/unit.cpp",
+    "lines": null,
+    "lang": "cpp",
+    "judge": [
+      "evolve/eval_cpp.py",
+      "count_chars"
+    ],
+    "exports": "def count_chars(s: String) -> Int",
+    "imports": "",
+    "notes": "Match the C++ exactly.",
+    "pool": "gepa",
+    "category": "string"
+  },
+  "Date": {
+    "source": "evolve/cpp_units/Date/unit.cpp",
+    "lines": null,
+    "lang": "cpp",
+    "judge": [
+      "evolve/eval_cpp.py",
+      "Date"
+    ],
+    "exports": "struct Date(Copyable, Movable)\nvar year: Int\nvar month: Int\nvar day: Int\ndef is_leap(y: Int) -> Bool\ndef day_of_year(d: Date) -> Int\nvar days: List[Int] = [31,28,31,30,31,30,31,31,30,31,30,31]\nvar total = d.day",
+    "imports": "",
+    "notes": "Match the C++ exactly.",
+    "pool": "gepa",
+    "category": "struct"
+  },
+  "Box3": {
+    "source": "evolve/cpp_units/Box3/unit.cpp",
+    "lines": null,
+    "lang": "cpp",
+    "judge": [
+      "evolve/eval_cpp.py",
+      "Box3"
+    ],
+    "exports": "struct Box3(Copyable, Movable)\nvar lx: Float64\nvar ly: Float64\nvar lz: Float64\nvar ux: Float64\nvar uy: Float64\nvar uz: Float64\ndef volume(self) -> Float64\ndef contains(self, x: Float64, y: Float64, z: Float64) -> Bool",
+    "imports": "",
+    "notes": "Match the C++ exactly.",
+    "pool": "gepa",
+    "category": "struct"
+  },
+  "Maybe_generic": {
+    "source": "evolve/cpp_units/Maybe_generic/unit.cpp",
+    "lines": null,
+    "lang": "cpp",
+    "judge": [
+      "evolve/eval_cpp.py",
+      "Maybe_generic"
+    ],
+    "exports": "struct Maybe[dt: DType](Copyable, Movable)\nvar present: Bool\nvar value: Scalar[Self.dt]\ndef get_or(self, fallback: Scalar[Self.dt]) -> Scalar[Self.dt]\ndef has(self) -> Bool",
+    "imports": "",
+    "notes": "Match the C++ exactly.",
+    "pool": "gepa",
+    "category": "template"
+  },
+  "mutual_recursion_even_odd": {
+    "source": "evolve/cpp_units/mutual_recursion_even_odd/unit.cpp",
+    "lines": null,
+    "lang": "cpp",
+    "judge": [
+      "evolve/eval_cpp.py",
+      "mutual_recursion_even_odd"
+    ],
+    "exports": "def is_odd(n: Int) -> Bool\ndef is_even(n: Int) -> Bool",
+    "imports": "",
+    "notes": "Match the C++ exactly.",
+    "pool": "gepa",
+    "category": "recursion"
+  },
+  "power_rec": {
+    "source": "evolve/cpp_units/power_rec/unit.cpp",
+    "lines": null,
+    "lang": "cpp",
+    "judge": [
+      "evolve/eval_cpp.py",
+      "power_rec"
+    ],
+    "exports": "def power_rec(base: Int, exp: Int) -> Int",
+    "imports": "",
+    "notes": "Match the C++ exactly.",
+    "pool": "gepa",
+    "category": "recursion"
+  },
+  "reverse_number_rec": {
+    "source": "evolve/cpp_units/reverse_number_rec/unit.cpp",
+    "lines": null,
+    "lang": "cpp",
+    "judge": [
+      "evolve/eval_cpp.py",
+      "reverse_number_rec"
+    ],
+    "exports": "def rev_helper(n: Int, acc: Int) -> Int\ndef reverse_number_rec(n: Int) -> Int",
+    "imports": "",
+    "notes": "Match the C++ exactly.",
+    "pool": "gepa",
+    "category": "recursion"
+  },
+  "is_power_of_two": {
+    "source": "evolve/cpp_units/is_power_of_two/unit.cpp",
+    "lines": null,
+    "lang": "cpp",
+    "judge": [
+      "evolve/eval_cpp.py",
+      "is_power_of_two"
+    ],
+    "exports": "def is_pow2(n: Int) -> Bool",
+    "imports": "",
+    "notes": "Match the C++ exactly.",
+    "pool": "gepa",
+    "category": "bitops"
+  },
+  "bitwise_abs": {
+    "source": "evolve/cpp_units/bitwise_abs/unit.cpp",
+    "lines": null,
+    "lang": "cpp",
+    "judge": [
+      "evolve/eval_cpp.py",
+      "bitwise_abs"
+    ],
+    "exports": "def bitwise_abs(n: Int) -> Int\nvar mask = n >> 63",
+    "imports": "",
+    "notes": "Match the C++ exactly.",
+    "pool": "gepa",
+    "category": "bitops"
+  },
+  "fraction_reduce_num": {
+    "source": "evolve/cpp_units/fraction_reduce_num/unit.cpp",
+    "lines": null,
+    "lang": "cpp",
+    "judge": [
+      "evolve/eval_cpp.py",
+      "fraction_reduce_num"
+    ],
+    "exports": "def gcd3(a: Int, b: Int) -> Int\nvar x = a\nvar y = b\ndef reduce_num(num: Int, den: Int) -> Int\nvar an = -num if num < 0 else num\nvar ad = -den if den < 0 else den\nvar g = gcd3(an, ad)",
+    "imports": "",
+    "notes": "Match the C++ exactly.",
+    "pool": "gepa",
+    "category": "math"
+  },
+  "factorial_iter": {
+    "source": "evolve/cpp_units/factorial_iter/unit.cpp",
+    "lines": null,
+    "lang": "cpp",
+    "judge": [
+      "evolve/eval_cpp.py",
+      "factorial_iter"
+    ],
+    "exports": "def factorial_iter(n: Int) -> Int\nvar r = 1",
+    "imports": "",
+    "notes": "Match the C++ exactly.",
+    "pool": "gepa",
+    "category": "math"
+  },
+  "clamp_int": {
+    "source": "evolve/cpp_units/clamp_int/unit.cpp",
+    "lines": null,
+    "lang": "cpp",
+    "judge": [
+      "evolve/eval_cpp.py",
+      "clamp_int"
+    ],
+    "exports": "def clamp_int(x: Int, lo: Int, hi: Int) -> Int",
+    "imports": "",
+    "notes": "Match the C++ exactly.",
+    "pool": "gepa",
+    "category": "control"
+  },
+  "dispatch_op": {
+    "source": "evolve/cpp_units/dispatch_op/unit.cpp",
+    "lines": null,
+    "lang": "cpp",
+    "judge": [
+      "evolve/eval_cpp.py",
+      "dispatch_op"
+    ],
+    "exports": "def dispatch_op(op: Int, a: Int, b: Int) -> Int",
+    "imports": "",
+    "notes": "Match the C++ exactly.",
+    "pool": "gepa",
+    "category": "control"
+  },
+  "collatz_steps_capped": {
+    "source": "evolve/cpp_units/collatz_steps_capped/unit.cpp",
+    "lines": null,
+    "lang": "cpp",
+    "judge": [
+      "evolve/eval_cpp.py",
+      "collatz_steps_capped"
+    ],
+    "exports": "def collatz(n: Int, cap: Int) -> Int\nvar x = n\nvar steps = 0",
+    "imports": "",
+    "notes": "Match the C++ exactly.",
+    "pool": "gepa",
+    "category": "control"
+  },
+  "running_apply": {
+    "source": "evolve/cpp_units/running_apply/unit.cpp",
+    "lines": null,
+    "lang": "cpp",
+    "judge": [
+      "evolve/eval_cpp.py",
+      "running_apply"
+    ],
+    "exports": "trait IntFn(Copyable, Movable)\ndef call(self, x: Int) -> Int\nstruct DoubleR(IntFn, Copyable, Movable)\ndef call(self, x: Int) -> Int\ndef running_apply[F: IntFn](f: F, x: Int, n: Int)\nvar cur = x",
+    "imports": "",
+    "notes": "Match the C++ exactly.",
+    "pool": "gepa",
+    "category": "closure"
+  },
+  "scale_then_offset": {
+    "source": "evolve/cpp_units/scale_then_offset/unit.cpp",
+    "lines": null,
+    "lang": "cpp",
+    "judge": [
+      "evolve/eval_cpp.py",
+      "scale_then_offset"
+    ],
+    "exports": "trait FloatFn(Copyable, Movable)\ndef call(self, x: Float64) -> Float64\nstruct ScaleOffset(FloatFn, Copyable, Movable)\nvar s: Float64\nvar o: Float64\ndef call(self, x: Float64) -> Float64\ndef scale_then_offset(s: Float64, o: Float64) -> ScaleOffset",
+    "imports": "",
+    "notes": "Match the C++ exactly.",
+    "pool": "gepa",
+    "category": "closure"
+  },
+  "clamp_functor": {
+    "source": "evolve/cpp_units/clamp_functor/unit.cpp",
+    "lines": null,
+    "lang": "cpp",
+    "judge": [
+      "evolve/eval_cpp.py",
+      "clamp_functor"
+    ],
+    "exports": "trait IntFn(Copyable, Movable)\ndef call(self, x: Int) -> Int\nstruct Clamp(IntFn, Copyable, Movable)\nvar lo: Int\nvar hi: Int\ndef call(self, x: Int) -> Int\ndef make_clamp(lo: Int, hi: Int) -> Clamp",
+    "imports": "",
+    "notes": "Match the C++ exactly.",
+    "pool": "gepa",
+    "category": "closure"
+  },
+  "bump_counter": {
+    "source": "evolve/cpp_units/bump_counter/unit.cpp",
+    "lines": null,
+    "lang": "cpp",
+    "judge": [
+      "evolve/eval_cpp.py",
+      "bump_counter"
+    ],
+    "exports": "def bump_counter(mut counter: Int, times: Int)",
+    "imports": "",
+    "notes": "Match the C++ exactly.",
+    "pool": "gepa",
+    "category": "reference"
+  },
+  "swap_refs": {
+    "source": "evolve/cpp_units/swap_refs/unit.cpp",
+    "lines": null,
+    "lang": "cpp",
+    "judge": [
+      "evolve/eval_cpp.py",
+      "swap_refs"
+    ],
+    "exports": "def swap_refs(mut a: Int, mut b: Int)\nvar t = a",
+    "imports": "",
+    "notes": "Match the C++ exactly.",
+    "pool": "gepa",
+    "category": "reference"
+  },
+  "lookup_grows": {
+    "source": "evolve/cpp_units/lookup_grows/unit.cpp",
+    "lines": null,
+    "lang": "cpp",
+    "judge": [
+      "evolve/eval_cpp.py",
+      "lookup_grows"
+    ],
+    "exports": "def lookup_grows(words: List[String], queries: List[String]) raises -> Int",
+    "imports": "",
+    "notes": "Match the C++ exactly.",
+    "pool": "gepa-train",
+    "category": "map-default"
+  },
+  "stock_after": {
+    "source": "evolve/cpp_units/stock_after/unit.cpp",
+    "lines": null,
+    "lang": "cpp",
+    "judge": [
+      "evolve/eval_cpp.py",
+      "stock_after"
+    ],
+    "exports": "def stock_after(items: List[String], counts: List[Int], ask: List[String]) raises -> Int",
+    "imports": "",
+    "notes": "Match the C++ exactly.",
+    "pool": "gepa-val",
+    "category": "map-default"
+  },
+  "split_minutes": {
+    "source": "evolve/cpp_units/split_minutes/unit.cpp",
+    "lines": null,
+    "lang": "cpp",
+    "judge": [
+      "evolve/eval_cpp.py",
+      "split_minutes"
+    ],
+    "exports": "def split_minutes(total: Int) -> Int  (hours * 1000 + minutes, C++ arithmetic)",
+    "imports": "",
+    "notes": "Match the C++ exactly.",
+    "pool": "gepa-train",
+    "category": "neg-division"
+  },
+  "bucket_index": {
+    "source": "evolve/cpp_units/bucket_index/unit.cpp",
+    "lines": null,
+    "lang": "cpp",
+    "judge": [
+      "evolve/eval_cpp.py",
+      "bucket_index"
+    ],
+    "exports": "def bucket_index(x: Int, width: Int) -> Int",
+    "imports": "",
+    "notes": "Match the C++ exactly.",
+    "pool": "gepa-val",
+    "category": "neg-division"
+  },
+  "Pair_generic": {
+    "source": "evolve/cpp_units/Pair_generic/unit.cpp",
+    "lines": null,
+    "lang": "cpp",
+    "judge": [
+      "evolve/eval_cpp.py",
+      "Pair_generic"
+    ],
+    "exports": "struct Pair[T: ...](Copyable, Movable), built as Pair[Int](3, 1), Pair[Float64](...), Pair[String](\"b\", \"a\"), with methods smaller(self) -> T and swapped(self) -> Pair[T]; fields first and second",
+    "imports": "",
+    "notes": "Match the C++ exactly.",
+    "pool": "gepa-train",
+    "category": "template-bounds"
+  },
+  "max_of3": {
+    "source": "evolve/cpp_units/max_of3/unit.cpp",
+    "lines": null,
+    "lang": "cpp",
+    "judge": [
+      "evolve/eval_cpp.py",
+      "max_of3"
+    ],
+    "exports": "def max_of3[T: ...](a: T, b: T, c: T) -> T  (called as max_of3[Int](...), max_of3[Float64](...), max_of3[String](...))",
+    "imports": "",
+    "notes": "Match the C++ exactly.",
+    "pool": "gepa-val",
+    "category": "template-bounds"
+  },
+  "Stack_generic": {
+    "source": "evolve/cpp_units/Stack_generic/unit.cpp",
+    "lines": null,
+    "lang": "cpp",
+    "judge": [
+      "evolve/eval_cpp.py",
+      "Stack_generic"
+    ],
+    "exports": "struct Stack[T: ...](Copyable, Movable), built as Stack[Int]() and Stack[String](), with mut methods push(x: T) and pop() raises -> T, and size(self) -> Int, top(self) raises -> T",
+    "imports": "",
+    "notes": "Match the C++ exactly.",
+    "pool": "gepa-val",
+    "category": "template-bounds"
+  }
+}

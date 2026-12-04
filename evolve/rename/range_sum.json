@@ -1,0 +1,15 @@
+{
+ "source": "long A(const std::vector<long>& B, long D, long E){\n    long F = 0;\n    for(long G=D;G<=E;G++) F += B[G];\n    return F;\n}",
+ "exports": "def A(B: List[Int], D: Int, E: Int) -> Int\nvar F = 0",
+ "notes": "Match the C++ exactly.",
+ "map": {
+  "A": "range_sum",
+  "B": "v",
+  "D": "lo",
+  "E": "hi",
+  "F": "s",
+  "G": "i"
+ },
+ "parse_errors": [],
+ "unit": "range_sum"
+}

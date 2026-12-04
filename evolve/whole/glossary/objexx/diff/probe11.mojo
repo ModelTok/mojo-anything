@@ -1,0 +1,12 @@
+def main():
+    var s = String("Héllo")
+    var b = s.as_bytes()
+    var t = String(unsafe_from_utf8=b[0:2])
+    print(t.byte_length())
+    var l = List[UInt8]()
+    l.append(72)
+    l.append(105)
+    var u = String(unsafe_from_utf8=Span(l))
+    print(u)
+    var c: Int8 = Int8(-61)
+    print(Int(c), UInt8(c), Int8(UInt8(200)))

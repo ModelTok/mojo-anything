@@ -1,0 +1,17 @@
+{
+ "source": "#include <functional>\nvoid A(function<int(int)> B, int D, int E){\n    int G = D; for(int H = 0; H < E; H++){ G = f(G); printf(\"%d\\n\", G); } }",
+ "exports": "trait IntFn(Copyable, Movable)\ndef call(self, D: Int) -> Int\nstruct DoubleR(IntFn, Copyable, Movable)\ndef call(self, D: Int) -> Int\ndef A[F: IntFn](B: F, D: Int, E: Int)\nvar G = D",
+ "notes": "Match the C++ exactly.",
+ "map": {
+  "A": "running_apply",
+  "B": "f",
+  "D": "x",
+  "E": "n",
+  "G": "cur",
+  "H": "i"
+ },
+ "parse_errors": [
+  "/home/bart/github/mojo-anything/evolve/cpp_units/running_apply/unit.cpp:2:20: error: no template named 'function'"
+ ],
+ "unit": "running_apply"
+}

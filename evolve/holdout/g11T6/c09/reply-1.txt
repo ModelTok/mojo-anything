@@ -1,0 +1,23 @@
+#### FILE is_power_of_two.mojo
+def is_pow2(n: Int) -> Bool:
+    return n > 0 and (n & (n - 1)) == 0
+
+#### FILE bitwise_abs.mojo
+def bitwise_abs(n: Int) -> Int:
+    var mask = n >> 63
+    return (n + mask) ^ mask
+
+#### FILE fraction_reduce_num.mojo
+def gcd3(a: Int, b: Int) -> Int:
+    var x = a
+    var y = b
+    while y != 0:
+        var t = y
+        y = x % y
+        x = t
+    return x
+def reduce_num(num: Int, den: Int) -> Int:
+    var an = -num if num < 0 else num
+    var ad = -den if den < 0 else den
+    var g = gcd3(an, ad)
+    return num if g == 0 else num // g

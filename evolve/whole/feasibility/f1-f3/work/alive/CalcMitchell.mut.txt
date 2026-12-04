@@ -1,0 +1,30 @@
+
+----------------------------------------
+declare double @pow(noundef double, noundef double)
+
+define double @ep_CalcMitchell(double noundef %#0, double noundef %#1) {
+#2:
+  %#3 = call double @pow(noundef double noundef %#0, noundef double 6e-01)
+  %#4 = fmul double %#3, 8.6e+00
+  %#5 = call double @pow(noundef double noundef %#1, noundef double 4e-01)
+  %#6 = fdiv double %#4, %#5
+  ret double %#6
+}
+=>
+declare double @pow(double, double)
+
+define double @ep_CalcMitchell(double noundef %#0, double noundef %#1) {
+#2:
+  %#3 = call double @pow(double noundef %#0, double 6e-01)
+  %#4 = fmul double %#3, 8.6e+00
+  %#5 = call double @pow(double noundef %#1, double 4e-01)
+  %#6 = fsub double %#4, %#5
+  ret double %#6
+}
+ERROR: Timeout
+
+Summary:
+  0 correct transformations
+  0 incorrect transformations
+  1 failed-to-prove transformations
+  0 Alive2 errors

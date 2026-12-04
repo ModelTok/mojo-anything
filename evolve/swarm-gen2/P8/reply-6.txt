@@ -1,0 +1,34 @@
+#### FILE u16.mojo
+def A(B: Int, D: Int, E: Int) -> Int:
+    if B < D:
+        return D
+    if B > E:
+        return E
+    return B
+#### FILE u17.mojo
+def A(B: Int, D: Int, E: Int) -> Int:
+    if B == 0:
+        return D + E
+    if B == 1:
+        return D - E
+    if B == 2:
+        return D * E
+    if B == 3:
+        return D // E if E != 0 else 0
+    return -1
+#### FILE u18.mojo
+def A(B: Int, D: Int) -> Int:
+    var x = B
+    var y = D
+    while y != 0:
+        var E = y
+        y = x % y
+        x = E
+    return x
+def F(G: Int, H: Int) -> Int:
+    var an = -G if G < 0 else G
+    var ad = -H if H < 0 else H
+    var I = A(an, ad)
+    if I == 0:
+        return G
+    return G // I

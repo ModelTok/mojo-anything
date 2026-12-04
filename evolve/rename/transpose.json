@@ -1,0 +1,16 @@
+{
+ "source": "std::vector<std::vector<double>> A(const std::vector<std::vector<double>>& B){\n    int D = (int)B.size();\n    int E = (int)B[0].size();\n    std::vector<std::vector<double>> F(E, std::vector<double>(D, 0.0));\n    for (int G = 0; G < D; ++G)\n        for (int H = 0; H < E; ++H)\n            F[H][G] = B[G][H];\n    return F;\n}",
+ "exports": "def A(B: List[List[Float64]]) -> List[List[Float64]]\nvar D = len(B)\nvar E = len(B[0])\nvar F = List[List[Float64]]()",
+ "notes": "Match the C++ exactly.",
+ "map": {
+  "A": "transpose",
+  "B": "m",
+  "D": "rows",
+  "E": "cols",
+  "F": "t",
+  "G": "i",
+  "H": "j"
+ },
+ "parse_errors": [],
+ "unit": "transpose"
+}

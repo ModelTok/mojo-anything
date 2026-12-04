@@ -1,0 +1,100 @@
+#### FILE mcp_prompts.mojo
+from mojo_anything.json import Value, parse_json
+from mojo_anything.json_text import write_string
+from mojo_anything.skill_files import skill_file_text
+
+def body(markdown: String) -> String:
+    if markdown.startswith("---\n"):
+        var rest = markdown[4:]
+        var idx = rest.find("\n---\n")
+        if idx != -1:
+            return String(rest[idx+6:].strip())
+    return String(markdown.strip())
+
+def list() raises -> String:
+    return '{"prompts": [{"name": "port_unit", "title": "Port one unit to Mojo", "description": "Port one unit of a repository to Mojo: analyze, bridge, record, port it in port.mojo, build, diff, shadow, gate.", "arguments": [{"name": "path", "description": "Repository root.", "required": true}, {"name": "unit", "description": "Unit id from analyze; the best first port from `start_here` when omitted.", "required": false}]}, {"name": "port_whole_app", "title": "Port a whole app to Mojo", "description": "Rewrite a whole app (CLI, server or library) as a pure Mojo app: grill the decisions, record the app, put a Mojo front door in mojo/app, port every unit, lift.", "arguments": [{"name": "path", "description": "Repository root.", "required": true}]}]}'
+
+def get(name: String, arguments_json: String) raises -> String:
+    var v = parse_json(arguments_json)
+    var path = ""
+    var unit = ""
+    if v.is_object():
+        var obj = v.object()
+        if "path" in obj:
+            var p = obj["path"]
+            if p.is_string():
+                path = p.string()
+        if "unit" in obj:
+            var u = obj["unit"]
+            if u.is_string():
+                unit = u.string()
+    
+    if path == "":
+        raise Error("prompt `" + name + "` needs the `path` argument")
+    
+    var description = ""
+    var text = ""
+    if name == "port_unit":
+        description = "Port one unit to Mojo"
+        if unit != "":
+            text = "Port the unit `" + unit + "` of the repository at " + path + " to Mojo with mojo-anything."
+        else:
+            text = "Port one unit of the repository at " + path + " to Mojo with mojo-anything: run analyze on it first and take the best first port from `start_here`."
+        var skill = skill_file_text("SKILL.md")
+        text = body(skill) + "\n\n---\n\nFollow the guide above. " + text + " Call the port done only when gate passes."
+    elif name == "port_whole_app":
+        description = "Port a whole app to Mojo"
+        var skill = skill_file_text("SKILL.md")
+        var whole = skill_file_text("whole-app.md")
+        text = body(whole) + "\n\n---\n\nEach unit goes through the per-unit loop:\n\n" + body(skill) + "\n\n---\n\nFollow the guides above. Rewrite the app at " + path + " as a pure Mojo app with mojo-anything, keeping the original only as reference."
+    else:
+        raise Error("unknown prompt `" + name + "`")
+    
+    var text_json = write_string(text)
+    return '{"description": "' + description + '", "messages": [{"role": "user", "content": {"type": "text", "text": ' + text_json + '}}]}'
+
+#### FILE codegen_py.mojo
+def rust_literal(default: String) -> Optional[String]:
+    var d = default.strip()
+    if d == "True" or d == "true": return Some("true")
+    if d == "False" or d == "false": return Some("false")
+    if d == "None": return None
+    var digits = d.replace("_", "")
+    if digits.find(".") == -1 and digits.find("e") == -1:
+        var ok = True
+        for c in digits:
+            if not (c >= "0" and c <= "9"):
+                ok = False
+                break
+        if ok: return Some(digits)
+    if digits.find(".") != -1 or digits.find("e") != -1:
+        if digits.find(".") != -1: return Some(digits)
+        else: return Some(digits + "_f64")
+    if d.startswith('"') or d.startswith("'"):
+        var inner = d[1..d.byte_length()-1]
+        if inner.find('\\') == -1 and inner.find('"') == -1 and inner.find('\'') == -1:
+            return Some("String::from(\"" + inner + "\")")
+    return None
+
+#### FILE codegen_batch.mojo
+struct Batch(Copyable, Movable) with fields function: String, param: String
+
+def parse_batch(spec: String) -> Optional[Batch]:
+    var idx = spec.find(":")
+    if idx == -1: return None
+    var func = spec[..idx].strip()
+    var param = spec[idx+1..].strip()
+    return Batch(func, param)
+
+def pascal(name: String) -> String:
+    var out = ""
+    var up = True
+    for c in name:
+        if c == "_" or c == "-":
+            up = True
+        elif up:
+            out = out + c.to_uppercase()
+            up = False
+        else:
+            out = out + c
+    return out

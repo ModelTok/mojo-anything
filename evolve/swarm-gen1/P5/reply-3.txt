@@ -1,0 +1,21 @@
+#### FILE u7.mojo
+struct A(Copyable, Movable):
+    var B: Float64
+    var D: Float64
+    var E: Float64
+    var F: Float64
+    var G: Float64
+    var H: Float64
+
+    def __init__(out self, I: Float64, J: Float64, K: Float64, L: Float64, M: Float64, N: Float64):
+        self.B = I
+        self.D = J
+        self.E = K
+        self.F = L
+        self.G = M
+        self.H = N
+
+    def O(self) -> Float64:
+        return (self.F - self.B) * (self.G - self.D) * (self.H - self.E)
+
+    def P(self, Q: Float

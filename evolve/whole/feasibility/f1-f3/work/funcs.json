@@ -1,0 +1,182 @@
+[
+ {
+  "id": "F6358",
+  "name": "InterpSw",
+  "cpp": "EnergyPlus::Window::InterpSw",
+  "decl": "def Window__InterpSw(var p_SwitchFac: Float64, var p_A: Float64, var p_B: Float64) raises -> Float64:",
+  "raises": true,
+  "nargs": 3,
+  "ret": "double"
+ },
+ {
+  "id": "F5162",
+  "name": "CalcTransMTActualEnthalpyChange",
+  "cpp": "EnergyPlus::RefrigeratedCase::CalcTransMTActualEnthalpyChange",
+  "decl": "def RefrigeratedCase__CalcTransMTActualEnthalpyChange(var p_hCompInHP: Float64, var p_hGasCoolerOut: Float64, var p_delHSubcoolerDis: Float64) raises -> Float64:",
+  "raises": true,
+  "nargs": 3,
+  "ret": "double"
+ },
+ {
+  "id": "F3163",
+  "name": "air_dynamic_viscosity",
+  "cpp": "EnergyPlus::AirflowNetwork::air_dynamic_viscosity",
+  "decl": "def AirflowNetwork__air_dynamic_viscosity(var p_T: Float64) raises -> Float64:",
+  "raises": true,
+  "nargs": 1,
+  "ret": "double"
+ },
+ {
+  "id": "F4965",
+  "name": "Fahrenheit2Celsius",
+  "cpp": "EnergyPlus::EIRPlantLoopHeatPumps::Fahrenheit2Celsius",
+  "decl": "def EIRPlantLoopHeatPumps__Fahrenheit2Celsius(var p_F: Float64) raises -> Float64:",
+  "raises": true,
+  "nargs": 1,
+  "ret": "double"
+ },
+ {
+  "id": "F6255",
+  "name": "FRA",
+  "cpp": "EnergyPlus::WindowEquivalentLayer::FRA",
+  "decl": "def WindowEquivalentLayer__FRA(var p_TM: Float64, var p_T: Float64, var p_DT: Float64, var p_AK: Float64, var p_BK: Float64, var p_CK: Float64, var p_ACP: Float64, var p_BCP: Float64, var p_CCP: Float64, var p_AVISC: Float64, var p_BVISC: Float64, var p_CVISC: Float64, var p_RHOGAS: Float64) raises -> Float64:",
+  "raises": true,
+  "nargs": 13,
+  "ret": "double"
+ },
+ {
+  "id": "F5678",
+  "name": "MakeUpWaterVolFunct",
+  "cpp": "EnergyPlus::SwimmingPool::MakeUpWaterVolFunct",
+  "decl": "def SwimmingPool__MakeUpWaterVolFunct(var p_MakeUpWaterMass: Float64, var p_Density: Float64) raises -> Float64:",
+  "raises": true,
+  "nargs": 2,
+  "ret": "double"
+ },
+ {
+  "id": "F6246",
+  "name": "VB_SLAT_RADIUS_RATIO",
+  "cpp": "EnergyPlus::WindowEquivalentLayer::VB_SLAT_RADIUS_RATIO",
+  "decl": "def WindowEquivalentLayer__VB_SLAT_RADIUS_RATIO(var p_W: Float64, var p_C: Float64) raises -> Float64:",
+  "raises": true,
+  "nargs": 2,
+  "ret": "double"
+ },
+ {
+  "id": "F4721",
+  "name": "WaterConversionFunct",
+  "cpp": "EnergyPlus::OutputReportTabular::WaterConversionFunct",
+  "decl": "def OutputReportTabular__WaterConversionFunct(var p_WaterTotal: Float64, var p_ConversionFactor: Float64) raises -> Float64:",
+  "raises": true,
+  "nargs": 2,
+  "ret": "double"
+ },
+ {
+  "id": "F5348",
+  "name": "interpSetPoint",
+  "cpp": "EnergyPlus::SetPointManager::interpSetPoint",
+  "decl": "def SetPointManager__interpSetPoint(var p_LowVal: Float64, var p_HighVal: Float64, var p_RefVal: Float64, var p_SetptAtLowVal: Float64, var p_SetptAtHighVal: Float64) raises -> Float64:",
+  "raises": true,
+  "nargs": 5,
+  "ret": "double"
+ },
+ {
+  "id": "F3978",
+  "name": "Interp",
+  "cpp": "EnergyPlus::Interp",
+  "decl": "def Interp(var p_Lower: Float64, var p_Upper: Float64, var p_InterpFac: Float64) raises -> Float64:",
+  "raises": true,
+  "nargs": 3,
+  "ret": "double"
+ },
+ {
+  "id": "F5097",
+  "name": "PsyHFnTdbW_fast",
+  "cpp": "EnergyPlus::Psychrometrics::PsyHFnTdbW_fast",
+  "decl": "def Psychrometrics__PsyHFnTdbW_fast(var p_TDB: Float64, var p_dW: Float64) raises -> Float64:",
+  "raises": true,
+  "nargs": 2,
+  "ret": "double"
+ },
+ {
+  "id": "F5120",
+  "name": "F7",
+  "cpp": "EnergyPlus::Psychrometrics::F7",
+  "decl": "def Psychrometrics__F7(var p_X: Float64, var p_A0: Float64, var p_A1: Float64, var p_A2: Float64, var p_A3: Float64, var p_A4: Float64, var p_A5: Float64, var p_A6: Float64) raises -> Float64:",
+  "raises": true,
+  "nargs": 8,
+  "ret": "double"
+ },
+ {
+  "id": "F6340",
+  "name": "InterpolateBetweenFourValues",
+  "cpp": "EnergyPlus::Window::InterpolateBetweenFourValues",
+  "decl": "def Window__InterpolateBetweenFourValues(var p_X: Float64, var p_Y: Float64, var p_X1: Float64, var p_X2: Float64, var p_Y1: Float64, var p_Y2: Float64, var p_Fx1y1: Float64, var p_Fx1y2: Float64, var p_Fx2y1: Float64, var p_Fx2y2: Float64) raises -> Float64:",
+  "raises": true,
+  "nargs": 10,
+  "ret": "double"
+ },
+ {
+  "id": "F6339",
+  "name": "InterpolateBetweenTwoValues",
+  "cpp": "EnergyPlus::Window::InterpolateBetweenTwoValues",
+  "decl": "def Window__InterpolateBetweenTwoValues(var p_X: Float64, var p_X0: Float64, var p_X1: Float64, var p_F0: Float64, var p_F1: Float64) raises -> Float64:",
+  "raises": true,
+  "nargs": 5,
+  "ret": "double"
+ },
+ {
+  "id": "F5119",
+  "name": "F6",
+  "cpp": "EnergyPlus::Psychrometrics::F6",
+  "decl": "def Psychrometrics__F6(var p_X: Float64, var p_A0: Float64, var p_A1: Float64, var p_A2: Float64, var p_A3: Float64, var p_A4: Float64, var p_A5: Float64) raises -> Float64:",
+  "raises": true,
+  "nargs": 7,
+  "ret": "double"
+ },
+ {
+  "id": "F3343",
+  "name": "CalcMitchell",
+  "cpp": "EnergyPlus::Convect::CalcMitchell",
+  "decl": "def Convect__CalcMitchell(var p_WindAtZ: Float64, var p_LengthScale: Float64) raises -> Float64:",
+  "raises": true,
+  "nargs": 2,
+  "ret": "double"
+ },
+ {
+  "id": "F5460",
+  "name": "neq",
+  "cpp": "EnergyPlus::SolarShading::neq",
+  "decl": "def SolarShading__neq(var p_a: Float64, var p_b: Float64) raises -> Bool:",
+  "raises": true,
+  "nargs": 2,
+  "ret": "bool"
+ },
+ {
+  "id": "F3977",
+  "name": "epexp",
+  "cpp": "EnergyPlus::General::epexp",
+  "decl": "def General__epexp(var p_numerator: Float64, var p_denominator: Float64) raises -> Float64:",
+  "raises": true,
+  "nargs": 2,
+  "ret": "double"
+ },
+ {
+  "id": "F5781",
+  "name": "CalcSatVapPressFromTempTorr",
+  "cpp": "EnergyPlus::ThermalComfort::CalcSatVapPressFromTempTorr",
+  "decl": "def ThermalComfort__CalcSatVapPressFromTempTorr(var p_Temp: Float64) raises -> Float64:",
+  "raises": true,
+  "nargs": 1,
+  "ret": "double"
+ },
+ {
+  "id": "F3965",
+  "name": "SafeDivide",
+  "cpp": "EnergyPlus::General::SafeDivide",
+  "decl": "def General__SafeDivide(var p_a: Float64, var p_b: Float64) raises -> Float64:",
+  "raises": true,
+  "nargs": 2,
+  "ret": "double"
+ }
+]

@@ -1,0 +1,285 @@
+{
+  "generation": 10,
+  "spent_usd": 0.11465,
+  "trials": [
+    {
+      "trial": "T10",
+      "params": {
+        "model": "minimax/minimax-m3.1-flash",
+        "effort_minimax": "low",
+        "pack_core": true,
+        "pack_lang": true,
+        "short": false,
+        "repair": 2,
+        "mode": "batch",
+        "sort": "price",
+        "cpp_pack": "v1"
+      },
+      "estimate_usd": 0.0063,
+      "skipped": "would pass the generation cap (0.0000 spent, 0.1993 running, of 0.2)"
+    },
+    {
+      "trial": "T5",
+      "params": {
+        "model": "minimax/minimax-m3.1-flash",
+        "effort_minimax": "low",
+        "pack_core": true,
+        "pack_lang": true,
+        "short": true,
+        "repair": 1,
+        "mode": "batch",
+        "sort": "price",
+        "cpp_pack": "v1"
+      },
+      "estimate_usd": 0.0063,
+      "values": [
+        12.0626,
+        0.0017,
+        0.283
+      ],
+      "failed_share": 0.0,
+      "cost_usd": 0.00294,
+      "samples": 1
+    },
+    {
+      "trial": "T1",
+      "params": {
+        "model": "deepseek/deepseek-v4.1-flash",
+        "effort_deepseek": "none",
+        "pack_core": false,
+        "pack_lang": false,
+        "short": true,
+        "repair": 0,
+        "mode": "batch",
+        "sort": "default"
+      },
+      "estimate_usd": 0.0156,
+      "values": [
+        31.9093,
+        0.0013,
+        1.332
+      ],
+      "failed_share": 0.2966,
+      "cost_usd": 0.00224,
+      "samples": 1
+    },
+    {
+      "trial": "T7",
+      "params": {
+        "model": "deepseek/deepseek-v4.1-flash",
+        "effort_deepseek": "none",
+        "pack_core": true,
+        "pack_lang": false,
+        "short": false,
+        "repair": 0,
+        "mode": "single",
+        "sort": "default"
+      },
+      "estimate_usd": 0.0156,
+      "values": [
+        20.2449,
+        0.0009,
+        1.529
+      ],
+      "failed_share": 0.5339,
+      "cost_usd": 0.00159,
+      "samples": 1
+    },
+    {
+      "trial": "T9",
+      "params": {
+        "model": "deepseek/deepseek-v4.1-flash",
+        "effort_deepseek": "none",
+        "pack_core": true,
+        "pack_lang": true,
+        "short": true,
+        "repair": 2,
+        "mode": "batch",
+        "sort": "price",
+        "cpp_pack": "v2"
+      },
+      "estimate_usd": 0.0156,
+      "values": [
+        9.0144,
+        0.0009,
+        1.115
+      ],
+      "failed_share": 0.1356,
+      "cost_usd": 0.00148,
+      "samples": 1
+    },
+    {
+      "trial": "T2",
+      "params": {
+        "model": "deepseek/deepseek-v4.1-flash",
+        "effort_deepseek": "low",
+        "pack_core": false,
+        "pack_lang": true,
+        "short": true,
+        "repair": 1,
+        "mode": "batch",
+        "sort": "price",
+        "cpp_pack": "v2"
+      },
+      "estimate_usd": 0.0156,
+      "values": [
+        10.1915,
+        0.0013,
+        0.283
+      ],
+      "failed_share": 0.0,
+      "cost_usd": 0.00219,
+      "samples": 1
+    },
+    {
+      "trial": "T3",
+      "params": {
+        "model": "tencent/hy4",
+        "effort_hy4": "none",
+        "pack_core": false,
+        "pack_lang": false,
+        "short": false,
+        "repair": 1,
+        "mode": "batch",
+        "sort": "price"
+      },
+      "estimate_usd": 0.0383,
+      "values": [
+        11.5301,
+        0.0063,
+        1.575
+      ],
+      "failed_share": 0.7966,
+      "cost_usd": 0.01067,
+      "samples": 1
+    },
+    {
+      "trial": "T6",
+      "params": {
+        "model": "tencent/hy4",
+        "effort_hy4": "low",
+        "pack_core": false,
+        "pack_lang": true,
+        "short": false,
+        "repair": 1,
+        "mode": "batch",
+        "sort": "price",
+        "cpp_pack": "v2"
+      },
+      "estimate_usd": 0.0383,
+      "values": [
+        8.1569,
+        0.0129,
+        0.0
+      ],
+      "failed_share": 1.0,
+      "cost_usd": 0.02204,
+      "samples": 1
+    },
+    {
+      "trial": "T4",
+      "params": {
+        "model": "deepseek/deepseek-v4.1-flash",
+        "effort_deepseek": "low",
+        "pack_core": false,
+        "pack_lang": false,
+        "short": false,
+        "repair": 2,
+        "mode": "single",
+        "sort": "price"
+      },
+      "estimate_usd": 0.0156,
+      "values": [
+        2.8448,
+        0.0059,
+        0.958
+      ],
+      "failed_share": 0.5763,
+      "cost_usd": 0.00997,
+      "samples": 1
+    },
+    {
+      "trial": "T8",
+      "params": {
+        "model": "tencent/hy4",
+        "effort_hy4": "low",
+        "pack_core": false,
+        "pack_lang": false,
+        "short": false,
+        "repair": 2,
+        "mode": "single",
+        "sort": "price"
+      },
+      "estimate_usd": 0.0383,
+      "values": [
+        3.2985,
+        0.0361,
+        0.0
+      ],
+      "failed_share": 1.0,
+      "cost_usd": 0.06154,
+      "samples": 1
+    }
+  ],
+  "pareto_front": [
+    {
+      "gen": 9,
+      "id": "T4",
+      "params": {
+        "model": "deepseek/deepseek-v4.1-flash",
+        "effort_deepseek": "low",
+        "pack_core": true,
+        "pack_lang": true,
+        "short": true,
+        "repair": 2,
+        "mode": "batch",
+        "sort": "price",
+        "cpp_pack": "v2"
+      },
+      "values": [
+        11.06490806315379,
+        0.0012878109618320612,
+        0.275
+      ]
+    },
+    {
+      "gen": 10,
+      "id": "T2",
+      "params": {
+        "model": "deepseek/deepseek-v4.1-flash",
+        "effort_deepseek": "low",
+        "pack_core": false,
+        "pack_lang": true,
+        "short": true,
+        "repair": 1,
+        "mode": "batch",
+        "sort": "price",
+        "cpp_pack": "v2"
+      },
+      "values": [
+        10.19150209455416,
+        0.0012863855267175573,
+        0.283
+      ]
+    },
+    {
+      "gen": 10,
+      "id": "T5",
+      "params": {
+        "model": "minimax/minimax-m3.1-flash",
+        "pack_core": true,
+        "pack_lang": true,
+        "short": true,
+        "repair": 1,
+        "mode": "batch",
+        "sort": "price",
+        "cpp_pack": "v1"
+      },
+      "values": [
+        12.062615101289135,
+        0.0017240046975924837,
+        0.283
+      ]
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+#### FILE u4.mojo
+def A(B: String, D: String) -> Int:
+    var E = B.byte_length()
+    var F = D.byte_length()
+    var G = List[Int]()
+    var H = List[Int]()
+    for i in range(F + 1):
+        G.append(i)
+        H.append(0)
+    for J in range(1, E + 1):
+        H[0] = J
+        for I in range(1, F + 1):
+            var K = 0 if B.as_bytes()[J - 1] == D.as_bytes()[I - 1] else 1
+            var L = G[I] + 1
+            var M = H[I - 1] + 1
+            var N = G[I - 1] + K
+            var O = L
+            if M < O:
+                O = M
+            if N < O:
+                O = N
+            H[I] = O
+        for I in range(F + 1):
+            G[I] = H[I]
+    return G[F]
+
+#### FILE u5.mojo
+from std.math import sqrt
+
+@fieldwise_init
+struct A(Copyable, Movable):
+    B: Float64
+    D: Float64
+    E: Float64
+    F

@@ -1,0 +1,14 @@
+{
+ "source": "void A(std::vector<double>& B){\n    size_t D = 0;\n    size_t E = B.size() - 1;\n    while (D < E){\n        double F = B[D];\n        B[D] = B[E];\n        B[E] = F;\n        ++D; --E;\n    }\n}",
+ "exports": "def A(mut B: List[Float64])\nvar D = 0\nvar E = len(B) - 1",
+ "notes": "Match the C++ exactly.",
+ "map": {
+  "A": "reverse_in_place",
+  "B": "v",
+  "D": "i",
+  "E": "j",
+  "F": "tmp"
+ },
+ "parse_errors": [],
+ "unit": "reverse_in_place"
+}

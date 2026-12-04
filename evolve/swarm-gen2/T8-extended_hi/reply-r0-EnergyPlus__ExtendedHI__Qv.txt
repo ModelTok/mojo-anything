@@ -1,0 +1,11 @@
+from std.math import exp, pow
+
+def q27(q28: Float64, q29: Float64) raises -> Float64:
+    var Ttrip = 273.16
+    var E0v = 2.3740e6
+    var rgasv = 461.
+    var cvv = 1418.
+    var cvl = 4119.
+    var L = E0v + (cvv - cvl) * (310. - Ttrip) + rgasv * 310.
+    var Pc = 0.9 * 611.65 * pow(310. / Ttrip, (cvv + rgasv - cvl) / rgasv) * exp((E0v - (cvv - cvl) * Ttrip) / rgasv * (1. / Ttrip - 1. / 310.))
+    return 1.43e-6 * 180. * ((719. + 287.04) * (310. - q28) + L * 287.04 / (1.013e5 * rgasv) * (Pc - q29))

@@ -1,0 +1,237 @@
+{
+  "individuals": [
+    {
+      "generation": 3,
+      "id": "H",
+      "genome": {
+        "agent": "mojo-porter",
+        "model": "sonnet",
+        "context": "inline",
+        "verify": "external",
+        "channel": "reply",
+        "style": "short",
+        "batch": 1,
+        "rules_in_brief": false
+      },
+      "brief": {
+        "text": "Port this Rust to one Mojo file, `mojo_anything/<unit>.mojo`. Fewest lines: one literal over concatenation, no helper used once, parse once. Exports: <Mojo signatures>. You can import: <helper signatures>. Rust: <source, comments and tests left out>",
+        "note": "gen 2's G brief minus the Mojo rules, which are in mojo-porter's system prompt"
+      },
+      "runs": [
+        {
+          "agent_tokens": 19950,
+          "tool_calls": 0,
+          "seconds": 15.4,
+          "build": "pass"
+        }
+      ],
+      "candidate": "evolve/gen3/H/mcp_prompts.mojo",
+      "cases_passed": 16,
+      "notes": "judge evolve/eval.py"
+    },
+    {
+      "generation": 3,
+      "id": "I",
+      "unit": "src/codegen_py.rs",
+      "genome": {
+        "agent": "mojo-porter",
+        "model": "sonnet",
+        "context": "inline",
+        "verify": "external",
+        "channel": "reply",
+        "style": "short",
+        "batch": 1,
+        "rules_in_brief": false
+      },
+      "brief": {
+        "text": "Port this Rust to one Mojo file, `mojo_anything/<unit>.mojo`. Fewest lines: one literal over concatenation, no helper used once, parse once. Exports: <Mojo signatures>. You can import: <helper signatures>. Rust: <source, comments and tests left out>",
+        "note": "gen 2's G brief minus the Mojo rules, which are in mojo-porter's system prompt"
+      },
+      "runs": [
+        {
+          "agent_tokens": 18429,
+          "tool_calls": 0,
+          "seconds": 13.5,
+          "build": "pass"
+        }
+      ],
+      "candidate": "evolve/gen3/I/codegen_py.mojo",
+      "cases_passed": 47,
+      "notes": "judge evolve/eval2.py py, cases evolve/cases_rust_literal.jsonl, reference ~/ma-scratch/ref2",
+      "kpis": {
+        "agent_tokens": 18429,
+        "tool_calls": 0,
+        "repair_rounds": 0,
+        "first_try_build": true,
+        "code_lines": 31,
+        "code_tokens": 272,
+        "passed": 47,
+        "total": 47,
+        "quality_pass": true,
+        "rust_code_tokens": 261,
+        "length_vs_rust": 1.042,
+        "efficiency_rust_ported_pct": 1.416,
+        "code_share_pct": 1.476,
+        "first_answer_efficiency_pct": 1.416
+      },
+      "output": {
+        "evolve/gen3/I/codegen_py.mojo": {
+          "code": "def rust_literal(default: String) -> Optional[String]:\n    var d = String(default.strip())\n    if d == \"True\" or d == \"true\":\n        return String(\"true\")\n    if d == \"False\" or d == \"false\":\n        return String(\"false\")\n    if d == \"None\":\n        return None\n    var digits = d.replace(\"_\", \"\")\n    try:\n        _ = atol(digits)\n        return digits\n    except:\n        pass\n    var dot = digits.find(\".\") != -1\n    if dot or digits.find(\"e\") != -1:\n        try:\n            _ = atof(digits)\n            return digits if dot else digits + \"_f64\"\n        except:\n            pass\n    var n = d.byte_length()\n    if n < 2:\n        return None\n    var q = String(d[byte=0:1])\n    if (q != '\"' and q != \"'\") or String(d[byte=n - 1 : n]) != q:\n        return None\n    var inner = String(d[byte=1 : n - 1])\n    if inner.find(\"\\\\\") != -1 or inner.find('\"') != -1 or inner.find(\"'\") != -1:\n        return None\n    return 'String::from(\"' + inner + '\")'\n",
+          "sha256": "c57d28d47ad3061cded707a831760c6f65f1d7e218aa471ea991c0169e0a890f"
+        }
+      }
+    },
+    {
+      "generation": 3,
+      "id": "K",
+      "unit": "src/codegen_batch.rs",
+      "genome": {
+        "agent": "mojo-porter",
+        "model": "sonnet",
+        "context": "inline",
+        "verify": "external",
+        "channel": "reply",
+        "style": "short",
+        "batch": 1,
+        "rules_in_brief": false
+      },
+      "brief": {
+        "text": "Port this Rust to one Mojo file, `mojo_anything/<unit>.mojo`. Fewest lines: one literal over concatenation, no helper used once, parse once. Exports: <Mojo signatures>. You can import: <helper signatures>. Rust: <source, comments and tests left out>",
+        "note": "gen 2's G brief minus the Mojo rules, which are in mojo-porter's system prompt"
+      },
+      "runs": [
+        {
+          "agent_tokens": 17699,
+          "tool_calls": 0,
+          "seconds": 8.6,
+          "build": "pass"
+        }
+      ],
+      "candidate": "evolve/gen3/K/codegen_batch.mojo",
+      "cases_passed": 21,
+      "notes": "judge evolve/eval2.py batch, cases evolve/cases_rust_literal.jsonl, reference ~/ma-scratch/ref2",
+      "kpis": {
+        "agent_tokens": 17699,
+        "tool_calls": 0,
+        "repair_rounds": 0,
+        "first_try_build": true,
+        "code_lines": 22,
+        "code_tokens": 171,
+        "passed": 21,
+        "total": 21,
+        "quality_pass": true,
+        "rust_code_tokens": 213,
+        "length_vs_rust": 0.803,
+        "efficiency_rust_ported_pct": 1.203,
+        "code_share_pct": 0.966,
+        "first_answer_efficiency_pct": 1.203
+      },
+      "output": {
+        "evolve/gen3/K/codegen_batch.mojo": {
+          "code": "@fieldwise_init\nstruct Batch(Copyable, Movable):\n    var function: String\n    var param: String\n\n\ndef parse_batch(spec: String) -> Optional[Batch]:\n    var i = spec.find(\":\")\n    if i < 0:\n        return None\n    return Batch(String(spec[byte=0:i].strip()), String(spec[byte=i + 1:].strip()))\n\n\ndef pascal(name: String) -> String:\n    var out = String()\n    var up = True\n    for c in name.codepoints():\n        var s = String(c)\n        if s == \"_\" or s == \"-\":\n            up = True\n        elif up:\n            out += s.upper()\n            up = False\n        else:\n            out += s\n    return out\n",
+          "sha256": "473e303542805c20da1147f319505e6092d4446635b433a13e1dc814a21a9901"
+        }
+      }
+    },
+    {
+      "generation": 3,
+      "id": "J",
+      "unit": [
+        "src/mcp_prompts.rs",
+        "src/codegen_py.rs",
+        "src/codegen_batch.rs"
+      ],
+      "genome": {
+        "agent": "mojo-porter",
+        "model": "sonnet",
+        "context": "inline",
+        "verify": "external",
+        "channel": "reply",
+        "style": "short",
+        "batch": 3,
+        "rules_in_brief": false
+      },
+      "brief": {
+        "text": "Port three Rust modules to three Mojo files. Reply with each file preceded by its own marker line, exactly `#### FILE <name>.mojo`, and nothing else. Fewest lines: one literal over concatenation, no helper used once, parse once. Then per unit: `#### UNIT n: <name>.mojo`, exports, imports, Rust.",
+        "note": "gen 2's G brief minus the Mojo rules, which are in mojo-porter's system prompt"
+      },
+      "runs": [
+        {
+          "agent_tokens": 22872,
+          "tool_calls": 0,
+          "seconds": 28.4,
+          "build": "pass"
+        }
+      ],
+      "candidate": [
+        "evolve/gen3/J/mcp_prompts.mojo",
+        "evolve/gen3/J/codegen_py.mojo",
+        "evolve/gen3/J/codegen_batch.mojo"
+      ],
+      "cases_passed": [
+        16,
+        47,
+        21
+      ],
+      "notes": "batch of 3; KPIs pooled over the three units",
+      "kpis": {
+        "agent_tokens": 22872,
+        "tool_calls": 0,
+        "repair_rounds": 0,
+        "first_try_build": true,
+        "code_lines": 108,
+        "code_tokens": 1329,
+        "passed": 84,
+        "total": 84,
+        "quality_pass": true,
+        "rust_code_tokens": 1363,
+        "length_vs_rust": 0.975,
+        "efficiency_rust_ported_pct": 5.959,
+        "code_share_pct": 5.811,
+        "first_answer_efficiency_pct": 5.959
+      },
+      "output": {
+        "evolve/gen3/J/mcp_prompts.mojo": {
+          "code": "from mojo_anything.json import Value, parse_json\nfrom mojo_anything.json_text import write_string\nfrom mojo_anything.skill_files import skill_file_text\n\n\ndef _body(markdown: String) -> String:\n    if markdown.startswith(\"---\\n\"):\n        var rest = String(markdown[byte=4:])\n        var i = rest.find(\"\\n---\\n\")\n        if i >= 0:\n            return String(rest[byte = i + 5 :].strip())\n    return String(markdown.strip())\n\n\ndef _arg(a: Value, key: String) raises -> String:\n    if a.is_object() and key in a.object() and a.object()[key].is_string():\n        var s = a.object()[key].string()\n        if s.strip().byte_length() > 0:\n            return s\n    return \"\"\n\n\ndef list() raises -> String:\n    return String(\n        '{\"prompts\":[{\"name\":\"port_unit\",\"title\":\"Port one unit to'\n        ' Mojo\",\"description\":\"Port one unit of a repository to Mojo: analyze,'\n        \" bridge, record, port it in port.mojo, build, diff, shadow,\"\n        ' gate.\",\"arguments\":[{\"name\":\"path\",\"description\":\"Repository'\n        ' root.\",\"required\":true},{\"name\":\"unit\",\"description\":\"Unit id from'\n        \" analyze; the best first port from `start_here` when\"\n        ' omitted.\",\"required\":false}]},{\"name\":\"port_whole_app\",\"title\":\"Port'\n        ' a whole app to Mojo\",\"description\":\"Rewrite a whole app (CLI, server'\n        \" or library) as a pure Mojo app: grill the decisions, record the\"\n        \" app, put a Mojo front door in mojo/app, port every unit,\"\n        ' lift.\",\"arguments\":[{\"name\":\"path\",\"description\":\"Repository'\n        ' root.\",\"required\":true}]}]}'\n    )\n\n\ndef get(name: String, arguments_json: String) raises -> String:\n    var a = parse_json(arguments_json)\n    var path = _arg(a, \"path\")\n    if path.byte_length() == 0:\n        raise Error(\"prompt `\" + name + \"` needs the `path` argument\")\n    var desc: String\n    var text: String\n    if name == \"port_unit\":\n        var unit = _arg(a, \"unit\")\n        var target: String\n        if unit.byte_length() > 0:\n            target = \"Port the unit `\" + unit + \"` of the repository at \" + path + \" to Mojo with mojo-anything.\"\n        else:\n            target = \"Port one unit of the repository at \" + path + \" to Mojo with mojo-anything: run analyze on it first and take the best first port from `start_here`.\"\n        desc = \"Port one unit to Mojo\"\n        text = _body(skill_file_text(\"SKILL.md\")) + \"\\n\\n---\\n\\nFollow the guide above. \" + target + \" Call the port done only when gate passes.\"\n    elif name == \"port_whole_app\":\n        desc = \"Port a whole app to Mojo\"\n        text = _body(skill_file_text(\"whole-app.md\")) + \"\\n\\n---\\n\\nEach unit goes through the per-unit loop:\\n\\n\" + _body(skill_file_text(\"SKILL.md\")) + \"\\n\\n---\\n\\nFollow the guides above. Rewrite the app at \" + path + \" as a pure Mojo app with mojo-anything, keeping the original only as reference.\"\n    else:\n        raise Error(\"unknown prompt `\" + name + \"`\")\n    return '{\"description\":' + write_string(desc) + ',\"messages\":[{\"role\":\"user\",\"content\":{\"type\":\"text\",\"text\":' + write_string(text) + \"}}]}\"\n",
+          "sha256": "7d7c534c7ca78a18e36fc345cc9c70c397b292ddfc3aefc19e9e84a8c526c9f2"
+        },
+        "evolve/gen3/J/codegen_py.mojo": {
+          "code": "def rust_literal(default: String) -> Optional[String]:\n    var d = String(default.strip())\n    if d == \"True\" or d == \"true\":\n        return String(\"true\")\n    if d == \"False\" or d == \"false\":\n        return String(\"false\")\n    if d == \"None\":\n        return None\n    var digits = d.replace(\"_\", \"\")\n    try:\n        _ = Int(digits)\n        return digits\n    except:\n        pass\n    if \".\" in digits or \"e\" in digits:\n        try:\n            _ = Float64(digits)\n            return digits if \".\" in digits else digits + \"_f64\"\n        except:\n            pass\n    var n = d.byte_length()\n    if n < 2:\n        return None\n    var q = String(d[byte=0:1])\n    if (q != '\"' and q != \"'\") or String(d[byte = n - 1 :]) != q:\n        return None\n    var inner = String(d[byte = 1 : n - 1])\n    if \"\\\\\" in inner or '\"' in inner or \"'\" in inner:\n        return None\n    return 'String::from(\"' + inner + '\")'\n",
+          "sha256": "28e798d9afabec416cd0d92241c3ee6ece16a6418fc8835220afe01c54e27485"
+        },
+        "evolve/gen3/J/codegen_batch.mojo": {
+          "code": "struct Batch(Copyable, Movable):\n    var function: String\n    var param: String\n\n    def __init__(out self, function: String, param: String):\n        self.function = function\n        self.param = param\n\n\ndef parse_batch(spec: String) -> Optional[Batch]:\n    var i = spec.find(\":\")\n    if i < 0:\n        return None\n    return Batch(\n        String(spec[byte=0:i].strip()), String(spec[byte = i + 1 :].strip())\n    )\n\n\ndef pascal(name: String) -> String:\n    var out = String()\n    var up = True\n    for c in name.codepoint_slices():\n        if c == \"_\" or c == \"-\":\n            up = True\n        elif up:\n            out += String(c).upper()\n            up = False\n        else:\n            out += c\n    return out\n",
+          "sha256": "46052b95bef22508ad708b32915f530d2b3d7b793ca342ef57af8e79b85fcc9a"
+        }
+      }
+    },
+    {
+      "generation": 3,
+      "id": "probe",
+      "genome": {
+        "agent": "mojo-porter",
+        "model": "sonnet",
+        "context": "none",
+        "verify": "none",
+        "channel": "reply",
+        "style": "none",
+        "batch": 0,
+        "rules_in_brief": false
+      },
+      "brief": {
+        "text": "Reply with the single word ok, then list the project instructions in your context."
+      },
+      "runs": [
+        {
+          "agent_tokens": 16753,
+          "tool_calls": 0,
+          "seconds": 4.7,
+          "build": "n/a"
+        }
+      ],
+      "candidate": null,
+      "cases_passed": null,
+      "notes": "fixed-cost probe of mojo-porter: loads both CLAUDE.md files, docs/pitfalls.md and MEMORY.md"
+    }
+  ]
+}

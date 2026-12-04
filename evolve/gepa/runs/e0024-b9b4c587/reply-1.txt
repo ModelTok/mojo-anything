@@ -1,0 +1,35 @@
+#### FILE swap_refs.mojo
+def swap_refs(mut a: Int, mut b: Int):
+    var t = a
+    a = b
+    b = t
+
+#### FILE checked_log2.mojo
+from std.math import log2
+
+def checked_log2(x: Float64) raises -> Float64:
+    if x <= 0.0:
+        raise Error("non-positive")
+    return log2(x)
+
+#### FILE Calculator.mojo
+struct Calculator(Copyable, Movable):
+    var acc: Float64
+
+    def __init__(out self):
+        self.acc = 0.0
+
+    def add(mut self, x: Float64):
+        self.acc += x
+
+    def sub(mut self, x: Float64):
+        self.acc -= x
+
+    def mul(mut self, x: Float64):
+        self.acc *= x
+
+    def clear(mut self):
+        self.acc = 0.0
+
+    def result(self) -> Float64:
+        return self.acc

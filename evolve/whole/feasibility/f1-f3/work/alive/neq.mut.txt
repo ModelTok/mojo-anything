@@ -1,0 +1,43 @@
+
+----------------------------------------
+define i1 @ep_neq(double noundef %#0, double noundef %#1) zeroext {
+#2:
+  %#3 = fsub double noundef %#0, noundef %#1
+  %#4 = fabs double %#3
+  assume_welldefined double %#4
+  %#5 = fcmp ogt double %#4, 2e+00
+  ret i1 %#5
+}
+=>
+define i1 @ep_neq(double noundef %#0, double noundef %#1) {
+#2:
+  %#3 = fadd double noundef %#0, noundef %#1
+  %#4 = fabs double %#3
+  %#5 = fcmp ogt double %#4, 2e+00
+  ret i1 %#5
+}
+Transformation doesn't verify!
+
+ERROR: Value mismatch
+
+Example:
+double noundef %#0 = #x3ffe000000000000 (1.875e+00)
+double noundef %#1 = #xc001000000000008 (-2.1250000000000036e+00)
+
+Source:
+double %#3 = #x4010000000000004 (4.0000000000000036e+00)
+double %#4 = #x4010000000000004 (4.0000000000000036e+00)
+i1 %#5 = #x1 (1)
+
+Target:
+double %#3 = #xbfd0000000000040 (-2.5000000000000355e-01)
+double %#4 = #x3fd0000000000040 (2.5000000000000355e-01)
+i1 %#5 = #x0 (0)
+Source value: #x1 (1)
+Target value: #x0 (0)
+
+Summary:
+  0 correct transformations
+  1 incorrect transformations
+  0 failed-to-prove transformations
+  0 Alive2 errors

@@ -1,0 +1,1 @@
+"def bucket_index(x: Int, width: Int) -> Int:\n    var b = x // width\n    var r = x % width\n    if x < 0 and r != 0:\n        b = b\n    var rr = r\n    if rr < 0:\n        rr = -rr\n    return b * 10 + rr\n"

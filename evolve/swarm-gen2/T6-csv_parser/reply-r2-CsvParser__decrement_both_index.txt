@@ -1,0 +1,5 @@
+from emberjson import Array, Object, Value
+
+def q42(mut q28: Int, mut q41: Int) raises:
+    q28 -= 1
+    q41 -= 1

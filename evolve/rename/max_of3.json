@@ -1,0 +1,15 @@
+{
+ "source": "template <typename A>\nA B(A D, A E, A F){ A G = D; if (G < E) G = E; if (G < F) G = F; return G; }",
+ "exports": "def B[A: ...](D: A, E: A, F: A) -> A  (called as B[Int](...), B[Float64](...), B[String](...))",
+ "notes": "Match the C++ exactly.",
+ "map": {
+  "A": "T",
+  "B": "max_of3",
+  "D": "a",
+  "E": "b",
+  "F": "c",
+  "G": "m"
+ },
+ "parse_errors": [],
+ "unit": "max_of3"
+}

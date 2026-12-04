@@ -1,0 +1,2664 @@
+{
+  "individuals": [
+    {
+      "generation": 0,
+      "id": "c01",
+      "unit": "binary_search+int_pow+gray_code",
+      "genome": {
+        "agent": "openrouter",
+        "model": "deepseek/deepseek-v4.1-flash",
+        "context": "inline",
+        "verify": "external",
+        "channel": "reply",
+        "style": "short",
+        "batch": 3,
+        "rules_in_brief": false,
+        "rules": true,
+        "short_rules": false,
+        "pack_core": true,
+        "pack_lang": true,
+        "packs": [
+          {
+            "name": "mojo-core.md",
+            "sha256": "e336e8fd1d1d3a8e"
+          },
+          {
+            "name": "from-cpp.md",
+            "sha256": "b7a12826b3a3be81"
+          }
+        ],
+        "effort": "low",
+        "repair": 1,
+        "max_tokens": 8000,
+        "structured": false,
+        "budget_usd": 0.005,
+        "settings_sent": {
+          "temperature": 0.0,
+          "seed": 0
+        },
+        "settings_ignored": [],
+        "provider": {
+          "max_price": null,
+          "sort": "price"
+        }
+      },
+      "brief": {
+        "system": {
+          "cpp": "You translate code to Mojo 1.2. Reply with the code only: no prose, no markdown fence, no comments, no docstrings, and no note after the code.\n\nMojo 1.2 rules:\n- Functions are `def`; type aliases are `comptime`. No f-strings: build text with `+`.\n- No `len()` on a `String`: use `s.byte_length()`. `String(s[byte=a:b])` slices bytes; `s.find(x)` is -1 when absent; `String(s.strip())`.\n- A `List` is not implicitly copyable: use `.copy()` or move with `^`; build lists with `append`.\n- `--Werror` rejects a variable assigned and then overwritten before use: declare `var x: String`.\n- `raise Error(\"...\")` for errors; bind an error before raising a call result (`var e = f(); raise e^`).\n\nFewest lines: one literal over concatenation, no helper used once, parse inputs once.\n\nMore Mojo 1.2 facts (older Mojo differs; follow these):\n- `fn`, `let`, `inout` and `borrowed` are removed: use `def`, `var`, `mut`, and `out self` in `__init__`.\n- `List`, `Dict`, `Optional` and `String` are built in: import nothing for them (there is no `collections` or `string` module to import). Maths: `from std.math import sqrt`.\n- A struct used in a List or Optional is `struct Name(Copyable, Movable):`; `@fieldwise_init` above it gives the constructor that sets every field in order, or write `def __init__(out self, ...)`.\n- Strings: `String(s[byte=a:b])` slices bytes and aborts if a or b falls inside a multi-byte character; compare single bytes with `s.as_bytes()[i]`; `s.split(\";\")` gives slices, wrap each in `String(...)`; `for c in s.codepoints(): String(c)` walks characters; `atol(s)` parses an Int and raises if it cannot.\n- Optional: `return None` or return the value itself; test with `if not x:`; read with `x.value()`; take a struct out with `x.value().copy()`.\n- A function that can raise says `raises`; catch with `try:` / `except:` (or `except e:`).\n- Return a local List or Dict with `^` (`return out^`).\n- `mojo build --Werror` refuses a variable assigned and never read: drop it, or assign to `_`.\n\nC++ to Mojo 1.2:\n- A class or struct becomes `struct Name(Copyable, Movable):` with typed `var` fields; a constructor that only sets fields becomes `@fieldwise_init`, otherwise `def __init__(out self, ...)`.\n- A `const` method takes `self`; a method that changes fields takes `mut self`.\n- `throw X(\"msg\")` becomes `raise Error(\"msg\")`, and the function says `raises`; a `catch` becomes `except:`.\n- `int`, `long`, `size_t` become `Int`; `double` becomes `Float64`; `bool` becomes `Bool`; `std::string` becomes `String`; a `char` comparison compares bytes (`s.as_bytes()[i]`).\n- `std::vector<T>` becomes `List[T]` (`len(v)`, `v.append(x)`, `List[Int](length=n, fill=0)`); `std::map<K, V>` becomes `Dict[K, V]` (`m.get(k, default)`).\n- A non-const reference parameter `T&` becomes `mut v: T`; `const T&` becomes a plain parameter.\n- Operator overloads become dunders (`operator+` is `__add__`, `operator==` is `__eq__`); a template becomes a parameter list (`def f[T: Copyable & Movable](x: T)`).\n- `printf` and `std::cout` output in the original is the caller's business: port the functions, not the printing.\n\nExample. C++:\nstruct Account {\n    std::string owner; double balance;\n    Account(std::string o, double b) : owner(o), balance(b) {}\n    double withdraw(double x) { if (x > balance) throw std::runtime_error(\"insufficient\"); balance -= x; return balance; }\n};\nint count_words(const std::string& s) {\n    int n = 0; bool in = false;\n    for (char c : s) { if (c == ' ') in = false; else if (!in) { in = true; n++; } }\n    return n;\n}\nstd::map<std::string, int> tally(const std::vector<std::string>& xs) {\n    std::map<std::string, int> m; for (auto& x : xs) m[x]++; return m;\n}\nvoid scale(std::vector<double>& v, double k) { for (auto& x : v) x *= k; }\n\nMojo 1.2:\n@fieldwise_init\nstruct Account(Copyable, Movable):\n    var owner: String\n    var balance: Float64\n\n    def withdraw(mut self, x: Float64) raises -> Float64:\n        if x > self.balance:\n            raise Error(\"insufficient\")\n        self.balance -= x\n        return self.balance\n\n\ndef count_words(s: String) -> Int:\n    var n = 0\n    var inside = False\n    for b in s.as_bytes():\n        if b == 32:\n            inside = False\n        elif not inside:\n            inside = True\n            n += 1\n    return n\n\n\ndef tally(xs: List[String]) -> Dict[String, Int]:\n    var m = Dict[String, Int]()\n    for x in xs:\n        m[x] = m.get(x, 0) + 1\n    return m^\n\n\ndef scale(mut v: List[Float64], k: Float64):\n    for i in range(len(v)):\n        v[i] *= k"
+        },
+        "user": [
+          "Port these 3 C++ modules to 3 Mojo files. Reply with each file preceded by its own marker line, exactly `#### FILE <name>.mojo`, and nothing else.\n\n#### UNIT 1: binary_search.mojo\n\nExports:\ndef binary_search(arr: List[Int], target: Int) -> Int\nvar lo = 0\nvar hi = len(arr) - 1\n\nMatch the C++ exactly.\n\nC++:\nlong binary_search(const std::vector<long>& arr, long target){\n  long lo=0, hi=(long)arr.size()-1;\n  while(lo<=hi){\n    long mid=lo+(hi-lo)/2;\n    if(arr[mid]==target) return mid;\n    else if(arr[mid]<target) lo=mid+1;\n    else hi=mid-1;\n  }\n  return -1;\n}\n\n#### UNIT 2: int_pow.mojo\n\nExports:\ndef int_pow(base: Int, exp: Int) -> Int\nvar half = int_pow(base, exp // 2)\n\nMatch the C++ exactly.\n\nC++:\nlong int_pow(long base, long exp){\n  if(exp==0) return 1;\n  long half=int_pow(base, exp/2);\n  if(exp%2==0) return half*half;\n  return half*half*base;\n}\n\n#### UNIT 3: gray_code.mojo\n\nExports:\ndef gray_code(n: Int) -> Int\n\nMatch the C++ exactly.\n\nC++:\nlong gray_code(long n){ return n ^ (n >> 1); }"
+        ]
+      },
+      "runs": [
+        {
+          "agent_tokens": 1924,
+          "tool_calls": 0,
+          "seconds": 1.0,
+          "build": "pass",
+          "stop_reason": "stop",
+          "usage": {
+            "prompt": 1716,
+            "completion": 208,
+            "cached": 1408,
+            "cache_write": 0,
+            "reasoning": 1,
+            "cost_usd": 0.000158988,
+            "provider": "Wafer",
+            "model": "deepseek/deepseek-v4.1-flash"
+          },
+          "units": [
+            "binary_search",
+            "int_pow",
+            "gray_code"
+          ],
+          "lang": "cpp"
+        }
+      ],
+      "candidate": [
+        "evolve/holdout/g11T10/c01/binary_search.mojo",
+        "evolve/holdout/g11T10/c01/int_pow.mojo",
+        "evolve/holdout/g11T10/c01/gray_code.mojo"
+      ],
+      "cases_passed": 16,
+      "notes": "Messages API, no harness",
+      "results": {
+        "binary_search": {
+          "candidate": "evolve/holdout/g11T10/c01/binary_search.mojo",
+          "code_lines": 12,
+          "code_tokens": 91,
+          "passed": 4,
+          "total": 4,
+          "fails": [],
+          "compiles": true,
+          "agent_tokens": 1924
+        },
+        "int_pow": {
+          "candidate": "evolve/holdout/g11T10/c01/int_pow.mojo",
+          "code_lines": 7,
+          "code_tokens": 55,
+          "passed": 4,
+          "total": 4,
+          "fails": [],
+          "compiles": true,
+          "agent_tokens": 1924
+        },
+        "gray_code": {
+          "candidate": "evolve/holdout/g11T10/c01/gray_code.mojo",
+          "code_lines": 2,
+          "code_tokens": 15,
+          "passed": 8,
+          "total": 8,
+          "fails": [],
+          "compiles": true,
+          "agent_tokens": 1924
+        }
+      },
+      "stopped": null,
+      "kpis": {
+        "agent_tokens": 1924,
+        "tool_calls": 0,
+        "repair_rounds": 0,
+        "first_try_build": true,
+        "first_try_recorded": true,
+        "quality_pass": true,
+        "code_tokens": 161,
+        "rust_tokens": 129,
+        "source_tokens": 129,
+        "by_lang": {
+          "cpp": {
+            "units": [
+              "binary_search",
+              "int_pow",
+              "gray_code"
+            ],
+            "source_tokens": 129,
+            "passed": 16,
+            "total": 16,
+            "quality_pass": true
+          }
+        },
+        "length_vs_rust": 1.248,
+        "efficiency_rust_ported_pct": 6.705,
+        "efficiency_source_ported_pct": 6.705,
+        "usage": {
+          "prompt": 1716,
+          "completion": 208,
+          "cached": 1408,
+          "cache_write": 0,
+          "reasoning": 1,
+          "cost_usd": 0.000158988
+        }
+      }
+    },
+    {
+      "generation": 0,
+      "id": "c02",
+      "unit": "reverse_in_place+range_sum+Calculator",
+      "genome": {
+        "agent": "openrouter",
+        "model": "deepseek/deepseek-v4.1-flash",
+        "context": "inline",
+        "verify": "external",
+        "channel": "reply",
+        "style": "short",
+        "batch": 3,
+        "rules_in_brief": false,
+        "rules": true,
+        "short_rules": false,
+        "pack_core": true,
+        "pack_lang": true,
+        "packs": [
+          {
+            "name": "mojo-core.md",
+            "sha256": "e336e8fd1d1d3a8e"
+          },
+          {
+            "name": "from-cpp.md",
+            "sha256": "b7a12826b3a3be81"
+          }
+        ],
+        "effort": "low",
+        "repair": 1,
+        "max_tokens": 8000,
+        "structured": false,
+        "budget_usd": 0.005,
+        "settings_sent": {
+          "temperature": 0.0,
+          "seed": 0
+        },
+        "settings_ignored": [],
+        "provider": {
+          "max_price": null,
+          "sort": "price"
+        }
+      },
+      "brief": {
+        "system": {
+          "cpp": "You translate code to Mojo 1.2. Reply with the code only: no prose, no markdown fence, no comments, no docstrings, and no note after the code.\n\nMojo 1.2 rules:\n- Functions are `def`; type aliases are `comptime`. No f-strings: build text with `+`.\n- No `len()` on a `String`: use `s.byte_length()`. `String(s[byte=a:b])` slices bytes; `s.find(x)` is -1 when absent; `String(s.strip())`.\n- A `List` is not implicitly copyable: use `.copy()` or move with `^`; build lists with `append`.\n- `--Werror` rejects a variable assigned and then overwritten before use: declare `var x: String`.\n- `raise Error(\"...\")` for errors; bind an error before raising a call result (`var e = f(); raise e^`).\n\nFewest lines: one literal over concatenation, no helper used once, parse inputs once.\n\nMore Mojo 1.2 facts (older Mojo differs; follow these):\n- `fn`, `let`, `inout` and `borrowed` are removed: use `def`, `var`, `mut`, and `out self` in `__init__`.\n- `List`, `Dict`, `Optional` and `String` are built in: import nothing for them (there is no `collections` or `string` module to import). Maths: `from std.math import sqrt`.\n- A struct used in a List or Optional is `struct Name(Copyable, Movable):`; `@fieldwise_init` above it gives the constructor that sets every field in order, or write `def __init__(out self, ...)`.\n- Strings: `String(s[byte=a:b])` slices bytes and aborts if a or b falls inside a multi-byte character; compare single bytes with `s.as_bytes()[i]`; `s.split(\";\")` gives slices, wrap each in `String(...)`; `for c in s.codepoints(): String(c)` walks characters; `atol(s)` parses an Int and raises if it cannot.\n- Optional: `return None` or return the value itself; test with `if not x:`; read with `x.value()`; take a struct out with `x.value().copy()`.\n- A function that can raise says `raises`; catch with `try:` / `except:` (or `except e:`).\n- Return a local List or Dict with `^` (`return out^`).\n- `mojo build --Werror` refuses a variable assigned and never read: drop it, or assign to `_`.\n\nC++ to Mojo 1.2:\n- A class or struct becomes `struct Name(Copyable, Movable):` with typed `var` fields; a constructor that only sets fields becomes `@fieldwise_init`, otherwise `def __init__(out self, ...)`.\n- A `const` method takes `self`; a method that changes fields takes `mut self`.\n- `throw X(\"msg\")` becomes `raise Error(\"msg\")`, and the function says `raises`; a `catch` becomes `except:`.\n- `int`, `long`, `size_t` become `Int`; `double` becomes `Float64`; `bool` becomes `Bool`; `std::string` becomes `String`; a `char` comparison compares bytes (`s.as_bytes()[i]`).\n- `std::vector<T>` becomes `List[T]` (`len(v)`, `v.append(x)`, `List[Int](length=n, fill=0)`); `std::map<K, V>` becomes `Dict[K, V]` (`m.get(k, default)`).\n- A non-const reference parameter `T&` becomes `mut v: T`; `const T&` becomes a plain parameter.\n- Operator overloads become dunders (`operator+` is `__add__`, `operator==` is `__eq__`); a template becomes a parameter list (`def f[T: Copyable & Movable](x: T)`).\n- `printf` and `std::cout` output in the original is the caller's business: port the functions, not the printing.\n\nExample. C++:\nstruct Account {\n    std::string owner; double balance;\n    Account(std::string o, double b) : owner(o), balance(b) {}\n    double withdraw(double x) { if (x > balance) throw std::runtime_error(\"insufficient\"); balance -= x; return balance; }\n};\nint count_words(const std::string& s) {\n    int n = 0; bool in = false;\n    for (char c : s) { if (c == ' ') in = false; else if (!in) { in = true; n++; } }\n    return n;\n}\nstd::map<std::string, int> tally(const std::vector<std::string>& xs) {\n    std::map<std::string, int> m; for (auto& x : xs) m[x]++; return m;\n}\nvoid scale(std::vector<double>& v, double k) { for (auto& x : v) x *= k; }\n\nMojo 1.2:\n@fieldwise_init\nstruct Account(Copyable, Movable):\n    var owner: String\n    var balance: Float64\n\n    def withdraw(mut self, x: Float64) raises -> Float64:\n        if x > self.balance:\n            raise Error(\"insufficient\")\n        self.balance -= x\n        return self.balance\n\n\ndef count_words(s: String) -> Int:\n    var n = 0\n    var inside = False\n    for b in s.as_bytes():\n        if b == 32:\n            inside = False\n        elif not inside:\n            inside = True\n            n += 1\n    return n\n\n\ndef tally(xs: List[String]) -> Dict[String, Int]:\n    var m = Dict[String, Int]()\n    for x in xs:\n        m[x] = m.get(x, 0) + 1\n    return m^\n\n\ndef scale(mut v: List[Float64], k: Float64):\n    for i in range(len(v)):\n        v[i] *= k"
+        },
+        "user": [
+          "Port these 3 C++ modules to 3 Mojo files. Reply with each file preceded by its own marker line, exactly `#### FILE <name>.mojo`, and nothing else.\n\n#### UNIT 1: reverse_in_place.mojo\n\nExports:\ndef reverse_in_place(mut v: List[Float64])\nvar i = 0\nvar j = len(v) - 1\n\nMatch the C++ exactly.\n\nC++:\nvoid reverse_in_place(std::vector<double>& v){\n    size_t i = 0;\n    size_t j = v.size() - 1;\n    while (i < j){\n        double tmp = v[i];\n        v[i] = v[j];\n        v[j] = tmp;\n        ++i; --j;\n    }\n}\n\n#### UNIT 2: range_sum.mojo\n\nExports:\ndef range_sum(v: List[Int], lo: Int, hi: Int) -> Int\nvar s = 0\n\nMatch the C++ exactly.\n\nC++:\nlong range_sum(const std::vector<long>& v, long lo, long hi){\n    long s = 0;\n    for(long i=lo;i<=hi;i++) s += v[i];\n    return s;\n}\n\n#### UNIT 3: Calculator.mojo\n\nExports:\nstruct Calculator(Copyable, Movable)\nvar acc: Float64\ndef __init__(out self)\ndef add(mut self, x: Float64)\ndef sub(mut self, x: Float64)\ndef mul(mut self, x: Float64)\ndef clear(mut self)\ndef result(self) -> Float64\n\nMatch the C++ exactly.\n\nC++:\nstruct Calculator {\n    double acc;\n    Calculator() : acc(0.0) {}\n    Calculator& add(double x) { acc += x; return *this; }\n    Calculator& sub(double x) { acc -= x; return *this; }\n    Calculator& mul(double x) { acc *= x; return *this; }\n    Calculator& clear() { acc = 0.0; return *this; }\n    double result() const { return acc; }\n};"
+        ]
+      },
+      "runs": [
+        {
+          "agent_tokens": 2190,
+          "tool_calls": 0,
+          "seconds": 2.1,
+          "build": "pass",
+          "stop_reason": "stop",
+          "usage": {
+            "prompt": 1826,
+            "completion": 364,
+            "cached": 1408,
+            "cache_write": 0,
+            "reasoning": 97,
+            "cost_usd": 0.00025305,
+            "provider": "Wafer",
+            "model": "deepseek/deepseek-v4.1-flash"
+          },
+          "units": [
+            "reverse_in_place",
+            "range_sum",
+            "Calculator"
+          ],
+          "lang": "cpp"
+        }
+      ],
+      "candidate": [
+        "evolve/holdout/g11T10/c02/reverse_in_place.mojo",
+        "evolve/holdout/g11T10/c02/range_sum.mojo",
+        "evolve/holdout/g11T10/c02/Calculator.mojo"
+      ],
+      "cases_passed": 10,
+      "notes": "Messages API, no harness",
+      "results": {
+        "reverse_in_place": {
+          "candidate": "evolve/holdout/g11T10/c02/reverse_in_place.mojo",
+          "code_lines": 9,
+          "code_tokens": 54,
+          "passed": 5,
+          "total": 5,
+          "fails": [],
+          "compiles": true,
+          "agent_tokens": 2190
+        },
+        "range_sum": {
+          "candidate": "evolve/holdout/g11T10/c02/range_sum.mojo",
+          "code_lines": 5,
+          "code_tokens": 37,
+          "passed": 2,
+          "total": 2,
+          "fails": [],
+          "compiles": true,
+          "agent_tokens": 2190
+        },
+        "Calculator": {
+          "candidate": "evolve/holdout/g11T10/c02/Calculator.mojo",
+          "code_lines": 14,
+          "code_tokens": 110,
+          "passed": 3,
+          "total": 3,
+          "fails": [],
+          "compiles": true,
+          "agent_tokens": 2190
+        }
+      },
+      "stopped": null,
+      "kpis": {
+        "agent_tokens": 2190,
+        "tool_calls": 0,
+        "repair_rounds": 0,
+        "first_try_build": true,
+        "first_try_recorded": true,
+        "quality_pass": true,
+        "code_tokens": 201,
+        "rust_tokens": 194,
+        "source_tokens": 194,
+        "by_lang": {
+          "cpp": {
+            "units": [
+              "reverse_in_place",
+              "range_sum",
+              "Calculator"
+            ],
+            "source_tokens": 194,
+            "passed": 10,
+            "total": 10,
+            "quality_pass": true
+          }
+        },
+        "length_vs_rust": 1.036,
+        "efficiency_rust_ported_pct": 8.858,
+        "efficiency_source_ported_pct": 8.858,
+        "usage": {
+          "prompt": 1826,
+          "completion": 364,
+          "cached": 1408,
+          "cache_write": 0,
+          "reasoning": 97,
+          "cost_usd": 0.00025305
+        }
+      }
+    },
+    {
+      "generation": 0,
+      "id": "c03",
+      "unit": "Thermostat+parse_bool_checked+checked_log2",
+      "genome": {
+        "agent": "openrouter",
+        "model": "deepseek/deepseek-v4.1-flash",
+        "context": "inline",
+        "verify": "external",
+        "channel": "reply",
+        "style": "short",
+        "batch": 3,
+        "rules_in_brief": false,
+        "rules": true,
+        "short_rules": false,
+        "pack_core": true,
+        "pack_lang": true,
+        "packs": [
+          {
+            "name": "mojo-core.md",
+            "sha256": "e336e8fd1d1d3a8e"
+          },
+          {
+            "name": "from-cpp.md",
+            "sha256": "b7a12826b3a3be81"
+          }
+        ],
+        "effort": "low",
+        "repair": 1,
+        "max_tokens": 8000,
+        "structured": false,
+        "budget_usd": 0.005,
+        "settings_sent": {
+          "temperature": 0.0,
+          "seed": 0
+        },
+        "settings_ignored": [],
+        "provider": {
+          "max_price": null,
+          "sort": "price"
+        }
+      },
+      "brief": {
+        "system": {
+          "cpp": "You translate code to Mojo 1.2. Reply with the code only: no prose, no markdown fence, no comments, no docstrings, and no note after the code.\n\nMojo 1.2 rules:\n- Functions are `def`; type aliases are `comptime`. No f-strings: build text with `+`.\n- No `len()` on a `String`: use `s.byte_length()`. `String(s[byte=a:b])` slices bytes; `s.find(x)` is -1 when absent; `String(s.strip())`.\n- A `List` is not implicitly copyable: use `.copy()` or move with `^`; build lists with `append`.\n- `--Werror` rejects a variable assigned and then overwritten before use: declare `var x: String`.\n- `raise Error(\"...\")` for errors; bind an error before raising a call result (`var e = f(); raise e^`).\n\nFewest lines: one literal over concatenation, no helper used once, parse inputs once.\n\nMore Mojo 1.2 facts (older Mojo differs; follow these):\n- `fn`, `let`, `inout` and `borrowed` are removed: use `def`, `var`, `mut`, and `out self` in `__init__`.\n- `List`, `Dict`, `Optional` and `String` are built in: import nothing for them (there is no `collections` or `string` module to import). Maths: `from std.math import sqrt`.\n- A struct used in a List or Optional is `struct Name(Copyable, Movable):`; `@fieldwise_init` above it gives the constructor that sets every field in order, or write `def __init__(out self, ...)`.\n- Strings: `String(s[byte=a:b])` slices bytes and aborts if a or b falls inside a multi-byte character; compare single bytes with `s.as_bytes()[i]`; `s.split(\";\")` gives slices, wrap each in `String(...)`; `for c in s.codepoints(): String(c)` walks characters; `atol(s)` parses an Int and raises if it cannot.\n- Optional: `return None` or return the value itself; test with `if not x:`; read with `x.value()`; take a struct out with `x.value().copy()`.\n- A function that can raise says `raises`; catch with `try:` / `except:` (or `except e:`).\n- Return a local List or Dict with `^` (`return out^`).\n- `mojo build --Werror` refuses a variable assigned and never read: drop it, or assign to `_`.\n\nC++ to Mojo 1.2:\n- A class or struct becomes `struct Name(Copyable, Movable):` with typed `var` fields; a constructor that only sets fields becomes `@fieldwise_init`, otherwise `def __init__(out self, ...)`.\n- A `const` method takes `self`; a method that changes fields takes `mut self`.\n- `throw X(\"msg\")` becomes `raise Error(\"msg\")`, and the function says `raises`; a `catch` becomes `except:`.\n- `int`, `long`, `size_t` become `Int`; `double` becomes `Float64`; `bool` becomes `Bool`; `std::string` becomes `String`; a `char` comparison compares bytes (`s.as_bytes()[i]`).\n- `std::vector<T>` becomes `List[T]` (`len(v)`, `v.append(x)`, `List[Int](length=n, fill=0)`); `std::map<K, V>` becomes `Dict[K, V]` (`m.get(k, default)`).\n- A non-const reference parameter `T&` becomes `mut v: T`; `const T&` becomes a plain parameter.\n- Operator overloads become dunders (`operator+` is `__add__`, `operator==` is `__eq__`); a template becomes a parameter list (`def f[T: Copyable & Movable](x: T)`).\n- `printf` and `std::cout` output in the original is the caller's business: port the functions, not the printing.\n\nExample. C++:\nstruct Account {\n    std::string owner; double balance;\n    Account(std::string o, double b) : owner(o), balance(b) {}\n    double withdraw(double x) { if (x > balance) throw std::runtime_error(\"insufficient\"); balance -= x; return balance; }\n};\nint count_words(const std::string& s) {\n    int n = 0; bool in = false;\n    for (char c : s) { if (c == ' ') in = false; else if (!in) { in = true; n++; } }\n    return n;\n}\nstd::map<std::string, int> tally(const std::vector<std::string>& xs) {\n    std::map<std::string, int> m; for (auto& x : xs) m[x]++; return m;\n}\nvoid scale(std::vector<double>& v, double k) { for (auto& x : v) x *= k; }\n\nMojo 1.2:\n@fieldwise_init\nstruct Account(Copyable, Movable):\n    var owner: String\n    var balance: Float64\n\n    def withdraw(mut self, x: Float64) raises -> Float64:\n        if x > self.balance:\n            raise Error(\"insufficient\")\n        self.balance -= x\n        return self.balance\n\n\ndef count_words(s: String) -> Int:\n    var n = 0\n    var inside = False\n    for b in s.as_bytes():\n        if b == 32:\n            inside = False\n        elif not inside:\n            inside = True\n            n += 1\n    return n\n\n\ndef tally(xs: List[String]) -> Dict[String, Int]:\n    var m = Dict[String, Int]()\n    for x in xs:\n        m[x] = m.get(x, 0) + 1\n    return m^\n\n\ndef scale(mut v: List[Float64], k: Float64):\n    for i in range(len(v)):\n        v[i] *= k"
+        },
+        "user": [
+          "Port these 3 C++ modules to 3 Mojo files. Reply with each file preceded by its own marker line, exactly `#### FILE <name>.mojo`, and nothing else.\n\n#### UNIT 1: Thermostat.mojo\n\nExports:\nstruct Thermostat(Copyable, Movable)\nvar setpoint: Float64\nvar current: Float64\ndef __init__(out self, sp: Float64)\ndef adjust(mut self, delta: Float64)\ndef step(mut self)\ndef error(self) -> Float64\n\nMatch the C++ exactly.\n\nC++:\nstruct Thermostat {\n    double setpoint;\n    double current;\n    Thermostat(double sp) : setpoint(sp), current(sp) {}\n    void adjust(double delta) {\n        setpoint = setpoint + delta;\n    }\n    void step() {\n        current = current + (setpoint - current) * 0.5;\n    }\n    double error() const {\n        double e = setpoint - current;\n        if (e < 0) e = -e;\n        return e;\n    }\n};\n\n#### UNIT 2: parse_bool_checked.mojo\n\nExports:\ndef parse_bool_checked(s: String) raises -> Int\n\nMatch the C++ exactly.\n\nC++:\nint parse_bool_checked(std::string s){ if(s==\"true\") return 1; if(s==\"false\") return 0; throw std::runtime_error(\"not a bool\"); }\n\n#### UNIT 3: checked_log2.mojo\n\nExports:\ndef checked_log2(x: Float64) raises -> Float64\n\nMatch the C++ exactly.\n\nC++:\ndouble checked_log2(double x){ if(x<=0.0) throw std::runtime_error(\"non-positive\"); return std::log2(x); }"
+        ]
+      },
+      "runs": [
+        {
+          "agent_tokens": 2349,
+          "tool_calls": 0,
+          "seconds": 2.7,
+          "build": "pass",
+          "stop_reason": "stop",
+          "usage": {
+            "prompt": 1757,
+            "completion": 592,
+            "cached": 1408,
+            "cache_write": 0,
+            "reasoning": 336,
+            "cost_usd": 0.000378807,
+            "provider": "Wafer",
+            "model": "deepseek/deepseek-v4.1-flash"
+          },
+          "units": [
+            "Thermostat",
+            "parse_bool_checked",
+            "checked_log2"
+          ],
+          "lang": "cpp"
+        }
+      ],
+      "candidate": [
+        "evolve/holdout/g11T10/c03/Thermostat.mojo",
+        "evolve/holdout/g11T10/c03/parse_bool_checked.mojo",
+        "evolve/holdout/g11T10/c03/checked_log2.mojo"
+      ],
+      "cases_passed": 11,
+      "notes": "Messages API, no harness",
+      "results": {
+        "Thermostat": {
+          "candidate": "evolve/holdout/g11T10/c03/Thermostat.mojo",
+          "code_lines": 15,
+          "code_tokens": 143,
+          "passed": 4,
+          "total": 4,
+          "fails": [],
+          "compiles": true,
+          "agent_tokens": 2349
+        },
+        "parse_bool_checked": {
+          "candidate": "evolve/holdout/g11T10/c03/parse_bool_checked.mojo",
+          "code_lines": 6,
+          "code_tokens": 44,
+          "passed": 3,
+          "total": 3,
+          "fails": [],
+          "compiles": true,
+          "agent_tokens": 2349
+        },
+        "checked_log2": {
+          "candidate": "evolve/holdout/g11T10/c03/checked_log2.mojo",
+          "code_lines": 5,
+          "code_tokens": 42,
+          "passed": 4,
+          "total": 4,
+          "fails": [],
+          "compiles": true,
+          "agent_tokens": 2349
+        }
+      },
+      "stopped": null,
+      "kpis": {
+        "agent_tokens": 2349,
+        "tool_calls": 0,
+        "repair_rounds": 0,
+        "first_try_build": true,
+        "first_try_recorded": true,
+        "quality_pass": true,
+        "code_tokens": 229,
+        "rust_tokens": 180,
+        "source_tokens": 180,
+        "by_lang": {
+          "cpp": {
+            "units": [
+              "Thermostat",
+              "parse_bool_checked",
+              "checked_log2"
+            ],
+            "source_tokens": 180,
+            "passed": 11,
+            "total": 11,
+            "quality_pass": true
+          }
+        },
+        "length_vs_rust": 1.272,
+        "efficiency_rust_ported_pct": 7.663,
+        "efficiency_source_ported_pct": 7.663,
+        "usage": {
+          "prompt": 1757,
+          "completion": 592,
+          "cached": 1408,
+          "cache_write": 0,
+          "reasoning": 336,
+          "cost_usd": 0.000378807
+        }
+      }
+    },
+    {
+      "generation": 0,
+      "id": "c04",
+      "unit": "lookup_default+min_value_key+matrix_determinant_3x3",
+      "genome": {
+        "agent": "openrouter",
+        "model": "deepseek/deepseek-v4.1-flash",
+        "context": "inline",
+        "verify": "external",
+        "channel": "reply",
+        "style": "short",
+        "batch": 3,
+        "rules_in_brief": false,
+        "rules": true,
+        "short_rules": false,
+        "pack_core": true,
+        "pack_lang": true,
+        "packs": [
+          {
+            "name": "mojo-core.md",
+            "sha256": "e336e8fd1d1d3a8e"
+          },
+          {
+            "name": "from-cpp.md",
+            "sha256": "b7a12826b3a3be81"
+          }
+        ],
+        "effort": "low",
+        "repair": 1,
+        "max_tokens": 8000,
+        "structured": false,
+        "budget_usd": 0.005,
+        "settings_sent": {
+          "temperature": 0.0,
+          "seed": 0
+        },
+        "settings_ignored": [],
+        "provider": {
+          "max_price": null,
+          "sort": "price"
+        }
+      },
+      "brief": {
+        "system": {
+          "cpp": "You translate code to Mojo 1.2. Reply with the code only: no prose, no markdown fence, no comments, no docstrings, and no note after the code.\n\nMojo 1.2 rules:\n- Functions are `def`; type aliases are `comptime`. No f-strings: build text with `+`.\n- No `len()` on a `String`: use `s.byte_length()`. `String(s[byte=a:b])` slices bytes; `s.find(x)` is -1 when absent; `String(s.strip())`.\n- A `List` is not implicitly copyable: use `.copy()` or move with `^`; build lists with `append`.\n- `--Werror` rejects a variable assigned and then overwritten before use: declare `var x: String`.\n- `raise Error(\"...\")` for errors; bind an error before raising a call result (`var e = f(); raise e^`).\n\nFewest lines: one literal over concatenation, no helper used once, parse inputs once.\n\nMore Mojo 1.2 facts (older Mojo differs; follow these):\n- `fn`, `let`, `inout` and `borrowed` are removed: use `def`, `var`, `mut`, and `out self` in `__init__`.\n- `List`, `Dict`, `Optional` and `String` are built in: import nothing for them (there is no `collections` or `string` module to import). Maths: `from std.math import sqrt`.\n- A struct used in a List or Optional is `struct Name(Copyable, Movable):`; `@fieldwise_init` above it gives the constructor that sets every field in order, or write `def __init__(out self, ...)`.\n- Strings: `String(s[byte=a:b])` slices bytes and aborts if a or b falls inside a multi-byte character; compare single bytes with `s.as_bytes()[i]`; `s.split(\";\")` gives slices, wrap each in `String(...)`; `for c in s.codepoints(): String(c)` walks characters; `atol(s)` parses an Int and raises if it cannot.\n- Optional: `return None` or return the value itself; test with `if not x:`; read with `x.value()`; take a struct out with `x.value().copy()`.\n- A function that can raise says `raises`; catch with `try:` / `except:` (or `except e:`).\n- Return a local List or Dict with `^` (`return out^`).\n- `mojo build --Werror` refuses a variable assigned and never read: drop it, or assign to `_`.\n\nC++ to Mojo 1.2:\n- A class or struct becomes `struct Name(Copyable, Movable):` with typed `var` fields; a constructor that only sets fields becomes `@fieldwise_init`, otherwise `def __init__(out self, ...)`.\n- A `const` method takes `self`; a method that changes fields takes `mut self`.\n- `throw X(\"msg\")` becomes `raise Error(\"msg\")`, and the function says `raises`; a `catch` becomes `except:`.\n- `int`, `long`, `size_t` become `Int`; `double` becomes `Float64`; `bool` becomes `Bool`; `std::string` becomes `String`; a `char` comparison compares bytes (`s.as_bytes()[i]`).\n- `std::vector<T>` becomes `List[T]` (`len(v)`, `v.append(x)`, `List[Int](length=n, fill=0)`); `std::map<K, V>` becomes `Dict[K, V]` (`m.get(k, default)`).\n- A non-const reference parameter `T&` becomes `mut v: T`; `const T&` becomes a plain parameter.\n- Operator overloads become dunders (`operator+` is `__add__`, `operator==` is `__eq__`); a template becomes a parameter list (`def f[T: Copyable & Movable](x: T)`).\n- `printf` and `std::cout` output in the original is the caller's business: port the functions, not the printing.\n\nExample. C++:\nstruct Account {\n    std::string owner; double balance;\n    Account(std::string o, double b) : owner(o), balance(b) {}\n    double withdraw(double x) { if (x > balance) throw std::runtime_error(\"insufficient\"); balance -= x; return balance; }\n};\nint count_words(const std::string& s) {\n    int n = 0; bool in = false;\n    for (char c : s) { if (c == ' ') in = false; else if (!in) { in = true; n++; } }\n    return n;\n}\nstd::map<std::string, int> tally(const std::vector<std::string>& xs) {\n    std::map<std::string, int> m; for (auto& x : xs) m[x]++; return m;\n}\nvoid scale(std::vector<double>& v, double k) { for (auto& x : v) x *= k; }\n\nMojo 1.2:\n@fieldwise_init\nstruct Account(Copyable, Movable):\n    var owner: String\n    var balance: Float64\n\n    def withdraw(mut self, x: Float64) raises -> Float64:\n        if x > self.balance:\n            raise Error(\"insufficient\")\n        self.balance -= x\n        return self.balance\n\n\ndef count_words(s: String) -> Int:\n    var n = 0\n    var inside = False\n    for b in s.as_bytes():\n        if b == 32:\n            inside = False\n        elif not inside:\n            inside = True\n            n += 1\n    return n\n\n\ndef tally(xs: List[String]) -> Dict[String, Int]:\n    var m = Dict[String, Int]()\n    for x in xs:\n        m[x] = m.get(x, 0) + 1\n    return m^\n\n\ndef scale(mut v: List[Float64], k: Float64):\n    for i in range(len(v)):\n        v[i] *= k"
+        },
+        "user": [
+          "Port these 3 C++ modules to 3 Mojo files. Reply with each file preceded by its own marker line, exactly `#### FILE <name>.mojo`, and nothing else.\n\n#### UNIT 1: lookup_default.mojo\n\nExports:\ndef lookup_default(m: Dict[String, Int], key: String, dflt: Int) -> Int\n\nMatch the C++ exactly.\n\nC++:\nint lookup_default(const std::map<std::string,int>& m, const std::string& key, int dflt){\n    std::map<std::string,int>::const_iterator it = m.find(key);\n    if (it == m.end()) return dflt;\n    return it->second;\n}\n\n#### UNIT 2: min_value_key.mojo\n\nExports:\ndef min_value_key(keys: List[Int], vals: List[Int]) raises -> Int\nvar m = Dict[Int, Int]()\nvar best_key = keys[0]\nvar best_val = m[keys[0]]\n\nMatch the C++ exactly.\n\nC++:\nint min_value_key(const std::vector<int>& keys, const std::vector<int>& vals){\n    std::map<int,int> m;\n    for (size_t i = 0; i < keys.size(); ++i) m[keys[i]] = vals[i];\n    int best_key = keys[0];\n    int best_val = m[keys[0]];\n    for (size_t i = 0; i < keys.size(); ++i){\n        if (m[keys[i]] < best_val){ best_val = m[keys[i]]; best_key = keys[i]; }\n    }\n    return best_key;\n}\n\n#### UNIT 3: matrix_determinant_3x3.mojo\n\nExports:\ndef det3x3(m: List[List[Float64]]) -> Float64\n\nMatch the C++ exactly.\n\nC++:\ndouble det3x3(const std::vector<std::vector<double>>& m){\n    return m[0][0]*(m[1][1]*m[2][2]-m[1][2]*m[2][1])\n         - m[0][1]*(m[1][0]*m[2][2]-m[1][2]*m[2][0])\n         + m[0][2]*(m[1][0]*m[2][1]-m[1][1]*m[2][0]);\n}"
+        ]
+      },
+      "runs": [
+        {
+          "agent_tokens": 2652,
+          "tool_calls": 0,
+          "seconds": 2.9,
+          "build": "pass",
+          "stop_reason": "stop",
+          "usage": {
+            "prompt": 1892,
+            "completion": 760,
+            "cached": 1408,
+            "cache_write": 0,
+            "reasoning": 470,
+            "cost_usd": 0.000480948,
+            "provider": "Wafer",
+            "model": "deepseek/deepseek-v4.1-flash"
+          },
+          "units": [
+            "lookup_default",
+            "min_value_key",
+            "matrix_determinant_3x3"
+          ],
+          "lang": "cpp"
+        }
+      ],
+      "candidate": [
+        "evolve/holdout/g11T10/c04/lookup_default.mojo",
+        "evolve/holdout/g11T10/c04/min_value_key.mojo",
+        "evolve/holdout/g11T10/c04/matrix_determinant_3x3.mojo"
+      ],
+      "cases_passed": 6,
+      "notes": "Messages API, no harness",
+      "results": {
+        "lookup_default": {
+          "candidate": "evolve/holdout/g11T10/c04/lookup_default.mojo",
+          "code_lines": 2,
+          "code_tokens": 29,
+          "passed": 3,
+          "total": 3,
+          "fails": [],
+          "compiles": true,
+          "agent_tokens": 2652
+        },
+        "min_value_key": {
+          "candidate": "evolve/holdout/g11T10/c04/min_value_key.mojo",
+          "code_lines": 11,
+          "code_tokens": 104,
+          "passed": 1,
+          "total": 1,
+          "fails": [],
+          "compiles": true,
+          "agent_tokens": 2652
+        },
+        "matrix_determinant_3x3": {
+          "candidate": "evolve/holdout/g11T10/c04/matrix_determinant_3x3.mojo",
+          "code_lines": 2,
+          "code_tokens": 54,
+          "passed": 2,
+          "total": 2,
+          "fails": [],
+          "compiles": true,
+          "agent_tokens": 2652
+        }
+      },
+      "stopped": null,
+      "kpis": {
+        "agent_tokens": 2652,
+        "tool_calls": 0,
+        "repair_rounds": 0,
+        "first_try_build": true,
+        "first_try_recorded": true,
+        "quality_pass": true,
+        "code_tokens": 187,
+        "rust_tokens": 234,
+        "source_tokens": 234,
+        "by_lang": {
+          "cpp": {
+            "units": [
+              "lookup_default",
+              "min_value_key",
+              "matrix_determinant_3x3"
+            ],
+            "source_tokens": 234,
+            "passed": 6,
+            "total": 6,
+            "quality_pass": true
+          }
+        },
+        "length_vs_rust": 0.799,
+        "efficiency_rust_ported_pct": 8.824,
+        "efficiency_source_ported_pct": 8.824,
+        "usage": {
+          "prompt": 1892,
+          "completion": 760,
+          "cached": 1408,
+          "cache_write": 0,
+          "reasoning": 470,
+          "cost_usd": 0.000480948
+        }
+      }
+    },
+    {
+      "generation": 0,
+      "id": "c00",
+      "unit": "merge_sum+Triple+TimeSpan",
+      "genome": {
+        "agent": "openrouter",
+        "model": "deepseek/deepseek-v4.1-flash",
+        "context": "inline",
+        "verify": "external",
+        "channel": "reply",
+        "style": "short",
+        "batch": 3,
+        "rules_in_brief": false,
+        "rules": true,
+        "short_rules": false,
+        "pack_core": true,
+        "pack_lang": true,
+        "packs": [
+          {
+            "name": "mojo-core.md",
+            "sha256": "e336e8fd1d1d3a8e"
+          },
+          {
+            "name": "from-cpp.md",
+            "sha256": "b7a12826b3a3be81"
+          }
+        ],
+        "effort": "low",
+        "repair": 1,
+        "max_tokens": 8000,
+        "structured": false,
+        "budget_usd": 0.005,
+        "settings_sent": {
+          "temperature": 0.0,
+          "seed": 0
+        },
+        "settings_ignored": [],
+        "provider": {
+          "max_price": null,
+          "sort": "price"
+        }
+      },
+      "brief": {
+        "system": {
+          "cpp": "You translate code to Mojo 1.2. Reply with the code only: no prose, no markdown fence, no comments, no docstrings, and no note after the code.\n\nMojo 1.2 rules:\n- Functions are `def`; type aliases are `comptime`. No f-strings: build text with `+`.\n- No `len()` on a `String`: use `s.byte_length()`. `String(s[byte=a:b])` slices bytes; `s.find(x)` is -1 when absent; `String(s.strip())`.\n- A `List` is not implicitly copyable: use `.copy()` or move with `^`; build lists with `append`.\n- `--Werror` rejects a variable assigned and then overwritten before use: declare `var x: String`.\n- `raise Error(\"...\")` for errors; bind an error before raising a call result (`var e = f(); raise e^`).\n\nFewest lines: one literal over concatenation, no helper used once, parse inputs once.\n\nMore Mojo 1.2 facts (older Mojo differs; follow these):\n- `fn`, `let`, `inout` and `borrowed` are removed: use `def`, `var`, `mut`, and `out self` in `__init__`.\n- `List`, `Dict`, `Optional` and `String` are built in: import nothing for them (there is no `collections` or `string` module to import). Maths: `from std.math import sqrt`.\n- A struct used in a List or Optional is `struct Name(Copyable, Movable):`; `@fieldwise_init` above it gives the constructor that sets every field in order, or write `def __init__(out self, ...)`.\n- Strings: `String(s[byte=a:b])` slices bytes and aborts if a or b falls inside a multi-byte character; compare single bytes with `s.as_bytes()[i]`; `s.split(\";\")` gives slices, wrap each in `String(...)`; `for c in s.codepoints(): String(c)` walks characters; `atol(s)` parses an Int and raises if it cannot.\n- Optional: `return None` or return the value itself; test with `if not x:`; read with `x.value()`; take a struct out with `x.value().copy()`.\n- A function that can raise says `raises`; catch with `try:` / `except:` (or `except e:`).\n- Return a local List or Dict with `^` (`return out^`).\n- `mojo build --Werror` refuses a variable assigned and never read: drop it, or assign to `_`.\n\nC++ to Mojo 1.2:\n- A class or struct becomes `struct Name(Copyable, Movable):` with typed `var` fields; a constructor that only sets fields becomes `@fieldwise_init`, otherwise `def __init__(out self, ...)`.\n- A `const` method takes `self`; a method that changes fields takes `mut self`.\n- `throw X(\"msg\")` becomes `raise Error(\"msg\")`, and the function says `raises`; a `catch` becomes `except:`.\n- `int`, `long`, `size_t` become `Int`; `double` becomes `Float64`; `bool` becomes `Bool`; `std::string` becomes `String`; a `char` comparison compares bytes (`s.as_bytes()[i]`).\n- `std::vector<T>` becomes `List[T]` (`len(v)`, `v.append(x)`, `List[Int](length=n, fill=0)`); `std::map<K, V>` becomes `Dict[K, V]` (`m.get(k, default)`).\n- A non-const reference parameter `T&` becomes `mut v: T`; `const T&` becomes a plain parameter.\n- Operator overloads become dunders (`operator+` is `__add__`, `operator==` is `__eq__`); a template becomes a parameter list (`def f[T: Copyable & Movable](x: T)`).\n- `printf` and `std::cout` output in the original is the caller's business: port the functions, not the printing.\n\nExample. C++:\nstruct Account {\n    std::string owner; double balance;\n    Account(std::string o, double b) : owner(o), balance(b) {}\n    double withdraw(double x) { if (x > balance) throw std::runtime_error(\"insufficient\"); balance -= x; return balance; }\n};\nint count_words(const std::string& s) {\n    int n = 0; bool in = false;\n    for (char c : s) { if (c == ' ') in = false; else if (!in) { in = true; n++; } }\n    return n;\n}\nstd::map<std::string, int> tally(const std::vector<std::string>& xs) {\n    std::map<std::string, int> m; for (auto& x : xs) m[x]++; return m;\n}\nvoid scale(std::vector<double>& v, double k) { for (auto& x : v) x *= k; }\n\nMojo 1.2:\n@fieldwise_init\nstruct Account(Copyable, Movable):\n    var owner: String\n    var balance: Float64\n\n    def withdraw(mut self, x: Float64) raises -> Float64:\n        if x > self.balance:\n            raise Error(\"insufficient\")\n        self.balance -= x\n        return self.balance\n\n\ndef count_words(s: String) -> Int:\n    var n = 0\n    var inside = False\n    for b in s.as_bytes():\n        if b == 32:\n            inside = False\n        elif not inside:\n            inside = True\n            n += 1\n    return n\n\n\ndef tally(xs: List[String]) -> Dict[String, Int]:\n    var m = Dict[String, Int]()\n    for x in xs:\n        m[x] = m.get(x, 0) + 1\n    return m^\n\n\ndef scale(mut v: List[Float64], k: Float64):\n    for i in range(len(v)):\n        v[i] *= k"
+        },
+        "user": [
+          "Port these 3 C++ modules to 3 Mojo files. Reply with each file preceded by its own marker line, exactly `#### FILE <name>.mojo`, and nothing else.\n\n#### UNIT 1: merge_sum.mojo\n\nExports:\ndef merge_sum(k1: List[String], v1: List[Int], k2: List[String], v2: List[Int], target: String) raises -> Int\n\nMatch the C++ exactly.\n\nC++:\nint merge_sum(const std::vector<std::string>& k1, const std::vector<int>& v1, const std::vector<std::string>& k2, const std::vector<int>& v2, const std::string& target){\n    std::map<std::string,int> m;\n    for (size_t i = 0; i < k1.size(); ++i) m[k1[i]] += v1[i];\n    for (size_t i = 0; i < k2.size(); ++i) m[k2[i]] += v2[i];\n    return m[target];\n}\n\n#### UNIT 2: Triple.mojo\n\nExports:\nstruct Triple[T: ...](Copyable, Movable), generic over the element type, built as Triple[Int](5, 2, 8), Triple[Float64](3.5, 9.0, 1.5) and Triple[String](\"pear\", \"apple\", \"fig\"), with method mid(self) -> T\n\nMatch the C++ exactly.\n\nC++:\ntemplate <typename T>\nstruct Triple {\n    T a; T b; T c;\n    Triple(T x, T y, T z) : a(x), b(y), c(z) {}\n    T mid() const { T m = a; if (b < m) m = b; if (c < m) m = c; return m; }\n};\n\n#### UNIT 3: TimeSpan.mojo\n\nExports:\nstruct TimeSpan(Copyable, Movable), built as TimeSpan(h, m, s) from three Int values, with field secs: Int, operators + and - (TimeSpan), * (Int), < and == (Bool), and methods hours(self), minutes(self), seconds(self) -> Int\n\nMatch the C++ exactly, including negative spans (long is 64-bit).\n\nC++:\nstruct TimeSpan {\n    long secs;\n    TimeSpan(long h, long m, long s) : secs(h*3600 + m*60 + s) {}\n    TimeSpan operator+(const TimeSpan& o) const { TimeSpan r(0,0,0); r.secs = secs + o.secs; return r; }\n    TimeSpan operator-(const TimeSpan& o) const { TimeSpan r(0,0,0); r.secs = secs - o.secs; return r; }\n    TimeSpan operator*(long n) const { TimeSpan r(0,0,0); r.secs = secs * n; return r; }\n    bool operator<(const TimeSpan& o) const { return secs < o.secs; }\n    bool operator==(const TimeSpan& o) const { return secs == o.secs; }\n    long hours() const { return secs / 3600; }\n    long minutes() const { return (secs / 60) % 60; }\n    long seconds() const { return secs % 60; }\n};"
+        ]
+      },
+      "runs": [
+        {
+          "agent_tokens": 4670,
+          "tool_calls": 0,
+          "seconds": 9.9,
+          "build": "fail",
+          "stop_reason": "stop",
+          "usage": {
+            "prompt": 2117,
+            "completion": 2553,
+            "cached": 0,
+            "cache_write": 0,
+            "reasoning": 1959,
+            "cost_usd": 0.001555518,
+            "provider": "Wafer",
+            "model": "deepseek/deepseek-v4.1-flash"
+          },
+          "units": [
+            "merge_sum",
+            "Triple",
+            "TimeSpan"
+          ],
+          "lang": "cpp"
+        },
+        {
+          "agent_tokens": 2367,
+          "tool_calls": 0,
+          "seconds": 2.2,
+          "build": "fail",
+          "stop_reason": "stop",
+          "usage": {
+            "prompt": 1923,
+            "completion": 444,
+            "cached": 1280,
+            "cache_write": 0,
+            "reasoning": 353,
+            "cost_usd": 0.000307581,
+            "provider": "Wafer",
+            "model": "deepseek/deepseek-v4.1-flash"
+          },
+          "units": [
+            "Triple"
+          ],
+          "repair_round": 1,
+          "lang": "cpp"
+        }
+      ],
+      "candidate": [
+        "evolve/holdout/g11T10/c00/merge_sum.mojo",
+        "evolve/holdout/g11T10/c00/Triple.mojo",
+        "evolve/holdout/g11T10/c00/TimeSpan.mojo"
+      ],
+      "cases_passed": 45,
+      "notes": "Messages API, no harness",
+      "results": {
+        "merge_sum": {
+          "candidate": "evolve/holdout/g11T10/c00/merge_sum.mojo",
+          "code_lines": 7,
+          "code_tokens": 90,
+          "passed": 12,
+          "total": 12,
+          "fails": [],
+          "compiles": true,
+          "agent_tokens": 4670
+        },
+        "Triple": {
+          "candidate": "evolve/holdout/g11T10/c00/Triple.mojo",
+          "code_lines": 12,
+          "code_tokens": 87,
+          "passed": 0,
+          "total": 8,
+          "fails": [],
+          "compiles": false,
+          "build_error": "/tmp/evolve-1nccjcvh/unit.mojo:8:21: error: value of type 'T' cannot be implicitly copied, it does not conform to 'ImplicitlyCopyable'\n/tmp/evolve-1nccjcvh/unit.mojo:10:21: error: value of type 'T' cannot be implicitly copied, it does not conform to 'ImplicitlyCopyable'\n/tmp/evolve-1nccjcvh/unit.mojo:12:21: error: value of type 'T' cannot be implicitly copied, it does not conform to 'ImplicitlyCopyable'\n/tmp/evolve-1nccjcvh/unit.mojo:13:16: error: value of type 'T' cannot be implicitly copied, it does not conform to 'ImplicitlyCopyable'\n/home/bart/github/mojo-anything/.pixi/envs/default/bin/mojo: error: failed to parse the provided Mojo source module",
+          "agent_tokens": 7037
+        },
+        "TimeSpan": {
+          "candidate": "evolve/holdout/g11T10/c00/TimeSpan.mojo",
+          "code_lines": 27,
+          "code_tokens": 281,
+          "passed": 33,
+          "total": 33,
+          "fails": [],
+          "compiles": true,
+          "agent_tokens": 4670
+        }
+      },
+      "stopped": null,
+      "kpis": {
+        "agent_tokens": 7037,
+        "tool_calls": 0,
+        "repair_rounds": 1,
+        "first_try_build": false,
+        "first_try_recorded": true,
+        "quality_pass": false,
+        "code_tokens": 458,
+        "rust_tokens": 350,
+        "source_tokens": 350,
+        "by_lang": {
+          "cpp": {
+            "units": [
+              "merge_sum",
+              "Triple",
+              "TimeSpan"
+            ],
+            "source_tokens": 350,
+            "passed": 45,
+            "total": 53,
+            "quality_pass": false
+          }
+        },
+        "length_vs_rust": 1.309,
+        "efficiency_rust_ported_pct": 4.974,
+        "efficiency_source_ported_pct": 4.974,
+        "usage": {
+          "prompt": 4040,
+          "completion": 2997,
+          "cached": 1280,
+          "cache_write": 0,
+          "reasoning": 2312,
+          "cost_usd": 0.001863099
+        }
+      }
+    },
+    {
+      "generation": 0,
+      "id": "c10",
+      "unit": "factorial_iter+clamp_int+dispatch_op",
+      "genome": {
+        "agent": "openrouter",
+        "model": "deepseek/deepseek-v4.1-flash",
+        "context": "inline",
+        "verify": "external",
+        "channel": "reply",
+        "style": "short",
+        "batch": 3,
+        "rules_in_brief": false,
+        "rules": true,
+        "short_rules": false,
+        "pack_core": true,
+        "pack_lang": true,
+        "packs": [
+          {
+            "name": "mojo-core.md",
+            "sha256": "e336e8fd1d1d3a8e"
+          },
+          {
+            "name": "from-cpp.md",
+            "sha256": "b7a12826b3a3be81"
+          }
+        ],
+        "effort": "low",
+        "repair": 1,
+        "max_tokens": 8000,
+        "structured": false,
+        "budget_usd": 0.005,
+        "settings_sent": {
+          "temperature": 0.0,
+          "seed": 0
+        },
+        "settings_ignored": [],
+        "provider": {
+          "max_price": null,
+          "sort": "price"
+        }
+      },
+      "brief": {
+        "system": {
+          "cpp": "You translate code to Mojo 1.2. Reply with the code only: no prose, no markdown fence, no comments, no docstrings, and no note after the code.\n\nMojo 1.2 rules:\n- Functions are `def`; type aliases are `comptime`. No f-strings: build text with `+`.\n- No `len()` on a `String`: use `s.byte_length()`. `String(s[byte=a:b])` slices bytes; `s.find(x)` is -1 when absent; `String(s.strip())`.\n- A `List` is not implicitly copyable: use `.copy()` or move with `^`; build lists with `append`.\n- `--Werror` rejects a variable assigned and then overwritten before use: declare `var x: String`.\n- `raise Error(\"...\")` for errors; bind an error before raising a call result (`var e = f(); raise e^`).\n\nFewest lines: one literal over concatenation, no helper used once, parse inputs once.\n\nMore Mojo 1.2 facts (older Mojo differs; follow these):\n- `fn`, `let`, `inout` and `borrowed` are removed: use `def`, `var`, `mut`, and `out self` in `__init__`.\n- `List`, `Dict`, `Optional` and `String` are built in: import nothing for them (there is no `collections` or `string` module to import). Maths: `from std.math import sqrt`.\n- A struct used in a List or Optional is `struct Name(Copyable, Movable):`; `@fieldwise_init` above it gives the constructor that sets every field in order, or write `def __init__(out self, ...)`.\n- Strings: `String(s[byte=a:b])` slices bytes and aborts if a or b falls inside a multi-byte character; compare single bytes with `s.as_bytes()[i]`; `s.split(\";\")` gives slices, wrap each in `String(...)`; `for c in s.codepoints(): String(c)` walks characters; `atol(s)` parses an Int and raises if it cannot.\n- Optional: `return None` or return the value itself; test with `if not x:`; read with `x.value()`; take a struct out with `x.value().copy()`.\n- A function that can raise says `raises`; catch with `try:` / `except:` (or `except e:`).\n- Return a local List or Dict with `^` (`return out^`).\n- `mojo build --Werror` refuses a variable assigned and never read: drop it, or assign to `_`.\n\nC++ to Mojo 1.2:\n- A class or struct becomes `struct Name(Copyable, Movable):` with typed `var` fields; a constructor that only sets fields becomes `@fieldwise_init`, otherwise `def __init__(out self, ...)`.\n- A `const` method takes `self`; a method that changes fields takes `mut self`.\n- `throw X(\"msg\")` becomes `raise Error(\"msg\")`, and the function says `raises`; a `catch` becomes `except:`.\n- `int`, `long`, `size_t` become `Int`; `double` becomes `Float64`; `bool` becomes `Bool`; `std::string` becomes `String`; a `char` comparison compares bytes (`s.as_bytes()[i]`).\n- `std::vector<T>` becomes `List[T]` (`len(v)`, `v.append(x)`, `List[Int](length=n, fill=0)`); `std::map<K, V>` becomes `Dict[K, V]` (`m.get(k, default)`).\n- A non-const reference parameter `T&` becomes `mut v: T`; `const T&` becomes a plain parameter.\n- Operator overloads become dunders (`operator+` is `__add__`, `operator==` is `__eq__`); a template becomes a parameter list (`def f[T: Copyable & Movable](x: T)`).\n- `printf` and `std::cout` output in the original is the caller's business: port the functions, not the printing.\n\nExample. C++:\nstruct Account {\n    std::string owner; double balance;\n    Account(std::string o, double b) : owner(o), balance(b) {}\n    double withdraw(double x) { if (x > balance) throw std::runtime_error(\"insufficient\"); balance -= x; return balance; }\n};\nint count_words(const std::string& s) {\n    int n = 0; bool in = false;\n    for (char c : s) { if (c == ' ') in = false; else if (!in) { in = true; n++; } }\n    return n;\n}\nstd::map<std::string, int> tally(const std::vector<std::string>& xs) {\n    std::map<std::string, int> m; for (auto& x : xs) m[x]++; return m;\n}\nvoid scale(std::vector<double>& v, double k) { for (auto& x : v) x *= k; }\n\nMojo 1.2:\n@fieldwise_init\nstruct Account(Copyable, Movable):\n    var owner: String\n    var balance: Float64\n\n    def withdraw(mut self, x: Float64) raises -> Float64:\n        if x > self.balance:\n            raise Error(\"insufficient\")\n        self.balance -= x\n        return self.balance\n\n\ndef count_words(s: String) -> Int:\n    var n = 0\n    var inside = False\n    for b in s.as_bytes():\n        if b == 32:\n            inside = False\n        elif not inside:\n            inside = True\n            n += 1\n    return n\n\n\ndef tally(xs: List[String]) -> Dict[String, Int]:\n    var m = Dict[String, Int]()\n    for x in xs:\n        m[x] = m.get(x, 0) + 1\n    return m^\n\n\ndef scale(mut v: List[Float64], k: Float64):\n    for i in range(len(v)):\n        v[i] *= k"
+        },
+        "user": [
+          "Port these 3 C++ modules to 3 Mojo files. Reply with each file preceded by its own marker line, exactly `#### FILE <name>.mojo`, and nothing else.\n\n#### UNIT 1: factorial_iter.mojo\n\nExports:\ndef factorial_iter(n: Int) -> Int\nvar r = 1\n\nMatch the C++ exactly.\n\nC++:\nlong factorial_iter(long n){ long r=1; for(long i=2;i<=n;i++) r*=i; return r; }\n\n#### UNIT 2: clamp_int.mojo\n\nExports:\ndef clamp_int(x: Int, lo: Int, hi: Int) -> Int\n\nMatch the C++ exactly.\n\nC++:\nlong clamp_int(long x, long lo, long hi){ if(x<lo) return lo; if(x>hi) return hi; return x; }\n\n#### UNIT 3: dispatch_op.mojo\n\nExports:\ndef dispatch_op(op: Int, a: Int, b: Int) -> Int\n\nMatch the C++ exactly.\n\nC++:\nlong dispatch_op(int op, long a, long b){ switch(op){ case 0: return a+b; case 1: return a-b; case 2: return a*b; case 3: return (b!=0)? a/b : 0; default: return -1; } }"
+        ]
+      },
+      "runs": [
+        {
+          "agent_tokens": 1847,
+          "tool_calls": 0,
+          "seconds": 1.0,
+          "build": "pass",
+          "stop_reason": "stop",
+          "usage": {
+            "prompt": 1661,
+            "completion": 186,
+            "cached": 1408,
+            "cache_write": 0,
+            "reasoning": 1,
+            "cost_usd": 0.000143709,
+            "provider": "Wafer",
+            "model": "deepseek/deepseek-v4.1-flash"
+          },
+          "units": [
+            "factorial_iter",
+            "clamp_int",
+            "dispatch_op"
+          ],
+          "lang": "cpp"
+        }
+      ],
+      "candidate": [
+        "evolve/holdout/g11T10/c10/factorial_iter.mojo",
+        "evolve/holdout/g11T10/c10/clamp_int.mojo",
+        "evolve/holdout/g11T10/c10/dispatch_op.mojo"
+      ],
+      "cases_passed": 14,
+      "notes": "Messages API, no harness",
+      "results": {
+        "factorial_iter": {
+          "candidate": "evolve/holdout/g11T10/c10/factorial_iter.mojo",
+          "code_lines": 5,
+          "code_tokens": 31,
+          "passed": 4,
+          "total": 4,
+          "fails": [],
+          "compiles": true,
+          "agent_tokens": 1847
+        },
+        "clamp_int": {
+          "candidate": "evolve/holdout/g11T10/c10/clamp_int.mojo",
+          "code_lines": 6,
+          "code_tokens": 36,
+          "passed": 4,
+          "total": 4,
+          "fails": [],
+          "compiles": true,
+          "agent_tokens": 1847
+        },
+        "dispatch_op": {
+          "candidate": "evolve/holdout/g11T10/c10/dispatch_op.mojo",
+          "code_lines": 10,
+          "code_tokens": 65,
+          "passed": 6,
+          "total": 6,
+          "fails": [],
+          "compiles": true,
+          "agent_tokens": 1847
+        }
+      },
+      "stopped": null,
+      "kpis": {
+        "agent_tokens": 1847,
+        "tool_calls": 0,
+        "repair_rounds": 0,
+        "first_try_build": true,
+        "first_try_recorded": true,
+        "quality_pass": true,
+        "code_tokens": 132,
+        "rust_tokens": 99,
+        "source_tokens": 99,
+        "by_lang": {
+          "cpp": {
+            "units": [
+              "factorial_iter",
+              "clamp_int",
+              "dispatch_op"
+            ],
+            "source_tokens": 99,
+            "passed": 14,
+            "total": 14,
+            "quality_pass": true
+          }
+        },
+        "length_vs_rust": 1.333,
+        "efficiency_rust_ported_pct": 5.36,
+        "efficiency_source_ported_pct": 5.36,
+        "usage": {
+          "prompt": 1661,
+          "completion": 186,
+          "cached": 1408,
+          "cache_write": 0,
+          "reasoning": 1,
+          "cost_usd": 0.000143709
+        }
+      }
+    },
+    {
+      "generation": 0,
+      "id": "c05",
+      "unit": "transpose+identity_build+Matrix2",
+      "genome": {
+        "agent": "openrouter",
+        "model": "deepseek/deepseek-v4.1-flash",
+        "context": "inline",
+        "verify": "external",
+        "channel": "reply",
+        "style": "short",
+        "batch": 3,
+        "rules_in_brief": false,
+        "rules": true,
+        "short_rules": false,
+        "pack_core": true,
+        "pack_lang": true,
+        "packs": [
+          {
+            "name": "mojo-core.md",
+            "sha256": "e336e8fd1d1d3a8e"
+          },
+          {
+            "name": "from-cpp.md",
+            "sha256": "b7a12826b3a3be81"
+          }
+        ],
+        "effort": "low",
+        "repair": 1,
+        "max_tokens": 8000,
+        "structured": false,
+        "budget_usd": 0.005,
+        "settings_sent": {
+          "temperature": 0.0,
+          "seed": 0
+        },
+        "settings_ignored": [],
+        "provider": {
+          "max_price": null,
+          "sort": "price"
+        }
+      },
+      "brief": {
+        "system": {
+          "cpp": "You translate code to Mojo 1.2. Reply with the code only: no prose, no markdown fence, no comments, no docstrings, and no note after the code.\n\nMojo 1.2 rules:\n- Functions are `def`; type aliases are `comptime`. No f-strings: build text with `+`.\n- No `len()` on a `String`: use `s.byte_length()`. `String(s[byte=a:b])` slices bytes; `s.find(x)` is -1 when absent; `String(s.strip())`.\n- A `List` is not implicitly copyable: use `.copy()` or move with `^`; build lists with `append`.\n- `--Werror` rejects a variable assigned and then overwritten before use: declare `var x: String`.\n- `raise Error(\"...\")` for errors; bind an error before raising a call result (`var e = f(); raise e^`).\n\nFewest lines: one literal over concatenation, no helper used once, parse inputs once.\n\nMore Mojo 1.2 facts (older Mojo differs; follow these):\n- `fn`, `let`, `inout` and `borrowed` are removed: use `def`, `var`, `mut`, and `out self` in `__init__`.\n- `List`, `Dict`, `Optional` and `String` are built in: import nothing for them (there is no `collections` or `string` module to import). Maths: `from std.math import sqrt`.\n- A struct used in a List or Optional is `struct Name(Copyable, Movable):`; `@fieldwise_init` above it gives the constructor that sets every field in order, or write `def __init__(out self, ...)`.\n- Strings: `String(s[byte=a:b])` slices bytes and aborts if a or b falls inside a multi-byte character; compare single bytes with `s.as_bytes()[i]`; `s.split(\";\")` gives slices, wrap each in `String(...)`; `for c in s.codepoints(): String(c)` walks characters; `atol(s)` parses an Int and raises if it cannot.\n- Optional: `return None` or return the value itself; test with `if not x:`; read with `x.value()`; take a struct out with `x.value().copy()`.\n- A function that can raise says `raises`; catch with `try:` / `except:` (or `except e:`).\n- Return a local List or Dict with `^` (`return out^`).\n- `mojo build --Werror` refuses a variable assigned and never read: drop it, or assign to `_`.\n\nC++ to Mojo 1.2:\n- A class or struct becomes `struct Name(Copyable, Movable):` with typed `var` fields; a constructor that only sets fields becomes `@fieldwise_init`, otherwise `def __init__(out self, ...)`.\n- A `const` method takes `self`; a method that changes fields takes `mut self`.\n- `throw X(\"msg\")` becomes `raise Error(\"msg\")`, and the function says `raises`; a `catch` becomes `except:`.\n- `int`, `long`, `size_t` become `Int`; `double` becomes `Float64`; `bool` becomes `Bool`; `std::string` becomes `String`; a `char` comparison compares bytes (`s.as_bytes()[i]`).\n- `std::vector<T>` becomes `List[T]` (`len(v)`, `v.append(x)`, `List[Int](length=n, fill=0)`); `std::map<K, V>` becomes `Dict[K, V]` (`m.get(k, default)`).\n- A non-const reference parameter `T&` becomes `mut v: T`; `const T&` becomes a plain parameter.\n- Operator overloads become dunders (`operator+` is `__add__`, `operator==` is `__eq__`); a template becomes a parameter list (`def f[T: Copyable & Movable](x: T)`).\n- `printf` and `std::cout` output in the original is the caller's business: port the functions, not the printing.\n\nExample. C++:\nstruct Account {\n    std::string owner; double balance;\n    Account(std::string o, double b) : owner(o), balance(b) {}\n    double withdraw(double x) { if (x > balance) throw std::runtime_error(\"insufficient\"); balance -= x; return balance; }\n};\nint count_words(const std::string& s) {\n    int n = 0; bool in = false;\n    for (char c : s) { if (c == ' ') in = false; else if (!in) { in = true; n++; } }\n    return n;\n}\nstd::map<std::string, int> tally(const std::vector<std::string>& xs) {\n    std::map<std::string, int> m; for (auto& x : xs) m[x]++; return m;\n}\nvoid scale(std::vector<double>& v, double k) { for (auto& x : v) x *= k; }\n\nMojo 1.2:\n@fieldwise_init\nstruct Account(Copyable, Movable):\n    var owner: String\n    var balance: Float64\n\n    def withdraw(mut self, x: Float64) raises -> Float64:\n        if x > self.balance:\n            raise Error(\"insufficient\")\n        self.balance -= x\n        return self.balance\n\n\ndef count_words(s: String) -> Int:\n    var n = 0\n    var inside = False\n    for b in s.as_bytes():\n        if b == 32:\n            inside = False\n        elif not inside:\n            inside = True\n            n += 1\n    return n\n\n\ndef tally(xs: List[String]) -> Dict[String, Int]:\n    var m = Dict[String, Int]()\n    for x in xs:\n        m[x] = m.get(x, 0) + 1\n    return m^\n\n\ndef scale(mut v: List[Float64], k: Float64):\n    for i in range(len(v)):\n        v[i] *= k"
+        },
+        "user": [
+          "Port these 3 C++ modules to 3 Mojo files. Reply with each file preceded by its own marker line, exactly `#### FILE <name>.mojo`, and nothing else.\n\n#### UNIT 1: transpose.mojo\n\nExports:\ndef transpose(m: List[List[Float64]]) -> List[List[Float64]]\nvar rows = len(m)\nvar cols = len(m[0])\nvar t = List[List[Float64]]()\n\nMatch the C++ exactly.\n\nC++:\nstd::vector<std::vector<double>> transpose(const std::vector<std::vector<double>>& m){\n    int rows = (int)m.size();\n    int cols = (int)m[0].size();\n    std::vector<std::vector<double>> t(cols, std::vector<double>(rows, 0.0));\n    for (int i = 0; i < rows; ++i)\n        for (int j = 0; j < cols; ++j)\n            t[j][i] = m[i][j];\n    return t;\n}\n\n#### UNIT 2: identity_build.mojo\n\nExports:\ndef identity_build(n: Int) -> List[List[Float64]]\nvar m = List[List[Float64]]()\n\nMatch the C++ exactly.\n\nC++:\nstd::vector<std::vector<double>> identity_build(int n){\n    std::vector<std::vector<double>> m(n, std::vector<double>(n, 0.0));\n    for (int i = 0; i < n; ++i) m[i][i] = 1.0;\n    return m;\n}\n\n#### UNIT 3: Matrix2.mojo\n\nExports:\nstruct Mat2(Copyable, Movable)\nvar a: Float64\nvar b: Float64\nvar c: Float64\nvar d: Float64\ndef __add__(self, o: Mat2) -> Mat2\ndef __mul__(self, o: Mat2) -> Mat2\ndef det(self) -> Float64\n\nMatch the C++ exactly.\n\nC++:\nstruct Mat2 {\n    double a; double b; double c; double d;\n    Mat2(double a_, double b_, double c_, double d_) : a(a_), b(b_), c(c_), d(d_) {}\n    Mat2 operator+(const Mat2& o) const { return Mat2(a+o.a, b+o.b, c+o.c, d+o.d); }\n    Mat2 operator*(const Mat2& o) const { return Mat2(a*o.a + b*o.c, a*o.b + b*o.d, c*o.a + d*o.c, c*o.b + d*o.d); }\n    double det() const { return a*d - b*c; }\n};"
+        ]
+      },
+      "runs": [
+        {
+          "agent_tokens": 2711,
+          "tool_calls": 0,
+          "seconds": 3.2,
+          "build": "pass",
+          "stop_reason": "stop",
+          "usage": {
+            "prompt": 1957,
+            "completion": 754,
+            "cached": 1408,
+            "cache_write": 0,
+            "reasoning": 383,
+            "cost_usd": 0.000480861,
+            "provider": "Wafer",
+            "model": "deepseek/deepseek-v4.1-flash"
+          },
+          "units": [
+            "transpose",
+            "identity_build",
+            "Matrix2"
+          ],
+          "lang": "cpp"
+        }
+      ],
+      "candidate": [
+        "evolve/holdout/g11T10/c05/transpose.mojo",
+        "evolve/holdout/g11T10/c05/identity_build.mojo",
+        "evolve/holdout/g11T10/c05/Matrix2.mojo"
+      ],
+      "cases_passed": 19,
+      "notes": "Messages API, no harness",
+      "results": {
+        "transpose": {
+          "candidate": "evolve/holdout/g11T10/c05/transpose.mojo",
+          "code_lines": 10,
+          "code_tokens": 91,
+          "passed": 6,
+          "total": 6,
+          "fails": [],
+          "compiles": true,
+          "agent_tokens": 2711
+        },
+        "identity_build": {
+          "candidate": "evolve/holdout/g11T10/c05/identity_build.mojo",
+          "code_lines": 7,
+          "code_tokens": 62,
+          "passed": 9,
+          "total": 9,
+          "fails": [],
+          "compiles": true,
+          "agent_tokens": 2711
+        },
+        "Matrix2": {
+          "candidate": "evolve/holdout/g11T10/c05/Matrix2.mojo",
+          "code_lines": 12,
+          "code_tokens": 141,
+          "passed": 4,
+          "total": 4,
+          "fails": [],
+          "compiles": true,
+          "agent_tokens": 2711
+        }
+      },
+      "stopped": null,
+      "kpis": {
+        "agent_tokens": 2711,
+        "tool_calls": 0,
+        "repair_rounds": 0,
+        "first_try_build": true,
+        "first_try_recorded": true,
+        "quality_pass": true,
+        "code_tokens": 294,
+        "rust_tokens": 267,
+        "source_tokens": 267,
+        "by_lang": {
+          "cpp": {
+            "units": [
+              "transpose",
+              "identity_build",
+              "Matrix2"
+            ],
+            "source_tokens": 267,
+            "passed": 19,
+            "total": 19,
+            "quality_pass": true
+          }
+        },
+        "length_vs_rust": 1.101,
+        "efficiency_rust_ported_pct": 9.849,
+        "efficiency_source_ported_pct": 9.849,
+        "usage": {
+          "prompt": 1957,
+          "completion": 754,
+          "cached": 1408,
+          "cache_write": 0,
+          "reasoning": 383,
+          "cost_usd": 0.000480861
+        }
+      }
+    },
+    {
+      "generation": 0,
+      "id": "c09",
+      "unit": "is_power_of_two+bitwise_abs+fraction_reduce_num",
+      "genome": {
+        "agent": "openrouter",
+        "model": "deepseek/deepseek-v4.1-flash",
+        "context": "inline",
+        "verify": "external",
+        "channel": "reply",
+        "style": "short",
+        "batch": 3,
+        "rules_in_brief": false,
+        "rules": true,
+        "short_rules": false,
+        "pack_core": true,
+        "pack_lang": true,
+        "packs": [
+          {
+            "name": "mojo-core.md",
+            "sha256": "e336e8fd1d1d3a8e"
+          },
+          {
+            "name": "from-cpp.md",
+            "sha256": "b7a12826b3a3be81"
+          }
+        ],
+        "effort": "low",
+        "repair": 1,
+        "max_tokens": 8000,
+        "structured": false,
+        "budget_usd": 0.005,
+        "settings_sent": {
+          "temperature": 0.0,
+          "seed": 0
+        },
+        "settings_ignored": [],
+        "provider": {
+          "max_price": null,
+          "sort": "price"
+        }
+      },
+      "brief": {
+        "system": {
+          "cpp": "You translate code to Mojo 1.2. Reply with the code only: no prose, no markdown fence, no comments, no docstrings, and no note after the code.\n\nMojo 1.2 rules:\n- Functions are `def`; type aliases are `comptime`. No f-strings: build text with `+`.\n- No `len()` on a `String`: use `s.byte_length()`. `String(s[byte=a:b])` slices bytes; `s.find(x)` is -1 when absent; `String(s.strip())`.\n- A `List` is not implicitly copyable: use `.copy()` or move with `^`; build lists with `append`.\n- `--Werror` rejects a variable assigned and then overwritten before use: declare `var x: String`.\n- `raise Error(\"...\")` for errors; bind an error before raising a call result (`var e = f(); raise e^`).\n\nFewest lines: one literal over concatenation, no helper used once, parse inputs once.\n\nMore Mojo 1.2 facts (older Mojo differs; follow these):\n- `fn`, `let`, `inout` and `borrowed` are removed: use `def`, `var`, `mut`, and `out self` in `__init__`.\n- `List`, `Dict`, `Optional` and `String` are built in: import nothing for them (there is no `collections` or `string` module to import). Maths: `from std.math import sqrt`.\n- A struct used in a List or Optional is `struct Name(Copyable, Movable):`; `@fieldwise_init` above it gives the constructor that sets every field in order, or write `def __init__(out self, ...)`.\n- Strings: `String(s[byte=a:b])` slices bytes and aborts if a or b falls inside a multi-byte character; compare single bytes with `s.as_bytes()[i]`; `s.split(\";\")` gives slices, wrap each in `String(...)`; `for c in s.codepoints(): String(c)` walks characters; `atol(s)` parses an Int and raises if it cannot.\n- Optional: `return None` or return the value itself; test with `if not x:`; read with `x.value()`; take a struct out with `x.value().copy()`.\n- A function that can raise says `raises`; catch with `try:` / `except:` (or `except e:`).\n- Return a local List or Dict with `^` (`return out^`).\n- `mojo build --Werror` refuses a variable assigned and never read: drop it, or assign to `_`.\n\nC++ to Mojo 1.2:\n- A class or struct becomes `struct Name(Copyable, Movable):` with typed `var` fields; a constructor that only sets fields becomes `@fieldwise_init`, otherwise `def __init__(out self, ...)`.\n- A `const` method takes `self`; a method that changes fields takes `mut self`.\n- `throw X(\"msg\")` becomes `raise Error(\"msg\")`, and the function says `raises`; a `catch` becomes `except:`.\n- `int`, `long`, `size_t` become `Int`; `double` becomes `Float64`; `bool` becomes `Bool`; `std::string` becomes `String`; a `char` comparison compares bytes (`s.as_bytes()[i]`).\n- `std::vector<T>` becomes `List[T]` (`len(v)`, `v.append(x)`, `List[Int](length=n, fill=0)`); `std::map<K, V>` becomes `Dict[K, V]` (`m.get(k, default)`).\n- A non-const reference parameter `T&` becomes `mut v: T`; `const T&` becomes a plain parameter.\n- Operator overloads become dunders (`operator+` is `__add__`, `operator==` is `__eq__`); a template becomes a parameter list (`def f[T: Copyable & Movable](x: T)`).\n- `printf` and `std::cout` output in the original is the caller's business: port the functions, not the printing.\n\nExample. C++:\nstruct Account {\n    std::string owner; double balance;\n    Account(std::string o, double b) : owner(o), balance(b) {}\n    double withdraw(double x) { if (x > balance) throw std::runtime_error(\"insufficient\"); balance -= x; return balance; }\n};\nint count_words(const std::string& s) {\n    int n = 0; bool in = false;\n    for (char c : s) { if (c == ' ') in = false; else if (!in) { in = true; n++; } }\n    return n;\n}\nstd::map<std::string, int> tally(const std::vector<std::string>& xs) {\n    std::map<std::string, int> m; for (auto& x : xs) m[x]++; return m;\n}\nvoid scale(std::vector<double>& v, double k) { for (auto& x : v) x *= k; }\n\nMojo 1.2:\n@fieldwise_init\nstruct Account(Copyable, Movable):\n    var owner: String\n    var balance: Float64\n\n    def withdraw(mut self, x: Float64) raises -> Float64:\n        if x > self.balance:\n            raise Error(\"insufficient\")\n        self.balance -= x\n        return self.balance\n\n\ndef count_words(s: String) -> Int:\n    var n = 0\n    var inside = False\n    for b in s.as_bytes():\n        if b == 32:\n            inside = False\n        elif not inside:\n            inside = True\n            n += 1\n    return n\n\n\ndef tally(xs: List[String]) -> Dict[String, Int]:\n    var m = Dict[String, Int]()\n    for x in xs:\n        m[x] = m.get(x, 0) + 1\n    return m^\n\n\ndef scale(mut v: List[Float64], k: Float64):\n    for i in range(len(v)):\n        v[i] *= k"
+        },
+        "user": [
+          "Port these 3 C++ modules to 3 Mojo files. Reply with each file preceded by its own marker line, exactly `#### FILE <name>.mojo`, and nothing else.\n\n#### UNIT 1: is_power_of_two.mojo\n\nExports:\ndef is_pow2(n: Int) -> Bool\n\nMatch the C++ exactly.\n\nC++:\nbool is_pow2(long n){ return n>0 && (n&(n-1))==0; }\n\n#### UNIT 2: bitwise_abs.mojo\n\nExports:\ndef bitwise_abs(n: Int) -> Int\nvar mask = n >> 63\n\nMatch the C++ exactly.\n\nC++:\nlong bitwise_abs(long n){ long mask = n >> 63; return (n + mask) ^ mask; }\n\n#### UNIT 3: fraction_reduce_num.mojo\n\nExports:\ndef gcd3(a: Int, b: Int) -> Int\nvar x = a\nvar y = b\ndef reduce_num(num: Int, den: Int) -> Int\nvar an = -num if num < 0 else num\nvar ad = -den if den < 0 else den\nvar g = gcd3(an, ad)\n\nMatch the C++ exactly.\n\nC++:\nlong gcd3(long a, long b){ while(b!=0){ long t=b; b=a%b; a=t; } return a; }\nlong reduce_num(long num, long den){ long g=gcd3(num<0?-num:num, den<0?-den:den); if(g==0) return num; return num/g; }"
+        ]
+      },
+      "runs": [
+        {
+          "agent_tokens": 2586,
+          "tool_calls": 0,
+          "seconds": 3.9,
+          "build": "pass",
+          "stop_reason": "stop",
+          "usage": {
+            "prompt": 1722,
+            "completion": 864,
+            "cached": 1408,
+            "cache_write": 0,
+            "reasoning": 648,
+            "cost_usd": 0.000531246,
+            "provider": "Wafer",
+            "model": "deepseek/deepseek-v4.1-flash"
+          },
+          "units": [
+            "is_power_of_two",
+            "bitwise_abs",
+            "fraction_reduce_num"
+          ],
+          "lang": "cpp"
+        }
+      ],
+      "candidate": [
+        "evolve/holdout/g11T10/c09/is_power_of_two.mojo",
+        "evolve/holdout/g11T10/c09/bitwise_abs.mojo",
+        "evolve/holdout/g11T10/c09/fraction_reduce_num.mojo"
+      ],
+      "cases_passed": 12,
+      "notes": "Messages API, no harness",
+      "results": {
+        "is_power_of_two": {
+          "candidate": "evolve/holdout/g11T10/c09/is_power_of_two.mojo",
+          "code_lines": 2,
+          "code_tokens": 20,
+          "passed": 4,
+          "total": 4,
+          "fails": [],
+          "compiles": true,
+          "agent_tokens": 2586
+        },
+        "bitwise_abs": {
+          "candidate": "evolve/holdout/g11T10/c09/bitwise_abs.mojo",
+          "code_lines": 3,
+          "code_tokens": 24,
+          "passed": 4,
+          "total": 4,
+          "fails": [],
+          "compiles": true,
+          "agent_tokens": 2586
+        },
+        "fraction_reduce_num": {
+          "candidate": "evolve/holdout/g11T10/c09/fraction_reduce_num.mojo",
+          "code_lines": 15,
+          "code_tokens": 97,
+          "passed": 4,
+          "total": 4,
+          "fails": [],
+          "compiles": true,
+          "agent_tokens": 2586
+        }
+      },
+      "stopped": null,
+      "kpis": {
+        "agent_tokens": 2586,
+        "tool_calls": 0,
+        "repair_rounds": 0,
+        "first_try_build": true,
+        "first_try_recorded": true,
+        "quality_pass": true,
+        "code_tokens": 141,
+        "rust_tokens": 92,
+        "source_tokens": 92,
+        "by_lang": {
+          "cpp": {
+            "units": [
+              "is_power_of_two",
+              "bitwise_abs",
+              "fraction_reduce_num"
+            ],
+            "source_tokens": 92,
+            "passed": 12,
+            "total": 12,
+            "quality_pass": true
+          }
+        },
+        "length_vs_rust": 1.533,
+        "efficiency_rust_ported_pct": 3.558,
+        "efficiency_source_ported_pct": 3.558,
+        "usage": {
+          "prompt": 1722,
+          "completion": 864,
+          "cached": 1408,
+          "cache_write": 0,
+          "reasoning": 648,
+          "cost_usd": 0.000531246
+        }
+      }
+    },
+    {
+      "generation": 0,
+      "id": "c12",
+      "unit": "clamp_functor+bump_counter+swap_refs",
+      "genome": {
+        "agent": "openrouter",
+        "model": "deepseek/deepseek-v4.1-flash",
+        "context": "inline",
+        "verify": "external",
+        "channel": "reply",
+        "style": "short",
+        "batch": 3,
+        "rules_in_brief": false,
+        "rules": true,
+        "short_rules": false,
+        "pack_core": true,
+        "pack_lang": true,
+        "packs": [
+          {
+            "name": "mojo-core.md",
+            "sha256": "e336e8fd1d1d3a8e"
+          },
+          {
+            "name": "from-cpp.md",
+            "sha256": "b7a12826b3a3be81"
+          }
+        ],
+        "effort": "low",
+        "repair": 1,
+        "max_tokens": 8000,
+        "structured": false,
+        "budget_usd": 0.005,
+        "settings_sent": {
+          "temperature": 0.0,
+          "seed": 0
+        },
+        "settings_ignored": [],
+        "provider": {
+          "max_price": null,
+          "sort": "price"
+        }
+      },
+      "brief": {
+        "system": {
+          "cpp": "You translate code to Mojo 1.2. Reply with the code only: no prose, no markdown fence, no comments, no docstrings, and no note after the code.\n\nMojo 1.2 rules:\n- Functions are `def`; type aliases are `comptime`. No f-strings: build text with `+`.\n- No `len()` on a `String`: use `s.byte_length()`. `String(s[byte=a:b])` slices bytes; `s.find(x)` is -1 when absent; `String(s.strip())`.\n- A `List` is not implicitly copyable: use `.copy()` or move with `^`; build lists with `append`.\n- `--Werror` rejects a variable assigned and then overwritten before use: declare `var x: String`.\n- `raise Error(\"...\")` for errors; bind an error before raising a call result (`var e = f(); raise e^`).\n\nFewest lines: one literal over concatenation, no helper used once, parse inputs once.\n\nMore Mojo 1.2 facts (older Mojo differs; follow these):\n- `fn`, `let`, `inout` and `borrowed` are removed: use `def`, `var`, `mut`, and `out self` in `__init__`.\n- `List`, `Dict`, `Optional` and `String` are built in: import nothing for them (there is no `collections` or `string` module to import). Maths: `from std.math import sqrt`.\n- A struct used in a List or Optional is `struct Name(Copyable, Movable):`; `@fieldwise_init` above it gives the constructor that sets every field in order, or write `def __init__(out self, ...)`.\n- Strings: `String(s[byte=a:b])` slices bytes and aborts if a or b falls inside a multi-byte character; compare single bytes with `s.as_bytes()[i]`; `s.split(\";\")` gives slices, wrap each in `String(...)`; `for c in s.codepoints(): String(c)` walks characters; `atol(s)` parses an Int and raises if it cannot.\n- Optional: `return None` or return the value itself; test with `if not x:`; read with `x.value()`; take a struct out with `x.value().copy()`.\n- A function that can raise says `raises`; catch with `try:` / `except:` (or `except e:`).\n- Return a local List or Dict with `^` (`return out^`).\n- `mojo build --Werror` refuses a variable assigned and never read: drop it, or assign to `_`.\n\nC++ to Mojo 1.2:\n- A class or struct becomes `struct Name(Copyable, Movable):` with typed `var` fields; a constructor that only sets fields becomes `@fieldwise_init`, otherwise `def __init__(out self, ...)`.\n- A `const` method takes `self`; a method that changes fields takes `mut self`.\n- `throw X(\"msg\")` becomes `raise Error(\"msg\")`, and the function says `raises`; a `catch` becomes `except:`.\n- `int`, `long`, `size_t` become `Int`; `double` becomes `Float64`; `bool` becomes `Bool`; `std::string` becomes `String`; a `char` comparison compares bytes (`s.as_bytes()[i]`).\n- `std::vector<T>` becomes `List[T]` (`len(v)`, `v.append(x)`, `List[Int](length=n, fill=0)`); `std::map<K, V>` becomes `Dict[K, V]` (`m.get(k, default)`).\n- A non-const reference parameter `T&` becomes `mut v: T`; `const T&` becomes a plain parameter.\n- Operator overloads become dunders (`operator+` is `__add__`, `operator==` is `__eq__`); a template becomes a parameter list (`def f[T: Copyable & Movable](x: T)`).\n- `printf` and `std::cout` output in the original is the caller's business: port the functions, not the printing.\n\nExample. C++:\nstruct Account {\n    std::string owner; double balance;\n    Account(std::string o, double b) : owner(o), balance(b) {}\n    double withdraw(double x) { if (x > balance) throw std::runtime_error(\"insufficient\"); balance -= x; return balance; }\n};\nint count_words(const std::string& s) {\n    int n = 0; bool in = false;\n    for (char c : s) { if (c == ' ') in = false; else if (!in) { in = true; n++; } }\n    return n;\n}\nstd::map<std::string, int> tally(const std::vector<std::string>& xs) {\n    std::map<std::string, int> m; for (auto& x : xs) m[x]++; return m;\n}\nvoid scale(std::vector<double>& v, double k) { for (auto& x : v) x *= k; }\n\nMojo 1.2:\n@fieldwise_init\nstruct Account(Copyable, Movable):\n    var owner: String\n    var balance: Float64\n\n    def withdraw(mut self, x: Float64) raises -> Float64:\n        if x > self.balance:\n            raise Error(\"insufficient\")\n        self.balance -= x\n        return self.balance\n\n\ndef count_words(s: String) -> Int:\n    var n = 0\n    var inside = False\n    for b in s.as_bytes():\n        if b == 32:\n            inside = False\n        elif not inside:\n            inside = True\n            n += 1\n    return n\n\n\ndef tally(xs: List[String]) -> Dict[String, Int]:\n    var m = Dict[String, Int]()\n    for x in xs:\n        m[x] = m.get(x, 0) + 1\n    return m^\n\n\ndef scale(mut v: List[Float64], k: Float64):\n    for i in range(len(v)):\n        v[i] *= k"
+        },
+        "user": [
+          "Port these 3 C++ modules to 3 Mojo files. Reply with each file preceded by its own marker line, exactly `#### FILE <name>.mojo`, and nothing else.\n\n#### UNIT 1: clamp_functor.mojo\n\nExports:\ntrait IntFn(Copyable, Movable)\ndef call(self, x: Int) -> Int\nstruct Clamp(IntFn, Copyable, Movable)\nvar lo: Int\nvar hi: Int\ndef call(self, x: Int) -> Int\ndef make_clamp(lo: Int, hi: Int) -> Clamp\n\nMatch the C++ exactly.\n\nC++:\n#include <functional>\nfunction<int(int)> make_clamp(int lo, int hi){\n    return [lo,hi](int x){ return x < lo ? lo : (x > hi ? hi : x); }; }\n\n#### UNIT 2: bump_counter.mojo\n\nExports:\ndef bump_counter(mut counter: Int, times: Int)\n\nMatch the C++ exactly.\n\nC++:\nvoid bump_counter(long& counter, long times){\n    for (long i = 0; i < times; ++i) counter += 1;\n}\n\n#### UNIT 3: swap_refs.mojo\n\nExports:\ndef swap_refs(mut a: Int, mut b: Int)\nvar t = a\n\nMatch the C++ exactly.\n\nC++:\nvoid swap_refs(long& a, long& b){ long t = a; a = b; b = t; }"
+        ]
+      },
+      "runs": [
+        {
+          "agent_tokens": 2239,
+          "tool_calls": 0,
+          "seconds": 2.3,
+          "build": "pass",
+          "stop_reason": "stop",
+          "usage": {
+            "prompt": 1697,
+            "completion": 542,
+            "cached": 1408,
+            "cache_write": 0,
+            "reasoning": 334,
+            "cost_usd": 0.000347397,
+            "provider": "Wafer",
+            "model": "deepseek/deepseek-v4.1-flash"
+          },
+          "units": [
+            "clamp_functor",
+            "bump_counter",
+            "swap_refs"
+          ],
+          "lang": "cpp"
+        }
+      ],
+      "candidate": [
+        "evolve/holdout/g11T10/c12/clamp_functor.mojo",
+        "evolve/holdout/g11T10/c12/bump_counter.mojo",
+        "evolve/holdout/g11T10/c12/swap_refs.mojo"
+      ],
+      "cases_passed": 6,
+      "notes": "Messages API, no harness",
+      "results": {
+        "clamp_functor": {
+          "candidate": "evolve/holdout/g11T10/c12/clamp_functor.mojo",
+          "code_lines": 15,
+          "code_tokens": 111,
+          "passed": 3,
+          "total": 3,
+          "fails": [],
+          "compiles": true,
+          "agent_tokens": 2239
+        },
+        "bump_counter": {
+          "candidate": "evolve/holdout/g11T10/c12/bump_counter.mojo",
+          "code_lines": 3,
+          "code_tokens": 27,
+          "passed": 1,
+          "total": 1,
+          "fails": [],
+          "compiles": true,
+          "agent_tokens": 2239
+        },
+        "swap_refs": {
+          "candidate": "evolve/holdout/g11T10/c12/swap_refs.mojo",
+          "code_lines": 4,
+          "code_tokens": 21,
+          "passed": 2,
+          "total": 2,
+          "fails": [],
+          "compiles": true,
+          "agent_tokens": 2239
+        }
+      },
+      "stopped": null,
+      "kpis": {
+        "agent_tokens": 2239,
+        "tool_calls": 0,
+        "repair_rounds": 0,
+        "first_try_build": true,
+        "first_try_recorded": true,
+        "quality_pass": true,
+        "code_tokens": 159,
+        "rust_tokens": 86,
+        "source_tokens": 86,
+        "by_lang": {
+          "cpp": {
+            "units": [
+              "clamp_functor",
+              "bump_counter",
+              "swap_refs"
+            ],
+            "source_tokens": 86,
+            "passed": 6,
+            "total": 6,
+            "quality_pass": true
+          }
+        },
+        "length_vs_rust": 1.849,
+        "efficiency_rust_ported_pct": 3.841,
+        "efficiency_source_ported_pct": 3.841,
+        "usage": {
+          "prompt": 1697,
+          "completion": 542,
+          "cached": 1408,
+          "cache_write": 0,
+          "reasoning": 334,
+          "cost_usd": 0.000347397
+        }
+      }
+    },
+    {
+      "generation": 0,
+      "id": "c08",
+      "unit": "mutual_recursion_even_odd+power_rec+reverse_number_rec",
+      "genome": {
+        "agent": "openrouter",
+        "model": "deepseek/deepseek-v4.1-flash",
+        "context": "inline",
+        "verify": "external",
+        "channel": "reply",
+        "style": "short",
+        "batch": 3,
+        "rules_in_brief": false,
+        "rules": true,
+        "short_rules": false,
+        "pack_core": true,
+        "pack_lang": true,
+        "packs": [
+          {
+            "name": "mojo-core.md",
+            "sha256": "e336e8fd1d1d3a8e"
+          },
+          {
+            "name": "from-cpp.md",
+            "sha256": "b7a12826b3a3be81"
+          }
+        ],
+        "effort": "low",
+        "repair": 1,
+        "max_tokens": 8000,
+        "structured": false,
+        "budget_usd": 0.005,
+        "settings_sent": {
+          "temperature": 0.0,
+          "seed": 0
+        },
+        "settings_ignored": [],
+        "provider": {
+          "max_price": null,
+          "sort": "price"
+        }
+      },
+      "brief": {
+        "system": {
+          "cpp": "You translate code to Mojo 1.2. Reply with the code only: no prose, no markdown fence, no comments, no docstrings, and no note after the code.\n\nMojo 1.2 rules:\n- Functions are `def`; type aliases are `comptime`. No f-strings: build text with `+`.\n- No `len()` on a `String`: use `s.byte_length()`. `String(s[byte=a:b])` slices bytes; `s.find(x)` is -1 when absent; `String(s.strip())`.\n- A `List` is not implicitly copyable: use `.copy()` or move with `^`; build lists with `append`.\n- `--Werror` rejects a variable assigned and then overwritten before use: declare `var x: String`.\n- `raise Error(\"...\")` for errors; bind an error before raising a call result (`var e = f(); raise e^`).\n\nFewest lines: one literal over concatenation, no helper used once, parse inputs once.\n\nMore Mojo 1.2 facts (older Mojo differs; follow these):\n- `fn`, `let`, `inout` and `borrowed` are removed: use `def`, `var`, `mut`, and `out self` in `__init__`.\n- `List`, `Dict`, `Optional` and `String` are built in: import nothing for them (there is no `collections` or `string` module to import). Maths: `from std.math import sqrt`.\n- A struct used in a List or Optional is `struct Name(Copyable, Movable):`; `@fieldwise_init` above it gives the constructor that sets every field in order, or write `def __init__(out self, ...)`.\n- Strings: `String(s[byte=a:b])` slices bytes and aborts if a or b falls inside a multi-byte character; compare single bytes with `s.as_bytes()[i]`; `s.split(\";\")` gives slices, wrap each in `String(...)`; `for c in s.codepoints(): String(c)` walks characters; `atol(s)` parses an Int and raises if it cannot.\n- Optional: `return None` or return the value itself; test with `if not x:`; read with `x.value()`; take a struct out with `x.value().copy()`.\n- A function that can raise says `raises`; catch with `try:` / `except:` (or `except e:`).\n- Return a local List or Dict with `^` (`return out^`).\n- `mojo build --Werror` refuses a variable assigned and never read: drop it, or assign to `_`.\n\nC++ to Mojo 1.2:\n- A class or struct becomes `struct Name(Copyable, Movable):` with typed `var` fields; a constructor that only sets fields becomes `@fieldwise_init`, otherwise `def __init__(out self, ...)`.\n- A `const` method takes `self`; a method that changes fields takes `mut self`.\n- `throw X(\"msg\")` becomes `raise Error(\"msg\")`, and the function says `raises`; a `catch` becomes `except:`.\n- `int`, `long`, `size_t` become `Int`; `double` becomes `Float64`; `bool` becomes `Bool`; `std::string` becomes `String`; a `char` comparison compares bytes (`s.as_bytes()[i]`).\n- `std::vector<T>` becomes `List[T]` (`len(v)`, `v.append(x)`, `List[Int](length=n, fill=0)`); `std::map<K, V>` becomes `Dict[K, V]` (`m.get(k, default)`).\n- A non-const reference parameter `T&` becomes `mut v: T`; `const T&` becomes a plain parameter.\n- Operator overloads become dunders (`operator+` is `__add__`, `operator==` is `__eq__`); a template becomes a parameter list (`def f[T: Copyable & Movable](x: T)`).\n- `printf` and `std::cout` output in the original is the caller's business: port the functions, not the printing.\n\nExample. C++:\nstruct Account {\n    std::string owner; double balance;\n    Account(std::string o, double b) : owner(o), balance(b) {}\n    double withdraw(double x) { if (x > balance) throw std::runtime_error(\"insufficient\"); balance -= x; return balance; }\n};\nint count_words(const std::string& s) {\n    int n = 0; bool in = false;\n    for (char c : s) { if (c == ' ') in = false; else if (!in) { in = true; n++; } }\n    return n;\n}\nstd::map<std::string, int> tally(const std::vector<std::string>& xs) {\n    std::map<std::string, int> m; for (auto& x : xs) m[x]++; return m;\n}\nvoid scale(std::vector<double>& v, double k) { for (auto& x : v) x *= k; }\n\nMojo 1.2:\n@fieldwise_init\nstruct Account(Copyable, Movable):\n    var owner: String\n    var balance: Float64\n\n    def withdraw(mut self, x: Float64) raises -> Float64:\n        if x > self.balance:\n            raise Error(\"insufficient\")\n        self.balance -= x\n        return self.balance\n\n\ndef count_words(s: String) -> Int:\n    var n = 0\n    var inside = False\n    for b in s.as_bytes():\n        if b == 32:\n            inside = False\n        elif not inside:\n            inside = True\n            n += 1\n    return n\n\n\ndef tally(xs: List[String]) -> Dict[String, Int]:\n    var m = Dict[String, Int]()\n    for x in xs:\n        m[x] = m.get(x, 0) + 1\n    return m^\n\n\ndef scale(mut v: List[Float64], k: Float64):\n    for i in range(len(v)):\n        v[i] *= k"
+        },
+        "user": [
+          "Port these 3 C++ modules to 3 Mojo files. Reply with each file preceded by its own marker line, exactly `#### FILE <name>.mojo`, and nothing else.\n\n#### UNIT 1: mutual_recursion_even_odd.mojo\n\nExports:\ndef is_odd(n: Int) -> Bool\ndef is_even(n: Int) -> Bool\n\nMatch the C++ exactly.\n\nC++:\nbool is_even(long n);\nbool is_odd(long n){ if(n==0) return false; return is_even(n-1); }\nbool is_even(long n){ if(n==0) return true; return is_odd(n-1); }\n\n#### UNIT 2: power_rec.mojo\n\nExports:\ndef power_rec(base: Int, exp: Int) -> Int\n\nMatch the C++ exactly.\n\nC++:\nlong power_rec(long base, long exp){ if(exp==0) return 1; return base*power_rec(base, exp-1); }\n\n#### UNIT 3: reverse_number_rec.mojo\n\nExports:\ndef rev_helper(n: Int, acc: Int) -> Int\ndef reverse_number_rec(n: Int) -> Int\n\nMatch the C++ exactly.\n\nC++:\nlong rev_helper(long n, long acc){ if(n==0) return acc; return rev_helper(n/10, acc*10 + n%10); } long reverse_number_rec(long n){ return rev_helper(n, 0); }"
+        ]
+      },
+      "runs": [
+        {
+          "agent_tokens": 1897,
+          "tool_calls": 0,
+          "seconds": 1.1,
+          "build": "fail",
+          "stop_reason": "stop",
+          "usage": {
+            "prompt": 1687,
+            "completion": 210,
+            "cached": 1408,
+            "cache_write": 0,
+            "reasoning": 4,
+            "cost_usd": 0.000158643,
+            "provider": "Wafer",
+            "model": "deepseek/deepseek-v4.1-flash"
+          },
+          "units": [
+            "mutual_recursion_even_odd",
+            "power_rec",
+            "reverse_number_rec"
+          ],
+          "lang": "cpp"
+        },
+        {
+          "agent_tokens": 2469,
+          "tool_calls": 0,
+          "seconds": 4.4,
+          "build": "pass",
+          "stop_reason": "stop",
+          "usage": {
+            "prompt": 1645,
+            "completion": 824,
+            "cached": 1280,
+            "cache_write": 0,
+            "reasoning": 759,
+            "cost_usd": 0.000508863,
+            "provider": "Wafer",
+            "model": "deepseek/deepseek-v4.1-flash"
+          },
+          "units": [
+            "mutual_recursion_even_odd"
+          ],
+          "repair_round": 1,
+          "lang": "cpp"
+        }
+      ],
+      "candidate": [
+        "evolve/holdout/g11T10/c08/mutual_recursion_even_odd.mojo",
+        "evolve/holdout/g11T10/c08/power_rec.mojo",
+        "evolve/holdout/g11T10/c08/reverse_number_rec.mojo"
+      ],
+      "cases_passed": 12,
+      "notes": "Messages API, no harness",
+      "results": {
+        "mutual_recursion_even_odd": {
+          "candidate": "evolve/holdout/g11T10/c08/mutual_recursion_even_odd.mojo",
+          "code_lines": 8,
+          "code_tokens": 51,
+          "passed": 4,
+          "total": 4,
+          "fails": [],
+          "compiles": true,
+          "agent_tokens": 4366
+        },
+        "power_rec": {
+          "candidate": "evolve/holdout/g11T10/c08/power_rec.mojo",
+          "code_lines": 4,
+          "code_tokens": 34,
+          "passed": 4,
+          "total": 4,
+          "fails": [],
+          "compiles": true,
+          "agent_tokens": 1897
+        },
+        "reverse_number_rec": {
+          "candidate": "evolve/holdout/g11T10/c08/reverse_number_rec.mojo",
+          "code_lines": 6,
+          "code_tokens": 55,
+          "passed": 4,
+          "total": 4,
+          "fails": [],
+          "compiles": true,
+          "agent_tokens": 1897
+        }
+      },
+      "stopped": null,
+      "kpis": {
+        "agent_tokens": 4366,
+        "tool_calls": 0,
+        "repair_rounds": 1,
+        "first_try_build": false,
+        "first_try_recorded": true,
+        "quality_pass": true,
+        "code_tokens": 140,
+        "rust_tokens": 116,
+        "source_tokens": 116,
+        "by_lang": {
+          "cpp": {
+            "units": [
+              "mutual_recursion_even_odd",
+              "power_rec",
+              "reverse_number_rec"
+            ],
+            "source_tokens": 116,
+            "passed": 12,
+            "total": 12,
+            "quality_pass": true
+          }
+        },
+        "length_vs_rust": 1.207,
+        "efficiency_rust_ported_pct": 2.657,
+        "efficiency_source_ported_pct": 2.657,
+        "usage": {
+          "prompt": 3332,
+          "completion": 1034,
+          "cached": 2688,
+          "cache_write": 0,
+          "reasoning": 763,
+          "cost_usd": 0.000667506
+        }
+      }
+    },
+    {
+      "generation": 0,
+      "id": "c06",
+      "unit": "Interval2+run_length_encode+count_chars",
+      "genome": {
+        "agent": "openrouter",
+        "model": "deepseek/deepseek-v4.1-flash",
+        "context": "inline",
+        "verify": "external",
+        "channel": "reply",
+        "style": "short",
+        "batch": 3,
+        "rules_in_brief": false,
+        "rules": true,
+        "short_rules": false,
+        "pack_core": true,
+        "pack_lang": true,
+        "packs": [
+          {
+            "name": "mojo-core.md",
+            "sha256": "e336e8fd1d1d3a8e"
+          },
+          {
+            "name": "from-cpp.md",
+            "sha256": "b7a12826b3a3be81"
+          }
+        ],
+        "effort": "low",
+        "repair": 1,
+        "max_tokens": 8000,
+        "structured": false,
+        "budget_usd": 0.005,
+        "settings_sent": {
+          "temperature": 0.0,
+          "seed": 0
+        },
+        "settings_ignored": [],
+        "provider": {
+          "max_price": null,
+          "sort": "price"
+        }
+      },
+      "brief": {
+        "system": {
+          "cpp": "You translate code to Mojo 1.2. Reply with the code only: no prose, no markdown fence, no comments, no docstrings, and no note after the code.\n\nMojo 1.2 rules:\n- Functions are `def`; type aliases are `comptime`. No f-strings: build text with `+`.\n- No `len()` on a `String`: use `s.byte_length()`. `String(s[byte=a:b])` slices bytes; `s.find(x)` is -1 when absent; `String(s.strip())`.\n- A `List` is not implicitly copyable: use `.copy()` or move with `^`; build lists with `append`.\n- `--Werror` rejects a variable assigned and then overwritten before use: declare `var x: String`.\n- `raise Error(\"...\")` for errors; bind an error before raising a call result (`var e = f(); raise e^`).\n\nFewest lines: one literal over concatenation, no helper used once, parse inputs once.\n\nMore Mojo 1.2 facts (older Mojo differs; follow these):\n- `fn`, `let`, `inout` and `borrowed` are removed: use `def`, `var`, `mut`, and `out self` in `__init__`.\n- `List`, `Dict`, `Optional` and `String` are built in: import nothing for them (there is no `collections` or `string` module to import). Maths: `from std.math import sqrt`.\n- A struct used in a List or Optional is `struct Name(Copyable, Movable):`; `@fieldwise_init` above it gives the constructor that sets every field in order, or write `def __init__(out self, ...)`.\n- Strings: `String(s[byte=a:b])` slices bytes and aborts if a or b falls inside a multi-byte character; compare single bytes with `s.as_bytes()[i]`; `s.split(\";\")` gives slices, wrap each in `String(...)`; `for c in s.codepoints(): String(c)` walks characters; `atol(s)` parses an Int and raises if it cannot.\n- Optional: `return None` or return the value itself; test with `if not x:`; read with `x.value()`; take a struct out with `x.value().copy()`.\n- A function that can raise says `raises`; catch with `try:` / `except:` (or `except e:`).\n- Return a local List or Dict with `^` (`return out^`).\n- `mojo build --Werror` refuses a variable assigned and never read: drop it, or assign to `_`.\n\nC++ to Mojo 1.2:\n- A class or struct becomes `struct Name(Copyable, Movable):` with typed `var` fields; a constructor that only sets fields becomes `@fieldwise_init`, otherwise `def __init__(out self, ...)`.\n- A `const` method takes `self`; a method that changes fields takes `mut self`.\n- `throw X(\"msg\")` becomes `raise Error(\"msg\")`, and the function says `raises`; a `catch` becomes `except:`.\n- `int`, `long`, `size_t` become `Int`; `double` becomes `Float64`; `bool` becomes `Bool`; `std::string` becomes `String`; a `char` comparison compares bytes (`s.as_bytes()[i]`).\n- `std::vector<T>` becomes `List[T]` (`len(v)`, `v.append(x)`, `List[Int](length=n, fill=0)`); `std::map<K, V>` becomes `Dict[K, V]` (`m.get(k, default)`).\n- A non-const reference parameter `T&` becomes `mut v: T`; `const T&` becomes a plain parameter.\n- Operator overloads become dunders (`operator+` is `__add__`, `operator==` is `__eq__`); a template becomes a parameter list (`def f[T: Copyable & Movable](x: T)`).\n- `printf` and `std::cout` output in the original is the caller's business: port the functions, not the printing.\n\nExample. C++:\nstruct Account {\n    std::string owner; double balance;\n    Account(std::string o, double b) : owner(o), balance(b) {}\n    double withdraw(double x) { if (x > balance) throw std::runtime_error(\"insufficient\"); balance -= x; return balance; }\n};\nint count_words(const std::string& s) {\n    int n = 0; bool in = false;\n    for (char c : s) { if (c == ' ') in = false; else if (!in) { in = true; n++; } }\n    return n;\n}\nstd::map<std::string, int> tally(const std::vector<std::string>& xs) {\n    std::map<std::string, int> m; for (auto& x : xs) m[x]++; return m;\n}\nvoid scale(std::vector<double>& v, double k) { for (auto& x : v) x *= k; }\n\nMojo 1.2:\n@fieldwise_init\nstruct Account(Copyable, Movable):\n    var owner: String\n    var balance: Float64\n\n    def withdraw(mut self, x: Float64) raises -> Float64:\n        if x > self.balance:\n            raise Error(\"insufficient\")\n        self.balance -= x\n        return self.balance\n\n\ndef count_words(s: String) -> Int:\n    var n = 0\n    var inside = False\n    for b in s.as_bytes():\n        if b == 32:\n            inside = False\n        elif not inside:\n            inside = True\n            n += 1\n    return n\n\n\ndef tally(xs: List[String]) -> Dict[String, Int]:\n    var m = Dict[String, Int]()\n    for x in xs:\n        m[x] = m.get(x, 0) + 1\n    return m^\n\n\ndef scale(mut v: List[Float64], k: Float64):\n    for i in range(len(v)):\n        v[i] *= k"
+        },
+        "user": [
+          "Port these 3 C++ modules to 3 Mojo files. Reply with each file preceded by its own marker line, exactly `#### FILE <name>.mojo`, and nothing else.\n\n#### UNIT 1: Interval2.mojo\n\nExports:\nstruct Interval2(Copyable, Movable)\nvar lo: Float64\nvar hi: Float64\ndef __add__(self, o: Interval2) -> Interval2\ndef __mul__(self, s: Float64) -> Interval2\ndef __eq__(self, o: Interval2) -> Bool\ndef width(self) -> Float64\ndef contains(self, x: Float64) -> Bool\ndef overlaps(self, o: Interval2) -> Bool\n\nMatch the C++ exactly.\n\nC++:\nstruct Interval2 {\n    double lo; double hi;\n    Interval2(double a, double b) : lo(a), hi(b) {}\n    Interval2 operator+(const Interval2& o) const { return Interval2(lo+o.lo, hi+o.hi); }\n    Interval2 operator*(double s) const { return Interval2(lo*s, hi*s); }\n    bool operator==(const Interval2& o) const { return lo==o.lo && hi==o.hi; }\n    double width() const { return hi - lo; }\n    bool contains(double x) const { return x >= lo && x <= hi; }\n    bool overlaps(const Interval2& o) const { return lo <= o.hi && o.lo <= hi; }\n};\n\n#### UNIT 2: run_length_encode.mojo\n\nExports:\ndef run_length_encode(s: String) -> String\nvar n = s.byte_length()\nvar result = String(\"\")\nvar i = 0\n\nMatch the C++ exactly.\n\nC++:\nstd::string run_length_encode(std::string s){ int n=(int)s.size(); std::string result=\"\"; int i=0; while(i<n){ char c=s[i]; int run=1; while(i+run<n && s[i+run]==c) run++; result+=c; result+=std::to_string(run); i+=run; } return result; }\n\n#### UNIT 3: count_chars.mojo\n\nExports:\ndef count_chars(s: String) -> Int\n\nMatch the C++ exactly.\n\nC++:\nint count_chars(std::string s){ return (int)s.size(); }"
+        ]
+      },
+      "runs": [
+        {
+          "agent_tokens": 3153,
+          "tool_calls": 0,
+          "seconds": 5.2,
+          "build": "fail",
+          "stop_reason": "stop",
+          "usage": {
+            "prompt": 1884,
+            "completion": 1269,
+            "cached": 1408,
+            "cache_write": 0,
+            "reasoning": 911,
+            "cost_usd": 0.000769143,
+            "provider": "Wafer",
+            "model": "deepseek/deepseek-v4.1-flash"
+          },
+          "units": [
+            "Interval2",
+            "run_length_encode",
+            "count_chars"
+          ],
+          "lang": "cpp"
+        },
+        {
+          "agent_tokens": 1904,
+          "tool_calls": 0,
+          "seconds": 1.2,
+          "build": "pass",
+          "stop_reason": "stop",
+          "usage": {
+            "prompt": 1717,
+            "completion": 187,
+            "cached": 1280,
+            "cache_write": 0,
+            "reasoning": 77,
+            "cost_usd": 0.000151356,
+            "provider": "Wafer",
+            "model": "deepseek/deepseek-v4.1-flash"
+          },
+          "units": [
+            "run_length_encode"
+          ],
+          "repair_round": 1,
+          "lang": "cpp"
+        }
+      ],
+      "candidate": [
+        "evolve/holdout/g11T10/c06/Interval2.mojo",
+        "evolve/holdout/g11T10/c06/run_length_encode.mojo",
+        "evolve/holdout/g11T10/c06/count_chars.mojo"
+      ],
+      "cases_passed": 16,
+      "notes": "Messages API, no harness",
+      "results": {
+        "Interval2": {
+          "candidate": "evolve/holdout/g11T10/c06/Interval2.mojo",
+          "code_lines": 16,
+          "code_tokens": 184,
+          "passed": 10,
+          "total": 10,
+          "fails": [],
+          "compiles": true,
+          "agent_tokens": 3153
+        },
+        "run_length_encode": {
+          "candidate": "evolve/holdout/g11T10/c06/run_length_encode.mojo",
+          "code_lines": 12,
+          "code_tokens": 103,
+          "passed": 3,
+          "total": 3,
+          "fails": [],
+          "compiles": true,
+          "agent_tokens": 5057
+        },
+        "count_chars": {
+          "candidate": "evolve/holdout/g11T10/c06/count_chars.mojo",
+          "code_lines": 2,
+          "code_tokens": 18,
+          "passed": 3,
+          "total": 3,
+          "fails": [],
+          "compiles": true,
+          "agent_tokens": 3153
+        }
+      },
+      "stopped": null,
+      "kpis": {
+        "agent_tokens": 5057,
+        "tool_calls": 0,
+        "repair_rounds": 1,
+        "first_try_build": false,
+        "first_try_recorded": true,
+        "quality_pass": true,
+        "code_tokens": 305,
+        "rust_tokens": 237,
+        "source_tokens": 237,
+        "by_lang": {
+          "cpp": {
+            "units": [
+              "Interval2",
+              "run_length_encode",
+              "count_chars"
+            ],
+            "source_tokens": 237,
+            "passed": 16,
+            "total": 16,
+            "quality_pass": true
+          }
+        },
+        "length_vs_rust": 1.287,
+        "efficiency_rust_ported_pct": 4.687,
+        "efficiency_source_ported_pct": 4.687,
+        "usage": {
+          "prompt": 3601,
+          "completion": 1456,
+          "cached": 2688,
+          "cache_write": 0,
+          "reasoning": 988,
+          "cost_usd": 0.000920499
+        }
+      }
+    },
+    {
+      "generation": 0,
+      "id": "c07",
+      "unit": "Date+Box3+Maybe_generic",
+      "genome": {
+        "agent": "openrouter",
+        "model": "deepseek/deepseek-v4.1-flash",
+        "context": "inline",
+        "verify": "external",
+        "channel": "reply",
+        "style": "short",
+        "batch": 3,
+        "rules_in_brief": false,
+        "rules": true,
+        "short_rules": false,
+        "pack_core": true,
+        "pack_lang": true,
+        "packs": [
+          {
+            "name": "mojo-core.md",
+            "sha256": "e336e8fd1d1d3a8e"
+          },
+          {
+            "name": "from-cpp.md",
+            "sha256": "b7a12826b3a3be81"
+          }
+        ],
+        "effort": "low",
+        "repair": 1,
+        "max_tokens": 8000,
+        "structured": false,
+        "budget_usd": 0.005,
+        "settings_sent": {
+          "temperature": 0.0,
+          "seed": 0
+        },
+        "settings_ignored": [],
+        "provider": {
+          "max_price": null,
+          "sort": "price"
+        }
+      },
+      "brief": {
+        "system": {
+          "cpp": "You translate code to Mojo 1.2. Reply with the code only: no prose, no markdown fence, no comments, no docstrings, and no note after the code.\n\nMojo 1.2 rules:\n- Functions are `def`; type aliases are `comptime`. No f-strings: build text with `+`.\n- No `len()` on a `String`: use `s.byte_length()`. `String(s[byte=a:b])` slices bytes; `s.find(x)` is -1 when absent; `String(s.strip())`.\n- A `List` is not implicitly copyable: use `.copy()` or move with `^`; build lists with `append`.\n- `--Werror` rejects a variable assigned and then overwritten before use: declare `var x: String`.\n- `raise Error(\"...\")` for errors; bind an error before raising a call result (`var e = f(); raise e^`).\n\nFewest lines: one literal over concatenation, no helper used once, parse inputs once.\n\nMore Mojo 1.2 facts (older Mojo differs; follow these):\n- `fn`, `let`, `inout` and `borrowed` are removed: use `def`, `var`, `mut`, and `out self` in `__init__`.\n- `List`, `Dict`, `Optional` and `String` are built in: import nothing for them (there is no `collections` or `string` module to import). Maths: `from std.math import sqrt`.\n- A struct used in a List or Optional is `struct Name(Copyable, Movable):`; `@fieldwise_init` above it gives the constructor that sets every field in order, or write `def __init__(out self, ...)`.\n- Strings: `String(s[byte=a:b])` slices bytes and aborts if a or b falls inside a multi-byte character; compare single bytes with `s.as_bytes()[i]`; `s.split(\";\")` gives slices, wrap each in `String(...)`; `for c in s.codepoints(): String(c)` walks characters; `atol(s)` parses an Int and raises if it cannot.\n- Optional: `return None` or return the value itself; test with `if not x:`; read with `x.value()`; take a struct out with `x.value().copy()`.\n- A function that can raise says `raises`; catch with `try:` / `except:` (or `except e:`).\n- Return a local List or Dict with `^` (`return out^`).\n- `mojo build --Werror` refuses a variable assigned and never read: drop it, or assign to `_`.\n\nC++ to Mojo 1.2:\n- A class or struct becomes `struct Name(Copyable, Movable):` with typed `var` fields; a constructor that only sets fields becomes `@fieldwise_init`, otherwise `def __init__(out self, ...)`.\n- A `const` method takes `self`; a method that changes fields takes `mut self`.\n- `throw X(\"msg\")` becomes `raise Error(\"msg\")`, and the function says `raises`; a `catch` becomes `except:`.\n- `int`, `long`, `size_t` become `Int`; `double` becomes `Float64`; `bool` becomes `Bool`; `std::string` becomes `String`; a `char` comparison compares bytes (`s.as_bytes()[i]`).\n- `std::vector<T>` becomes `List[T]` (`len(v)`, `v.append(x)`, `List[Int](length=n, fill=0)`); `std::map<K, V>` becomes `Dict[K, V]` (`m.get(k, default)`).\n- A non-const reference parameter `T&` becomes `mut v: T`; `const T&` becomes a plain parameter.\n- Operator overloads become dunders (`operator+` is `__add__`, `operator==` is `__eq__`); a template becomes a parameter list (`def f[T: Copyable & Movable](x: T)`).\n- `printf` and `std::cout` output in the original is the caller's business: port the functions, not the printing.\n\nExample. C++:\nstruct Account {\n    std::string owner; double balance;\n    Account(std::string o, double b) : owner(o), balance(b) {}\n    double withdraw(double x) { if (x > balance) throw std::runtime_error(\"insufficient\"); balance -= x; return balance; }\n};\nint count_words(const std::string& s) {\n    int n = 0; bool in = false;\n    for (char c : s) { if (c == ' ') in = false; else if (!in) { in = true; n++; } }\n    return n;\n}\nstd::map<std::string, int> tally(const std::vector<std::string>& xs) {\n    std::map<std::string, int> m; for (auto& x : xs) m[x]++; return m;\n}\nvoid scale(std::vector<double>& v, double k) { for (auto& x : v) x *= k; }\n\nMojo 1.2:\n@fieldwise_init\nstruct Account(Copyable, Movable):\n    var owner: String\n    var balance: Float64\n\n    def withdraw(mut self, x: Float64) raises -> Float64:\n        if x > self.balance:\n            raise Error(\"insufficient\")\n        self.balance -= x\n        return self.balance\n\n\ndef count_words(s: String) -> Int:\n    var n = 0\n    var inside = False\n    for b in s.as_bytes():\n        if b == 32:\n            inside = False\n        elif not inside:\n            inside = True\n            n += 1\n    return n\n\n\ndef tally(xs: List[String]) -> Dict[String, Int]:\n    var m = Dict[String, Int]()\n    for x in xs:\n        m[x] = m.get(x, 0) + 1\n    return m^\n\n\ndef scale(mut v: List[Float64], k: Float64):\n    for i in range(len(v)):\n        v[i] *= k"
+        },
+        "user": [
+          "Port these 3 C++ modules to 3 Mojo files. Reply with each file preceded by its own marker line, exactly `#### FILE <name>.mojo`, and nothing else.\n\n#### UNIT 1: Date.mojo\n\nExports:\nstruct Date(Copyable, Movable)\nvar year: Int\nvar month: Int\nvar day: Int\ndef is_leap(y: Int) -> Bool\ndef day_of_year(d: Date) -> Int\nvar days: List[Int] = [31,28,31,30,31,30,31,31,30,31,30,31]\nvar total = d.day\n\nMatch the C++ exactly.\n\nC++:\nstruct Date { int year; int month; int day; };\nbool is_leap(int y) {\n    return (y % 4 == 0 && y % 100 != 0) || (y % 400 == 0);\n}\nint day_of_year(Date d) {\n    int days[12] = {31,28,31,30,31,30,31,31,30,31,30,31};\n    int total = d.day;\n    for (int i = 0; i < d.month - 1; ++i) total += days[i];\n    if (d.month > 2 && is_leap(d.year)) total += 1;\n    return total;\n}\n\n#### UNIT 2: Box3.mojo\n\nExports:\nstruct Box3(Copyable, Movable)\nvar lx: Float64\nvar ly: Float64\nvar lz: Float64\nvar ux: Float64\nvar uy: Float64\nvar uz: Float64\ndef volume(self) -> Float64\ndef contains(self, x: Float64, y: Float64, z: Float64) -> Bool\n\nMatch the C++ exactly.\n\nC++:\nstruct Box3 {\n    double lx, ly, lz, ux, uy, uz;\n    Box3(double lx_, double ly_, double lz_, double ux_, double uy_, double uz_)\n        : lx(lx_), ly(ly_), lz(lz_), ux(ux_), uy(uy_), uz(uz_) {}\n    double volume() const { return (ux-lx)*(uy-ly)*(uz-lz); }\n    bool contains(double x, double y, double z) const {\n        return x >= lx && x <= ux && y >= ly && y <= uy && z >= lz && z <= uz;\n    }\n};\n\n#### UNIT 3: Maybe_generic.mojo\n\nExports:\nstruct Maybe[dt: DType](Copyable, Movable)\nvar present: Bool\nvar value: Scalar[Self.dt]\ndef get_or(self, fallback: Scalar[Self.dt]) -> Scalar[Self.dt]\ndef has(self) -> Bool\n\nMatch the C++ exactly.\n\nC++:\ntemplate <typename T>\nstruct Maybe {\n    bool present;\n    T value;\n    Maybe() : present(false), value(T(0)) {}\n    Maybe(T v) : present(true), value(v) {}\n    T get_or(T fallback) const { return present ? value : fallback; }\n    bool has() const { return present; }\n};"
+        ]
+      },
+      "runs": [
+        {
+          "agent_tokens": 4250,
+          "tool_calls": 0,
+          "seconds": 7.8,
+          "build": "fail",
+          "stop_reason": "stop",
+          "usage": {
+            "prompt": 2078,
+            "completion": 2172,
+            "cached": 1408,
+            "cache_write": 0,
+            "reasoning": 1672,
+            "cost_usd": 0.001291038,
+            "provider": "Wafer",
+            "model": "deepseek/deepseek-v4.1-flash"
+          },
+          "units": [
+            "Date",
+            "Box3",
+            "Maybe_generic"
+          ],
+          "lang": "cpp"
+        },
+        {
+          "agent_tokens": 2159,
+          "tool_calls": 0,
+          "seconds": 1.9,
+          "build": "fail",
+          "stop_reason": "stop",
+          "usage": {
+            "prompt": 1764,
+            "completion": 395,
+            "cached": 1280,
+            "cache_write": 0,
+            "reasoning": 254,
+            "cost_usd": 0.000271689,
+            "provider": "Wafer",
+            "model": "deepseek/deepseek-v4.1-flash"
+          },
+          "units": [
+            "Maybe_generic"
+          ],
+          "repair_round": 1,
+          "lang": "cpp"
+        }
+      ],
+      "candidate": [
+        "evolve/holdout/g11T10/c07/Date.mojo",
+        "evolve/holdout/g11T10/c07/Box3.mojo",
+        "evolve/holdout/g11T10/c07/Maybe_generic.mojo"
+      ],
+      "cases_passed": 7,
+      "notes": "Messages API, no harness",
+      "results": {
+        "Date": {
+          "candidate": "evolve/holdout/g11T10/c07/Date.mojo",
+          "code_lines": 15,
+          "code_tokens": 130,
+          "passed": 4,
+          "total": 4,
+          "fails": [],
+          "compiles": true,
+          "agent_tokens": 4250
+        },
+        "Box3": {
+          "candidate": "evolve/holdout/g11T10/c07/Box3.mojo",
+          "code_lines": 12,
+          "code_tokens": 132,
+          "passed": 3,
+          "total": 3,
+          "fails": [],
+          "compiles": true,
+          "agent_tokens": 4250
+        },
+        "Maybe_generic": {
+          "candidate": "evolve/holdout/g11T10/c07/Maybe_generic.mojo",
+          "code_lines": 14,
+          "code_tokens": 139,
+          "passed": 0,
+          "total": 5,
+          "fails": [],
+          "compiles": false,
+          "build_error": "/tmp/evolve-zcp68sab/unit.mojo:1:25: error: package 'builtin' does not contain 'DType'\n/home/bart/github/mojo-anything/.pixi/envs/default/bin/mojo: error: failed to parse the provided Mojo source module",
+          "agent_tokens": 6409
+        }
+      },
+      "stopped": null,
+      "kpis": {
+        "agent_tokens": 6409,
+        "tool_calls": 0,
+        "repair_rounds": 1,
+        "first_try_build": false,
+        "first_try_recorded": true,
+        "quality_pass": false,
+        "code_tokens": 401,
+        "rust_tokens": 297,
+        "source_tokens": 297,
+        "by_lang": {
+          "cpp": {
+            "units": [
+              "Date",
+              "Box3",
+              "Maybe_generic"
+            ],
+            "source_tokens": 297,
+            "passed": 7,
+            "total": 12,
+            "quality_pass": false
+          }
+        },
+        "length_vs_rust": 1.35,
+        "efficiency_rust_ported_pct": 4.634,
+        "efficiency_source_ported_pct": 4.634,
+        "usage": {
+          "prompt": 3842,
+          "completion": 2567,
+          "cached": 2688,
+          "cache_write": 0,
+          "reasoning": 1926,
+          "cost_usd": 0.0015627269999999999
+        }
+      }
+    },
+    {
+      "generation": 0,
+      "id": "c15",
+      "unit": "Stack_generic",
+      "genome": {
+        "agent": "openrouter",
+        "model": "deepseek/deepseek-v4.1-flash",
+        "context": "inline",
+        "verify": "external",
+        "channel": "reply",
+        "style": "short",
+        "batch": 1,
+        "rules_in_brief": false,
+        "rules": true,
+        "short_rules": false,
+        "pack_core": true,
+        "pack_lang": true,
+        "packs": [
+          {
+            "name": "mojo-core.md",
+            "sha256": "e336e8fd1d1d3a8e"
+          },
+          {
+            "name": "from-cpp.md",
+            "sha256": "b7a12826b3a3be81"
+          }
+        ],
+        "effort": "low",
+        "repair": 1,
+        "max_tokens": 8000,
+        "structured": false,
+        "budget_usd": 0.005,
+        "settings_sent": {
+          "temperature": 0.0,
+          "seed": 0
+        },
+        "settings_ignored": [],
+        "provider": {
+          "max_price": null,
+          "sort": "price"
+        }
+      },
+      "brief": {
+        "system": {
+          "cpp": "You translate code to Mojo 1.2. Reply with the code only: no prose, no markdown fence, no comments, no docstrings, and no note after the code.\n\nMojo 1.2 rules:\n- Functions are `def`; type aliases are `comptime`. No f-strings: build text with `+`.\n- No `len()` on a `String`: use `s.byte_length()`. `String(s[byte=a:b])` slices bytes; `s.find(x)` is -1 when absent; `String(s.strip())`.\n- A `List` is not implicitly copyable: use `.copy()` or move with `^`; build lists with `append`.\n- `--Werror` rejects a variable assigned and then overwritten before use: declare `var x: String`.\n- `raise Error(\"...\")` for errors; bind an error before raising a call result (`var e = f(); raise e^`).\n\nFewest lines: one literal over concatenation, no helper used once, parse inputs once.\n\nMore Mojo 1.2 facts (older Mojo differs; follow these):\n- `fn`, `let`, `inout` and `borrowed` are removed: use `def`, `var`, `mut`, and `out self` in `__init__`.\n- `List`, `Dict`, `Optional` and `String` are built in: import nothing for them (there is no `collections` or `string` module to import). Maths: `from std.math import sqrt`.\n- A struct used in a List or Optional is `struct Name(Copyable, Movable):`; `@fieldwise_init` above it gives the constructor that sets every field in order, or write `def __init__(out self, ...)`.\n- Strings: `String(s[byte=a:b])` slices bytes and aborts if a or b falls inside a multi-byte character; compare single bytes with `s.as_bytes()[i]`; `s.split(\";\")` gives slices, wrap each in `String(...)`; `for c in s.codepoints(): String(c)` walks characters; `atol(s)` parses an Int and raises if it cannot.\n- Optional: `return None` or return the value itself; test with `if not x:`; read with `x.value()`; take a struct out with `x.value().copy()`.\n- A function that can raise says `raises`; catch with `try:` / `except:` (or `except e:`).\n- Return a local List or Dict with `^` (`return out^`).\n- `mojo build --Werror` refuses a variable assigned and never read: drop it, or assign to `_`.\n\nC++ to Mojo 1.2:\n- A class or struct becomes `struct Name(Copyable, Movable):` with typed `var` fields; a constructor that only sets fields becomes `@fieldwise_init`, otherwise `def __init__(out self, ...)`.\n- A `const` method takes `self`; a method that changes fields takes `mut self`.\n- `throw X(\"msg\")` becomes `raise Error(\"msg\")`, and the function says `raises`; a `catch` becomes `except:`.\n- `int`, `long`, `size_t` become `Int`; `double` becomes `Float64`; `bool` becomes `Bool`; `std::string` becomes `String`; a `char` comparison compares bytes (`s.as_bytes()[i]`).\n- `std::vector<T>` becomes `List[T]` (`len(v)`, `v.append(x)`, `List[Int](length=n, fill=0)`); `std::map<K, V>` becomes `Dict[K, V]` (`m.get(k, default)`).\n- A non-const reference parameter `T&` becomes `mut v: T`; `const T&` becomes a plain parameter.\n- Operator overloads become dunders (`operator+` is `__add__`, `operator==` is `__eq__`); a template becomes a parameter list (`def f[T: Copyable & Movable](x: T)`).\n- `printf` and `std::cout` output in the original is the caller's business: port the functions, not the printing.\n\nExample. C++:\nstruct Account {\n    std::string owner; double balance;\n    Account(std::string o, double b) : owner(o), balance(b) {}\n    double withdraw(double x) { if (x > balance) throw std::runtime_error(\"insufficient\"); balance -= x; return balance; }\n};\nint count_words(const std::string& s) {\n    int n = 0; bool in = false;\n    for (char c : s) { if (c == ' ') in = false; else if (!in) { in = true; n++; } }\n    return n;\n}\nstd::map<std::string, int> tally(const std::vector<std::string>& xs) {\n    std::map<std::string, int> m; for (auto& x : xs) m[x]++; return m;\n}\nvoid scale(std::vector<double>& v, double k) { for (auto& x : v) x *= k; }\n\nMojo 1.2:\n@fieldwise_init\nstruct Account(Copyable, Movable):\n    var owner: String\n    var balance: Float64\n\n    def withdraw(mut self, x: Float64) raises -> Float64:\n        if x > self.balance:\n            raise Error(\"insufficient\")\n        self.balance -= x\n        return self.balance\n\n\ndef count_words(s: String) -> Int:\n    var n = 0\n    var inside = False\n    for b in s.as_bytes():\n        if b == 32:\n            inside = False\n        elif not inside:\n            inside = True\n            n += 1\n    return n\n\n\ndef tally(xs: List[String]) -> Dict[String, Int]:\n    var m = Dict[String, Int]()\n    for x in xs:\n        m[x] = m.get(x, 0) + 1\n    return m^\n\n\ndef scale(mut v: List[Float64], k: Float64):\n    for i in range(len(v)):\n        v[i] *= k"
+        },
+        "user": [
+          "Port this C++ to one Mojo file, `mojo_anything/Stack_generic.mojo`.\n\nExports:\nstruct Stack[T: ...](Copyable, Movable), built as Stack[Int]() and Stack[String](), with mut methods push(x: T) and pop() raises -> T, and size(self) -> Int, top(self) raises -> T\n\nMatch the C++ exactly.\n\nC++:\ntemplate <typename T>\nstruct Stack {\n    std::vector<T> items;\n    void push(T x) { items.push_back(x); }\n    T pop() { if (items.empty()) throw std::runtime_error(\"empty\"); T x = items.back(); items.pop_back(); return x; }\n    T top() const { if (items.empty()) throw std::runtime_error(\"empty\"); return items.back(); }\n    int size() const { return (int)items.size(); }\n};"
+        ]
+      },
+      "runs": [
+        {
+          "agent_tokens": 2468,
+          "tool_calls": 0,
+          "seconds": 3.9,
+          "build": "fail",
+          "stop_reason": "stop",
+          "usage": {
+            "prompt": 1569,
+            "completion": 899,
+            "cached": 1280,
+            "cache_write": 0,
+            "reasoning": 750,
+            "cost_usd": 0.000547512,
+            "provider": "Wafer",
+            "model": "deepseek/deepseek-v4.1-flash"
+          },
+          "units": [
+            "Stack_generic"
+          ],
+          "lang": "cpp"
+        },
+        {
+          "agent_tokens": 2560,
+          "tool_calls": 0,
+          "seconds": 2.5,
+          "build": "fail",
+          "stop_reason": "stop",
+          "usage": {
+            "prompt": 1979,
+            "completion": 581,
+            "cached": 1280,
+            "cache_write": 0,
+            "reasoning": 429,
+            "cost_usd": 0.000388116,
+            "provider": "Wafer",
+            "model": "deepseek/deepseek-v4.1-flash"
+          },
+          "units": [
+            "Stack_generic"
+          ],
+          "repair_round": 1,
+          "lang": "cpp"
+        }
+      ],
+      "candidate": [
+        "evolve/holdout/g11T10/c15/Stack_generic.mojo"
+      ],
+      "cases_passed": 0,
+      "notes": "Messages API, no harness",
+      "results": {
+        "Stack_generic": {
+          "candidate": "evolve/holdout/g11T10/c15/Stack_generic.mojo",
+          "code_lines": 16,
+          "code_tokens": 162,
+          "passed": 0,
+          "total": 6,
+          "fails": [],
+          "compiles": false,
+          "build_error": "/tmp/evolve-ba6os4oa/unit.mojo:8:28: error: cannot transfer out of immutable reference\n/home/bart/github/mojo-anything/.pixi/envs/default/bin/mojo: error: failed to parse the provided Mojo source module",
+          "agent_tokens": 5028
+        }
+      },
+      "stopped": null,
+      "kpis": {
+        "agent_tokens": 5028,
+        "tool_calls": 0,
+        "repair_rounds": 1,
+        "first_try_build": false,
+        "first_try_recorded": true,
+        "quality_pass": false,
+        "code_tokens": 162,
+        "rust_tokens": 107,
+        "source_tokens": 107,
+        "by_lang": {
+          "cpp": {
+            "units": [
+              "Stack_generic"
+            ],
+            "source_tokens": 107,
+            "passed": 0,
+            "total": 6,
+            "quality_pass": false
+          }
+        },
+        "length_vs_rust": 1.514,
+        "efficiency_rust_ported_pct": 2.128,
+        "efficiency_source_ported_pct": 2.128,
+        "usage": {
+          "prompt": 3548,
+          "completion": 1480,
+          "cached": 2560,
+          "cache_write": 0,
+          "reasoning": 1179,
+          "cost_usd": 0.000935628
+        }
+      }
+    },
+    {
+      "generation": 0,
+      "id": "c11",
+      "unit": "collatz_steps_capped+running_apply+scale_then_offset",
+      "genome": {
+        "agent": "openrouter",
+        "model": "deepseek/deepseek-v4.1-flash",
+        "context": "inline",
+        "verify": "external",
+        "channel": "reply",
+        "style": "short",
+        "batch": 3,
+        "rules_in_brief": false,
+        "rules": true,
+        "short_rules": false,
+        "pack_core": true,
+        "pack_lang": true,
+        "packs": [
+          {
+            "name": "mojo-core.md",
+            "sha256": "e336e8fd1d1d3a8e"
+          },
+          {
+            "name": "from-cpp.md",
+            "sha256": "b7a12826b3a3be81"
+          }
+        ],
+        "effort": "low",
+        "repair": 1,
+        "max_tokens": 8000,
+        "structured": false,
+        "budget_usd": 0.005,
+        "settings_sent": {
+          "temperature": 0.0,
+          "seed": 0
+        },
+        "settings_ignored": [],
+        "provider": {
+          "max_price": null,
+          "sort": "price"
+        }
+      },
+      "brief": {
+        "system": {
+          "cpp": "You translate code to Mojo 1.2. Reply with the code only: no prose, no markdown fence, no comments, no docstrings, and no note after the code.\n\nMojo 1.2 rules:\n- Functions are `def`; type aliases are `comptime`. No f-strings: build text with `+`.\n- No `len()` on a `String`: use `s.byte_length()`. `String(s[byte=a:b])` slices bytes; `s.find(x)` is -1 when absent; `String(s.strip())`.\n- A `List` is not implicitly copyable: use `.copy()` or move with `^`; build lists with `append`.\n- `--Werror` rejects a variable assigned and then overwritten before use: declare `var x: String`.\n- `raise Error(\"...\")` for errors; bind an error before raising a call result (`var e = f(); raise e^`).\n\nFewest lines: one literal over concatenation, no helper used once, parse inputs once.\n\nMore Mojo 1.2 facts (older Mojo differs; follow these):\n- `fn`, `let`, `inout` and `borrowed` are removed: use `def`, `var`, `mut`, and `out self` in `__init__`.\n- `List`, `Dict`, `Optional` and `String` are built in: import nothing for them (there is no `collections` or `string` module to import). Maths: `from std.math import sqrt`.\n- A struct used in a List or Optional is `struct Name(Copyable, Movable):`; `@fieldwise_init` above it gives the constructor that sets every field in order, or write `def __init__(out self, ...)`.\n- Strings: `String(s[byte=a:b])` slices bytes and aborts if a or b falls inside a multi-byte character; compare single bytes with `s.as_bytes()[i]`; `s.split(\";\")` gives slices, wrap each in `String(...)`; `for c in s.codepoints(): String(c)` walks characters; `atol(s)` parses an Int and raises if it cannot.\n- Optional: `return None` or return the value itself; test with `if not x:`; read with `x.value()`; take a struct out with `x.value().copy()`.\n- A function that can raise says `raises`; catch with `try:` / `except:` (or `except e:`).\n- Return a local List or Dict with `^` (`return out^`).\n- `mojo build --Werror` refuses a variable assigned and never read: drop it, or assign to `_`.\n\nC++ to Mojo 1.2:\n- A class or struct becomes `struct Name(Copyable, Movable):` with typed `var` fields; a constructor that only sets fields becomes `@fieldwise_init`, otherwise `def __init__(out self, ...)`.\n- A `const` method takes `self`; a method that changes fields takes `mut self`.\n- `throw X(\"msg\")` becomes `raise Error(\"msg\")`, and the function says `raises`; a `catch` becomes `except:`.\n- `int`, `long`, `size_t` become `Int`; `double` becomes `Float64`; `bool` becomes `Bool`; `std::string` becomes `String`; a `char` comparison compares bytes (`s.as_bytes()[i]`).\n- `std::vector<T>` becomes `List[T]` (`len(v)`, `v.append(x)`, `List[Int](length=n, fill=0)`); `std::map<K, V>` becomes `Dict[K, V]` (`m.get(k, default)`).\n- A non-const reference parameter `T&` becomes `mut v: T`; `const T&` becomes a plain parameter.\n- Operator overloads become dunders (`operator+` is `__add__`, `operator==` is `__eq__`); a template becomes a parameter list (`def f[T: Copyable & Movable](x: T)`).\n- `printf` and `std::cout` output in the original is the caller's business: port the functions, not the printing.\n\nExample. C++:\nstruct Account {\n    std::string owner; double balance;\n    Account(std::string o, double b) : owner(o), balance(b) {}\n    double withdraw(double x) { if (x > balance) throw std::runtime_error(\"insufficient\"); balance -= x; return balance; }\n};\nint count_words(const std::string& s) {\n    int n = 0; bool in = false;\n    for (char c : s) { if (c == ' ') in = false; else if (!in) { in = true; n++; } }\n    return n;\n}\nstd::map<std::string, int> tally(const std::vector<std::string>& xs) {\n    std::map<std::string, int> m; for (auto& x : xs) m[x]++; return m;\n}\nvoid scale(std::vector<double>& v, double k) { for (auto& x : v) x *= k; }\n\nMojo 1.2:\n@fieldwise_init\nstruct Account(Copyable, Movable):\n    var owner: String\n    var balance: Float64\n\n    def withdraw(mut self, x: Float64) raises -> Float64:\n        if x > self.balance:\n            raise Error(\"insufficient\")\n        self.balance -= x\n        return self.balance\n\n\ndef count_words(s: String) -> Int:\n    var n = 0\n    var inside = False\n    for b in s.as_bytes():\n        if b == 32:\n            inside = False\n        elif not inside:\n            inside = True\n            n += 1\n    return n\n\n\ndef tally(xs: List[String]) -> Dict[String, Int]:\n    var m = Dict[String, Int]()\n    for x in xs:\n        m[x] = m.get(x, 0) + 1\n    return m^\n\n\ndef scale(mut v: List[Float64], k: Float64):\n    for i in range(len(v)):\n        v[i] *= k"
+        },
+        "user": [
+          "Port these 3 C++ modules to 3 Mojo files. Reply with each file preceded by its own marker line, exactly `#### FILE <name>.mojo`, and nothing else.\n\n#### UNIT 1: collatz_steps_capped.mojo\n\nExports:\ndef collatz(n: Int, cap: Int) -> Int\nvar x = n\nvar steps = 0\n\nMatch the C++ exactly.\n\nC++:\nlong collatz(long n, long cap){ long steps=0; while(n!=1 && steps<cap){ if(n%2==0) n/=2; else n=3*n+1; steps++; } return steps; }\n\n#### UNIT 2: running_apply.mojo\n\nExports:\ntrait IntFn(Copyable, Movable)\ndef call(self, x: Int) -> Int\nstruct DoubleR(IntFn, Copyable, Movable)\ndef call(self, x: Int) -> Int\ndef running_apply[F: IntFn](f: F, x: Int, n: Int)\nvar cur = x\n\nMatch the C++ exactly.\n\nC++:\n#include <functional>\nvoid running_apply(function<int(int)> f, int x, int n){\n    int cur = x; for(int i = 0; i < n; i++){ cur = f(cur); printf(\"%d\\n\", cur); } }\n\n#### UNIT 3: scale_then_offset.mojo\n\nExports:\ntrait FloatFn(Copyable, Movable)\ndef call(self, x: Float64) -> Float64\nstruct ScaleOffset(FloatFn, Copyable, Movable)\nvar s: Float64\nvar o: Float64\ndef call(self, x: Float64) -> Float64\ndef scale_then_offset(s: Float64, o: Float64) -> ScaleOffset\n\nMatch the C++ exactly.\n\nC++:\n#include <functional>\nfunction<double(double)> scale_then_offset(double s, double o){\n    return [s,o](double x){ return x * s + o; }; }"
+        ]
+      },
+      "runs": [
+        {
+          "agent_tokens": 3061,
+          "tool_calls": 0,
+          "seconds": 5.5,
+          "build": "fail",
+          "stop_reason": "stop",
+          "usage": {
+            "prompt": 1811,
+            "completion": 1250,
+            "cached": 1408,
+            "cache_write": 0,
+            "reasoning": 926,
+            "cost_usd": 0.000754647,
+            "provider": "Wafer",
+            "model": "deepseek/deepseek-v4.1-flash"
+          },
+          "units": [
+            "collatz_steps_capped",
+            "running_apply",
+            "scale_then_offset"
+          ],
+          "lang": "cpp"
+        },
+        {
+          "agent_tokens": 2323,
+          "tool_calls": 0,
+          "seconds": 3.1,
+          "build": "pass",
+          "stop_reason": "stop",
+          "usage": {
+            "prompt": 1723,
+            "completion": 600,
+            "cached": 1280,
+            "cache_write": 0,
+            "reasoning": 484,
+            "cost_usd": 0.000385833,
+            "provider": "Wafer",
+            "model": "deepseek/deepseek-v4.1-flash"
+          },
+          "units": [
+            "running_apply"
+          ],
+          "repair_round": 1,
+          "lang": "cpp"
+        },
+        {
+          "agent_tokens": 2563,
+          "tool_calls": 0,
+          "seconds": 3.5,
+          "build": "fail",
+          "stop_reason": "stop",
+          "usage": {
+            "prompt": 1747,
+            "completion": 816,
+            "cached": 1280,
+            "cache_write": 0,
+            "reasoning": 682,
+            "cost_usd": 0.000509529,
+            "provider": "Wafer",
+            "model": "deepseek/deepseek-v4.1-flash"
+          },
+          "units": [
+            "scale_then_offset"
+          ],
+          "repair_round": 1,
+          "lang": "cpp"
+        }
+      ],
+      "candidate": [
+        "evolve/holdout/g11T10/c11/collatz_steps_capped.mojo",
+        "evolve/holdout/g11T10/c11/running_apply.mojo",
+        "evolve/holdout/g11T10/c11/scale_then_offset.mojo"
+      ],
+      "cases_passed": 9,
+      "notes": "Messages API, no harness",
+      "results": {
+        "collatz_steps_capped": {
+          "candidate": "evolve/holdout/g11T10/c11/collatz_steps_capped.mojo",
+          "code_lines": 10,
+          "code_tokens": 64,
+          "passed": 4,
+          "total": 4,
+          "fails": [],
+          "compiles": true,
+          "agent_tokens": 3061
+        },
+        "running_apply": {
+          "candidate": "evolve/holdout/g11T10/c11/running_apply.mojo",
+          "code_lines": 13,
+          "code_tokens": 101,
+          "passed": 5,
+          "total": 5,
+          "fails": [],
+          "compiles": true,
+          "agent_tokens": 7947
+        },
+        "scale_then_offset": {
+          "candidate": "evolve/holdout/g11T10/c11/scale_then_offset.mojo",
+          "code_lines": 12,
+          "code_tokens": 120,
+          "passed": 0,
+          "total": 2,
+          "fails": [],
+          "compiles": false,
+          "build_error": "/tmp/evolve-ip0493g6/unit.mojo:2:42: error: expected ':' in function definition\n/home/bart/github/mojo-anything/.pixi/envs/default/bin/mojo: error: failed to parse the provided Mojo source module",
+          "agent_tokens": 7947
+        }
+      },
+      "stopped": null,
+      "kpis": {
+        "agent_tokens": 7947,
+        "tool_calls": 0,
+        "repair_rounds": 1,
+        "first_try_build": false,
+        "first_try_recorded": true,
+        "quality_pass": false,
+        "code_tokens": 285,
+        "rust_tokens": 122,
+        "source_tokens": 122,
+        "by_lang": {
+          "cpp": {
+            "units": [
+              "collatz_steps_capped",
+              "running_apply",
+              "scale_then_offset"
+            ],
+            "source_tokens": 122,
+            "passed": 9,
+            "total": 11,
+            "quality_pass": false
+          }
+        },
+        "length_vs_rust": 2.336,
+        "efficiency_rust_ported_pct": 1.535,
+        "efficiency_source_ported_pct": 1.535,
+        "usage": {
+          "prompt": 5281,
+          "completion": 2666,
+          "cached": 3968,
+          "cache_write": 0,
+          "reasoning": 2092,
+          "cost_usd": 0.001650009
+        }
+      }
+    },
+    {
+      "generation": 0,
+      "id": "c14",
+      "unit": "bucket_index+Pair_generic+max_of3",
+      "genome": {
+        "agent": "openrouter",
+        "model": "deepseek/deepseek-v4.1-flash",
+        "context": "inline",
+        "verify": "external",
+        "channel": "reply",
+        "style": "short",
+        "batch": 3,
+        "rules_in_brief": false,
+        "rules": true,
+        "short_rules": false,
+        "pack_core": true,
+        "pack_lang": true,
+        "packs": [
+          {
+            "name": "mojo-core.md",
+            "sha256": "e336e8fd1d1d3a8e"
+          },
+          {
+            "name": "from-cpp.md",
+            "sha256": "b7a12826b3a3be81"
+          }
+        ],
+        "effort": "low",
+        "repair": 1,
+        "max_tokens": 8000,
+        "structured": false,
+        "budget_usd": 0.005,
+        "settings_sent": {
+          "temperature": 0.0,
+          "seed": 0
+        },
+        "settings_ignored": [],
+        "provider": {
+          "max_price": null,
+          "sort": "price"
+        }
+      },
+      "brief": {
+        "system": {
+          "cpp": "You translate code to Mojo 1.2. Reply with the code only: no prose, no markdown fence, no comments, no docstrings, and no note after the code.\n\nMojo 1.2 rules:\n- Functions are `def`; type aliases are `comptime`. No f-strings: build text with `+`.\n- No `len()` on a `String`: use `s.byte_length()`. `String(s[byte=a:b])` slices bytes; `s.find(x)` is -1 when absent; `String(s.strip())`.\n- A `List` is not implicitly copyable: use `.copy()` or move with `^`; build lists with `append`.\n- `--Werror` rejects a variable assigned and then overwritten before use: declare `var x: String`.\n- `raise Error(\"...\")` for errors; bind an error before raising a call result (`var e = f(); raise e^`).\n\nFewest lines: one literal over concatenation, no helper used once, parse inputs once.\n\nMore Mojo 1.2 facts (older Mojo differs; follow these):\n- `fn`, `let`, `inout` and `borrowed` are removed: use `def`, `var`, `mut`, and `out self` in `__init__`.\n- `List`, `Dict`, `Optional` and `String` are built in: import nothing for them (there is no `collections` or `string` module to import). Maths: `from std.math import sqrt`.\n- A struct used in a List or Optional is `struct Name(Copyable, Movable):`; `@fieldwise_init` above it gives the constructor that sets every field in order, or write `def __init__(out self, ...)`.\n- Strings: `String(s[byte=a:b])` slices bytes and aborts if a or b falls inside a multi-byte character; compare single bytes with `s.as_bytes()[i]`; `s.split(\";\")` gives slices, wrap each in `String(...)`; `for c in s.codepoints(): String(c)` walks characters; `atol(s)` parses an Int and raises if it cannot.\n- Optional: `return None` or return the value itself; test with `if not x:`; read with `x.value()`; take a struct out with `x.value().copy()`.\n- A function that can raise says `raises`; catch with `try:` / `except:` (or `except e:`).\n- Return a local List or Dict with `^` (`return out^`).\n- `mojo build --Werror` refuses a variable assigned and never read: drop it, or assign to `_`.\n\nC++ to Mojo 1.2:\n- A class or struct becomes `struct Name(Copyable, Movable):` with typed `var` fields; a constructor that only sets fields becomes `@fieldwise_init`, otherwise `def __init__(out self, ...)`.\n- A `const` method takes `self`; a method that changes fields takes `mut self`.\n- `throw X(\"msg\")` becomes `raise Error(\"msg\")`, and the function says `raises`; a `catch` becomes `except:`.\n- `int`, `long`, `size_t` become `Int`; `double` becomes `Float64`; `bool` becomes `Bool`; `std::string` becomes `String`; a `char` comparison compares bytes (`s.as_bytes()[i]`).\n- `std::vector<T>` becomes `List[T]` (`len(v)`, `v.append(x)`, `List[Int](length=n, fill=0)`); `std::map<K, V>` becomes `Dict[K, V]` (`m.get(k, default)`).\n- A non-const reference parameter `T&` becomes `mut v: T`; `const T&` becomes a plain parameter.\n- Operator overloads become dunders (`operator+` is `__add__`, `operator==` is `__eq__`); a template becomes a parameter list (`def f[T: Copyable & Movable](x: T)`).\n- `printf` and `std::cout` output in the original is the caller's business: port the functions, not the printing.\n\nExample. C++:\nstruct Account {\n    std::string owner; double balance;\n    Account(std::string o, double b) : owner(o), balance(b) {}\n    double withdraw(double x) { if (x > balance) throw std::runtime_error(\"insufficient\"); balance -= x; return balance; }\n};\nint count_words(const std::string& s) {\n    int n = 0; bool in = false;\n    for (char c : s) { if (c == ' ') in = false; else if (!in) { in = true; n++; } }\n    return n;\n}\nstd::map<std::string, int> tally(const std::vector<std::string>& xs) {\n    std::map<std::string, int> m; for (auto& x : xs) m[x]++; return m;\n}\nvoid scale(std::vector<double>& v, double k) { for (auto& x : v) x *= k; }\n\nMojo 1.2:\n@fieldwise_init\nstruct Account(Copyable, Movable):\n    var owner: String\n    var balance: Float64\n\n    def withdraw(mut self, x: Float64) raises -> Float64:\n        if x > self.balance:\n            raise Error(\"insufficient\")\n        self.balance -= x\n        return self.balance\n\n\ndef count_words(s: String) -> Int:\n    var n = 0\n    var inside = False\n    for b in s.as_bytes():\n        if b == 32:\n            inside = False\n        elif not inside:\n            inside = True\n            n += 1\n    return n\n\n\ndef tally(xs: List[String]) -> Dict[String, Int]:\n    var m = Dict[String, Int]()\n    for x in xs:\n        m[x] = m.get(x, 0) + 1\n    return m^\n\n\ndef scale(mut v: List[Float64], k: Float64):\n    for i in range(len(v)):\n        v[i] *= k"
+        },
+        "user": [
+          "Port these 3 C++ modules to 3 Mojo files. Reply with each file preceded by its own marker line, exactly `#### FILE <name>.mojo`, and nothing else.\n\n#### UNIT 1: bucket_index.mojo\n\nExports:\ndef bucket_index(x: Int, width: Int) -> Int\n\nMatch the C++ exactly.\n\nC++:\nint bucket_index(int x, int width){\n    int b = x / width;\n    int r = x % width;\n    return b * 10 + (r < 0 ? -r : r);\n}\n\n#### UNIT 2: Pair_generic.mojo\n\nExports:\nstruct Pair[T: ...](Copyable, Movable), built as Pair[Int](3, 1), Pair[Float64](...), Pair[String](\"b\", \"a\"), with methods smaller(self) -> T and swapped(self) -> Pair[T]; fields first and second\n\nMatch the C++ exactly.\n\nC++:\ntemplate <typename T>\nstruct Pair {\n    T first; T second;\n    Pair(T a, T b) : first(a), second(b) {}\n    T smaller() const { return second < first ? second : first; }\n    Pair<T> swapped() const { return Pair<T>(second, first); }\n};\n\n#### UNIT 3: max_of3.mojo\n\nExports:\ndef max_of3[T: ...](a: T, b: T, c: T) -> T  (called as max_of3[Int](...), max_of3[Float64](...), max_of3[String](...))\n\nMatch the C++ exactly.\n\nC++:\ntemplate <typename T>\nT max_of3(T a, T b, T c){ T m = a; if (m < b) m = b; if (m < c) m = c; return m; }"
+        ]
+      },
+      "runs": [
+        {
+          "agent_tokens": 4404,
+          "tool_calls": 0,
+          "seconds": 11.9,
+          "build": "fail",
+          "stop_reason": "stop",
+          "usage": {
+            "prompt": 1769,
+            "completion": 2635,
+            "cached": 1408,
+            "cache_write": 0,
+            "reasoning": 2410,
+            "cost_usd": 0.0015378,
+            "provider": "Wafer",
+            "model": "deepseek/deepseek-v4.1-flash"
+          },
+          "units": [
+            "bucket_index",
+            "Pair_generic",
+            "max_of3"
+          ],
+          "lang": "cpp"
+        },
+        {
+          "agent_tokens": 2407,
+          "tool_calls": 0,
+          "seconds": 2.5,
+          "build": "fail",
+          "stop_reason": "stop",
+          "usage": {
+            "prompt": 1906,
+            "completion": 501,
+            "cached": 1280,
+            "cache_write": 0,
+            "reasoning": 416,
+            "cost_usd": 0.000339033,
+            "provider": "Wafer",
+            "model": "deepseek/deepseek-v4.1-flash"
+          },
+          "units": [
+            "Pair_generic"
+          ],
+          "repair_round": 1,
+          "lang": "cpp"
+        },
+        {
+          "agent_tokens": 1890,
+          "tool_calls": 0,
+          "seconds": 1.5,
+          "build": "fail",
+          "stop_reason": "stop",
+          "usage": {
+            "prompt": 1658,
+            "completion": 232,
+            "cached": 1280,
+            "cache_write": 0,
+            "reasoning": 176,
+            "cost_usd": 0.000173862,
+            "provider": "Wafer",
+            "model": "deepseek/deepseek-v4.1-flash"
+          },
+          "units": [
+            "max_of3"
+          ],
+          "repair_round": 1,
+          "lang": "cpp"
+        }
+      ],
+      "candidate": [
+        "evolve/holdout/g11T10/c14/bucket_index.mojo",
+        "evolve/holdout/g11T10/c14/Pair_generic.mojo",
+        "evolve/holdout/g11T10/c14/max_of3.mojo"
+      ],
+      "cases_passed": 10,
+      "notes": "Messages API, no harness",
+      "results": {
+        "bucket_index": {
+          "candidate": "evolve/holdout/g11T10/c14/bucket_index.mojo",
+          "code_lines": 6,
+          "code_tokens": 41,
+          "passed": 10,
+          "total": 10,
+          "fails": [],
+          "compiles": true,
+          "agent_tokens": 4404
+        },
+        "Pair_generic": {
+          "candidate": "evolve/holdout/g11T10/c14/Pair_generic.mojo",
+          "code_lines": 10,
+          "code_tokens": 99,
+          "passed": 0,
+          "total": 6,
+          "fails": [],
+          "compiles": false,
+          "build_error": "/tmp/evolve-p3naleac/unit.mojo:3:16: error: unqualified access to struct parameter 'T'; use 'Self.T' instead\n/tmp/evolve-p3naleac/unit.mojo:4:17: error: unqualified access to struct parameter 'T'; use 'Self.T' instead\n/tmp/evolve-p3naleac/unit.mojo:3:5: error: field 'first' has non-'Deinitable' type 'T'\n/tmp/evolve-p3naleac/unit.mojo:3:5: error: cannot synthesize fieldwise init because field 'first' has non-copyable and non-movable type 'T'\n/home/bart/github/mojo-anything/.pixi/envs/default/bin/mojo: error: failed to parse the provided Mojo source module",
+          "agent_tokens": 8701
+        },
+        "max_of3": {
+          "candidate": "evolve/holdout/g11T10/c14/max_of3.mojo",
+          "code_lines": 7,
+          "code_tokens": 39,
+          "passed": 0,
+          "total": 5,
+          "fails": [],
+          "compiles": false,
+          "build_error": "/tmp/evolve-qxwnvnux/unit.mojo:2:13: error: value of type 'T' cannot be implicitly copied, it does not conform to 'ImplicitlyCopyable'\n/tmp/evolve-qxwnvnux/unit.mojo:4:13: error: value of type 'T' cannot be implicitly copied, it does not conform to 'ImplicitlyCopyable'\n/tmp/evolve-qxwnvnux/unit.mojo:6:13: error: value of type 'T' cannot be implicitly copied, it does not conform to 'ImplicitlyCopyable'\n/tmp/evolve-qxwnvnux/unit.mojo:7:13: error: cannot transfer value into destination, because 'T' doesn't conform to 'Movable'\n/home/bart/github/mojo-anything/.pixi/envs/default/bin/mojo: error: failed to parse the provided Mojo source module",
+          "agent_tokens": 8701
+        }
+      },
+      "stopped": null,
+      "kpis": {
+        "agent_tokens": 8701,
+        "tool_calls": 0,
+        "repair_rounds": 1,
+        "first_try_build": false,
+        "first_try_recorded": true,
+        "quality_pass": false,
+        "code_tokens": 179,
+        "rust_tokens": 132,
+        "source_tokens": 132,
+        "by_lang": {
+          "cpp": {
+            "units": [
+              "bucket_index",
+              "Pair_generic",
+              "max_of3"
+            ],
+            "source_tokens": 132,
+            "passed": 10,
+            "total": 21,
+            "quality_pass": false
+          }
+        },
+        "length_vs_rust": 1.356,
+        "efficiency_rust_ported_pct": 1.517,
+        "efficiency_source_ported_pct": 1.517,
+        "usage": {
+          "prompt": 5333,
+          "completion": 3368,
+          "cached": 3968,
+          "cache_write": 0,
+          "reasoning": 3002,
+          "cost_usd": 0.002050695
+        }
+      }
+    },
+    {
+      "generation": 0,
+      "id": "c13",
+      "unit": "lookup_grows+stock_after+split_minutes",
+      "genome": {
+        "agent": "openrouter",
+        "model": "deepseek/deepseek-v4.1-flash",
+        "context": "inline",
+        "verify": "external",
+        "channel": "reply",
+        "style": "short",
+        "batch": 3,
+        "rules_in_brief": false,
+        "rules": true,
+        "short_rules": false,
+        "pack_core": true,
+        "pack_lang": true,
+        "packs": [
+          {
+            "name": "mojo-core.md",
+            "sha256": "e336e8fd1d1d3a8e"
+          },
+          {
+            "name": "from-cpp.md",
+            "sha256": "b7a12826b3a3be81"
+          }
+        ],
+        "effort": "low",
+        "repair": 1,
+        "max_tokens": 8000,
+        "structured": false,
+        "budget_usd": 0.005,
+        "settings_sent": {
+          "temperature": 0.0,
+          "seed": 0
+        },
+        "settings_ignored": [],
+        "provider": {
+          "max_price": null,
+          "sort": "price"
+        }
+      },
+      "brief": {
+        "system": {
+          "cpp": "You translate code to Mojo 1.2. Reply with the code only: no prose, no markdown fence, no comments, no docstrings, and no note after the code.\n\nMojo 1.2 rules:\n- Functions are `def`; type aliases are `comptime`. No f-strings: build text with `+`.\n- No `len()` on a `String`: use `s.byte_length()`. `String(s[byte=a:b])` slices bytes; `s.find(x)` is -1 when absent; `String(s.strip())`.\n- A `List` is not implicitly copyable: use `.copy()` or move with `^`; build lists with `append`.\n- `--Werror` rejects a variable assigned and then overwritten before use: declare `var x: String`.\n- `raise Error(\"...\")` for errors; bind an error before raising a call result (`var e = f(); raise e^`).\n\nFewest lines: one literal over concatenation, no helper used once, parse inputs once.\n\nMore Mojo 1.2 facts (older Mojo differs; follow these):\n- `fn`, `let`, `inout` and `borrowed` are removed: use `def`, `var`, `mut`, and `out self` in `__init__`.\n- `List`, `Dict`, `Optional` and `String` are built in: import nothing for them (there is no `collections` or `string` module to import). Maths: `from std.math import sqrt`.\n- A struct used in a List or Optional is `struct Name(Copyable, Movable):`; `@fieldwise_init` above it gives the constructor that sets every field in order, or write `def __init__(out self, ...)`.\n- Strings: `String(s[byte=a:b])` slices bytes and aborts if a or b falls inside a multi-byte character; compare single bytes with `s.as_bytes()[i]`; `s.split(\";\")` gives slices, wrap each in `String(...)`; `for c in s.codepoints(): String(c)` walks characters; `atol(s)` parses an Int and raises if it cannot.\n- Optional: `return None` or return the value itself; test with `if not x:`; read with `x.value()`; take a struct out with `x.value().copy()`.\n- A function that can raise says `raises`; catch with `try:` / `except:` (or `except e:`).\n- Return a local List or Dict with `^` (`return out^`).\n- `mojo build --Werror` refuses a variable assigned and never read: drop it, or assign to `_`.\n\nC++ to Mojo 1.2:\n- A class or struct becomes `struct Name(Copyable, Movable):` with typed `var` fields; a constructor that only sets fields becomes `@fieldwise_init`, otherwise `def __init__(out self, ...)`.\n- A `const` method takes `self`; a method that changes fields takes `mut self`.\n- `throw X(\"msg\")` becomes `raise Error(\"msg\")`, and the function says `raises`; a `catch` becomes `except:`.\n- `int`, `long`, `size_t` become `Int`; `double` becomes `Float64`; `bool` becomes `Bool`; `std::string` becomes `String`; a `char` comparison compares bytes (`s.as_bytes()[i]`).\n- `std::vector<T>` becomes `List[T]` (`len(v)`, `v.append(x)`, `List[Int](length=n, fill=0)`); `std::map<K, V>` becomes `Dict[K, V]` (`m.get(k, default)`).\n- A non-const reference parameter `T&` becomes `mut v: T`; `const T&` becomes a plain parameter.\n- Operator overloads become dunders (`operator+` is `__add__`, `operator==` is `__eq__`); a template becomes a parameter list (`def f[T: Copyable & Movable](x: T)`).\n- `printf` and `std::cout` output in the original is the caller's business: port the functions, not the printing.\n\nExample. C++:\nstruct Account {\n    std::string owner; double balance;\n    Account(std::string o, double b) : owner(o), balance(b) {}\n    double withdraw(double x) { if (x > balance) throw std::runtime_error(\"insufficient\"); balance -= x; return balance; }\n};\nint count_words(const std::string& s) {\n    int n = 0; bool in = false;\n    for (char c : s) { if (c == ' ') in = false; else if (!in) { in = true; n++; } }\n    return n;\n}\nstd::map<std::string, int> tally(const std::vector<std::string>& xs) {\n    std::map<std::string, int> m; for (auto& x : xs) m[x]++; return m;\n}\nvoid scale(std::vector<double>& v, double k) { for (auto& x : v) x *= k; }\n\nMojo 1.2:\n@fieldwise_init\nstruct Account(Copyable, Movable):\n    var owner: String\n    var balance: Float64\n\n    def withdraw(mut self, x: Float64) raises -> Float64:\n        if x > self.balance:\n            raise Error(\"insufficient\")\n        self.balance -= x\n        return self.balance\n\n\ndef count_words(s: String) -> Int:\n    var n = 0\n    var inside = False\n    for b in s.as_bytes():\n        if b == 32:\n            inside = False\n        elif not inside:\n            inside = True\n            n += 1\n    return n\n\n\ndef tally(xs: List[String]) -> Dict[String, Int]:\n    var m = Dict[String, Int]()\n    for x in xs:\n        m[x] = m.get(x, 0) + 1\n    return m^\n\n\ndef scale(mut v: List[Float64], k: Float64):\n    for i in range(len(v)):\n        v[i] *= k"
+        },
+        "user": [
+          "Port these 3 C++ modules to 3 Mojo files. Reply with each file preceded by its own marker line, exactly `#### FILE <name>.mojo`, and nothing else.\n\n#### UNIT 1: lookup_grows.mojo\n\nExports:\ndef lookup_grows(words: List[String], queries: List[String]) raises -> Int\n\nMatch the C++ exactly.\n\nC++:\nint lookup_grows(const std::vector<std::string>& words, const std::vector<std::string>& queries){\n    std::map<std::string,int> m;\n    for (auto& w : words) m[w] += 1;\n    int total = 0;\n    for (auto& q : queries) total += m[q] * 100;\n    return total + (int)m.size();\n}\n\n#### UNIT 2: stock_after.mojo\n\nExports:\ndef stock_after(items: List[String], counts: List[Int], ask: List[String]) raises -> Int\n\nMatch the C++ exactly.\n\nC++:\nint stock_after(const std::vector<std::string>& items, const std::vector<int>& counts, const std::vector<std::string>& ask){\n    std::map<std::string,int> stock;\n    for (size_t i = 0; i < items.size(); ++i) stock[items[i]] = counts[i];\n    int missing = 0;\n    for (auto& a : ask) { if (stock[a] == 0) missing++; else stock[a] -= 1; }\n    return missing * 1000 + (int)stock.size();\n}\n\n#### UNIT 3: split_minutes.mojo\n\nExports:\ndef split_minutes(total: Int) -> Int  (hours * 1000 + minutes, C++ arithmetic)\n\nMatch the C++ exactly.\n\nC++:\nlong split_minutes(long total){\n    long h = total / 60;\n    long m = total % 60;\n    return h * 1000 + m;\n}"
+        ]
+      },
+      "runs": [
+        {
+          "agent_tokens": 2328,
+          "tool_calls": 0,
+          "seconds": 2.2,
+          "build": "pass",
+          "stop_reason": "stop",
+          "usage": {
+            "prompt": 1802,
+            "completion": 526,
+            "cached": 1408,
+            "cache_write": 0,
+            "reasoning": 258,
+            "cost_usd": 0.00034368,
+            "provider": "Wafer",
+            "model": "deepseek/deepseek-v4.1-flash"
+          },
+          "units": [
+            "lookup_grows",
+            "stock_after",
+            "split_minutes"
+          ],
+          "lang": "cpp"
+        },
+        {
+          "agent_tokens": 2067,
+          "tool_calls": 0,
+          "seconds": 1.9,
+          "build": "pass",
+          "stop_reason": "stop",
+          "usage": {
+            "prompt": 1660,
+            "completion": 407,
+            "cached": 1280,
+            "cache_write": 0,
+            "reasoning": 311,
+            "cost_usd": 0.000273189,
+            "provider": "Wafer",
+            "model": "deepseek/deepseek-v4.1-flash"
+          },
+          "units": [
+            "lookup_grows"
+          ],
+          "repair_round": 1,
+          "lang": "cpp"
+        },
+        {
+          "agent_tokens": 2174,
+          "tool_calls": 0,
+          "seconds": 2.1,
+          "build": "pass",
+          "stop_reason": "stop",
+          "usage": {
+            "prompt": 1737,
+            "completion": 437,
+            "cached": 1280,
+            "cache_write": 0,
+            "reasoning": 315,
+            "cost_usd": 0.000294126,
+            "provider": "Wafer",
+            "model": "deepseek/deepseek-v4.1-flash"
+          },
+          "units": [
+            "stock_after"
+          ],
+          "repair_round": 1,
+          "lang": "cpp"
+        },
+        {
+          "agent_tokens": 3235,
+          "tool_calls": 0,
+          "seconds": 6.8,
+          "build": "pass",
+          "stop_reason": "stop",
+          "usage": {
+            "prompt": 1606,
+            "completion": 1629,
+            "cached": 1280,
+            "cache_write": 0,
+            "reasoning": 1564,
+            "cost_usd": 0.000963309,
+            "provider": "Wafer",
+            "model": "deepseek/deepseek-v4.1-flash"
+          },
+          "units": [
+            "split_minutes"
+          ],
+          "repair_round": 1,
+          "lang": "cpp"
+        }
+      ],
+      "candidate": [
+        "evolve/holdout/g11T10/c13/lookup_grows.mojo",
+        "evolve/holdout/g11T10/c13/stock_after.mojo",
+        "evolve/holdout/g11T10/c13/split_minutes.mojo"
+      ],
+      "cases_passed": 18,
+      "notes": "Messages API, no harness",
+      "results": {
+        "lookup_grows": {
+          "candidate": "evolve/holdout/g11T10/c13/lookup_grows.mojo",
+          "code_lines": 9,
+          "code_tokens": 80,
+          "passed": 4,
+          "total": 4,
+          "fails": [],
+          "compiles": true,
+          "agent_tokens": 9804
+        },
+        "stock_after": {
+          "candidate": "evolve/holdout/g11T10/c13/stock_after.mojo",
+          "code_lines": 13,
+          "code_tokens": 118,
+          "passed": 4,
+          "total": 4,
+          "fails": [],
+          "compiles": true,
+          "agent_tokens": 9804
+        },
+        "split_minutes": {
+          "candidate": "evolve/holdout/g11T10/c13/split_minutes.mojo",
+          "code_lines": 7,
+          "code_tokens": 49,
+          "passed": 10,
+          "total": 10,
+          "fails": [],
+          "compiles": true,
+          "agent_tokens": 9804
+        }
+      },
+      "stopped": null,
+      "kpis": {
+        "agent_tokens": 9804,
+        "tool_calls": 0,
+        "repair_rounds": 1,
+        "first_try_build": true,
+        "first_try_recorded": true,
+        "quality_pass": true,
+        "code_tokens": 247,
+        "rust_tokens": 219,
+        "source_tokens": 219,
+        "by_lang": {
+          "cpp": {
+            "units": [
+              "lookup_grows",
+              "stock_after",
+              "split_minutes"
+            ],
+            "source_tokens": 219,
+            "passed": 18,
+            "total": 18,
+            "quality_pass": true
+          }
+        },
+        "length_vs_rust": 1.128,
+        "efficiency_rust_ported_pct": 2.234,
+        "efficiency_source_ported_pct": 2.234,
+        "usage": {
+          "prompt": 6805,
+          "completion": 2999,
+          "cached": 5248,
+          "cache_write": 0,
+          "reasoning": 2448,
+          "cost_usd": 0.001874304
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+from unit import Triangle
+
+
+def main():
+    var t0 = Triangle(0.0, 0.0, 4.0, 0.0, 0.0, 3.0)
+    print(t0.area())
+    print(t0.perimeter())
+    var t1 = Triangle(0.0, 0.0, 1.0, 0.0, 0.0, 1.0)
+    print(t1.area())
+    print(t1.perimeter())
+    var t2 = Triangle(0.0, 0.0, 0.0, 3.0, 4.0, 0.0)
+    print(t2.area())
+    print(t2.perimeter())
+    var t3 = Triangle(0.0, 0.0, 1.0, 1.0, 2.0, 2.0)
+    print(t3.area())
+    print(t3.perimeter())
+    var t4 = Triangle(1.5, -2.25, 3.1, 4.7, -0.3, 0.9)
+    print(t4.area())
+    print(t4.perimeter())
+    var t5 = Triangle(1000000.0, 2000000.0, -3000000.0, 450000.0, 7.25, -8.5)
+    print(t5.area())
+    print(t5.perimeter())
+    var t6 = Triangle(0.1, 0.2, 0.3, 0.4, 0.5, 0.7)
+    print(t6.area())
+    print(t6.perimeter())

@@ -1,0 +1,1058 @@
+{
+ "d2": [
+  {
+   "rank": 1,
+   "count": 10174,
+   "share": 0.0311,
+   "idiom": "call[fn]:void(param:EnergyPlusData,call[ctor]:std::basic_string<char>(E:char *,E:std::allocator<char>),unexposed:std::optional<std::reference_wrapper<InputOutputFile>>,unexposed:std::optional<std::reference_wrapper<InputOutputFile>>)",
+   "example": "ShowContinueError ( state , \"All mixers must have at least one inlet node.\" )"
+  },
+  {
+   "rank": 2,
+   "count": 7133,
+   "share": 0.0218,
+   "idiom": "=:bool(local:bool,bool)",
+   "example": "errorsFound = true"
+  },
+  {
+   "rank": 3,
+   "count": 6104,
+   "share": 0.0187,
+   "idiom": "call[fn]:void(param:EnergyPlusData,call[format]:std::basic_string<char>(E:std::basic_format_string<char, std::basic_string<char> &>,E:std::basic_string<char>),unexposed:std::optional<std::reference_wrapper<InputOutputFile>>,unexposed:std::optional<std::reference_wrapper<InputOutputFile>>)",
+   "example": "ShowSevereError ( state , std :: format ( \"getAirLoopMixer: did not find AirLoopHVAC:Mixer name ={}. Check inputs\" , objectName ) )"
+  },
+  {
+   "rank": 4,
+   "count": 6102,
+   "share": 0.0187,
+   "idiom": "call[fn]:void(param:EnergyPlusData,call[format]:std::basic_string<char>(E:std::basic_format_string<char, std::basic_string<char> &, std::basic_string<char> &>,E:std::basic_string<char>,E:std::basic_string<char>),unexposed:std::optional<std::reference_wrapper<InputOutputFile>>,unexposed:std::optional<std::reference_wrapper<InputOutputFile>>)",
+   "example": "ShowSevereError ( state , std :: format ( \"{}, \\\"{}\\\" does not have any inlet nodes.\" , cCurrentModuleObject , thisMixer . name ) )"
+  },
+  {
+   "rank": 5,
+   "count": 6100,
+   "share": 0.0187,
+   "idiom": "decl(var:double)",
+   "example": "Real64 DesMassFlow ;"
+  },
+  {
+   "rank": 6,
+   "count": 4924,
+   "share": 0.0151,
+   "idiom": "break",
+   "example": "break"
+  },
+  {
+   "rank": 7,
+   "count": 4675,
+   "share": 0.0143,
+   "idiom": "for(decl(var:int(E:int)),<=:bool(E:int,E:int),++:int(E:int),S)",
+   "example": "for ( int InListNum = 1 ; InListNum <= thisOutsideAirSys . NumControllers ; ++ InListNum ) { if ( Util :: SameString ( thisOutsideAirSys . ControllerType ( InListNum ) , \"Controller:OutdoorAir\" ) ) { "
+  },
+  {
+   "rank": 8,
+   "count": 4106,
+   "share": 0.0126,
+   "idiom": "decl(var:double(flt:double))",
+   "example": "Real64 outletTemp = 0.0 ;"
+  },
+  {
+   "rank": 9,
+   "count": 3815,
+   "share": 0.0117,
+   "idiom": "if(&&:bool(E:bool,E:bool),S)",
+   "example": "if ( this -> SumMassFlowRate == 0.0 && ! state . dataGlobal -> BeginEnvrnFlag ) { state . dataLoopNodes -> Node ( this -> m_CompPointerAirLoopMixer -> OutletNodeNum ) . MassFlowRate = 0.0 ; }"
+  },
+  {
+   "rank": 10,
+   "count": 3198,
+   "share": 0.0098,
+   "idiom": "=:double(local:double,flt:double)",
+   "example": "peakAirFlow = 1.0"
+  },
+  {
+   "rank": 11,
+   "count": 2886,
+   "share": 0.0088,
+   "idiom": "if(!:bool(E:bool),S)",
+   "example": "if ( ! OutAirNodeManager :: CheckOutAirNodeNumber ( state , thisDOAS . m_InletNodeNum ) ) { ShowSevereError ( state , std :: format ( \"Inlet node ({}) is not one of OutdoorAir:Node in {} = {}\" , state"
+  },
+  {
+   "rank": 12,
+   "count": 2866,
+   "share": 0.0088,
+   "idiom": "decl(var:int)",
+   "example": "int SolFla ;"
+  },
+  {
+   "rank": 13,
+   "count": 2852,
+   "share": 0.0087,
+   "idiom": "cxx_static_cast:void(int:int)",
+   "example": ""
+  },
+  {
+   "rank": 14,
+   "count": 2834,
+   "share": 0.0087,
+   "idiom": "call[fn]:void(param:EnergyPlusData,call[format]:std::basic_string<char>(E:std::basic_format_string<char, double &>,E:double),unexposed:std::optional<std::reference_wrapper<InputOutputFile>>,unexposed:std::optional<std::reference_wrapper<InputOutputFile>>)",
+   "example": "ShowContinueError ( state , std :: format ( \"The AirLoopHVAC:DedicatedOutdoorAirSystem Design Volume Flow Rate = {} m3/s.\" , sizingVolumeFlow ) )"
+  },
+  {
+   "rank": 15,
+   "count": 2612,
+   "share": 0.008,
+   "idiom": "if(==:bool(E:int,E:int),S)",
+   "example": "if ( CompIndex == - 1 ) { CompIndex = this -> m_AirLoopDOASNum ; }"
+  },
+  {
+   "rank": 16,
+   "count": 2422,
+   "share": 0.0074,
+   "idiom": "if(>:bool(E:int,E:int),S)",
+   "example": "if ( CompNum > 1 ) { if ( thisOutsideAirSys . InletNodeNum ( CompNum ) != thisOutsideAirSys . OutletNodeNum ( CompNum - 1 ) ) { if ( isFan && thisOutsideAirSys . InletNodeNum ( CompNum ) == thisDOAS ."
+  },
+  {
+   "rank": 17,
+   "count": 2241,
+   "share": 0.0069,
+   "idiom": "if(>:bool(E:double,E:double),S)",
+   "example": "if ( std :: abs ( ( supplyFanVolFlow - sizingVolumeFlow ) / sizingVolumeFlow ) > 0.01 ) { ShowWarningError ( state , std :: format ( \"AirLoopHVAC:DedicatedOutdoorAirSystem = {}.\" , this -> Name ) ) ; "
+  },
+  {
+   "rank": 18,
+   "count": 2157,
+   "share": 0.0066,
+   "idiom": "=:bool(param:bool,bool)",
+   "example": "errorsFound = true"
+  },
+  {
+   "rank": 19,
+   "count": 1978,
+   "share": 0.0061,
+   "idiom": "continue",
+   "example": "continue"
+  },
+  {
+   "rank": 20,
+   "count": 1927,
+   "share": 0.0059,
+   "idiom": "decl(var:int(int:int))",
+   "example": "int AirLoopMixerNum = 0 ;"
+  },
+  {
+   "rank": 21,
+   "count": 1887,
+   "share": 0.0058,
+   "idiom": "if(&&:bool(E:bool,E:bool),S,S)",
+   "example": "if ( NodeNum > 0 && num <= thisMixer . numOfInletNodes ) { thisMixer . InletNodeName . push_back ( name ) ; thisMixer . InletNodeNum . push_back ( NodeNum ) ; } else { std :: string cFieldName = \"Inle"
+  },
+  {
+   "rank": 22,
+   "count": 1860,
+   "share": 0.0057,
+   "idiom": "=:double(local:double,*:double(E:double,E:double))",
+   "example": "DesMassFlow = DesVolFlow * state . dataEnvrn -> StdRhoAir"
+  },
+  {
+   "rank": 23,
+   "count": 1842,
+   "share": 0.0056,
+   "idiom": "=:double(local:double,/:double(E:double,E:double))",
+   "example": "DesVolFlow = this -> finalZoneSizing ( this -> curZoneEqNum ) . DesCoolMassFlow / state . dataEnvrn -> StdRhoAir"
+  },
+  {
+   "rank": 24,
+   "count": 1778,
+   "share": 0.0054,
+   "idiom": "if(==:bool(E:int,E:int),S,S)",
+   "example": "if ( loop . ConveCount == 0 ) { ++ loop . ConveCount ; ShowWarningError ( state , std :: format ( \"Convergence limit is above 1.0e-6 for unit={}\" , loop . Name ) ) ; ShowContinueErrorTimeStamp ( state"
+  },
+  {
+   "rank": 25,
+   "count": 1741,
+   "share": 0.0053,
+   "idiom": "if(||:bool(E:bool,E:bool),S)",
+   "example": "if ( this -> dataAutosizable || ( ! this -> sizingDesRunThisZone && Util :: SameString ( this -> compType , \"Fan:ZoneExhaust\" ) ) ) { this -> reportSizerOutput ( state , this -> compType , this -> com"
+  },
+  {
+   "rank": 26,
+   "count": 1656,
+   "share": 0.0051,
+   "idiom": "call[fn]:void(param:EnergyPlusData,call[format]:std::basic_string<char>(E:std::basic_format_string<char, std::basic_string_view<char> &, std::basic_string<char> &, std::basic_string<char> &>,E:std::basic_string_view<char>,E:std::basic_string<char>,E:std::basic_string<char>),unexposed:std::optional<std::reference_wrapper<InputOutputFile>>,unexposed:std::optional<std::reference_wrapper<InputOutputFile>>)",
+   "example": "ShowSevereError ( state , std :: format ( R\"({} = \"{}\" invalid Outside Air Component=\"{}\".)\" , CurrentModuleObject , CompName , thisOutsideAirSys . ComponentType ( CompNum ) ) )"
+  },
+  {
+   "rank": 27,
+   "count": 1640,
+   "share": 0.005,
+   "idiom": "call[fn]:void(param:EnergyPlusData,call[format]:std::basic_string<char>(E:std::basic_format_string<char, std::basic_string_view<char> &, std::basic_string<char> &>,E:std::basic_string_view<char>,E:std::basic_string<char>),unexposed:std::optional<std::reference_wrapper<InputOutputFile>>,unexposed:std::optional<std::reference_wrapper<InputOutputFile>>)",
+   "example": "ShowSevereError ( state , std :: format ( \"When {} = {} is used in AirLoopHVAC:DedicatedOutdoorAirSystem,\" , CurrentModuleObject , thisOutsideAirSys . ControllerName ( InListNum ) ) )"
+  },
+  {
+   "rank": 28,
+   "count": 1603,
+   "share": 0.0049,
+   "idiom": "if(local:bool,S)",
+   "example": "if ( errorsFound ) { ShowFatalError ( state , \"getAirLoopMixer: Previous errors cause termination.\" ) ; }"
+  },
+  {
+   "rank": 29,
+   "count": 1497,
+   "share": 0.0046,
+   "idiom": "=:double(local:double,local:double)",
+   "example": "maxDiff = Diff"
+  },
+  {
+   "rank": 30,
+   "count": 1462,
+   "share": 0.0045,
+   "idiom": "decl(var:bool(bool))",
+   "example": "bool errorsFound ( false ) ;"
+  },
+  {
+   "rank": 31,
+   "count": 1445,
+   "share": 0.0044,
+   "idiom": "for(=:int(E:int,E:int),<=:bool(E:int,E:int),++:int(E:int),S)",
+   "example": "for ( Count = 1 ; Count <= NumComps ; ++ Count ) { CompType ( Count ) = state . dataBranchInputManager -> BComponents ( Count ) . CType ; CompName ( Count ) = state . dataBranchInputManager -> BCompon"
+  },
+  {
+   "rank": 32,
+   "count": 1420,
+   "share": 0.0043,
+   "idiom": "=:double(local:double,+:double(E:double,E:double))",
+   "example": "FanCoolLoad = this -> fanShaftPow + ( this -> motInPower - this -> fanShaftPow ) * this -> motInAirFrac"
+  },
+  {
+   "rank": 33,
+   "count": 1416,
+   "share": 0.0043,
+   "idiom": "decl(var:std::basic_string_view<char>(call[ctor]:std::basic_string_view<char>(E:char *)))",
+   "example": "constexpr std :: string_view routineName = \"AirLoopDOAS::getAirLoopDOASInput\" ;"
+  },
+  {
+   "rank": 34,
+   "count": 1404,
+   "share": 0.0043,
+   "idiom": "if(>:bool(E:double,E:double),S,S)",
+   "example": "if ( massSum > 0.0 ) { state . dataLoopNodes -> Node ( this -> OutletNodeNum ) . Temp = outletTemp / massSum ; state . dataLoopNodes -> Node ( this -> OutletNodeNum ) . HumRat = outletHumRat / massSum"
+  },
+  {
+   "rank": 35,
+   "count": 1346,
+   "share": 0.0041,
+   "idiom": "if(<:bool(E:double,E:double),S)",
+   "example": "if ( env . minHeatingOATSizing < this -> HeatOutTemp ) { this -> HeatOutTemp = env . minHeatingOATSizing ; if ( env . KindOfEnvrn == Constant :: KindOfSim :: DesignDay && state . dataWeather -> DesDay"
+  },
+  {
+   "rank": 36,
+   "count": 1205,
+   "share": 0.0037,
+   "idiom": "call[fn]:void(param:EnergyPlusData)",
+   "example": "getAirLoopDOASInput ( state )"
+  },
+  {
+   "rank": 37,
+   "count": 1188,
+   "share": 0.0036,
+   "idiom": "=:int((E:OutputReportPredefinedData *).field:int,call[fn]:int(E:EnergyPlusData,E:int,E:std::basic_string_view<char>))",
+   "example": "state . dataOutRptPredefined -> pdstVAVDXCoolCoil = newPreDefSubTable ( state , state . dataOutRptPredefined -> pdrEquip , \"VAV DX Cooling Standard Rating Details\" )"
+  },
+  {
+   "rank": 38,
+   "count": 1138,
+   "share": 0.0035,
+   "idiom": "=:int(local:int,int:int)",
+   "example": "Count = 1"
+  },
+  {
+   "rank": 39,
+   "count": 1101,
+   "share": 0.0034,
+   "idiom": "call[operator=]:std::basic_string<char>(call[operator()]:std::basic_string<char>(E:Array1<std::basic_string<char>>,E:int),conv<char *>(str))",
+   "example": "Connectoid . ConnectorType ( 2 ) = \"\""
+  },
+  {
+   "rank": 40,
+   "count": 1038,
+   "share": 0.0032,
+   "idiom": "call[operator=]:std::basic_string<char>(local:std::basic_string<char>,conv<char *>(str))",
+   "example": "cFieldName = \"AirLoopHVAC:OutdoorAirSystem Name\""
+  },
+  {
+   "rank": 41,
+   "count": 1021,
+   "share": 0.0031,
+   "idiom": "if(>:bool(E:int,E:int),S,S)",
+   "example": "if ( this -> curZoneEqNum > 0 ) { if ( ! this -> wasAutoSized && ! this -> sizingDesRunThisZone ) { this -> autoSizedValue = _originalValue ; } else { this -> autoSizedValue = this -> finalZoneSizing "
+  },
+  {
+   "rank": 42,
+   "count": 983,
+   "share": 0.003,
+   "idiom": "if(||:bool(E:bool,E:bool),S,S)",
+   "example": "if ( word == \"for\" || word == \"per\" || word == \"at\" ) { // don't Capitalize certain words result += word ; } else if ( word == \"ua\" ) { // Capitalize all letters of certain words std :: transform ( wo"
+  },
+  {
+   "rank": 43,
+   "count": 978,
+   "share": 0.003,
+   "idiom": "=:double(local:double,-:double(E:double,E:double))",
+   "example": "DesCoilLoad = this -> termUnitFinalZoneSizing ( this -> curTermUnitSizingNum ) . DesHeatLoad - ( CpAir * state . dataEnvrn -> StdRhoAir * DesVolFlow * ( this -> termUnitFinalZoneSizing ( this -> curTe"
+  },
+  {
+   "rank": 44,
+   "count": 956,
+   "share": 0.0029,
+   "idiom": "=:double(call[operator()]:double(E:Array1<double>,E:int),call[operator()]:double(E:Array1<double>,E:int))",
+   "example": "thisCP . FracDistribToSurf ( SurfNum ) = s_ipsc -> rNumericArgs ( SurfNum + 11 )"
+  },
+  {
+   "rank": 45,
+   "count": 919,
+   "share": 0.0028,
+   "idiom": "=:double(call[operator()]:double(E:Array1<double>,E:int),flt:double)",
+   "example": "cp ( Layer ) = 1.007"
+  },
+  {
+   "rank": 46,
+   "count": 902,
+   "share": 0.0028,
+   "idiom": "if(call[operator()]:bool(E:Array1<bool>,E:int),S,S)",
+   "example": "if ( s_ipsc -> lAlphaFieldBlanks ( 7 ) ) { thisCP . coldSetptSched = Sched :: GetScheduleAlwaysOff ( state ) ; } else if ( ( thisCP . coldSetptSched = Sched :: GetSchedule ( state , thisCP . ColdSetpt"
+  },
+  {
+   "rank": 47,
+   "count": 892,
+   "share": 0.0027,
+   "idiom": "call[fn]:void(param:EnergyPlusData,local:int,call[ctor]:std::basic_string<char>(E:char *,E:std::allocator<char>),call[ctor]:std::basic_string<char>(E:char *,E:std::allocator<char>),enumc:OutputReportTabular::AggType)",
+   "example": "AddMonthlyFieldSetInput ( state , curReport , \"Zone Air System Sensible Cooling Energy\" , \"\" , AggType :: SumOrAvg )"
+  },
+  {
+   "rank": 48,
+   "count": 888,
+   "share": 0.0027,
+   "idiom": "++:int(local:int)",
+   "example": "++ AirLoopMixerNum"
+  },
+  {
+   "rank": 49,
+   "count": 873,
+   "share": 0.0027,
+   "idiom": "if(==:bool(E:double,E:double),S)",
+   "example": "if ( peakAirFlow == 0.0 ) { peakAirFlow = 1.0 ; // protect divide by 0, data will still show 0 }"
+  },
+  {
+   "rank": 50,
+   "count": 870,
+   "share": 0.0027,
+   "idiom": "if(!=:bool(E:int,E:int),S)",
+   "example": "if ( thisOutsideAirSys . InletNodeNum ( CompNum ) != thisOutsideAirSys . OutletNodeNum ( CompNum - 1 ) ) { if ( isFan && thisOutsideAirSys . InletNodeNum ( CompNum ) == thisDOAS . m_CompPointerAirLoop"
+  }
+ ],
+ "d3": [
+  {
+   "rank": 1,
+   "count": 10154,
+   "share": 0.0311,
+   "idiom": "call[fn]:void(param:EnergyPlusData,call[ctor]:std::basic_string<char>(conv<char *>(str),unexposed:std::allocator<char>),unexposed:std::optional<std::reference_wrapper<InputOutputFile>>,unexposed:std::optional<std::reference_wrapper<InputOutputFile>>)",
+   "example": "ShowContinueError ( state , \"All mixers must have at least one inlet node.\" )"
+  },
+  {
+   "rank": 2,
+   "count": 7133,
+   "share": 0.0218,
+   "idiom": "=:bool(local:bool,bool)",
+   "example": "errorsFound = true"
+  },
+  {
+   "rank": 3,
+   "count": 6100,
+   "share": 0.0187,
+   "idiom": "decl(var:double)",
+   "example": "Real64 DesMassFlow ;"
+  },
+  {
+   "rank": 4,
+   "count": 4924,
+   "share": 0.0151,
+   "idiom": "break",
+   "example": "break"
+  },
+  {
+   "rank": 5,
+   "count": 4106,
+   "share": 0.0126,
+   "idiom": "decl(var:double(flt:double))",
+   "example": "Real64 outletTemp = 0.0 ;"
+  },
+  {
+   "rank": 6,
+   "count": 3198,
+   "share": 0.0098,
+   "idiom": "=:double(local:double,flt:double)",
+   "example": "peakAirFlow = 1.0"
+  },
+  {
+   "rank": 7,
+   "count": 2866,
+   "share": 0.0088,
+   "idiom": "decl(var:int)",
+   "example": "int SolFla ;"
+  },
+  {
+   "rank": 8,
+   "count": 2852,
+   "share": 0.0087,
+   "idiom": "cxx_static_cast:void(int:int)",
+   "example": ""
+  },
+  {
+   "rank": 9,
+   "count": 2157,
+   "share": 0.0066,
+   "idiom": "=:bool(param:bool,bool)",
+   "example": "errorsFound = true"
+  },
+  {
+   "rank": 10,
+   "count": 1978,
+   "share": 0.0061,
+   "idiom": "continue",
+   "example": "continue"
+  },
+  {
+   "rank": 11,
+   "count": 1927,
+   "share": 0.0059,
+   "idiom": "decl(var:int(int:int))",
+   "example": "int AirLoopMixerNum = 0 ;"
+  },
+  {
+   "rank": 12,
+   "count": 1603,
+   "share": 0.0049,
+   "idiom": "if(local:bool,S)",
+   "example": "if ( errorsFound ) { ShowFatalError ( state , \"getAirLoopMixer: Previous errors cause termination.\" ) ; }"
+  },
+  {
+   "rank": 13,
+   "count": 1497,
+   "share": 0.0046,
+   "idiom": "=:double(local:double,local:double)",
+   "example": "maxDiff = Diff"
+  },
+  {
+   "rank": 14,
+   "count": 1462,
+   "share": 0.0045,
+   "idiom": "decl(var:bool(bool))",
+   "example": "bool errorsFound ( false ) ;"
+  },
+  {
+   "rank": 15,
+   "count": 1406,
+   "share": 0.0043,
+   "idiom": "decl(var:std::basic_string_view<char>(call[ctor]:std::basic_string_view<char>(conv<char *>(str))))",
+   "example": "constexpr std :: string_view routineName = \"AirLoopDOAS::getAirLoopDOASInput\" ;"
+  },
+  {
+   "rank": 16,
+   "count": 1205,
+   "share": 0.0037,
+   "idiom": "call[fn]:void(param:EnergyPlusData)",
+   "example": "getAirLoopDOASInput ( state )"
+  },
+  {
+   "rank": 17,
+   "count": 1188,
+   "share": 0.0036,
+   "idiom": "=:int((call[operator->]:OutputReportPredefinedData *(E:std::unique_ptr<OutputReportPredefinedData>)).field:int,call[fn]:int(param:EnergyPlusData,(E:OutputReportPredefinedData *).field:int,call[ctor]:std::basic_string_view<char>(E:char *)))",
+   "example": "state . dataOutRptPredefined -> pdstVAVDXCoolCoil = newPreDefSubTable ( state , state . dataOutRptPredefined -> pdrEquip , \"VAV DX Cooling Standard Rating Details\" )"
+  },
+  {
+   "rank": 18,
+   "count": 1138,
+   "share": 0.0035,
+   "idiom": "=:int(local:int,int:int)",
+   "example": "Count = 1"
+  },
+  {
+   "rank": 19,
+   "count": 1038,
+   "share": 0.0032,
+   "idiom": "call[operator=]:std::basic_string<char>(local:std::basic_string<char>,conv<char *>(str))",
+   "example": "cFieldName = \"AirLoopHVAC:OutdoorAirSystem Name\""
+  },
+  {
+   "rank": 20,
+   "count": 892,
+   "share": 0.0027,
+   "idiom": "call[fn]:void(param:EnergyPlusData,local:int,call[ctor]:std::basic_string<char>(conv<char *>(str),unexposed:std::allocator<char>),call[ctor]:std::basic_string<char>(conv<char *>(str),unexposed:std::allocator<char>),enumc:OutputReportTabular::AggType)",
+   "example": "AddMonthlyFieldSetInput ( state , curReport , \"Zone Air System Sensible Cooling Energy\" , \"\" , AggType :: SumOrAvg )"
+  },
+  {
+   "rank": 21,
+   "count": 888,
+   "share": 0.0027,
+   "idiom": "++:int(local:int)",
+   "example": "++ AirLoopMixerNum"
+  },
+  {
+   "rank": 22,
+   "count": 862,
+   "share": 0.0026,
+   "idiom": "call[operator=]:std::basic_string<char>(call[operator()]:std::basic_string<char>(conv<Array1<std::basic_string<char>>>(local:Array1D<std::basic_string<char>>),int:int),conv<char *>(str))",
+   "example": "rowHead ( 1 ) = \"Name\""
+  },
+  {
+   "rank": 23,
+   "count": 821,
+   "share": 0.0025,
+   "idiom": "for(decl(var:int(int:int)),<=:bool(local:int,local:int),++:int(local:int),S)",
+   "example": "for ( int ConvElecBBNum = 1 ; ConvElecBBNum <= NumConvElecBaseboards ; ++ ConvElecBBNum ) { state . dataInputProcessing -> inputProcessor -> getObjectItem ( state , cCurrentModuleObject , ConvElecBBNu"
+  },
+  {
+   "rank": 24,
+   "count": 810,
+   "share": 0.0025,
+   "idiom": "return",
+   "example": "return"
+  },
+  {
+   "rank": 25,
+   "count": 806,
+   "share": 0.0025,
+   "idiom": "decl(using_declaration(overloaded_decl_ref))",
+   "example": "using DataSizing :: AutoSize ;"
+  },
+  {
+   "rank": 26,
+   "count": 780,
+   "share": 0.0024,
+   "idiom": "default(S)",
+   "example": "default : ShowSevereError ( state , std :: format ( R\"({} = \"{}\" invalid Outside Air Component=\"{}\".)\" , CurrentModuleObject , CompName , thisOutsideAirSys . ComponentType ( CompNum ) ) )"
+  },
+  {
+   "rank": 27,
+   "count": 724,
+   "share": 0.0022,
+   "idiom": "if(>:bool(local:int,int:int),S)",
+   "example": "if ( CompNum > 1 ) { if ( thisOutsideAirSys . InletNodeNum ( CompNum ) != thisOutsideAirSys . OutletNodeNum ( CompNum - 1 ) ) { if ( isFan && thisOutsideAirSys . InletNodeNum ( CompNum ) == thisDOAS ."
+  },
+  {
+   "rank": 28,
+   "count": 681,
+   "share": 0.0021,
+   "idiom": "if(==:bool(local:int,int:int),S)",
+   "example": "if ( CompNum == 1 ) { thisDOAS . FanBeforeCoolingCoilFlag = true ; }"
+  },
+  {
+   "rank": 29,
+   "count": 652,
+   "share": 0.002,
+   "idiom": "if((call[operator->]:DataPlantData *(E:std::unique_ptr<DataPlantData>)).field:bool,S)",
+   "example": "if ( state . dataPlnt -> PlantFirstSizesOkayToFinalize ) { if ( this -> NomCapWasAutoSized ) { this -> NomCap = tmpNomCap ; if ( state . dataPlnt -> PlantFinalSizesOkayToReport ) { BaseSizer :: report"
+  },
+  {
+   "rank": 30,
+   "count": 643,
+   "share": 0.002,
+   "idiom": "call[fn]:void(param:EnergyPlusData,local:ErrorObjectHeader,call[operator basic_string_view]:std::basic_string_view<char>(call[operator()]:std::basic_string<char>(E:Array1<std::basic_string<char>>,E:int)),call[operator basic_string_view]:std::basic_string_view<char>(call[operator()]:std::basic_string<char>(E:Array1<std::basic_string<char>>,E:int)))",
+   "example": "ShowSevereItemNotFound ( state , eoh , s_ipsc -> cAlphaFieldNames ( 7 ) , s_ipsc -> cAlphaArgs ( 7 ) )"
+  },
+  {
+   "rank": 31,
+   "count": 568,
+   "share": 0.0017,
+   "idiom": "call[allocate]:Array1D<std::basic_string<char>>(local:Array1D<std::basic_string<char>>,call[ctor]:IndexRange(local:int))",
+   "example": "Alphas . allocate ( NumAlphas )"
+  },
+  {
+   "rank": 32,
+   "count": 532,
+   "share": 0.0016,
+   "idiom": "=:double(this.field:double,flt:double)",
+   "example": "stdRhoAir = 0.0"
+  },
+  {
+   "rank": 33,
+   "count": 519,
+   "share": 0.0016,
+   "idiom": "if(local:bool,S,S)",
+   "example": "if ( heatingLoop ) { for ( const auto & heatFlowSeq : finalZoneSizing ( curZoneEqNum ) . HeatFlowSeq ) { if ( heatFlowSeq > peakAirFlow ) { peakAirFlow = heatFlowSeq ; } } } else { for ( const auto & "
+  },
+  {
+   "rank": 34,
+   "count": 519,
+   "share": 0.0016,
+   "idiom": "=:double(param:double,flt:double)",
+   "example": "LoadMet = 0.0"
+  },
+  {
+   "rank": 35,
+   "count": 516,
+   "share": 0.0016,
+   "idiom": "call[fn]:void(this,param:EnergyPlusData,call[ctor]:std::basic_string<char>(conv<char *>(str),unexposed:std::allocator<char>),call[ctor]:std::basic_string<char>(conv<char *>(str),unexposed:std::allocator<char>))",
+   "example": "addRecordToOutputVariableStructure ( state , \"*\" , \"ZONE AIR SYSTEM SENSIBLE COOLING RATE\" )"
+  },
+  {
+   "rank": 36,
+   "count": 513,
+   "share": 0.0016,
+   "idiom": "if(call[fn]:bool(call[operator basic_string_view]:std::basic_string_view<char>(E:std::basic_string<char>),call[ctor]:std::basic_string_view<char>(E:char *)),S,S)",
+   "example": "if ( Util :: SameString ( this -> compType , \"ZoneHVAC:FourPipeFanCoil\" ) ) { this -> sizingString = \"Maximum Supply Air Flow Rate [m3/s]\" ; } else if ( this -> coilType == HVAC :: CoilType :: Cooling"
+  },
+  {
+   "rank": 37,
+   "count": 512,
+   "share": 0.0016,
+   "idiom": "decl(var:std::basic_string<char>(call[ctor]:std::basic_string<char>()))",
+   "example": "std :: string cFieldName ;"
+  },
+  {
+   "rank": 38,
+   "count": 497,
+   "share": 0.0015,
+   "idiom": "if(!:bool(local:bool),S)",
+   "example": "if ( ! IsValid ) { ++ state . dataErrTracking -> ErrorSummaryCount [ static_cast < size_t > ( DataErrorTracking :: ErrorSummaryType :: NodeConnectionErrors ) ] ; ShowSevereError ( state , std :: forma"
+  },
+  {
+   "rank": 39,
+   "count": 494,
+   "share": 0.0015,
+   "idiom": "decl(var:bool)",
+   "example": "bool ErrFound ;"
+  },
+  {
+   "rank": 40,
+   "count": 463,
+   "share": 0.0014,
+   "idiom": "if((call[operator->]:DataGlobal *(E:std::unique_ptr<DataGlobal>)).field:bool,S)",
+   "example": "if ( state . dataGlobal -> DisplayExtraWarnings ) { if ( ( std :: abs ( this -> autoSizedValue - this -> originalValue ) / this -> originalValue ) > state . dataSize -> AutoVsHardSizingThreshold ) { s"
+  },
+  {
+   "rank": 41,
+   "count": 449,
+   "share": 0.0014,
+   "idiom": "if(>:bool(local:int,int:int),S,S)",
+   "example": "if ( PltSizHeatNum > 0 ) { state . dataSize -> DataScalableCapSizingON = false ; if ( state . dataSize -> CurZoneEqNum > 0 ) { bool FlowAutoSize = false ; // Indicator to autosizing water volume flow "
+  },
+  {
+   "rank": 42,
+   "count": 447,
+   "share": 0.0014,
+   "idiom": "if(==:bool(local:int,int:int),S,S)",
+   "example": "if ( Found == 0 ) { ShowSevereError ( state , std :: format ( \"NumCompsInBranch:  Branch not found={}\" , BranchName ) ) ; NumCompsInBranch = 0 ; } else { NumCompsInBranch = state . dataBranchInputMana"
+  },
+  {
+   "rank": 43,
+   "count": 446,
+   "share": 0.0014,
+   "idiom": "=:double((call[operator()]:Node::NodeData(E:Array1<Node::NodeData>,E:int)).field:double,(call[operator()]:Node::NodeData(E:Array1<Node::NodeData>,E:int)).field:double)",
+   "example": "state . dataLoopNodes -> Node ( this -> OutletNodeNum ) . Temp = state . dataLoopNodes -> Node ( this -> InletNodeNum [ 0 ] ) . Temp"
+  },
+  {
+   "rank": 44,
+   "count": 428,
+   "share": 0.0013,
+   "idiom": "=:int(local:int,local:int)",
+   "example": "FanOrder = CompNum"
+  },
+  {
+   "rank": 45,
+   "count": 428,
+   "share": 0.0013,
+   "idiom": "=:double(local:double,(call[operator()]:Node::NodeData(E:Array1<Node::NodeData>,E:int)).field:double)",
+   "example": "MaxWaterFlow = state . dataLoopNodes -> Node ( thisBaseboard . WaterInletNode ) . MassFlowRateMaxAvail"
+  },
+  {
+   "rank": 46,
+   "count": 417,
+   "share": 0.0013,
+   "idiom": "if(call[operator()]:bool(conv<Array1<bool>>(local:Array1D<bool>),int:int),S,S)",
+   "example": "if ( lAlphaBlanks ( 2 ) ) { thisDXCoil . availSched = Sched :: GetScheduleAlwaysOn ( state ) ; } else if ( ( thisDXCoil . availSched = Sched :: GetSchedule ( state , Alphas ( 2 ) ) ) == nullptr ) { Sh"
+  },
+  {
+   "rank": 47,
+   "count": 408,
+   "share": 0.0012,
+   "idiom": "call[fn]:void(param:EnergyPlusData,call[operator+]:std::basic_string<char>(call[operator+]:std::basic_string<char>(E:std::basic_string<char>,E:std::basic_string<char>),conv<char *>(str)),unexposed:std::optional<std::reference_wrapper<InputOutputFile>>,unexposed:std::optional<std::reference_wrapper<InputOutputFile>>)",
+   "example": "ShowFatalError ( state , std :: string { routineName } + \"Errors found in getting \" + this -> reclaimHeat . SourceType + \" input. Preceding condition(s) causes termination.\" )"
+  },
+  {
+   "rank": 48,
+   "count": 389,
+   "share": 0.0012,
+   "idiom": "if(!:bool(call[operator()]:bool(E:Array1<bool>,E:int)),S)",
+   "example": "if ( ! s_ipsc -> lAlphaFieldBlanks ( 13 ) ) { if ( ( thisChiller . basinHeaterSched = Sched :: GetSchedule ( state , s_ipsc -> cAlphaArgs ( 13 ) ) ) == nullptr ) { ShowWarningItemNotFound ( state , eo"
+  },
+  {
+   "rank": 49,
+   "count": 378,
+   "share": 0.0012,
+   "idiom": "if(==:bool(=:Sched::Schedule *(E:Sched::Schedule *,E:Sched::Schedule *),conv<Sched::Schedule *>(nullptr)),S)",
+   "example": "if ( ( thisDOAS . m_AvailManagerSched = Sched :: GetSchedule ( state , thisDOAS . AvailManagerSchedName ) ) == nullptr ) { ShowSevereItemNotFound ( state , eoh , \"Availability Schedule Name\" , thisDOA"
+  },
+  {
+   "rank": 50,
+   "count": 348,
+   "share": 0.0011,
+   "idiom": "case(enumc:HVAC::CoilType,S)",
+   "example": "case HVAC :: CoilType :: CoolingDXSingleSpeed : { if ( present ( CoilCoolingHeatingPLRRatio ) ) { CalcDoe2DXCoil ( state , DXCoilNum , compressorOp , FirstHVACIteration , PartLoadRatio , fanOp , _ , A"
+  }
+ ],
+ "d4": [
+  {
+   "rank": 1,
+   "count": 10154,
+   "share": 0.0311,
+   "idiom": "call[fn]:void(param:EnergyPlusData,call[ctor]:std::basic_string<char>(conv<char *>(str),unexposed:std::allocator<char>),unexposed:std::optional<std::reference_wrapper<InputOutputFile>>,unexposed:std::optional<std::reference_wrapper<InputOutputFile>>)",
+   "example": "ShowContinueError ( state , \"All mixers must have at least one inlet node.\" )"
+  },
+  {
+   "rank": 2,
+   "count": 7133,
+   "share": 0.0218,
+   "idiom": "=:bool(local:bool,bool)",
+   "example": "errorsFound = true"
+  },
+  {
+   "rank": 3,
+   "count": 6100,
+   "share": 0.0187,
+   "idiom": "decl(var:double)",
+   "example": "Real64 DesMassFlow ;"
+  },
+  {
+   "rank": 4,
+   "count": 4924,
+   "share": 0.0151,
+   "idiom": "break",
+   "example": "break"
+  },
+  {
+   "rank": 5,
+   "count": 4106,
+   "share": 0.0126,
+   "idiom": "decl(var:double(flt:double))",
+   "example": "Real64 outletTemp = 0.0 ;"
+  },
+  {
+   "rank": 6,
+   "count": 3198,
+   "share": 0.0098,
+   "idiom": "=:double(local:double,flt:double)",
+   "example": "peakAirFlow = 1.0"
+  },
+  {
+   "rank": 7,
+   "count": 2866,
+   "share": 0.0088,
+   "idiom": "decl(var:int)",
+   "example": "int SolFla ;"
+  },
+  {
+   "rank": 8,
+   "count": 2852,
+   "share": 0.0087,
+   "idiom": "cxx_static_cast:void(int:int)",
+   "example": ""
+  },
+  {
+   "rank": 9,
+   "count": 2157,
+   "share": 0.0066,
+   "idiom": "=:bool(param:bool,bool)",
+   "example": "errorsFound = true"
+  },
+  {
+   "rank": 10,
+   "count": 1978,
+   "share": 0.0061,
+   "idiom": "continue",
+   "example": "continue"
+  },
+  {
+   "rank": 11,
+   "count": 1927,
+   "share": 0.0059,
+   "idiom": "decl(var:int(int:int))",
+   "example": "int AirLoopMixerNum = 0 ;"
+  },
+  {
+   "rank": 12,
+   "count": 1618,
+   "share": 0.005,
+   "idiom": "call[fn]:void(param:EnergyPlusData,call[format]:std::basic_string<char>(call[ctor]:std::basic_format_string<char, double &>(str),local:double),unexposed:std::optional<std::reference_wrapper<InputOutputFile>>,unexposed:std::optional<std::reference_wrapper<InputOutputFile>>)",
+   "example": "ShowContinueError ( state , std :: format ( \"The AirLoopHVAC:DedicatedOutdoorAirSystem Design Volume Flow Rate = {} m3/s.\" , sizingVolumeFlow ) )"
+  },
+  {
+   "rank": 13,
+   "count": 1603,
+   "share": 0.0049,
+   "idiom": "if(local:bool,S)",
+   "example": "if ( errorsFound ) { ShowFatalError ( state , \"getAirLoopMixer: Previous errors cause termination.\" ) ; }"
+  },
+  {
+   "rank": 14,
+   "count": 1497,
+   "share": 0.0046,
+   "idiom": "=:double(local:double,local:double)",
+   "example": "maxDiff = Diff"
+  },
+  {
+   "rank": 15,
+   "count": 1462,
+   "share": 0.0045,
+   "idiom": "decl(var:bool(bool))",
+   "example": "bool errorsFound ( false ) ;"
+  },
+  {
+   "rank": 16,
+   "count": 1406,
+   "share": 0.0043,
+   "idiom": "decl(var:std::basic_string_view<char>(call[ctor]:std::basic_string_view<char>(conv<char *>(str))))",
+   "example": "constexpr std :: string_view routineName = \"AirLoopDOAS::getAirLoopDOASInput\" ;"
+  },
+  {
+   "rank": 17,
+   "count": 1205,
+   "share": 0.0037,
+   "idiom": "call[fn]:void(param:EnergyPlusData)",
+   "example": "getAirLoopDOASInput ( state )"
+  },
+  {
+   "rank": 18,
+   "count": 1171,
+   "share": 0.0036,
+   "idiom": "=:int((call[operator->]:OutputReportPredefinedData *(local:std::unique_ptr<OutputReportPredefinedData>)).field:int,call[fn]:int(param:EnergyPlusData,(call[operator->]:OutputReportPredefinedData *(E:std::unique_ptr<OutputReportPredefinedData>)).field:int,call[ctor]:std::basic_string_view<char>(conv<char *>(str))))",
+   "example": "s -> pdstDesDay = newPreDefSubTable ( state , s -> pdrClim , \"SizingPeriod:DesignDay\" )"
+  },
+  {
+   "rank": 19,
+   "count": 1138,
+   "share": 0.0035,
+   "idiom": "=:int(local:int,int:int)",
+   "example": "Count = 1"
+  },
+  {
+   "rank": 20,
+   "count": 1038,
+   "share": 0.0032,
+   "idiom": "call[operator=]:std::basic_string<char>(local:std::basic_string<char>,conv<char *>(str))",
+   "example": "cFieldName = \"AirLoopHVAC:OutdoorAirSystem Name\""
+  },
+  {
+   "rank": 21,
+   "count": 892,
+   "share": 0.0027,
+   "idiom": "call[fn]:void(param:EnergyPlusData,local:int,call[ctor]:std::basic_string<char>(conv<char *>(str),unexposed:std::allocator<char>),call[ctor]:std::basic_string<char>(conv<char *>(str),unexposed:std::allocator<char>),enumc:OutputReportTabular::AggType)",
+   "example": "AddMonthlyFieldSetInput ( state , curReport , \"Zone Air System Sensible Cooling Energy\" , \"\" , AggType :: SumOrAvg )"
+  },
+  {
+   "rank": 22,
+   "count": 888,
+   "share": 0.0027,
+   "idiom": "++:int(local:int)",
+   "example": "++ AirLoopMixerNum"
+  },
+  {
+   "rank": 23,
+   "count": 862,
+   "share": 0.0026,
+   "idiom": "call[operator=]:std::basic_string<char>(call[operator()]:std::basic_string<char>(conv<Array1<std::basic_string<char>>>(local:Array1D<std::basic_string<char>>),int:int),conv<char *>(str))",
+   "example": "rowHead ( 1 ) = \"Name\""
+  },
+  {
+   "rank": 24,
+   "count": 821,
+   "share": 0.0025,
+   "idiom": "for(decl(var:int(int:int)),<=:bool(local:int,local:int),++:int(local:int),S)",
+   "example": "for ( int ConvElecBBNum = 1 ; ConvElecBBNum <= NumConvElecBaseboards ; ++ ConvElecBBNum ) { state . dataInputProcessing -> inputProcessor -> getObjectItem ( state , cCurrentModuleObject , ConvElecBBNu"
+  },
+  {
+   "rank": 25,
+   "count": 810,
+   "share": 0.0025,
+   "idiom": "return",
+   "example": "return"
+  },
+  {
+   "rank": 26,
+   "count": 806,
+   "share": 0.0025,
+   "idiom": "decl(using_declaration(overloaded_decl_ref))",
+   "example": "using DataSizing :: AutoSize ;"
+  },
+  {
+   "rank": 27,
+   "count": 780,
+   "share": 0.0024,
+   "idiom": "default(S)",
+   "example": "default : ShowSevereError ( state , std :: format ( R\"({} = \"{}\" invalid Outside Air Component=\"{}\".)\" , CurrentModuleObject , CompName , thisOutsideAirSys . ComponentType ( CompNum ) ) )"
+  },
+  {
+   "rank": 28,
+   "count": 724,
+   "share": 0.0022,
+   "idiom": "if(>:bool(local:int,int:int),S)",
+   "example": "if ( CompNum > 1 ) { if ( thisOutsideAirSys . InletNodeNum ( CompNum ) != thisOutsideAirSys . OutletNodeNum ( CompNum - 1 ) ) { if ( isFan && thisOutsideAirSys . InletNodeNum ( CompNum ) == thisDOAS ."
+  },
+  {
+   "rank": 29,
+   "count": 681,
+   "share": 0.0021,
+   "idiom": "if(==:bool(local:int,int:int),S)",
+   "example": "if ( CompNum == 1 ) { thisDOAS . FanBeforeCoolingCoilFlag = true ; }"
+  },
+  {
+   "rank": 30,
+   "count": 652,
+   "share": 0.002,
+   "idiom": "if((call[operator->]:DataPlantData *((E:EnergyPlusData).statedata:std::unique_ptr<DataPlantData>)).field:bool,S)",
+   "example": "if ( state . dataPlnt -> PlantFirstSizesOkayToFinalize ) { if ( this -> NomCapWasAutoSized ) { this -> NomCap = tmpNomCap ; if ( state . dataPlnt -> PlantFinalSizesOkayToReport ) { BaseSizer :: report"
+  },
+  {
+   "rank": 31,
+   "count": 632,
+   "share": 0.0019,
+   "idiom": "call[fn]:void(param:EnergyPlusData,call[format]:std::basic_string<char>(call[ctor]:std::basic_format_string<char, std::basic_string<char> &>(str),local:std::basic_string<char>),unexposed:std::optional<std::reference_wrapper<InputOutputFile>>,unexposed:std::optional<std::reference_wrapper<InputOutputFile>>)",
+   "example": "ShowContinueError ( state , std :: format ( \" the {} can not be used as a component. Please remove it\" , typeNameUC ) )"
+  },
+  {
+   "rank": 32,
+   "count": 568,
+   "share": 0.0017,
+   "idiom": "call[allocate]:Array1D<std::basic_string<char>>(local:Array1D<std::basic_string<char>>,call[ctor]:IndexRange(local:int))",
+   "example": "Alphas . allocate ( NumAlphas )"
+  },
+  {
+   "rank": 33,
+   "count": 556,
+   "share": 0.0017,
+   "idiom": "call[fn]:void(param:EnergyPlusData,call[format]:std::basic_string<char>(call[ctor]:std::basic_format_string<char, std::basic_string<char> &, std::basic_string<char> &>(str),(call[operator->]:IPShortCutsData *(E:std::unique_ptr<IPShortCutsData>)).field:std::basic_string<char>,call[operator()]:std::basic_string<char>(conv<Array1<std::basic_string<char>>>((E:IPShortCutsData *).field:Array1D<std::basic_string<char>>),int:int)),unexposed:std::optional<std::reference_wrapper<InputOutputFile>>,unexposed:std::optional<std::reference_wrapper<InputOutputFile>>)",
+   "example": "ShowContinueError ( state , std :: format ( \"Entered in {}={}\" , state . dataIPShortCut -> cCurrentModuleObject , state . dataIPShortCut -> cAlphaArgs ( 1 ) ) )"
+  },
+  {
+   "rank": 34,
+   "count": 552,
+   "share": 0.0017,
+   "idiom": "call[fn]:void(param:EnergyPlusData,call[format]:std::basic_string<char>(call[ctor]:std::basic_format_string<char, std::basic_string<char> &, std::basic_string<char> &>(str),call[operator()]:std::basic_string<char>(conv<Array1<std::basic_string<char>>>(local:Array1D<std::basic_string<char>>),int:int),call[operator()]:std::basic_string<char>(conv<Array1<std::basic_string<char>>>(local:Array1D<std::basic_string<char>>),int:int)),unexposed:std::optional<std::reference_wrapper<InputOutputFile>>,unexposed:std::optional<std::reference_wrapper<InputOutputFile>>)",
+   "example": "ShowContinueError ( state , std :: format ( \"...not found {}=\\\"{}\\\".\" , cAlphaFields ( 5 ) , Alphas ( 5 ) ) )"
+  },
+  {
+   "rank": 35,
+   "count": 536,
+   "share": 0.0016,
+   "idiom": "call[fn]:void(param:EnergyPlusData,call[format]:std::basic_string<char>(call[ctor]:std::basic_format_string<char, std::basic_string<char> &, std::basic_string<char> &>(str),call[operator()]:std::basic_string<char>(conv<Array1<std::basic_string<char>>>((E:IPShortCutsData *).field:Array1D<std::basic_string<char>>),int:int),call[operator()]:std::basic_string<char>(conv<Array1<std::basic_string<char>>>((E:IPShortCutsData *).field:Array1D<std::basic_string<char>>),int:int)),unexposed:std::optional<std::reference_wrapper<InputOutputFile>>,unexposed:std::optional<std::reference_wrapper<InputOutputFile>>)",
+   "example": "ShowContinueError ( state , std :: format ( \"Input for {} = {}\" , s_ipsc -> cAlphaFieldNames ( 5 ) , s_ipsc -> cAlphaArgs ( 5 ) ) )"
+  },
+  {
+   "rank": 36,
+   "count": 532,
+   "share": 0.0016,
+   "idiom": "=:double(this.field:double,flt:double)",
+   "example": "stdRhoAir = 0.0"
+  },
+  {
+   "rank": 37,
+   "count": 528,
+   "share": 0.0016,
+   "idiom": "call[fn]:void(param:EnergyPlusData,call[format]:std::basic_string<char>(call[ctor]:std::basic_format_string<char, std::basic_string<char> &>(str),param:std::basic_string<char>),unexposed:std::optional<std::reference_wrapper<InputOutputFile>>,unexposed:std::optional<std::reference_wrapper<InputOutputFile>>)",
+   "example": "ShowSevereError ( state , std :: format ( \"getAirLoopMixer: did not find AirLoopHVAC:Mixer name ={}. Check inputs\" , objectName ) )"
+  },
+  {
+   "rank": 38,
+   "count": 519,
+   "share": 0.0016,
+   "idiom": "if(local:bool,S,S)",
+   "example": "if ( heatingLoop ) { for ( const auto & heatFlowSeq : finalZoneSizing ( curZoneEqNum ) . HeatFlowSeq ) { if ( heatFlowSeq > peakAirFlow ) { peakAirFlow = heatFlowSeq ; } } } else { for ( const auto & "
+  },
+  {
+   "rank": 39,
+   "count": 519,
+   "share": 0.0016,
+   "idiom": "=:double(param:double,flt:double)",
+   "example": "LoadMet = 0.0"
+  },
+  {
+   "rank": 40,
+   "count": 516,
+   "share": 0.0016,
+   "idiom": "call[fn]:void(this,param:EnergyPlusData,call[ctor]:std::basic_string<char>(conv<char *>(str),unexposed:std::allocator<char>),call[ctor]:std::basic_string<char>(conv<char *>(str),unexposed:std::allocator<char>))",
+   "example": "addRecordToOutputVariableStructure ( state , \"*\" , \"ZONE AIR SYSTEM SENSIBLE COOLING RATE\" )"
+  },
+  {
+   "rank": 41,
+   "count": 512,
+   "share": 0.0016,
+   "idiom": "decl(var:std::basic_string<char>(call[ctor]:std::basic_string<char>()))",
+   "example": "std :: string cFieldName ;"
+  },
+  {
+   "rank": 42,
+   "count": 497,
+   "share": 0.0015,
+   "idiom": "if(!:bool(local:bool),S)",
+   "example": "if ( ! IsValid ) { ++ state . dataErrTracking -> ErrorSummaryCount [ static_cast < size_t > ( DataErrorTracking :: ErrorSummaryType :: NodeConnectionErrors ) ] ; ShowSevereError ( state , std :: forma"
+  },
+  {
+   "rank": 43,
+   "count": 494,
+   "share": 0.0015,
+   "idiom": "decl(var:bool)",
+   "example": "bool ErrFound ;"
+  },
+  {
+   "rank": 44,
+   "count": 458,
+   "share": 0.0014,
+   "idiom": "if((call[operator->]:DataGlobal *((E:EnergyPlusData).statedata:std::unique_ptr<DataGlobal>)).field:bool,S)",
+   "example": "if ( state . dataGlobal -> DisplayExtraWarnings ) { if ( ( std :: abs ( this -> autoSizedValue - this -> originalValue ) / this -> originalValue ) > state . dataSize -> AutoVsHardSizingThreshold ) { s"
+  },
+  {
+   "rank": 45,
+   "count": 458,
+   "share": 0.0014,
+   "idiom": "call[fn]:void(param:EnergyPlusData,call[format]:std::basic_string<char>(call[ctor]:std::basic_format_string<char, std::basic_string<char> &, std::basic_string<char> &>(str),local:std::basic_string<char>,local:std::basic_string<char>),unexposed:std::optional<std::reference_wrapper<InputOutputFile>>,unexposed:std::optional<std::reference_wrapper<InputOutputFile>>)",
+   "example": "ShowSevereError ( state , std :: format ( \"GetSplitterInput: Inlet Splitter Branch=\\\"{}\\\" and BranchList=\\\"{}\\\" not matched to a Air/Plant/Condenser Loop\" , TestName , BranchListName ) )"
+  },
+  {
+   "rank": 46,
+   "count": 449,
+   "share": 0.0014,
+   "idiom": "if(>:bool(local:int,int:int),S,S)",
+   "example": "if ( PltSizHeatNum > 0 ) { state . dataSize -> DataScalableCapSizingON = false ; if ( state . dataSize -> CurZoneEqNum > 0 ) { bool FlowAutoSize = false ; // Indicator to autosizing water volume flow "
+  },
+  {
+   "rank": 47,
+   "count": 447,
+   "share": 0.0014,
+   "idiom": "if(==:bool(local:int,int:int),S,S)",
+   "example": "if ( Found == 0 ) { ShowSevereError ( state , std :: format ( \"NumCompsInBranch:  Branch not found={}\" , BranchName ) ) ; NumCompsInBranch = 0 ; } else { NumCompsInBranch = state . dataBranchInputMana"
+  },
+  {
+   "rank": 48,
+   "count": 428,
+   "share": 0.0013,
+   "idiom": "=:int(local:int,local:int)",
+   "example": "FanOrder = CompNum"
+  },
+  {
+   "rank": 49,
+   "count": 417,
+   "share": 0.0013,
+   "idiom": "if(call[operator()]:bool(conv<Array1<bool>>(local:Array1D<bool>),int:int),S,S)",
+   "example": "if ( lAlphaBlanks ( 2 ) ) { thisDXCoil . availSched = Sched :: GetScheduleAlwaysOn ( state ) ; } else if ( ( thisDXCoil . availSched = Sched :: GetSchedule ( state , Alphas ( 2 ) ) ) == nullptr ) { Sh"
+  },
+  {
+   "rank": 50,
+   "count": 396,
+   "share": 0.0012,
+   "idiom": "call[fn]:void(param:EnergyPlusData,call[format]:std::basic_string<char>(call[ctor]:std::basic_format_string<char, std::basic_string_view<char> &, std::basic_string<char> &>(str),local:std::basic_string_view<char>,call[operator()]:std::basic_string<char>(conv<Array1<std::basic_string<char>>>(local:Array1D<std::basic_string<char>>),int:int)),unexposed:std::optional<std::reference_wrapper<InputOutputFile>>,unexposed:std::optional<std::reference_wrapper<InputOutputFile>>)",
+   "example": "ShowSevereError ( state , std :: format ( \"{}Curve object={} not found.\" , RoutineName , Alphas ( 13 ) ) )"
+  }
+ ]
+}

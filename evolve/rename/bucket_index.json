@@ -1,0 +1,14 @@
+{
+ "source": "int A(int B, int D){\n    int E = B / D;\n    int F = B % D;\n    return E * 10 + (F < 0 ? -F : F);\n}",
+ "exports": "def A(B: Int, D: Int) -> Int",
+ "notes": "Match the C++ exactly.",
+ "map": {
+  "A": "bucket_index",
+  "B": "x",
+  "D": "width",
+  "E": "b",
+  "F": "r"
+ },
+ "parse_errors": [],
+ "unit": "bucket_index"
+}

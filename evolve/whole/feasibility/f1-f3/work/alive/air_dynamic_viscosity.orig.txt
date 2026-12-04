@@ -1,0 +1,22 @@
+
+----------------------------------------
+define double @ep_air_dynamic_viscosity(double noundef %#0) {
+#1:
+  %#2 = fmul double noundef %#0, 4.828e-08
+  %#3 = fadd double %#2, 1.71432e-05
+  ret double %#3
+}
+=>
+define double @ep_air_dynamic_viscosity(double noundef %#0) {
+#1:
+  %#2 = fmul double noundef %#0, 4.828e-08
+  %#3 = fadd double %#2, 1.71432e-05
+  ret double %#3
+}
+Transformation seems to be correct! (syntactically equal)
+
+Summary:
+  1 correct transformations
+  0 incorrect transformations
+  0 failed-to-prove transformations
+  0 Alive2 errors

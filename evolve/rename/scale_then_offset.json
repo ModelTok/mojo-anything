@@ -1,0 +1,16 @@
+{
+ "source": "#include <functional>\nfunction<double(double)> A(double B, double D){\n    return [B,D](double E){ return E * B + D; }; }",
+ "exports": "trait FloatFn(Copyable, Movable)\ndef call(self, E: Float64) -> Float64\nstruct ScaleOffset(FloatFn, Copyable, Movable)\nvar B: Float64\nvar D: Float64\ndef call(self, E: Float64) -> Float64\ndef A(B: Float64, D: Float64) -> ScaleOffset",
+ "notes": "Match the C++ exactly.",
+ "map": {
+  "A": "scale_then_offset",
+  "B": "s",
+  "D": "o",
+  "E": "x"
+ },
+ "parse_errors": [
+  "/home/bart/github/mojo-anything/evolve/cpp_units/scale_then_offset/unit.cpp:2:1: error: no template named 'function'",
+  "/home/bart/github/mojo-anything/evolve/cpp_units/scale_then_offset/unit.cpp:3:12: error: no viable conversion from returned value of type '(lambda at /home/bart/github/mojo-anything/evolve/cpp_units/scale_then_offset/unit.cpp:3:12)' to function return type 'int'"
+ ],
+ "unit": "scale_then_offset"
+}

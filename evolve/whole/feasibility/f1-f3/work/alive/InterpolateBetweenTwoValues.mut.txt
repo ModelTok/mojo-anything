@@ -1,0 +1,30 @@
+
+----------------------------------------
+define double @ep_InterpolateBetweenTwoValues(double noundef %#0, double noundef %#1, double noundef %#2, double noundef %#3, double noundef %#4) {
+#5:
+  %#6 = fsub double noundef %#0, noundef %#1
+  %#7 = fsub double noundef %#2, noundef %#1
+  %#8 = fdiv double %#6, %#7
+  %#9 = fsub double noundef %#4, noundef %#3
+  %#10 = fmul double %#8, %#9
+  %#11 = fadd double noundef %#3, %#10
+  ret double %#11
+}
+=>
+define double @ep_InterpolateBetweenTwoValues(double noundef %#0, double noundef %#1, double noundef %#2, double noundef %#3, double noundef %#4) {
+#5:
+  %#6 = fsub double noundef %#0, noundef %#1
+  %#7 = fsub double noundef %#2, noundef %#1
+  %#8 = fdiv double %#6, %#7
+  %#9 = fsub double noundef %#4, noundef %#3
+  %#10 = fmul double %#8, %#9
+  %#11 = fsub double noundef %#3, %#10
+  ret double %#11
+}
+ERROR: Timeout
+
+Summary:
+  0 correct transformations
+  0 incorrect transformations
+  1 failed-to-prove transformations
+  0 Alive2 errors

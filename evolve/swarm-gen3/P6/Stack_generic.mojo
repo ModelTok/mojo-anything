@@ -1,0 +1,1 @@
+struct Stack[T:

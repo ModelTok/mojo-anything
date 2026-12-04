@@ -1,0 +1,20 @@
+{
+ "source": "struct A {\n    double B; double D;\n    A(double E, double F) : B(E), D(F) {}\n    A operator+(const A& G) const { return A(B+G.B, D+G.D); }\n    A operator*(double H) const { return A(B*H, D*H); }\n    bool operator==(const A& G) const { return B==G.B && D==G.D; }\n    double I() const { return D - B; }\n    bool J(double K) const { return K >= B && K <= D; }\n    bool L(const A& G) const { return B <= G.D && G.B <= D; }\n};",
+ "exports": "struct A(Copyable, Movable)\nvar B: Float64\nvar D: Float64\ndef __add__(self, G: A) -> A\ndef __mul__(self, H: Float64) -> A\ndef __eq__(self, G: A) -> Bool\ndef I(self) -> Float64\ndef J(self, K: Float64) -> Bool\ndef L(self, G: A) -> Bool",
+ "notes": "Match the C++ exactly.",
+ "map": {
+  "A": "Interval2",
+  "B": "lo",
+  "D": "hi",
+  "E": "a",
+  "F": "b",
+  "G": "o",
+  "H": "s",
+  "I": "width",
+  "J": "contains",
+  "K": "x",
+  "L": "overlaps"
+ },
+ "parse_errors": [],
+ "unit": "Interval2"
+}

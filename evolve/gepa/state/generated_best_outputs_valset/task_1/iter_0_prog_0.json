@@ -1,0 +1,1 @@
+"def bitwise_abs(n: Int) -> Int:\n    var mask = n >> 63\n    return (n + mask) ^ mask\n"

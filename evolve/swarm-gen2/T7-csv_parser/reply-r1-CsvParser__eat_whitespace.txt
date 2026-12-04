@@ -1,0 +1,9 @@
+from emberjson import Array, Object, Value
+
+def q43(mut self, q24: String, mut q28: Int) raises:
+    while q28 < self.q14:
+        var c = q24[byte=q28]
+        if (self.q15 != 32 and c == 32) or (self.q15 != 9 and c == 9) or c == 13:
+            q9.q40(q28, self.q12)
+            continue
+        return

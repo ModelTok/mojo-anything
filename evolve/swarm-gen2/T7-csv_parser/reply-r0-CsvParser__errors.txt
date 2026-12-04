@@ -1,0 +1,4 @@
+from emberjson import Array, Object, Value
+
+def q19(mut self) raises -> List[Tuple[String, Bool]]:
+    return self.q17.copy()

@@ -1,0 +1,37 @@
+from std.math import isnan, isinf, sqrt, exp, log, pow, abs
+from std.algorithm import min, max
+
+def q38(mut state: q15, q28: Float64, q37: Float64) raises -> Float64:
+    comptime Q = 180.0
+    comptime phi_salt = 0.9
+    comptime Tc = 310.0
+    var Pc = phi_salt * q24(Tc)
+    comptime r = 124.0
+    comptime Za = 60.6 / 17.4
+    comptime Za_bar = 60.6 / 11.6
+    var q29 = q37 * q24(q28)
+    comptime q20 = 0.0387
+    comptime phi = 0.84
+    var ZsRs = q30(q20)
+    var m_bar = (Pc - q29) / (ZsRs + Za_bar)
+    var m = (Pc - q29) / (ZsRs + Za)
+    var q32: Float64
+    var SolFla: Int
+    var f1 = lambda(q32: Float64) -> Float64: (q32 - q28) / q31(q32, q28) + (Pc - q29) / (ZsRs + Za) - (Tc - q32) / q20
+    q47(state, q22, q23, SolFla, q32, f1, max(0.0, min(Tc, q28) - q20 * abs(m)), max(Tc, q28) + q20 * abs(m))
+    var q34: Float64
+    var f2 = lambda(q34: Float64) -> Float64: (q34 - q28) / q33(q34, q28) + (Pc - q29) / (ZsRs + Za_bar) - (Tc - q34) / q20
+    q47(state, q22, q23, SolFla, q34, f2, max(0.0, min(Tc, q28) - q20 * abs(m_bar)), max(Tc, q28) + q20 * abs(m_bar))
+    var flux1 = Q - q27(q28, q29) - (1.0 - phi) * (Tc - q32) / q20
+    var flux2 = Q - q27(q28, q29) - (1.0 - phi) * (Tc - q32) / q20 - phi * (Tc - q34) / q20
+    var q19: Float64
+    if flux1 <= 0.0:
+        q19 = Float64.MAX
+    elif flux2 <= 0.0:
+        var Ts_bar = Tc - (Q - q27(q28, q29)) * q20 / phi + (1.0 / phi - 1.0) * (Tc - q32)
+        var f3 = lambda(q34: Float64) -> Float64: (q34 - q28) / q33(q34, q28) + (Pc - q29) * (q34 - q28) / ((ZsRs + Za_bar) * (q34 - q28) + r * q33(q34, q28) * (Ts_bar - q34)) - (Tc - Ts_bar) / q20
+        q47(state, q22, q23, SolFla, q34, f3, q28, Ts_bar)
+        q19 = q33(q34, q28) * (Ts_bar - q34) / (q34 - q28)
+    else:
+        q19 = 0.0
+    return q19

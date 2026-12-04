@@ -1,0 +1,32 @@
+#### FILE matrix_determinant_3x3.mojo
+def det3x3(m: List[List[Float64]]) -> Float64:
+    return m[0][0]*(m[1][1]*m[2][2]-m[1][2]*m[2][1]) - m[0][1]*(m[1][0]*m[2][2]-m[1][2]*m[2][0]) + m[0][2]*(m[1][0]*m[2][1]-m[1][1]*m[2][0])
+#### FILE transpose.mojo
+def transpose(m: List[List[Float64]]) -> List[List[Float64]]:
+    var rows = len(m)
+    var cols = len(m[0])
+    var t = List[List[Float64]]()
+    for _ in range(cols):
+        var row = List[Float64]()
+        for _ in range(rows):
+            row.append(0.0)
+        t.append(row^)
+    for i in range(rows):
+        for j in range(cols):
+            t[j][i] = m[i][j]
+    return t^
+#### FILE scale_then_offset.mojo
+trait FloatFn(Copyable, Movable):
+    def call(self, x: Float64) -> Float64:
+        ...
+
+@fieldwise_init
+struct ScaleOffset(FloatFn, Copyable, Movable):
+    var s: Float64
+    var o: Float64
+
+    def call(self, x: Float64) -> Float64:
+        return x * self.s + self.o
+
+def scale_then_offset(s: Float64, o: Float64) -> ScaleOffset:
+    return ScaleOffset(s, o)

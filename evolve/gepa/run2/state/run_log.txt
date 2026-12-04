@@ -1,0 +1,428 @@
+{"event": "fact_check", "pack": "dbec747595be", "ok": true, "examples": 1, "error": "", "t": "21:25:22", "spent": 0.0}
+{"event": "port", "id": "e0001-dbec7475", "pack": "dbec747595be", "units": ["stock_after", "bucket_index", "max_of3", "Stack_generic", "clamp_functor", "lookup_default", "Matrix2", "Box3", "collatz_steps_capped"], "cost": 0.001269, "tokens": 5588, "scores": {"stock_after": 0.5, "bucket_index": 0.6, "max_of3": 0.0, "Stack_generic": 0.0, "clamp_functor": 1.0, "lookup_default": 0.0, "Matrix2": 1.0, "Box3": 1.0, "collatz_steps_capped": 1.0}, "t": "21:25:44", "spent": 0.00127}
+Iteration 0: Base program full valset score: 0.5666666666666667 over 9 / 9 examples
+{"event": "port", "id": "e0002-dbec7475", "pack": "dbec747595be", "units": ["parse_bool_checked", "binary_search", "running_apply"], "cost": 0.00027604, "tokens": 2874, "scores": {"parse_bool_checked": 1.0, "binary_search": 1.0, "running_apply": 0.0}, "t": "21:25:48", "spent": 0.00155}
+Iteration 1: Selected program 0 score: 0.5666666666666667
+{"event": "reflect", "model": "anthropic/claude-sonnet-5.5", "cost": 0.01753, "tokens": 3981, "t": "21:25:56", "spent": 0.01908}
+Iteration 1: Proposed new text for from_cpp: C++ to Mojo 1.2 translation reference
+
+TASK FORMAT: Input gives a C++ unit, the Mojo interface to implement (signatures, sometimes with key lines such as `var lo = 0` as hints), and a C++ driver. Output only the Mojo code for the unit: the functions, structs and traits, matching the requested interface exactly (names, argument types, `raises`, return types). Do not port the driver or main. Port the unit's own printf/cout calls with `print(...)` when the unit itself prints (e.g. a function that prints each step). No markdown prose is needed.
+
+CORE RULES
+- A class or struct becomes `struct Name(Copyable, Movable):` with typed `var` fields. A constructor that only sets fields becomes `@fieldwise_init`; otherwise `def __init__(out self, ...)`.
+- A `const` method takes `self`; a method that mutates takes `mut self`.
+- `throw X("msg")` becomes `raise Error("msg")`, and the function is declared `raises`. A `catch` becomes `except:` inside a `try:`.
+- Types: `int`, `long`, `size_t` -> `Int`; `double` -> `Float64`; `bool` -> `Bool`; `std::string` -> `String`. Compare chars as bytes, e.g. `s.as_bytes()[i] == 32`, or iterate `for b in s.as_bytes()`.
+- `std::vector<T>` -> `List[T]` (`len(v)`, `v.append(x)`, `List[Int](length=n, fill=0)`). `std::map<K,V>` -> `Dict[K,V]` (`m.get(k, default)`). Return a local collection with `return m^`.
+- A non-const reference parameter `T&` -> `mut v: T`; `const T&` -> a plain parameter.
+- Integer division is `//`. `/` on Ints gives a float result, so use `//` for C++ int division.
+- Operator overloads become dunders (`__add__`, `__eq__`). A template becomes a parameter list: `def f[T: Copyable & Movable](x: T)`.
+- Use `def` for every function. Use `for i in range(n)` or `for _ in range(n)` for counted loops.
+- Strings compare with `==`.
+
+CALLABLES (std::function, lambdas, function objects)
+- The requested interface defines a trait with a method, e.g. `trait IntFn(Copyable, Movable): def call(self, x: Int) -> Int: ...`. Implement it exactly as given.
+- Implementing structs are written `struct DoubleR(IntFn, Copyable, Movable):` with the method body. If the struct has no fields, add `@fieldwise_init` above it so the driver's `DoubleR()` construction compiles. This fixed a "no matching function in initialization" build error.
+- The generic function is `def running_apply[F: IntFn](f: F, x: Int, n: Int):` and calls `f.call(cur)`.
+
+Example (C++ -> Mojo):
+struct Account { std::string owner; double balance; Account(std::string o,double b):owner(o),balance(b){} double withdraw(double x){ if(x>balance) throw std::runtime_error("insufficient"); balance-=x; return balance; } };
+->
+@fieldwise_init
+struct Account(Copyable, Movable):
+    var owner: String
+    var balance: Float64
+
+    def withdraw(mut self, x: Float64) raises -> Float64:
+        if x > self.balance:
+            raise Error("insufficient")
+        self.balance -= x
+        return self.balance
+{"event": "fact_check", "pack": "b2ab2ca16dad", "ok": true, "examples": 1, "error": "", "t": "21:25:59", "spent": 0.01908}
+{"event": "port", "id": "e0003-b2ab2ca1", "pack": "b2ab2ca16dad", "units": ["parse_bool_checked", "binary_search", "running_apply"], "cost": 0.0005099, "tokens": 3009, "scores": {"parse_bool_checked": 1.0, "binary_search": 1.0, "running_apply": 1.0}, "t": "21:26:04", "spent": 0.01958}
+{"event": "port", "id": "e0004-b2ab2ca1", "pack": "b2ab2ca16dad", "units": ["bucket_index", "max_of3", "Stack_generic", "clamp_functor", "lookup_default", "Matrix2", "collatz_steps_capped"], "cost": 0.00069682, "tokens": 4525, "scores": {"bucket_index": 0.6, "max_of3": 0.0, "Stack_generic": 0.0, "clamp_functor": 1.0, "lookup_default": 0.0, "Matrix2": 1.0, "collatz_steps_capped": 1.0}, "t": "21:26:16", "spent": 0.02028}
+Iteration 1: Accepted candidate (subsample score 2.0 -> 3.0); running full eval.
+Iteration 1: Found a better program on the valset with score 0.6222222222222222.
+Iteration 1: Valset score for new program: 0.6222222222222222 (coverage 9 / 9)
+Iteration 1: Val aggregate for new program: 0.6222222222222222
+Iteration 1: Individual valset scores for new program: {0: 1.0, 7: 1.0, 1: 0.6, 2: 0.0, 3: 0.0, 4: 1.0, 5: 0.0, 6: 1.0, 8: 1.0}
+Iteration 1: New valset pareto front scores: {0: 1.0, 1: 0.6, 2: 0.0, 3: 0.0, 4: 1.0, 5: 0.0, 6: 1.0, 7: 1.0, 8: 1.0}
+Iteration 1: Valset pareto front aggregate score: 0.6222222222222222
+Iteration 1: Updated valset pareto front programs: {0: {1}, 1: {0, 1}, 2: {0, 1}, 3: {0, 1}, 4: {0, 1}, 5: {0, 1}, 6: {0, 1}, 7: {0, 1}, 8: {0, 1}}
+Iteration 1: Best valset aggregate score so far: 0.6222222222222222
+Iteration 1: Best program as per aggregate score on valset: 1
+Iteration 1: Best score on valset: 0.6222222222222222
+Iteration 1: Linear pareto front program index: 1
+Iteration 1: New program candidate index: 1
+Iteration 2: No merge candidates found
+{"event": "port", "id": "e0005-b2ab2ca1", "pack": "b2ab2ca16dad", "units": ["reverse_number_rec", "matrix_determinant_3x3", "Calculator"], "cost": 0.00032042, "tokens": 3165, "scores": {"reverse_number_rec": 1.0, "matrix_determinant_3x3": 1.0, "Calculator": 1.0}, "t": "21:26:21", "spent": 0.0206}
+Iteration 2: Selected program 1 score: 0.6222222222222222
+Iteration 2: All subsample scores perfect for parent 1. Skipping.
+Iteration 2: Reflective mutation did not propose a new candidate
+{"event": "port", "id": "e0006-b2ab2ca1", "pack": "b2ab2ca16dad", "units": ["is_power_of_two", "Interval2", "int_pow"], "cost": 0.00032482, "tokens": 3185, "scores": {"is_power_of_two": 1.0, "Interval2": 1.0, "int_pow": 1.0}, "t": "21:26:26", "spent": 0.02093}
+Iteration 3: Selected program 1 score: 0.6222222222222222
+Iteration 3: All subsample scores perfect for parent 1. Skipping.
+Iteration 3: Reflective mutation did not propose a new candidate
+{"event": "port", "id": "e0007-b2ab2ca1", "pack": "b2ab2ca16dad", "units": ["Maybe_generic", "split_minutes", "bitwise_abs"], "cost": 0.00024142, "tokens": 2867, "scores": {"Maybe_generic": 0.0, "split_minutes": 0.6, "bitwise_abs": 1.0}, "t": "21:26:32", "spent": 0.02117}
+Iteration 4: Selected program 1 score: 0.6222222222222222
+{"event": "reflect", "model": "anthropic/claude-sonnet-5.5", "cost": 0.025048, "tokens": 4944, "t": "21:26:44", "spent": 0.04622}
+Iteration 4: Proposed new text for from_cpp: C++ to Mojo 1.2 translation reference
+
+TASK FORMAT: Input gives a C++ unit, the Mojo interface to implement (signatures, sometimes with key lines such as `var mask = n >> 63` as hints), and a C++ driver. Output only the Mojo code for the unit: the functions, structs and traits, matching the requested interface exactly (names, argument types, `raises`, return types). Do not port the driver or main. Port the unit's own printf/cout calls with `print(...)` when the unit itself prints. No markdown prose is needed. The driver's output is compared with the C++ output, so preserve C++ semantics exactly.
+
+CORE RULES
+- A class or struct becomes `struct Name(Copyable, Movable):` with typed `var` fields. A constructor that only sets fields becomes `@fieldwise_init`; otherwise write explicit `def __init__(out self, ...)`.
+- A `const` method takes `self`; a method that mutates takes `mut self`.
+- `throw X("msg")` becomes `raise Error("msg")`, and the function is declared `raises`. A `catch` becomes `except:` inside a `try:`.
+- Types: `int`, `long`, `size_t` -> `Int`; `double` -> `Float64`; `bool` -> `Bool`; `std::string` -> `String`. Compare chars as bytes, e.g. `s.as_bytes()[i] == 32`, or iterate `for b in s.as_bytes()`.
+- `std::vector<T>` -> `List[T]` (`len(v)`, `v.append(x)`, `List[Int](length=n, fill=0)`). `std::map<K,V>` -> `Dict[K,V]` (`m.get(k, default)`). Return a local collection with `return m^`.
+- A non-const reference parameter `T&` -> `mut v: T`; `const T&` -> a plain parameter.
+- Use `def` for every function. Use `for i in range(n)` for counted loops.
+- Strings compare with `==`.
+
+INTEGER ARITHMETIC (important)
+- Mojo `//` is FLOOR division and `%` is floor modulo (result takes the divisor's sign). C++ `/` and `%` truncate toward zero. They differ for negative operands. Whenever operands can be negative (the driver has negative values), translate C++ `a / b` and `a % b` exactly:
+  - `q = a // b`; if `a % b != 0 and ((a < 0) != (b < 0))`: `q += 1`  (truncating quotient)
+  - `r = a - q * b`  (truncating remainder, takes the sign of `a`)
+  Example: C++ split_minutes(-1) has h=0, m=-1, giving -1. Floor division would give h=-1, m=59, which is wrong.
+  If both operands are provably nonnegative, plain `//` and `%` are fine.
+- `>>` on Int is an arithmetic shift, as in C++; `&`, `|`, `^`, `<<` work on Int. Code like `(n + mask) ^ mask` ports directly.
+- `/` on Ints gives a float, so never use it for int division.
+
+TEMPLATES / GENERIC STRUCTS
+- A function template becomes a parameter list: `def f[T: Copyable & Movable](x: T)`.
+- For a struct parameterized by `dt: DType` with fields of type `Scalar[Self.dt]`, ALWAYS use `@fieldwise_init` ONLY if the constructors match the fields. If the C++ has a default constructor plus a value constructor, write BOTH explicit `__init__` methods, and the driver must be able to call `Maybe[DType.int32](42)` and `Maybe[DType.int32]()`. A "no matching function in initialization" build error means the constructor signature or the `Copyable, Movable` conformance is not usable by the driver. Prefer:
+  `def __init__(out self):` (set defaults) and `def __init__(out self, v: Scalar[Self.dt]):`
+  Add `@implicit` only if the driver relies on implicit conversion. If an explicit-init version fails, make the value parameter keyword-compatible: `def __init__(out self, value: Scalar[Self.dt])`, and also set `self.present = True` there. Use `Scalar[Self.dt](0)` for the zero value.
+- Operator overloads become dunders (`__add__`, `__eq__`).
+
+CALLABLES (std::function, lambdas, function objects)
+- The requested interface defines a trait with a method, e.g. `trait IntFn(Copyable, Movable): def call(self, x: Int) -> Int: ...`. Implement it exactly as given.
+- Implementing structs are written `struct DoubleR(IntFn, Copyable, Movable):` with the method body. If the struct has no fields, add `@fieldwise_init` above it so the driver's `DoubleR()` construction compiles.
+- The generic function is `def running_apply[F: IntFn](f: F, x: Int, n: Int):` and calls `f.call(cur)`.
+
+Example (C++ -> Mojo):
+struct Account { std::string owner; double balance; Account(std::string o,double b):owner(o),balance(b){} double withdraw(double x){ if(x>balance) throw std::runtime_error("insufficient"); balance-=x; return balance; } };
+->
+@fieldwise_init
+struct Account(Copyable, Movable):
+    var owner: String
+    var balance: Float64
+
+    def withdraw(mut self, x: Float64) raises -> Float64:
+        if x > self.balance:
+            raise Error("insufficient")
+        self.balance -= x
+        return self.balance
+{"event": "fact_check", "pack": "a6a6178a2bc6", "ok": true, "examples": 1, "error": "", "t": "21:26:45", "spent": 0.04622}
+{"event": "port", "id": "e0008-a6a6178a", "pack": "a6a6178a2bc6", "units": ["Maybe_generic", "split_minutes", "bitwise_abs"], "cost": 0.000579375, "tokens": 3609, "scores": {"Maybe_generic": 0.0, "split_minutes": 1.0, "bitwise_abs": 1.0}, "t": "21:26:50", "spent": 0.0468}
+{"event": "port", "id": "e0009-a6a6178a", "pack": "a6a6178a2bc6", "units": ["stock_after", "bucket_index", "max_of3", "Stack_generic", "clamp_functor", "lookup_default", "Matrix2", "Box3", "collatz_steps_capped"], "cost": 0.00097891, "tokens": 6247, "scores": {"stock_after": 0.5, "bucket_index": 1.0, "max_of3": 0.0, "Stack_generic": 0.0, "clamp_functor": 1.0, "lookup_default": 0.0, "Matrix2": 1.0, "Box3": 1.0, "collatz_steps_capped": 1.0}, "t": "21:27:07", "spent": 0.04777}
+Iteration 4: Accepted candidate (subsample score 1.6 -> 2.0); running full eval.
+Iteration 4: Valset score for new program: 0.6111111111111112 (coverage 9 / 9)
+Iteration 4: Val aggregate for new program: 0.6111111111111112
+Iteration 4: Individual valset scores for new program: {0: 0.5, 1: 1.0, 2: 0.0, 3: 0.0, 4: 1.0, 5: 0.0, 6: 1.0, 7: 1.0, 8: 1.0}
+Iteration 4: New valset pareto front scores: {0: 1.0, 1: 1.0, 2: 0.0, 3: 0.0, 4: 1.0, 5: 0.0, 6: 1.0, 7: 1.0, 8: 1.0}
+Iteration 4: Valset pareto front aggregate score: 0.6666666666666666
+Iteration 4: Updated valset pareto front programs: {0: {1}, 1: {2}, 2: {0, 1, 2}, 3: {0, 1, 2}, 4: {0, 1, 2}, 5: {0, 1, 2}, 6: {0, 1, 2}, 7: {0, 1, 2}, 8: {0, 1, 2}}
+Iteration 4: Best valset aggregate score so far: 0.6222222222222222
+Iteration 4: Best program as per aggregate score on valset: 1
+Iteration 4: Best score on valset: 0.6222222222222222
+Iteration 4: Linear pareto front program index: 1
+Iteration 4: New program candidate index: 2
+Iteration 5: No merge candidates found
+{"event": "port", "id": "e0010-a6a6178a", "pack": "a6a6178a2bc6", "units": ["fraction_reduce_num", "factorial_iter", "run_length_encode"], "cost": 0.00028401, "tokens": 3682, "scores": {"fraction_reduce_num": 1.0, "factorial_iter": 1.0, "run_length_encode": 1.0}, "t": "21:27:12", "spent": 0.04806}
+Iteration 5: Selected program 2 score: 0.6111111111111112
+Iteration 5: All subsample scores perfect for parent 2. Skipping.
+Iteration 5: Reflective mutation did not propose a new candidate
+{"event": "port", "id": "e0011-a6a6178a", "pack": "a6a6178a2bc6", "units": ["checked_log2", "reverse_in_place", "power_rec"], "cost": 0.00019971, "tokens": 3399, "scores": {"checked_log2": 1.0, "reverse_in_place": 1.0, "power_rec": 1.0}, "t": "21:27:17", "spent": 0.04826}
+Iteration 6: Selected program 2 score: 0.6111111111111112
+Iteration 6: All subsample scores perfect for parent 2. Skipping.
+Iteration 6: Reflective mutation did not propose a new candidate
+{"event": "port", "id": "e0012-b2ab2ca1", "pack": "b2ab2ca16dad", "units": ["Pair_generic", "range_sum", "bump_counter"], "cost": 0.00021532, "tokens": 2810, "scores": {"Pair_generic": 0.0, "range_sum": 1.0, "bump_counter": 1.0}, "t": "21:27:21", "spent": 0.04847}
+Iteration 7: Selected program 1 score: 0.6222222222222222
+{"event": "reflect", "model": "anthropic/claude-sonnet-5.5", "cost": 0.021434, "tokens": 4421, "t": "21:27:30", "spent": 0.06991}
+Iteration 7: Proposed new text for from_cpp: C++ to Mojo 1.2 translation reference
+
+TASK FORMAT: Input gives a C++ unit, the Mojo interface to implement (signatures, sometimes with key lines such as `var lo = 0` as hints), and a C++ driver. Output only the Mojo code for the unit: the functions, structs and traits, matching the requested interface exactly (names, argument types, `raises`, return types). Do not port the driver or main. Port the unit's own printf/cout calls with `print(...)` when the unit itself prints (e.g. a function that prints each step). No markdown prose is needed.
+
+CORE RULES
+- A class or struct becomes `struct Name(Copyable):` with typed `var` fields. `Copyable` already implies `Movable`, so NEVER write `Copyable, Movable` together: it is a "redundant trait composition" build error. Write only `Copyable`, or `Movable` if only that is needed. The same applies in trait declarations, in implementing structs, and in generic bounds.
+- A constructor that only sets fields becomes `@fieldwise_init`; otherwise `def __init__(out self, ...)`.
+- A `const` method takes `self`; a method that mutates takes `mut self`.
+- `throw X("msg")` becomes `raise Error("msg")`, and the function is declared `raises`. A `catch` becomes `except:` inside a `try:`.
+- Types: `int`, `long`, `size_t` -> `Int`; `double` -> `Float64`; `bool` -> `Bool`; `std::string` -> `String`. Compare chars as bytes, e.g. `s.as_bytes()[i] == 32`, or iterate `for b in s.as_bytes()`.
+- `std::vector<T>` -> `List[T]` (`len(v)`, `v.append(x)`, `List[Int](length=n, fill=0)`). `std::map<K,V>` -> `Dict[K,V]` (`m.get(k, default)`). Return a local collection with `return m^`.
+- A non-const reference parameter `T&` -> `mut v: T`; `const T&` -> a plain parameter.
+- Integer division is `//`. `/` on Ints gives a float result, so use `//` for C++ int division.
+- Operator overloads become dunders (`__add__`, `__eq__`).
+- Use `def` for every function. Use `for i in range(n)`, `range(lo, hi + 1)` or `for _ in range(n)` for counted loops.
+- Strings compare with `==`.
+
+GENERICS (templates)
+- A template becomes a parameter list on the struct or function. Bound type parameters with a single non-redundant trait set. Use `Copyable` (not `Copyable & Movable`); `Copyable` alone also makes the field type destructible, which fixes the "field has non-'Deinitable' type 'T'" error. Add `Comparable` when the body uses `<`: `struct Pair[T: Copyable & Comparable](Copyable):`. Functions: `def f[T: Copyable](x: T)`.
+- Inside the struct, refer to the parameter as `Self.T` or plain `T`. Use `Pair[Self.T](a, b)` to construct the same type.
+- Add `@fieldwise_init` when the constructor only assigns fields.
+- Do not use `Movable` alongside `Copyable`. `Int`, `Float64` and `String` satisfy `Copyable & Comparable`.
+
+CALLABLES (std::function, lambdas, function objects)
+- The requested interface defines a trait with a method, e.g. `trait IntFn: def call(self, x: Int) -> Int: ...`. Implement it exactly as given, but drop any redundant `Copyable, Movable` pairing to just `Copyable`.
+- Implementing structs are written `struct DoubleR(IntFn, Copyable):` with the method body. If the struct has no fields, add `@fieldwise_init` above it so the driver's `DoubleR()` construction compiles.
+- The generic function is `def running_apply[F: IntFn](f: F, x: Int, n: Int):` and calls `f.call(cur)`.
+
+Example (C++ -> Mojo):
+struct Account { std::string owner; double balance; Account(std::string o,double b):owner(o),balance(b){} double withdraw(double x){ if(x>balance) throw std::runtime_error("insufficient"); balance-=x; return balance; } };
+->
+@fieldwise_init
+struct Account(Copyable):
+    var owner: String
+    var balance: Float64
+
+    def withdraw(mut self, x: Float64) raises -> Float64:
+        if x > self.balance:
+            raise Error("insufficient")
+        self.balance -= x
+        return self.balance
+{"event": "fact_check", "pack": "c217c1c0a71b", "ok": true, "examples": 1, "error": "", "t": "21:27:32", "spent": 0.06991}
+{"event": "port", "id": "e0013-c217c1c0", "pack": "c217c1c0a71b", "units": ["Pair_generic", "range_sum", "bump_counter"], "cost": 0.00048765, "tokens": 3180, "scores": {"Pair_generic": 0.0, "range_sum": 1.0, "bump_counter": 1.0}, "t": "21:27:36", "spent": 0.0704}
+Iteration 7: New subsample score 2.0 is not better than old score 2.0, skipping
+{"event": "port", "id": "e0014-a6a6178a", "pack": "a6a6178a2bc6", "units": ["Thermostat", "mutual_recursion_even_odd", "transpose"], "cost": 0.00034091, "tokens": 3923, "scores": {"Thermostat": 1.0, "mutual_recursion_even_odd": 1.0, "transpose": 1.0}, "t": "21:27:41", "spent": 0.07074}
+Iteration 8: Selected program 2 score: 0.6111111111111112
+Iteration 8: All subsample scores perfect for parent 2. Skipping.
+Iteration 8: Reflective mutation did not propose a new candidate
+{"event": "port", "id": "e0015-b2ab2ca1", "pack": "b2ab2ca16dad", "units": ["scale_then_offset", "min_value_key", "clamp_int"], "cost": 0.00030922, "tokens": 3125, "scores": {"scale_then_offset": 1.0, "min_value_key": 1.0, "clamp_int": 1.0}, "t": "21:27:46", "spent": 0.07105}
+Iteration 9: Selected program 1 score: 0.6222222222222222
+Iteration 9: All subsample scores perfect for parent 1. Skipping.
+Iteration 9: Reflective mutation did not propose a new candidate
+{"event": "port", "id": "e0016-a6a6178a", "pack": "a6a6178a2bc6", "units": ["identity_build", "count_chars", "lookup_grows"], "cost": 0.00022071, "tokens": 3473, "scores": {"identity_build": 1.0, "count_chars": 1.0, "lookup_grows": 0.5}, "t": "21:27:53", "spent": 0.07127}
+Iteration 10: Selected program 2 score: 0.6111111111111112
+{"event": "reflect", "model": "anthropic/claude-sonnet-5.5", "cost": 0.026544, "tokens": 5376, "t": "21:28:03", "spent": 0.09781}
+Iteration 10: Proposed new text for from_cpp: C++ to Mojo 1.2 translation reference
+
+TASK FORMAT: Input gives a C++ unit, the Mojo interface to implement (signatures, sometimes with key lines such as `var mask = n >> 63` as hints), and a C++ driver. Output only the Mojo code for the unit: the functions, structs and traits, matching the requested interface exactly (names, argument types, `raises`, return types). Do not port the driver or main. Port the unit's own printf/cout calls with `print(...)` when the unit itself prints. No markdown prose is needed. The driver's output is compared with the C++ output, so preserve C++ semantics exactly, including side effects hidden in operators.
+
+CORE RULES
+- A class or struct becomes `struct Name(Copyable, Movable):` with typed `var` fields. A constructor that only sets fields becomes `@fieldwise_init`; otherwise write explicit `def __init__(out self, ...)`.
+- A `const` method takes `self`; a method that mutates takes `mut self`.
+- `throw X("msg")` becomes `raise Error("msg")`, and the function is declared `raises`. A `catch` becomes `except:` inside a `try:`.
+- Types: `int`, `long`, `size_t` -> `Int`; `double` -> `Float64`; `bool` -> `Bool`; `std::string` -> `String`. Compare chars as bytes, e.g. `s.as_bytes()[i] == 32`, or iterate `for b in s.as_bytes()`. String length in bytes: `s.byte_length()`.
+- `std::vector<T>` -> `List[T]` (`len(v)`, `v.append(x)`, `List[Int](length=n, fill=0)`). Nested lists: build each row separately and `m.append(row^)`. Return a local collection with `return m^`.
+- `std::map<K,V>` -> `Dict[K,V]` (`m.get(k, default)`).
+  - C++ `m[k]` on a missing key INSERTS a default value, which changes `m.size()`. `m.get(k, 0)` does not insert. When the C++ reads `m[k]` (including `m[q] * 100`) and later uses `size()` or iterates, replicate the insertion: `if k not in m: m[k] = 0` before reading. Example: `total += m[q]*100` becomes `if q not in m: m[q] = 0` then `total += m[q] * 100`. Plain `m[k] += 1` becomes `m[k] = m.get(k, 0) + 1`.
+  - `std::map` iterates in sorted key order; Dict iterates in insertion order. If the C++ iterates a map, sort the keys first.
+- A non-const reference parameter `T&` -> `mut v: T`; `const T&` -> a plain parameter.
+- Use `def` for every function. Use `for i in range(n)` for counted loops.
+- Strings compare with `==`.
+
+INTEGER ARITHMETIC (important)
+- Mojo `//` is FLOOR division and `%` is floor modulo (result takes the divisor's sign). C++ `/` and `%` truncate toward zero. Whenever operands can be negative, translate C++ `a / b` and `a % b` exactly:
+  - `q = a // b`; if `a % b != 0 and ((a < 0) != (b < 0))`: `q += 1`
+  - `r = a - q * b`
+  If both operands are provably nonnegative, plain `//` and `%` are fine.
+- `>>` on Int is an arithmetic shift, as in C++; `&`, `|`, `^`, `<<` work on Int. Code like `(n + mask) ^ mask` ports directly.
+- `/` on Ints gives a float, so never use it for int division.
+
+TEMPLATES / GENERIC STRUCTS
+- A function template becomes a parameter list: `def f[T: Copyable & Movable](x: T)`.
+- For a struct parameterized by `dt: DType` with fields of type `Scalar[Self.dt]`, use `@fieldwise_init` ONLY if the constructors match the fields. If the C++ has a default constructor plus a value constructor, write BOTH explicit `__init__` methods so `Maybe[DType.int32](42)` and `Maybe[DType.int32]()` work:
+  `def __init__(out self):` (set defaults) and `def __init__(out self, v: Scalar[Self.dt]):` (also set `self.present = True`).
+  Add `@implicit` only if the driver relies on implicit conversion. If it fails, name the parameter `value`. Use `Scalar[Self.dt](0)` for zero.
+- Operator overloads become dunders (`__add__`, `__eq__`).
+
+CALLABLES (std::function, lambdas, function objects)
+- The requested interface defines a trait with a method, e.g. `trait IntFn(Copyable, Movable): def call(self, x: Int) -> Int: ...`. Implement it exactly as given.
+- Implementing structs are written `struct DoubleR(IntFn, Copyable, Movable):` with the method body. If the struct has no fields, add `@fieldwise_init` above it.
+- The generic function is `def running_apply[F: IntFn](f: F, x: Int, n: Int):` and calls `f.call(cur)`.
+
+Example (C++ -> Mojo):
+struct Account { std::string owner; double balance; Account(std::string o,double b):owner(o),balance(b){} double withdraw(double x){ if(x>balance) throw std::runtime_error("insufficient"); balance-=x; return balance; } };
+->
+@fieldwise_init
+struct Account(Copyable, Movable):
+    var owner: String
+    var balance: Float64
+
+    def withdraw(mut self, x: Float64) raises -> Float64:
+        if x > self.balance:
+            raise Error("insufficient")
+        self.balance -= x
+        return self.balance
+{"event": "fact_check", "pack": "2867e0d36746", "ok": true, "examples": 1, "error": "", "t": "21:28:05", "spent": 0.09781}
+{"event": "port", "id": "e0017-2867e0d3", "pack": "2867e0d36746", "units": ["identity_build", "count_chars", "lookup_grows"], "cost": 0.00054005, "tokens": 3552, "scores": {"identity_build": 1.0, "count_chars": 1.0, "lookup_grows": 1.0}, "t": "21:28:10", "spent": 0.09835}
+{"event": "port", "id": "e0018-2867e0d3", "pack": "2867e0d36746", "units": ["stock_after", "bucket_index", "max_of3", "Stack_generic", "clamp_functor", "lookup_default", "Matrix2", "Box3", "collatz_steps_capped"], "cost": 0.0009972, "tokens": 6361, "scores": {"stock_after": 1.0, "bucket_index": 1.0, "max_of3": 0.0, "Stack_generic": 0.0, "clamp_functor": 1.0, "lookup_default": 0.0, "Matrix2": 1.0, "Box3": 1.0, "collatz_steps_capped": 1.0}, "t": "21:28:27", "spent": 0.09935}
+Iteration 10: Accepted candidate (subsample score 2.5 -> 3.0); running full eval.
+Iteration 10: Found a better program on the valset with score 0.6666666666666666.
+Iteration 10: Valset score for new program: 0.6666666666666666 (coverage 9 / 9)
+Iteration 10: Val aggregate for new program: 0.6666666666666666
+Iteration 10: Individual valset scores for new program: {0: 1.0, 1: 1.0, 2: 0.0, 3: 0.0, 4: 1.0, 5: 0.0, 6: 1.0, 7: 1.0, 8: 1.0}
+Iteration 10: New valset pareto front scores: {0: 1.0, 1: 1.0, 2: 0.0, 3: 0.0, 4: 1.0, 5: 0.0, 6: 1.0, 7: 1.0, 8: 1.0}
+Iteration 10: Valset pareto front aggregate score: 0.6666666666666666
+Iteration 10: Updated valset pareto front programs: {0: {1, 3}, 1: {2, 3}, 2: {0, 1, 2, 3}, 3: {0, 1, 2, 3}, 4: {0, 1, 2, 3}, 5: {0, 1, 2, 3}, 6: {0, 1, 2, 3}, 7: {0, 1, 2, 3}, 8: {0, 1, 2, 3}}
+Iteration 10: Best valset aggregate score so far: 0.6666666666666666
+Iteration 10: Best program as per aggregate score on valset: 3
+Iteration 10: Best score on valset: 0.6666666666666666
+Iteration 10: Linear pareto front program index: 3
+Iteration 10: New program candidate index: 3
+Iteration 11: No merge candidates found
+{"event": "port", "id": "e0019-2867e0d3", "pack": "2867e0d36746", "units": ["swap_refs", "Date", "gray_code"], "cost": 0.0002511, "tokens": 3672, "scores": {"swap_refs": 1.0, "Date": 1.0, "gray_code": 1.0}, "t": "21:28:33", "spent": 0.0996}
+Iteration 11: Selected program 3 score: 0.6666666666666666
+Iteration 11: All subsample scores perfect for parent 3. Skipping.
+Iteration 11: Reflective mutation did not propose a new candidate
+{"event": "port", "id": "e0020-2867e0d3", "pack": "2867e0d36746", "units": ["dispatch_op", "dispatch_op", "gray_code"], "cost": 0.0002546, "tokens": 3575, "scores": {"dispatch_op": 1.0, "gray_code": 1.0}, "t": "21:28:40", "spent": 0.09985}
+Iteration 12: Selected program 3 score: 0.6666666666666666
+Iteration 12: All subsample scores perfect for parent 3. Skipping.
+Iteration 12: Reflective mutation did not propose a new candidate
+{"event": "port", "id": "e0021-2867e0d3", "pack": "2867e0d36746", "units": ["parse_bool_checked", "factorial_iter", "fraction_reduce_num"], "cost": 0.0002571, "tokens": 3652, "scores": {"parse_bool_checked": 1.0, "factorial_iter": 1.0, "fraction_reduce_num": 1.0}, "t": "21:28:46", "spent": 0.10011}
+Iteration 13: Selected program 3 score: 0.6666666666666666
+Iteration 13: All subsample scores perfect for parent 3. Skipping.
+Iteration 13: Reflective mutation did not propose a new candidate
+{"event": "port", "id": "e0022-2867e0d3", "pack": "2867e0d36746", "units": ["dispatch_op", "bump_counter", "running_apply"], "cost": 0.0002759, "tokens": 3692, "scores": {"dispatch_op": 1.0, "bump_counter": 1.0, "running_apply": 1.0}, "t": "21:28:53", "spent": 0.10039}
+Iteration 14: Selected program 3 score: 0.6666666666666666
+Iteration 14: All subsample scores perfect for parent 3. Skipping.
+Iteration 14: Reflective mutation did not propose a new candidate
+{"event": "port", "id": "e0023-2867e0d3", "pack": "2867e0d36746", "units": ["scale_then_offset", "Date", "identity_build"], "cost": 0.0003699, "tokens": 4076, "scores": {"scale_then_offset": 1.0, "Date": 1.0, "identity_build": 1.0}, "t": "21:28:58", "spent": 0.10076}
+Iteration 15: Selected program 3 score: 0.6666666666666666
+Iteration 15: All subsample scores perfect for parent 3. Skipping.
+Iteration 15: Reflective mutation did not propose a new candidate
+{"event": "port", "id": "e0024-2867e0d3", "pack": "2867e0d36746", "units": ["lookup_grows", "binary_search", "range_sum"], "cost": 0.0002778, "tokens": 3755, "scores": {"lookup_grows": 1.0, "binary_search": 1.0, "range_sum": 1.0}, "t": "21:29:04", "spent": 0.10103}
+Iteration 16: Selected program 3 score: 0.6666666666666666
+Iteration 16: All subsample scores perfect for parent 3. Skipping.
+Iteration 16: Reflective mutation did not propose a new candidate
+{"event": "port", "id": "e0025-2867e0d3", "pack": "2867e0d36746", "units": ["min_value_key", "swap_refs", "reverse_in_place"], "cost": 0.0002876, "tokens": 3801, "scores": {"min_value_key": 1.0, "swap_refs": 1.0, "reverse_in_place": 1.0}, "t": "21:29:11", "spent": 0.10132}
+Iteration 17: Selected program 3 score: 0.6666666666666666
+Iteration 17: All subsample scores perfect for parent 3. Skipping.
+Iteration 17: Reflective mutation did not propose a new candidate
+{"event": "port", "id": "e0026-2867e0d3", "pack": "2867e0d36746", "units": ["Calculator", "clamp_int", "Interval2"], "cost": 0.000396, "tokens": 4213, "scores": {"Calculator": 1.0, "clamp_int": 1.0, "Interval2": 1.0}, "t": "21:29:16", "spent": 0.10172}
+Iteration 18: Selected program 3 score: 0.6666666666666666
+Iteration 18: All subsample scores perfect for parent 3. Skipping.
+Iteration 18: Reflective mutation did not propose a new candidate
+{"event": "port", "id": "e0027-2867e0d3", "pack": "2867e0d36746", "units": ["run_length_encode", "count_chars", "reverse_number_rec"], "cost": 0.0002341, "tokens": 3574, "scores": {"run_length_encode": 1.0, "count_chars": 1.0, "reverse_number_rec": 1.0}, "t": "21:29:22", "spent": 0.10195}
+Iteration 19: Selected program 3 score: 0.6666666666666666
+Iteration 19: All subsample scores perfect for parent 3. Skipping.
+Iteration 19: Reflective mutation did not propose a new candidate
+{"event": "port", "id": "e0028-2867e0d3", "pack": "2867e0d36746", "units": ["power_rec", "bitwise_abs", "Pair_generic"], "cost": 0.0002334, "tokens": 3583, "scores": {"power_rec": 1.0, "bitwise_abs": 1.0, "Pair_generic": 0.0}, "t": "21:29:26", "spent": 0.10218}
+Iteration 20: Selected program 3 score: 0.6666666666666666
+{"event": "reflect", "model": "anthropic/claude-sonnet-5.5", "cost": 0.029866, "tokens": 5913, "t": "21:29:38", "spent": 0.13205}
+Iteration 20: Proposed new text for from_cpp: C++ to Mojo 1.2 translation reference
+
+TASK FORMAT: Input gives a C++ unit, the Mojo interface to implement (signatures, sometimes with key lines such as `var mask = n >> 63` as hints), and a C++ driver. Output only the Mojo code for the unit: the functions, structs and traits, matching the requested interface exactly (names, argument types, `raises`, return types). Do not port the driver or main. Port the unit's own printf/cout calls with `print(...)` when the unit itself prints. No markdown prose is needed. The driver's output is compared with the C++ output, so preserve C++ semantics exactly, including side effects hidden in operators.
+
+CORE RULES
+- A class or struct becomes `struct Name(Copyable, Movable):` with typed `var` fields. A constructor that only sets fields becomes `@fieldwise_init`; otherwise write explicit `def __init__(out self, ...)`.
+- A `const` method takes `self`; a method that mutates takes `mut self`.
+- `throw X("msg")` becomes `raise Error("msg")`, and the function is declared `raises`. A `catch` becomes `except:` inside a `try:`.
+- Types: `int`, `long`, `size_t` -> `Int`; `double` -> `Float64`; `bool` -> `Bool`; `std::string` -> `String`. Compare chars as bytes, e.g. `s.as_bytes()[i] == 32`, or iterate `for b in s.as_bytes()`. String length in bytes: `s.byte_length()`.
+- `std::vector<T>` -> `List[T]` (`len(v)`, `v.append(x)`, `List[Int](length=n, fill=0)`). Nested lists: build each row separately and `m.append(row^)`. Return a local collection with `return m^`.
+- `std::map<K,V>` -> `Dict[K,V]` (`m.get(k, default)`).
+  - C++ `m[k]` on a missing key INSERTS a default value, which changes `m.size()`. `m.get(k, 0)` does not insert. When the C++ reads `m[k]` (including `m[q] * 100`) and later uses `size()` or iterates, replicate the insertion: `if k not in m: m[k] = 0` before reading. Plain `m[k] += 1` becomes `m[k] = m.get(k, 0) + 1`.
+  - `std::map` iterates in sorted key order; Dict iterates in insertion order. If the C++ iterates a map, sort the keys first.
+- A non-const reference parameter `T&` -> `mut v: T`; `const T&` -> a plain parameter.
+- Use `def` for every function. Use `for i in range(n)` for counted loops.
+- Strings compare with `==`.
+
+INTEGER ARITHMETIC
+- Mojo `//` is FLOOR division and `%` is floor modulo. C++ `/` and `%` truncate toward zero. When operands can be negative:
+  - `q = a // b`; if `a % b != 0 and ((a < 0) != (b < 0))`: `q += 1`
+  - `r = a - q * b`
+  If both are provably nonnegative, plain `//` and `%` are fine.
+- `>>` on Int is arithmetic, as in C++; `&`, `|`, `^`, `<<` work on Int. `(n + mask) ^ mask` ports directly.
+- `/` on Ints gives a float; never use it for int division.
+
+TEMPLATES / GENERIC STRUCTS
+- A function template: `def f[T: Copyable](x: T)`. Copyable already implies Movable, so NEVER write `Copyable & Movable` (compile error: redundant trait composition). In struct headers, `(Copyable, Movable)` is fine.
+- Generic struct over a type T: `struct Pair[T: Copyable & Comparable](Copyable, Movable):` is WRONG; write `struct Pair[T: Copyable & Comparable](Copyable, Movable):` only if needed, with no Movable in the bound. Use `T: Copyable` plus whatever extra trait is needed (e.g. `Comparable` for `<`). Fields use `Self.T`. The bound must also cover the types used (Int, Float64, String are all Comparable and Copyable). If a "non-Deinitable field" error appears, the bound is missing Copyable/Movable-implying trait; use `T: Copyable & Comparable`.
+- Example:
+  struct Pair[T: Copyable & Comparable](Copyable, Movable):
+      var first: Self.T
+      var second: Self.T
+      def __init__(out self, a: Self.T, b: Self.T):
+          self.first = a
+          self.second = b
+      def smaller(self) -> Self.T:
+          return self.second if self.second < self.first else self.first
+      def swapped(self) -> Pair[Self.T]:
+          return Pair[Self.T](self.second, self.first)
+- For a struct parameterized by `dt: DType` with fields `Scalar[Self.dt]`, use `@fieldwise_init` ONLY if constructors match the fields. If the C++ has a default constructor plus a value constructor, write BOTH: `def __init__(out self):` (set defaults) and `def __init__(out self, v: Scalar[Self.dt]):` (also set `self.present = True`). Add `@implicit` only if the driver relies on implicit conversion. If it fails, name the parameter `value`. Use `Scalar[Self.dt](0)` for zero.
+- Operator overloads become dunders (`__add__`, `__eq__`).
+
+CALLABLES (std::function, lambdas, function objects)
+- The requested interface defines a trait, e.g. `trait IntFn(Copyable, Movable): def call(self, x: Int) -> Int: ...`. Implement it exactly as given.
+- Implementers: `struct DoubleR(IntFn, Copyable, Movable):`; with no fields add `@fieldwise_init`.
+- Generic function: `def running_apply[F: IntFn](f: F, x: Int, n: Int):` calling `f.call(cur)`.
+
+Example (C++ -> Mojo):
+struct Account { std::string owner; double balance; Account(std::string o,double b):owner(o),balance(b){} double withdraw(double x){ if(x>balance) throw std::runtime_error("insufficient"); balance-=x; return balance; } };
+->
+@fieldwise_init
+struct Account(Copyable, Movable):
+    var owner: String
+    var balance: Float64
+
+    def withdraw(mut self, x: Float64) raises -> Float64:
+        if x > self.balance:
+            raise Error("insufficient")
+        self.balance -= x
+        return self.balance
+{"event": "fact_check", "pack": "5715b26e6ce3", "ok": true, "examples": 1, "error": "", "t": "21:29:39", "spent": 0.13205}
+{"event": "port", "id": "e0029-5715b26e", "pack": "5715b26e6ce3", "units": ["power_rec", "bitwise_abs", "Pair_generic"], "cost": 0.000585075, "tokens": 3860, "scores": {"power_rec": 1.0, "bitwise_abs": 1.0, "Pair_generic": 0.0}, "t": "21:29:43", "spent": 0.13264}
+Iteration 20: New subsample score 1.88529796375864 is not better than old score 2.0, skipping
+{"event": "port", "id": "e0030-2867e0d3", "pack": "2867e0d36746", "units": ["mutual_recursion_even_odd", "transpose", "matrix_determinant_3x3"], "cost": 0.0003144, "tokens": 3893, "scores": {"mutual_recursion_even_odd": 1.0, "transpose": 1.0, "matrix_determinant_3x3": 1.0}, "t": "21:29:49", "spent": 0.13295}
+Iteration 21: Selected program 3 score: 0.6666666666666666
+Iteration 21: All subsample scores perfect for parent 3. Skipping.
+Iteration 21: Reflective mutation did not propose a new candidate
+{"event": "port", "id": "e0031-2867e0d3", "pack": "2867e0d36746", "units": ["Maybe_generic", "checked_log2", "is_power_of_two"], "cost": 0.0002506, "tokens": 3619, "scores": {"Maybe_generic": 0.0, "checked_log2": 1.0, "is_power_of_two": 1.0}, "t": "21:29:53", "spent": 0.1332}
+Iteration 22: Selected program 3 score: 0.6666666666666666
+{"event": "reflect", "model": "anthropic/claude-sonnet-5.5", "cost": 0.028314, "tokens": 5817, "t": "21:30:04", "spent": 0.16152}
+Iteration 22: Proposed new text for from_cpp: C++ to Mojo 1.2 translation reference
+
+TASK FORMAT: Input gives a C++ unit, the Mojo interface to implement (signatures, sometimes with key lines as hints), and a C++ driver. Output only the Mojo code for the unit: the functions, structs and traits, matching the requested interface exactly (names, argument types, `raises`, return types). Do not port the driver or main. Port the unit's own printf/cout calls with `print(...)` when the unit itself prints. No markdown prose. The driver's output is compared with the C++ output, so preserve C++ semantics exactly, including side effects hidden in operators. Add needed imports, e.g. `from std.math import log2` (math functions such as sqrt, log2, floor live in `std.math`).
+
+CORE RULES
+- A class or struct becomes `struct Name(Copyable, Movable):` with typed `var` fields. A constructor that only sets fields becomes `@fieldwise_init`; otherwise write explicit `def __init__(out self, ...)`.
+- A `const` method takes `self`; a method that mutates takes `mut self`.
+- `throw X("msg")` becomes `raise Error("msg")`, and the function is declared `raises`. A `catch` becomes `except:` inside a `try:`.
+- Types: `int`, `long`, `size_t` -> `Int`; `double` -> `Float64`; `bool` -> `Bool`; `std::string` -> `String`. Compare chars as bytes, e.g. `s.as_bytes()[i] == 32`, or iterate `for b in s.as_bytes()`. String length in bytes: `s.byte_length()`.
+- `std::vector<T>` -> `List[T]` (`len(v)`, `v.append(x)`, `List[Int](length=n, fill=0)`). Nested lists: build each row separately and `m.append(row^)`. Return a local collection with `return m^`.
+- `std::map<K,V>` -> `Dict[K,V]` (`m.get(k, default)`).
+  - C++ `m[k]` on a missing key INSERTS a default value, which changes `m.size()`. `m.get(k, 0)` does not insert. When the C++ reads `m[k]` (including `m[q] * 100`) and later uses `size()` or iterates, replicate the insertion: `if k not in m: m[k] = 0` before reading. Plain `m[k] += 1` becomes `m[k] = m.get(k, 0) + 1`.
+  - `std::map` iterates in sorted key order; Dict iterates in insertion order. If the C++ iterates a map, sort the keys first.
+- A non-const reference parameter `T&` -> `mut v: T`; `const T&` -> a plain parameter.
+- Use `def` for every function. Use `for i in range(n)` for counted loops.
+- Strings compare with `==`.
+
+INTEGER ARITHMETIC
+- Mojo `//` is FLOOR division and `%` is floor modulo. C++ `/` and `%` truncate toward zero. When operands can be negative, translate C++ `a / b` and `a % b` exactly:
+  - `q = a // b`; if `a % b != 0 and ((a < 0) != (b < 0))`: `q += 1`
+  - `r = a - q * b`
+  If both operands are provably nonnegative, plain `//` and `%` are fine.
+- `>>` on Int is arithmetic, as in C++; `&`, `|`, `^`, `<<` work on Int. `(n + mask) ^ mask` ports directly.
+- `/` on Ints gives a float, so never use it for int division.
+- Bool expressions: `and`, `or`, `not`.
+
+TEMPLATES / GENERIC STRUCTS
+- A function template becomes a parameter list: `def f[T: Copyable & Movable](x: T)`.
+- For a struct parameterized by `dt: DType` with fields of type `Scalar[Self.dt]`: if the C++ has a default constructor plus a value constructor, write BOTH explicit `__init__` methods:
+  `def __init__(out self):` (set defaults, e.g. `self.value = Scalar[Self.dt](0)`) and `def __init__(out self, v: Scalar[Self.dt]):` (also set `self.present = True`).
+- KNOWN FAILURE: the driver calls like `Maybe[DType.int32](42)` / `Maybe<int> a(42)` gave "no matching function in initialization" when the value constructor's argument was named `v` with no `@implicit`. Fix: name the value-constructor argument `value` (`def __init__(out self, value: Scalar[Self.dt]):`, assigning `self.value = value`) and mark it `@implicit`. Keep the default constructor `def __init__(out self):`. Also consider that the driver may use a double literal (3.5) or int literal (42) for a `Scalar[dt]` parameter; the `@implicit` constructor lets literals convert.
+- Operator overloads become dunders (`__add__`, `__eq__`).
+
+CALLABLES (std::function, lambdas, function objects)
+- The requested interface defines a trait with a method, e.g. `trait IntFn(Copyable, Movable): def call(self, x: Int) -> Int: ...`. Implement it exactly as given.
+- Implementing structs: `struct DoubleR(IntFn, Copyable, Movable):` with the method body. If the struct has no fields, add `@fieldwise_init`.
+- The generic function is `def running_apply[F: IntFn](f: F, x: Int, n: Int):` and calls `f.call(cur)`.
+
+Example (C++ -> Mojo):
+struct Account { std::string owner; double balance; Account(std::string o,double b):owner(o),balance(b){} double withdraw(double x){ if(x>balance) throw std::runtime_error("insufficient"); balance-=x; return balance; } };
+->
+@fieldwise_init
+struct Account(Copyable, Movable):
+    var owner: String
+    var balance: Float64
+
+    def withdraw(mut self, x: Float64) raises -> Float64:
+        if x > self.balance:
+            raise Error("insufficient")
+        self.balance -= x
+        return self.balance
+{"event": "fact_check", "pack": "9a2119c3a63e", "ok": true, "examples": 1, "error": "", "t": "21:30:05", "spent": 0.16152}
+{"event": "port", "id": "e0032-9a2119c3", "pack": "9a2119c3a63e", "units": ["Maybe_generic", "checked_log2", "is_power_of_two"], "cost": 0.000586025, "tokens": 3736, "scores": {"Maybe_generic": 0.0, "checked_log2": 1.0, "is_power_of_two": 1.0}, "t": "21:30:09", "spent": 0.1621}
+Iteration 22: New subsample score 2.0 is not better than old score 2.0, skipping

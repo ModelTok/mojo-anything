@@ -1,0 +1,13 @@
+from emberjson import Array, Object, Value
+
+
+def q31(mut self, q24: String, mut q28: Int, mut q32: Value) raises:
+    while True:
+        var token = self.q36(q24, q28)
+        if token == q1.q6 or token == q1.q4:
+            _ = self.q37(q24, q28)
+            return
+        if token == q1.q5:
+            _ = self.q37(q24, q28)
+        else:
+            q32.append(self.q35(q24, q28))

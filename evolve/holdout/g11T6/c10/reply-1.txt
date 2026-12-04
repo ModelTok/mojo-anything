@@ -1,0 +1,24 @@
+#### FILE factorial_iter.mojo
+def factorial_iter(n: Int) -> Int:
+    var r = 1
+    for i in range(2, n + 1):
+        r *= i
+    return r
+#### FILE clamp_int.mojo
+def clamp_int(x: Int, lo: Int, hi: Int) -> Int:
+    if x < lo:
+        return lo
+    if x > hi:
+        return hi
+    return x
+#### FILE dispatch_op.mojo
+def dispatch_op(op: Int, a: Int, b: Int) -> Int:
+    if op == 0:
+        return a + b
+    if op == 1:
+        return a - b
+    if op == 2:
+        return a * b
+    if op == 3:
+        return a // b if b != 0 else 0
+    return -1

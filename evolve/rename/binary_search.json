@@ -1,0 +1,15 @@
+{
+ "source": "long A(const std::vector<long>& B, long D){\n  long E=0, F=(long)B.size()-1;\n  while(E<=F){\n    long G=E+(F-E)/2;\n    if(B[G]==D) return G;\n    else if(B[G]<D) E=G+1;\n    else F=G-1;\n  }\n  return -1;\n}",
+ "exports": "def A(B: List[Int], D: Int) -> Int\nvar E = 0\nvar F = len(B) - 1",
+ "notes": "Match the C++ exactly.",
+ "map": {
+  "A": "binary_search",
+  "B": "arr",
+  "D": "target",
+  "E": "lo",
+  "F": "hi",
+  "G": "mid"
+ },
+ "parse_errors": [],
+ "unit": "binary_search"
+}

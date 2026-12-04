@@ -1,0 +1,164 @@
+{
+  "generation": 9,
+  "spent_usd": 0.09049,
+  "trials": [
+    {
+      "trial": "T1",
+      "params": {
+        "model": "tencent/hy4",
+        "effort_hy4": "low",
+        "pack_core": true,
+        "pack_lang": false,
+        "short": false,
+        "repair": 1,
+        "mode": "batch",
+        "sort": "default"
+      },
+      "estimate_usd": 0.02,
+      "values": [
+        8.7716,
+        0.0188,
+        0.0
+      ],
+      "failed_share": 1.0,
+      "cost_usd": 0.03195,
+      "samples": 1
+    },
+    {
+      "trial": "T2",
+      "params": {
+        "model": "tencent/hy4",
+        "effort_hy4": "low",
+        "pack_core": true,
+        "pack_lang": true,
+        "short": true,
+        "repair": 0,
+        "mode": "batch",
+        "sort": "price",
+        "cpp_pack": "v1"
+      },
+      "estimate_usd": 0.02,
+      "values": [
+        8.0323,
+        0.013,
+        0.0
+      ],
+      "failed_share": 1.0,
+      "cost_usd": 0.02218,
+      "samples": 1
+    },
+    {
+      "trial": "T3",
+      "params": {
+        "model": "minimax/minimax-m3.1-flash",
+        "effort_minimax": "low",
+        "pack_core": false,
+        "pack_lang": true,
+        "short": true,
+        "repair": 1,
+        "mode": "batch",
+        "sort": "default",
+        "cpp_pack": "v2"
+      },
+      "estimate_usd": 0.02,
+      "values": [
+        10.0805,
+        0.0031,
+        0.285
+      ],
+      "failed_share": 0.2059,
+      "cost_usd": 0.00523,
+      "samples": 1
+    },
+    {
+      "trial": "T4",
+      "params": {
+        "model": "deepseek/deepseek-v4.1-flash",
+        "effort_deepseek": "low",
+        "pack_core": true,
+        "pack_lang": true,
+        "short": true,
+        "repair": 2,
+        "mode": "batch",
+        "sort": "price",
+        "cpp_pack": "v2"
+      },
+      "estimate_usd": 0.0156,
+      "values": [
+        11.0649,
+        0.0013,
+        0.275
+      ],
+      "failed_share": 0.0,
+      "cost_usd": 0.00219,
+      "samples": 1
+    },
+    {
+      "trial": "T5",
+      "params": {
+        "model": "tencent/hy4",
+        "effort_hy4": "low",
+        "pack_core": false,
+        "pack_lang": false,
+        "short": true,
+        "repair": 0,
+        "mode": "batch",
+        "sort": "price"
+      },
+      "estimate_usd": 0.02,
+      "values": [
+        8.993,
+        0.0125,
+        0.0
+      ],
+      "failed_share": 1.0,
+      "cost_usd": 0.02123,
+      "samples": 1
+    },
+    {
+      "trial": "T6",
+      "params": {
+        "model": "deepseek/deepseek-v4.1-flash",
+        "effort_deepseek": "low",
+        "pack_core": false,
+        "pack_lang": true,
+        "short": false,
+        "repair": 1,
+        "mode": "single",
+        "sort": "price",
+        "cpp_pack": "v2"
+      },
+      "estimate_usd": 0.0156,
+      "values": [
+        3.2461,
+        0.0045,
+        0.399
+      ],
+      "failed_share": 0.5339,
+      "cost_usd": 0.0077,
+      "samples": 1
+    }
+  ],
+  "pareto_front": [
+    {
+      "gen": 9,
+      "id": "T4",
+      "params": {
+        "model": "deepseek/deepseek-v4.1-flash",
+        "effort_deepseek": "low",
+        "pack_core": true,
+        "pack_lang": true,
+        "short": true,
+        "repair": 2,
+        "mode": "batch",
+        "sort": "price",
+        "cpp_pack": "v2"
+      },
+      "values": [
+        11.06490806315379,
+        0.0012878109618320612,
+        0.275
+      ]
+    }
+  ]
+}

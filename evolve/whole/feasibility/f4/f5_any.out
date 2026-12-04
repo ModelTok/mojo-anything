@@ -1,0 +1,9 @@
+614 restorations from 57 stored bodies
+base (skeleton + 1680 stored bodies): rc 0, 0 errors
+pass 1: 614 bodies, rc 0, 0 errors
+stored targets 441, renamed body identical to its stored body: 429
+compiled 614/614 (100.0%)
+
+real	3m13.244s
+user	3m27.614s
+sys	0m4.993s

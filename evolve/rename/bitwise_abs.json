@@ -1,0 +1,12 @@
+{
+ "source": "long A(long B){ long D = B >> 63; return (B + D) ^ D; }",
+ "exports": "def A(B: Int) -> Int\nvar D = B >> 63",
+ "notes": "Match the C++ exactly.",
+ "map": {
+  "A": "bitwise_abs",
+  "B": "n",
+  "D": "mask"
+ },
+ "parse_errors": [],
+ "unit": "bitwise_abs"
+}

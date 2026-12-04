@@ -1,0 +1,812 @@
+{
+ "header": [
+  "from emberjson import Array, Object, Value"
+ ],
+ "chunks": [
+  {
+   "id": "IdfParser::Token",
+   "kind": "type",
+   "name": "IdfParser::Token",
+   "mojo_name": "Token",
+   "code": "@fieldwise_init\nstruct Token(Copyable, Movable, Equatable, ImplicitlyCopyable):\n    \"\"\"C++ enum IdfParser::Token.\"\"\"\n    var value: Int\n    comptime NONE = Token(0)\n    comptime END = Token(1)\n    comptime EXCLAMATION = Token(2)\n    comptime COMMA = Token(3)\n    comptime SEMICOLON = Token(4)\n    comptime STRING = Token(5)\n    comptime NUMBER = Token(6)\n    comptime INTEGER = Token(7)\n\n    def __eq__(self, other: Self) -> Bool:\n        return self.value == other.value\n\n    def __ne__(self, other: Self) -> Bool:\n        return self.value != other.value\n"
+  },
+  {
+   "id": "IdfParser",
+   "kind": "type",
+   "name": "IdfParser",
+   "mojo_name": "IdfParser",
+   "code": "struct IdfParser(Copyable, Movable):\n    \"\"\"C++ IdfParser.\"\"\"\n    var cur_line_num: Int\n    var index_into_cur_line: Int\n    var beginning_of_line_index: Int\n    var idf_size: Int\n    var objectTypeMap: Dict[String, String]\n    var errors_: List[String]\n    var warnings_: List[String]\n\n    def __init__(out self):\n        self.cur_line_num = 1\n        self.index_into_cur_line = 0\n        self.beginning_of_line_index = 0\n        self.idf_size = 0\n        self.objectTypeMap = Dict[String, String]()\n        self.errors_ = List[String]()\n        self.warnings_ = List[String]()\n"
+  },
+  {
+   "id": "const:icompare",
+   "kind": "type",
+   "name": "icompare",
+   "mojo_name": "icompare",
+   "code": "def icompare(a: String, b: String) -> Bool:\n    \"\"\"IdfParser.cc's file-level icompare lambda (given, as it is no function of the slice): equal\n    ignoring ASCII case, as ::tolower does in the C locale.\"\"\"\n    var x = a.as_bytes()\n    var y = b.as_bytes()\n    if len(x) != len(y):\n        return False\n    for i in range(len(x)):\n        var c = x[i]\n        var d = y[i]\n        if c >= 65 and c <= 90:\n            c += 32\n        if d >= 65 and d <= 90:\n            d += 32\n        if c != d:\n            return False\n    return True\n"
+  },
+  {
+   "id": "IdfParser::decode~1",
+   "kind": "function",
+   "name": "decode",
+   "mojo_name": "IdfParser.decode~1",
+   "owner": "IdfParser",
+   "cpp": "json IdfParser::decode(std::string_view idf, json const &schema)\n{\n    bool success = true;\n    return decode(idf, idf.size(), schema, success);\n}",
+   "signature": "def decode(mut self, idf: String, schema: Value) raises -> Value:",
+   "params": [
+    {
+     "name": "idf",
+     "type": "String",
+     "conv": "read",
+     "kind": "value"
+    },
+    {
+     "name": "schema",
+     "type": "Value",
+     "conv": "read",
+     "kind": "value"
+    }
+   ],
+   "ret": "Value",
+   "self": "mut",
+   "callees": [
+    "IdfParser::decode~4"
+   ],
+   "callers": [],
+   "summary": "",
+   "tokens": 40
+  },
+  {
+   "id": "IdfParser::decode~2",
+   "kind": "function",
+   "name": "decode",
+   "mojo_name": "IdfParser.decode~2",
+   "owner": "IdfParser",
+   "cpp": "json IdfParser::decode(std::string_view idf, json const &schema, bool &success)\n{\n    return decode(idf, idf.size(), schema, success);\n}",
+   "signature": "def decode(mut self, idf: String, schema: Value, mut success: Bool) raises -> Value:",
+   "params": [
+    {
+     "name": "idf",
+     "type": "String",
+     "conv": "read",
+     "kind": "value"
+    },
+    {
+     "name": "schema",
+     "type": "Value",
+     "conv": "read",
+     "kind": "value"
+    },
+    {
+     "name": "success",
+     "type": "Bool",
+     "conv": "mut",
+     "kind": "value"
+    }
+   ],
+   "ret": "Value",
+   "self": "mut",
+   "callees": [
+    "IdfParser::decode~4"
+   ],
+   "callers": [],
+   "summary": "",
+   "tokens": 39
+  },
+  {
+   "id": "IdfParser::decode~3",
+   "kind": "function",
+   "name": "decode",
+   "mojo_name": "IdfParser.decode~3",
+   "owner": "IdfParser",
+   "cpp": "json IdfParser::decode(std::string_view idf, size_t _idf_size, json const &schema)\n{\n    bool success = true;\n    return decode(idf, _idf_size, schema, success);\n}",
+   "signature": "def decode(mut self, idf: String, _idf_size: Int, schema: Value) raises -> Value:",
+   "params": [
+    {
+     "name": "idf",
+     "type": "String",
+     "conv": "read",
+     "kind": "value"
+    },
+    {
+     "name": "_idf_size",
+     "type": "Int",
+     "conv": "read",
+     "kind": "value"
+    },
+    {
+     "name": "schema",
+     "type": "Value",
+     "conv": "read",
+     "kind": "value"
+    }
+   ],
+   "ret": "Value",
+   "self": "mut",
+   "callees": [
+    "IdfParser::decode~4"
+   ],
+   "callers": [],
+   "summary": "",
+   "tokens": 39
+  },
+  {
+   "id": "IdfParser::decode~4",
+   "kind": "function",
+   "name": "decode",
+   "mojo_name": "IdfParser.decode~4",
+   "owner": "IdfParser",
+   "cpp": "json IdfParser::decode(std::string_view idf, size_t _idf_size, json const &schema, bool &success)\n{\n    success = true;\n    cur_line_num = 1;\n    index_into_cur_line = 0;\n    beginning_of_line_index = 0;\n    idf_size = _idf_size;\n\n    if (idf.empty()) {\n        success = false;\n        return nullptr;\n    }\n\n    size_t index = 0;\n    return parse_idf(idf, index, success, schema);\n}",
+   "signature": "def decode(mut self, idf: String, _idf_size: Int, schema: Value, mut success: Bool) raises -> Value:",
+   "params": [
+    {
+     "name": "idf",
+     "type": "String",
+     "conv": "read",
+     "kind": "value"
+    },
+    {
+     "name": "_idf_size",
+     "type": "Int",
+     "conv": "read",
+     "kind": "value"
+    },
+    {
+     "name": "schema",
+     "type": "Value",
+     "conv": "read",
+     "kind": "value"
+    },
+    {
+     "name": "success",
+     "type": "Bool",
+     "conv": "mut",
+     "kind": "value"
+    }
+   ],
+   "ret": "Value",
+   "self": "mut",
+   "callees": [
+    "IdfParser::parse_idf"
+   ],
+   "callers": [
+    "IdfParser::decode~1",
+    "IdfParser::decode~2",
+    "IdfParser::decode~3"
+   ],
+   "summary": "",
+   "tokens": 80
+  },
+  {
+   "id": "IdfParser::normalizeObjectType",
+   "kind": "function",
+   "name": "normalizeObjectType",
+   "mojo_name": "IdfParser.normalizeObjectType",
+   "owner": "IdfParser",
+   "cpp": "std::string IdfParser::normalizeObjectType(std::string const &objectType)\n{\n    if (objectType.empty()) {\n        return std::string{};\n    }\n    std::string key = convertToUpper(objectType);\n    auto tmp_umit = objectTypeMap.find(key);\n    if (tmp_umit != objectTypeMap.end()) {\n        return tmp_umit->second;\n    }\n    return std::string{};\n}",
+   "signature": "def normalizeObjectType(mut self, objectType: String) raises -> String:",
+   "params": [
+    {
+     "name": "objectType",
+     "type": "String",
+     "conv": "read",
+     "kind": "value"
+    }
+   ],
+   "ret": "String",
+   "self": "mut",
+   "callees": [
+    "IdfParser::convertToUpper"
+   ],
+   "callers": [
+    "IdfParser::parse_idf"
+   ],
+   "summary": "",
+   "tokens": 85
+  },
+  {
+   "id": "IdfParser::errors",
+   "kind": "function",
+   "name": "errors",
+   "mojo_name": "IdfParser.errors",
+   "owner": "IdfParser",
+   "cpp": "std::vector<std::string> const &IdfParser::errors()\n{\n    return errors_;\n}",
+   "signature": "def errors(mut self) raises -> List[String]:",
+   "params": [],
+   "ret": "List[String]",
+   "self": "mut",
+   "callees": [],
+   "callers": [],
+   "summary": "",
+   "tokens": 23
+  },
+  {
+   "id": "IdfParser::warnings",
+   "kind": "function",
+   "name": "warnings",
+   "mojo_name": "IdfParser.warnings",
+   "owner": "IdfParser",
+   "cpp": "std::vector<std::string> const &IdfParser::warnings()\n{\n    return warnings_;\n}",
+   "signature": "def warnings(mut self) raises -> List[String]:",
+   "params": [],
+   "ret": "List[String]",
+   "self": "mut",
+   "callees": [],
+   "callers": [],
+   "summary": "",
+   "tokens": 23
+  },
+  {
+   "id": "IdfParser::hasErrors",
+   "kind": "function",
+   "name": "hasErrors",
+   "mojo_name": "IdfParser.hasErrors",
+   "owner": "IdfParser",
+   "cpp": "bool IdfParser::hasErrors()\n{\n    return !errors_.empty();\n}",
+   "signature": "def hasErrors(mut self) raises -> Bool:",
+   "params": [],
+   "ret": "Bool",
+   "self": "mut",
+   "callees": [],
+   "callers": [],
+   "summary": "",
+   "tokens": 17
+  },
+  {
+   "id": "IdfParser::parse_idf",
+   "kind": "function",
+   "name": "parse_idf",
+   "mojo_name": "IdfParser.parse_idf",
+   "owner": "IdfParser",
+   "cpp": "json IdfParser::parse_idf(std::string_view idf, size_t &index, bool &success, json const &schema)\n{\n    json root;\n    Token token;\n    auto const &schema_properties = schema[\"properties\"];\n\n    objectTypeMap.reserve(schema_properties.size());\n    for (auto it = schema_properties.begin(); it != schema_properties.end(); ++it) {\n        std::string key = convertToUpper(it.key());\n        objectTypeMap.emplace(std::move(key), it.key());\n    }\n\n    if (idf_size > 3) {\n        // UTF-8 Byte Order Mark\n        if (idf[0] == '\\xEF' && idf[1] == '\\xBB' && idf[2] == '\\xBF') {\n            index += 3;\n            index_into_cur_line += 3;\n        }\n    }\n\n    int idfObjectCount = 0;\n    while (true) {\n        token = look_ahead(idf, index);\n        if (token == Token::END) {\n            break;\n        }\n        if (token == Token::NONE) {\n            success = false;\n            return root;\n        }\n        if (token == Token::SEMICOLON) {\n            next_token(idf, index);\n            continue;\n        }\n        if (token == Token::COMMA) {\n            errors_.emplace_back(std::format(\"Line: {} Index: {} - Extraneous comma found.\", cur_line_num, index_into_cur_line));\n            success = false;\n            return root;\n        }\n        if (token == Token::EXCLAMATION) {\n            eat_comment(idf, index);\n        } else {\n            ++idfObjectCount;\n            std::string const parsed_obj_name = parse_string(idf, index);\n            std::string const obj_name = normalizeObjectType(parsed_obj_name);\n            if (obj_name.empty()) {\n                errors_.emplace_back(\n                    std::format(\"Line: {} Index: {} - \\\"{}\\\" is not a valid Object Type.\", cur_line_num, index_into_cur_line, parsed_obj_name));\n                while (token != Token::SEMICOLON && token != Token::END) {\n                    token = next_token(idf, index);\n                }\n                continue;\n            }\n\n            bool object_success = true;\n            json const &obj_loc = schema_properties[obj_name];\n            json const &legacy_idd = obj_loc[\"legacy_idd\"];\n            json obj = parse_object(idf, index, object_success, legacy_idd, obj_loc, idfObjectCount);\n            if (!object_success) {\n                auto found_index = idf.find_first_of('\\n', beginning_of_line_index);\n                std::string line;\n                if (found_index != std::string::npos) {\n                    line = idf.substr(beginning_of_line_index, found_index - beginning_of_line_index - 1);\n                }\n                errors_.emplace_back(\n                    std::format(\"Line: {} Index: {} - Error parsing \\\"{}\\\". Error in following line.\", cur_line_num, index_into_cur_line, obj_name));\n                errors_.emplace_back(std::format(\"~~~ {}\", line));\n                success = false;\n                continue;\n            }\n            std::string name = std::format(\"{} {}\", obj_name, root[obj_name].size() + 1);\n\n            if (!obj.is_null()) {\n                auto const name_iter = obj.find(\"name\");\n                // If you find a name field, use that\n                if (name_iter != obj.end()) {\n                    name = name_iter.value().get<std::string>();\n                    obj.erase(name_iter);\n                } else {\n                    // Otherwise, see if it should have a name field\n                    auto const it = obj_loc.find(\"name\");\n                    if (it != obj_loc.end()) {\n                        // Let it slide, as a blank string, to be handled in the appropriate GetInput routine\n                        name = \"\";\n                    }\n                }\n            }\n\n            if (root[obj_name].find(name) != root[obj_name].end()) {\n                errors_.emplace_back(\n                    std::format(R\"(Duplicate name found for object of type \"{}\" named \"{}\". Overwriting existing object.)\", obj_name, name));\n            }\n\n            root[obj_name][name] = std::move(obj);\n        }\n    }\n\n    return root;\n}",
+   "signature": "def parse_idf(mut self, idf: String, mut index: Int, mut success: Bool, schema: Value) raises -> Value:",
+   "params": [
+    {
+     "name": "idf",
+     "type": "String",
+     "conv": "read",
+     "kind": "value"
+    },
+    {
+     "name": "index",
+     "type": "Int",
+     "conv": "mut",
+     "kind": "value"
+    },
+    {
+     "name": "success",
+     "type": "Bool",
+     "conv": "mut",
+     "kind": "value"
+    },
+    {
+     "name": "schema",
+     "type": "Value",
+     "conv": "read",
+     "kind": "value"
+    }
+   ],
+   "ret": "Value",
+   "self": "mut",
+   "callees": [
+    "IdfParser::convertToUpper",
+    "IdfParser::look_ahead",
+    "IdfParser::next_token",
+    "IdfParser::eat_comment",
+    "IdfParser::parse_string",
+    "IdfParser::normalizeObjectType",
+    "IdfParser::parse_object"
+   ],
+   "callers": [
+    "IdfParser::decode~4"
+   ],
+   "summary": "",
+   "tokens": 869
+  },
+  {
+   "id": "IdfParser::parse_object",
+   "kind": "function",
+   "name": "parse_object",
+   "mojo_name": "IdfParser.parse_object",
+   "owner": "IdfParser",
+   "cpp": "json IdfParser::parse_object(\n    std::string_view idf, size_t &index, bool &success, json const &legacy_idd, json const &schema_obj_loc, int idfObjectCount)\n{\n    json root = json::object();\n    json extensible = json::object();\n    json array_of_extensions = json::array();\n    Token token;\n    std::string extension_key;\n    size_t legacy_idd_index = 0;\n    size_t extensible_index = 0;\n    success = true;\n    bool was_value_parsed = false;\n    auto const &legacy_idd_fields_array = legacy_idd[\"fields\"];\n    auto const legacy_idd_extensibles_iter = legacy_idd.find(\"extensibles\");\n\n    auto const &schema_patternProperties = schema_obj_loc[\"patternProperties\"];\n    std::string patternProperty;\n    int dot_star_present = schema_patternProperties.count(\".*\");\n    int no_whitespace_present = schema_patternProperties.count(R\"(^.*\\S.*$)\");\n    if (dot_star_present != 0) {\n        patternProperty = \".*\";\n    } else if (no_whitespace_present != 0) {\n        patternProperty = R\"(^.*\\S.*$)\";\n    } else {\n        throw std::runtime_error(R\"(The patternProperties value is not a valid choice (\".*\", \"^.*\\S.*$\"))\");\n    }\n    auto const &schema_obj_props = schema_patternProperties[patternProperty][\"properties\"];\n    auto key = legacy_idd.find(\"extension\");\n\n    json const *schema_obj_extensions = nullptr;\n    if (legacy_idd_extensibles_iter != legacy_idd.end()) {\n        if (key == legacy_idd.end()) {\n            errors_.emplace_back(\"\\\"extension\\\" key not found in schema. Need to add to list in modify_schema.py.\");\n            success = false;\n            return root;\n        }\n        extension_key = key.value().get<std::string>();\n        schema_obj_extensions = &schema_obj_props[extension_key][\"items\"][\"properties\"];\n    }\n\n    root[\"idf_order\"] = idfObjectCount;\n\n    auto const found_min_fields = schema_obj_loc.find(\"min_fields\");\n\n    index += 1;\n\n    while (true) {\n        token = look_ahead(idf, index);\n        root[\"idf_max_fields\"] = legacy_idd_index;\n        root[\"idf_max_extensible_fields\"] = extensible_index;\n        if (token == Token::NONE) {\n            success = false;\n            return root;\n        }\n        if (token == Token::END) {\n            return root;\n        }\n        if (token == Token::COMMA || token == Token::SEMICOLON) {\n            if (!was_value_parsed) {\n                int ext_size = 0;\n                if (legacy_idd_index < legacy_idd_fields_array.size()) {\n                    //                    std::string_view  field_name = legacy_idd_fields_array[ legacy_idd_index ];\n                    //                    root[ field_name ] = \"\";\n                } else {\n                    auto const &legacy_idd_extensibles_array = legacy_idd_extensibles_iter.value();\n                    ext_size = static_cast<int>(legacy_idd_extensibles_array.size());\n                    //                    std::string_view  field_name = legacy_idd_extensibles_array[ extensible_index % ext_size ];\n                    extensible_index++;\n                    //                    extensible[ field_name ] = \"\";\n                }\n                if ((ext_size != 0) && extensible_index % ext_size == 0) {\n                    array_of_extensions.push_back(extensible);\n                    extensible.clear();\n                }\n            }\n            legacy_idd_index++;\n            was_value_parsed = false;\n            next_token(idf, index);\n            if (token == Token::SEMICOLON) {\n                size_t min_fields = 0;\n                if (found_min_fields != schema_obj_loc.end()) {\n                    min_fields = found_min_fields.value().get<size_t>();\n                }\n                for (; legacy_idd_index < min_fields; legacy_idd_index++) {\n                    //                    std::string_view  field_name = legacy_idd_fields_array[ legacy_idd_index ];\n                    //                    root[ field_name ] = \"\";\n                }\n                if (!extensible.empty()) {\n                    array_of_extensions.push_back(extensible);\n                    extensible.clear();\n                }\n                root[\"idf_max_fields\"] = legacy_idd_index;\n                root[\"idf_max_extensible_fields\"] = extensible_index;\n                break;\n            }\n        } else if (token == Token::EXCLAMATION) {\n            eat_comment(idf, index);\n        } else if (legacy_idd_index >= legacy_idd_fields_array.size()) {\n            if (legacy_idd_extensibles_iter == legacy_idd.end()) {\n                errors_.emplace_back(\n                    std::format(\"Line: {} Index: {} - Object contains more field values than maximum number of IDD fields and is not extensible.\",\n                                cur_line_num,\n                                index_into_cur_line));\n                success = false;\n                return root;\n            }\n            if (schema_obj_extensions == nullptr) {\n                errors_.emplace_back(std::format(\"Line: {} Index: {} - Object does not have extensible fields but should. Likely a parsing error.\",\n                                                 cur_line_num,\n                                                 index_into_cur_line));\n                success = false;\n                return root;\n            }\n            auto const &legacy_idd_extensibles_array = legacy_idd_extensibles_iter.value();\n            size_t const size = legacy_idd_extensibles_array.size();\n            std::string const &field_name = legacy_idd_extensibles_array[extensible_index % size].get<std::string>();\n            json val = parse_value(idf, index, success, schema_obj_extensions->at(field_name));\n            if (!success) {\n                return root;\n            }\n            extensible[field_name] = std::move(val);\n            was_value_parsed = true;\n            extensible_index++;\n            if ((extensible_index != 0u) && extensible_index % size == 0) {\n                array_of_extensions.push_back(extensible);\n                extensible.clear();\n            }\n        } else {\n            was_value_parsed = true;\n            std::string const &field = legacy_idd_fields_array[legacy_idd_index].get<std::string>();\n            auto const find_field_iter = schema_obj_props.find(field);\n            if (find_field_iter == schema_obj_props.end()) {\n                if (field == \"name\") {\n                    root[field] = parse_string(idf, index);\n                } else {\n                    errors_.emplace_back(std::format(\"Line: {} - Field \\\"{}\\\" was not found.\", cur_line_num, field));\n                }\n            } else {\n                json val = parse_value(idf, index, success, find_field_iter.value());\n                if (!success) {\n                    return root;\n                }\n                root[field] = std::move(val);\n            }\n            if (!success) {\n                return root;\n            }\n        }\n    }\n    if (!array_of_extensions.empty()) {\n        root[extension_key] = std::move(array_of_extensions);\n        array_of_extensions = nullptr;\n    }\n    return root;\n}",
+   "signature": "def parse_object(mut self, idf: String, mut index: Int, mut success: Bool, legacy_idd: Value, schema_obj_loc: Value, idfObjectCount: Int) raises -> Value:",
+   "params": [
+    {
+     "name": "idf",
+     "type": "String",
+     "conv": "read",
+     "kind": "value"
+    },
+    {
+     "name": "index",
+     "type": "Int",
+     "conv": "mut",
+     "kind": "value"
+    },
+    {
+     "name": "success",
+     "type": "Bool",
+     "conv": "mut",
+     "kind": "value"
+    },
+    {
+     "name": "legacy_idd",
+     "type": "Value",
+     "conv": "read",
+     "kind": "value"
+    },
+    {
+     "name": "schema_obj_loc",
+     "type": "Value",
+     "conv": "read",
+     "kind": "value"
+    },
+    {
+     "name": "idfObjectCount",
+     "type": "Int",
+     "conv": "read",
+     "kind": "value"
+    }
+   ],
+   "ret": "Value",
+   "self": "mut",
+   "callees": [
+    "IdfParser::look_ahead",
+    "IdfParser::next_token",
+    "IdfParser::eat_comment",
+    "IdfParser::parse_value",
+    "IdfParser::parse_string"
+   ],
+   "callers": [
+    "IdfParser::parse_idf"
+   ],
+   "summary": "",
+   "tokens": 1259
+  },
+  {
+   "id": "IdfParser::parse_number",
+   "kind": "function",
+   "name": "parse_number",
+   "mojo_name": "IdfParser.parse_number",
+   "owner": "IdfParser",
+   "cpp": "json IdfParser::parse_number(std::string_view idf, size_t &index)\n{\n    eat_whitespace(idf, index);\n\n    size_t save_i = index;\n\n    bool running = true;\n    while (running) {\n        if (save_i == idf_size) {\n            break;\n        }\n\n        char const c = idf[save_i];\n        switch (c) {\n        case '!':\n        case ',':\n        case ';':\n        case '\\r':\n        case '\\n':\n            running = false;\n            break;\n        default:\n            ++save_i;\n        }\n    }\n\n    size_t diff = save_i - index;\n    std::string_view value = idf.substr(index, diff);\n    index_into_cur_line += diff;\n    index = save_i;\n\n    auto const convert_double = [&index, this](std::string_view str) -> json { // (AUTO_OK)\n        size_t plus_sign = 0;\n        if (str.front() == '+') {\n            plus_sign = 1;\n        }\n        auto const str_end = str.data() + str.size(); // have to do this for MSVC // (AUTO_OK)\n        double val;\n        auto result = fast_float::from_chars(str.data() + plus_sign, str.data() + str.size(), val); // (AUTO_OK)\n        if (result.ec == std::errc::invalid_argument || result.ec == std::errc::result_out_of_range) {\n            return rtrim(str);\n        }\n        if (result.ptr != str_end) {\n            auto const initial_ptr = result.ptr; // (AUTO_OK)\n            while (result.ptr != str_end) {\n                if (*result.ptr != ' ') {\n                    break;\n                }\n                ++result.ptr;\n            }\n            if (result.ptr == str_end) {\n                index -= (str_end - initial_ptr);\n                this->index_into_cur_line -= (str_end - initial_ptr);\n                return val;\n            }\n            return rtrim(str);\n        }\n        return val;\n    };\n\n    auto const convert_int = [&convert_double, &index, this](std::string_view str) -> json { // (AUTO_OK)\n        auto const str_end = str.data() + str.size();                                        // have to do this for MSVC // (AUTO_OK)\n        int val;\n        auto result = FromChars::from_chars(str.data(), str.data() + str.size(), val); // (AUTO_OK)\n        if (result.ec == std::errc::result_out_of_range || result.ec == std::errc::invalid_argument) {\n            return convert_double(str);\n        }\n        if (result.ptr != str_end) {\n            if (*result.ptr == '.' || *result.ptr == 'e' || *result.ptr == 'E') {\n                return convert_double(str);\n            }\n            auto const initial_ptr = result.ptr; // (AUTO_OK)\n            while (result.ptr != str_end) {\n                if (*result.ptr != ' ') {\n                    break;\n                }\n                ++result.ptr;\n            }\n            if (result.ptr == str_end) {\n                index -= (str_end - initial_ptr);\n                this->index_into_cur_line -= (str_end - initial_ptr);\n                return val;\n            }\n            return rtrim(str);\n        }\n        return val;\n    };\n\n    return convert_int(value);\n}",
+   "signature": "def parse_number(mut self, idf: String, mut index: Int) raises -> Value:",
+   "params": [
+    {
+     "name": "idf",
+     "type": "String",
+     "conv": "read",
+     "kind": "value"
+    },
+    {
+     "name": "index",
+     "type": "Int",
+     "conv": "mut",
+     "kind": "value"
+    }
+   ],
+   "ret": "Value",
+   "self": "mut",
+   "callees": [
+    "IdfParser::eat_whitespace",
+    "IdfParser::rtrim"
+   ],
+   "callers": [
+    "IdfParser::parse_value"
+   ],
+   "summary": "",
+   "tokens": 676
+  },
+  {
+   "id": "IdfParser::parse_integer",
+   "kind": "function",
+   "name": "parse_integer",
+   "mojo_name": "IdfParser.parse_integer",
+   "owner": "IdfParser",
+   "cpp": "json IdfParser::parse_integer(std::string_view idf, size_t &index)\n{\n    eat_whitespace(idf, index);\n\n    size_t save_i = index;\n\n    bool running = true;\n    while (running) {\n        if (save_i == idf_size) {\n            break;\n        }\n\n        char const c = idf[save_i];\n        switch (c) {\n        case '!':\n        case ',':\n        case ';':\n        case '\\r':\n        case '\\n':\n            running = false;\n            break;\n        default:\n            ++save_i;\n        }\n    }\n\n    size_t diff = save_i - index;\n    std::string_view string_value = idf.substr(index, diff);\n    index_into_cur_line += diff;\n    index = save_i;\n\n    auto const string_end = string_value.data() + string_value.size(); // have to do this for MSVC // (AUTO_OK)\n    int int_value;\n    // Try using from_chars\n    auto result = FromChars::from_chars(string_value.data(), string_value.data() + string_value.size(), int_value); // (AUTO_OK)\n    if (result.ec == std::errc::result_out_of_range || result.ec == std::errc::invalid_argument) {\n        // Failure, return the string\n        return rtrim(string_value);\n    }\n    if (result.ptr != string_end) {\n        // Didn't use the entire string, try again via double conversion + rounding\n        size_t plus_sign = 0;\n        if (string_value.front() == '+') {\n            plus_sign = 1;\n        }\n        double double_value;\n        auto fresult = fast_float::from_chars(string_value.data() + plus_sign, string_value.data() + string_value.size(), double_value); // (AUTO_OK)\n        if (fresult.ec == std::errc::invalid_argument || fresult.ec == std::errc::result_out_of_range) {\n            // Failure, return the string\n            return rtrim(string_value);\n        }\n        int_value = static_cast<int>(std::round(double_value));\n    }\n    return int_value;\n}",
+   "signature": "def parse_integer(mut self, idf: String, mut index: Int) raises -> Value:",
+   "params": [
+    {
+     "name": "idf",
+     "type": "String",
+     "conv": "read",
+     "kind": "value"
+    },
+    {
+     "name": "index",
+     "type": "Int",
+     "conv": "mut",
+     "kind": "value"
+    }
+   ],
+   "ret": "Value",
+   "self": "mut",
+   "callees": [
+    "IdfParser::eat_whitespace",
+    "IdfParser::rtrim"
+   ],
+   "callers": [
+    "IdfParser::parse_value"
+   ],
+   "summary": "",
+   "tokens": 406
+  },
+  {
+   "id": "IdfParser::parse_value",
+   "kind": "function",
+   "name": "parse_value",
+   "mojo_name": "IdfParser.parse_value",
+   "owner": "IdfParser",
+   "cpp": "json IdfParser::parse_value(std::string_view idf, size_t &index, bool &success, json const &field_loc)\n{\n    Token token;\n    auto const &field_type = field_loc.find(\"type\");\n    if (field_type != field_loc.end()) {\n        if (field_type.value() == \"number\") {\n            token = Token::NUMBER;\n        } else if (field_type.value() == \"integer\") {\n            token = Token::INTEGER;\n        } else {\n            token = Token::STRING;\n        }\n    } else {\n        token = look_ahead(idf, index);\n    }\n\n    switch (token) {\n    case Token::STRING: {\n        std::string const parsed_string = parse_string(idf, index);\n        auto const enum_it = field_loc.find(\"enum\");\n        if (enum_it != field_loc.end()) {\n            for (auto const &enum_str : enum_it.value()) {\n                std::string const str = enum_str.get<std::string>();\n                if (icompare(str, parsed_string)) {\n                    return str;\n                }\n            }\n        } else if (icompare(parsed_string, \"Autosize\") || icompare(parsed_string, \"Autocalculate\")) {\n            auto const default_it = field_loc.find(\"default\");\n            auto const anyOf_it = field_loc.find(\"anyOf\");\n\n            if (anyOf_it == field_loc.end()) {\n                errors_.emplace_back(\n                    std::format(\"Line: {} Index: {} - Field cannot be Autosize or Autocalculate\", cur_line_num, index_into_cur_line));\n                return parsed_string;\n            }\n            // The following is hacky because it abuses knowing the consistent generated structure\n            // in the future this might not hold true for the array indexes.\n            if (default_it != field_loc.end()) {\n                return field_loc.at(\"anyOf\")[1][\"enum\"][1];\n            }\n            return field_loc.at(\"anyOf\")[1][\"enum\"][0];\n        }\n        return parsed_string;\n    }\n    case Token::NUMBER: {\n        return parse_number(idf, index);\n    }\n    case Token::INTEGER: {\n        return parse_integer(idf, index);\n    }\n    case Token::NONE:\n    case Token::END:\n    case Token::EXCLAMATION:\n    case Token::COMMA:\n    case Token::SEMICOLON:\n    default:\n        break;\n    }\n    success = false;\n    return nullptr;\n}",
+   "signature": "def parse_value(mut self, idf: String, mut index: Int, mut success: Bool, field_loc: Value) raises -> Value:",
+   "params": [
+    {
+     "name": "idf",
+     "type": "String",
+     "conv": "read",
+     "kind": "value"
+    },
+    {
+     "name": "index",
+     "type": "Int",
+     "conv": "mut",
+     "kind": "value"
+    },
+    {
+     "name": "success",
+     "type": "Bool",
+     "conv": "mut",
+     "kind": "value"
+    },
+    {
+     "name": "field_loc",
+     "type": "Value",
+     "conv": "read",
+     "kind": "value"
+    }
+   ],
+   "ret": "Value",
+   "self": "mut",
+   "callees": [
+    "IdfParser::look_ahead",
+    "IdfParser::parse_string",
+    "IdfParser::parse_number",
+    "IdfParser::parse_integer"
+   ],
+   "callers": [
+    "IdfParser::parse_object"
+   ],
+   "summary": "",
+   "tokens": 485
+  },
+  {
+   "id": "IdfParser::parse_string",
+   "kind": "function",
+   "name": "parse_string",
+   "mojo_name": "IdfParser.parse_string",
+   "owner": "IdfParser",
+   "cpp": "std::string IdfParser::parse_string(std::string_view idf, size_t &index)\n{\n    eat_whitespace(idf, index);\n\n    std::string str;\n\n    while (true) {\n        if (index == idf_size) {\n            break;\n        }\n\n        char c = idf[index];\n        increment_both_index(index, index_into_cur_line);\n        if (c == ',' || c == ';' || c == '!') {\n            decrement_both_index(index, index_into_cur_line);\n            break;\n        }\n        str += c;\n    }\n\n    return rtrim(str);\n}",
+   "signature": "def parse_string(mut self, idf: String, mut index: Int) raises -> String:",
+   "params": [
+    {
+     "name": "idf",
+     "type": "String",
+     "conv": "read",
+     "kind": "value"
+    },
+    {
+     "name": "index",
+     "type": "Int",
+     "conv": "mut",
+     "kind": "value"
+    }
+   ],
+   "ret": "String",
+   "self": "mut",
+   "callees": [
+    "IdfParser::eat_whitespace",
+    "IdfParser::increment_both_index",
+    "IdfParser::decrement_both_index",
+    "IdfParser::rtrim"
+   ],
+   "callers": [
+    "IdfParser::parse_idf",
+    "IdfParser::parse_object",
+    "IdfParser::parse_value"
+   ],
+   "summary": "",
+   "tokens": 113
+  },
+  {
+   "id": "IdfParser::increment_both_index",
+   "kind": "function",
+   "name": "increment_both_index",
+   "mojo_name": "IdfParser.increment_both_index",
+   "owner": "IdfParser",
+   "cpp": "void IdfParser::increment_both_index(size_t &index, size_t &line_index)\n{\n    index++;\n    line_index++;\n}",
+   "signature": "@staticmethod\ndef increment_both_index(mut index: Int, mut line_index: Int) raises:",
+   "params": [
+    {
+     "name": "index",
+     "type": "Int",
+     "conv": "mut",
+     "kind": "value"
+    },
+    {
+     "name": "line_index",
+     "type": "Int",
+     "conv": "mut",
+     "kind": "value"
+    }
+   ],
+   "ret": null,
+   "self": "static",
+   "callees": [],
+   "callers": [
+    "IdfParser::parse_string",
+    "IdfParser::eat_whitespace",
+    "IdfParser::eat_comment",
+    "IdfParser::next_token",
+    "IdfParser::next_limited_token"
+   ],
+   "summary": "",
+   "tokens": 24
+  },
+  {
+   "id": "IdfParser::decrement_both_index",
+   "kind": "function",
+   "name": "decrement_both_index",
+   "mojo_name": "IdfParser.decrement_both_index",
+   "owner": "IdfParser",
+   "cpp": "void IdfParser::decrement_both_index(size_t &index, size_t &line_index)\n{\n    index--;\n    line_index--;\n}",
+   "signature": "@staticmethod\ndef decrement_both_index(mut index: Int, mut line_index: Int) raises:",
+   "params": [
+    {
+     "name": "index",
+     "type": "Int",
+     "conv": "mut",
+     "kind": "value"
+    },
+    {
+     "name": "line_index",
+     "type": "Int",
+     "conv": "mut",
+     "kind": "value"
+    }
+   ],
+   "ret": null,
+   "self": "static",
+   "callees": [],
+   "callers": [
+    "IdfParser::parse_string"
+   ],
+   "summary": "",
+   "tokens": 24
+  },
+  {
+   "id": "IdfParser::eat_whitespace",
+   "kind": "function",
+   "name": "eat_whitespace",
+   "mojo_name": "IdfParser.eat_whitespace",
+   "owner": "IdfParser",
+   "cpp": "void IdfParser::eat_whitespace(std::string_view idf, size_t &index)\n{\n    while (index < idf_size) {\n        switch (idf[index]) {\n        case ' ':\n        case '\\r':\n        case '\\t':\n            increment_both_index(index, index_into_cur_line);\n            continue;\n        case '\\n':\n            increment_both_index(index, cur_line_num);\n            beginning_of_line_index = index;\n            index_into_cur_line = 0;\n            continue;\n        default:\n            return;\n        }\n    }\n}",
+   "signature": "def eat_whitespace(mut self, idf: String, mut index: Int) raises:",
+   "params": [
+    {
+     "name": "idf",
+     "type": "String",
+     "conv": "read",
+     "kind": "value"
+    },
+    {
+     "name": "index",
+     "type": "Int",
+     "conv": "mut",
+     "kind": "value"
+    }
+   ],
+   "ret": null,
+   "self": "mut",
+   "callees": [
+    "IdfParser::increment_both_index"
+   ],
+   "callers": [
+    "IdfParser::parse_number",
+    "IdfParser::parse_integer",
+    "IdfParser::parse_string",
+    "IdfParser::next_token"
+   ],
+   "summary": "",
+   "tokens": 87
+  },
+  {
+   "id": "IdfParser::eat_comment",
+   "kind": "function",
+   "name": "eat_comment",
+   "mojo_name": "IdfParser.eat_comment",
+   "owner": "IdfParser",
+   "cpp": "void IdfParser::eat_comment(std::string_view idf, size_t &index)\n{\n    while (true) {\n        if (index == idf_size) {\n            break;\n        }\n        if (idf[index] == '\\n') {\n            increment_both_index(index, cur_line_num);\n            index_into_cur_line = 0;\n            beginning_of_line_index = index;\n            break;\n        }\n        increment_both_index(index, index_into_cur_line);\n    }\n}",
+   "signature": "def eat_comment(mut self, idf: String, mut index: Int) raises:",
+   "params": [
+    {
+     "name": "idf",
+     "type": "String",
+     "conv": "read",
+     "kind": "value"
+    },
+    {
+     "name": "index",
+     "type": "Int",
+     "conv": "mut",
+     "kind": "value"
+    }
+   ],
+   "ret": null,
+   "self": "mut",
+   "callees": [
+    "IdfParser::increment_both_index"
+   ],
+   "callers": [
+    "IdfParser::parse_idf",
+    "IdfParser::parse_object"
+   ],
+   "summary": "",
+   "tokens": 74
+  },
+  {
+   "id": "IdfParser::look_ahead",
+   "kind": "function",
+   "name": "look_ahead",
+   "mojo_name": "IdfParser.look_ahead",
+   "owner": "IdfParser",
+   "cpp": "IdfParser::Token IdfParser::look_ahead(std::string_view idf, size_t index)\n{\n    size_t save_index = index;\n    size_t save_line_num = cur_line_num;\n    size_t save_line_index = index_into_cur_line;\n    Token token = next_token(idf, save_index);\n    cur_line_num = save_line_num;\n    index_into_cur_line = save_line_index;\n    return token;\n}",
+   "signature": "def look_ahead(mut self, idf: String, index: Int) raises -> Token:",
+   "params": [
+    {
+     "name": "idf",
+     "type": "String",
+     "conv": "read",
+     "kind": "value"
+    },
+    {
+     "name": "index",
+     "type": "Int",
+     "conv": "read",
+     "kind": "value"
+    }
+   ],
+   "ret": "Token",
+   "self": "mut",
+   "callees": [
+    "IdfParser::next_token"
+   ],
+   "callers": [
+    "IdfParser::parse_idf",
+    "IdfParser::parse_object",
+    "IdfParser::parse_value"
+   ],
+   "summary": "",
+   "tokens": 56
+  },
+  {
+   "id": "IdfParser::next_token",
+   "kind": "function",
+   "name": "next_token",
+   "mojo_name": "IdfParser.next_token",
+   "owner": "IdfParser",
+   "cpp": "IdfParser::Token IdfParser::next_token(std::string_view idf, size_t &index)\n{\n    eat_whitespace(idf, index);\n\n    if (index == idf_size) {\n        return Token::END;\n    }\n\n    char const c = idf[index];\n    increment_both_index(index, index_into_cur_line);\n    switch (c) {\n    case '!':\n        return Token::EXCLAMATION;\n    case ',':\n        return Token::COMMA;\n    case ';':\n        return Token::SEMICOLON;\n    default:\n        static constexpr std::string_view numeric(\".-+0123456789\");\n        if (numeric.find_first_of(c) != std::string::npos) {\n            return Token::NUMBER;\n        }\n        return Token::STRING;\n    }\n}",
+   "signature": "def next_token(mut self, idf: String, mut index: Int) raises -> Token:",
+   "params": [
+    {
+     "name": "idf",
+     "type": "String",
+     "conv": "read",
+     "kind": "value"
+    },
+    {
+     "name": "index",
+     "type": "Int",
+     "conv": "mut",
+     "kind": "value"
+    }
+   ],
+   "ret": "Token",
+   "self": "mut",
+   "callees": [
+    "IdfParser::eat_whitespace",
+    "IdfParser::increment_both_index"
+   ],
+   "callers": [
+    "IdfParser::parse_idf",
+    "IdfParser::parse_object",
+    "IdfParser::look_ahead"
+   ],
+   "summary": "",
+   "tokens": 148
+  },
+  {
+   "id": "IdfParser::next_limited_token",
+   "kind": "function",
+   "name": "next_limited_token",
+   "mojo_name": "IdfParser.next_limited_token",
+   "owner": "IdfParser",
+   "cpp": "IdfParser::Token IdfParser::next_limited_token(std::string_view idf, size_t &index)\n{\n    if (index == idf_size) {\n        return Token::END;\n    }\n\n    char const c = idf[index];\n    increment_both_index(index, index_into_cur_line);\n    switch (c) {\n    case '!':\n        return Token::EXCLAMATION;\n    case ',':\n        return Token::COMMA;\n    case ';':\n        return Token::SEMICOLON;\n    default:\n        return Token::NONE;\n    }\n}",
+   "signature": "def next_limited_token(mut self, idf: String, mut index: Int) raises -> Token:",
+   "params": [
+    {
+     "name": "idf",
+     "type": "String",
+     "conv": "read",
+     "kind": "value"
+    },
+    {
+     "name": "index",
+     "type": "Int",
+     "conv": "mut",
+     "kind": "value"
+    }
+   ],
+   "ret": "Token",
+   "self": "mut",
+   "callees": [
+    "IdfParser::increment_both_index"
+   ],
+   "callers": [],
+   "summary": "",
+   "tokens": 99
+  },
+  {
+   "id": "IdfParser::rtrim",
+   "kind": "function",
+   "name": "rtrim",
+   "mojo_name": "IdfParser.rtrim",
+   "owner": "IdfParser",
+   "cpp": "std::string IdfParser::rtrim(std::string_view str)\n{\n    static constexpr std::string_view whitespace(\" \\t\\0\", 3);\n    if (str.empty()) {\n        return std::string{};\n    }\n    size_t const index = str.find_last_not_of(whitespace);\n    if (index == std::string::npos) {\n        return std::string{};\n    }\n    if (index + 1 < str.length()) {\n        return std::string{str.substr(0, index + 1)};\n    }\n    return std::string{str};\n}",
+   "signature": "@staticmethod\ndef rtrim(str: String) raises -> String:",
+   "params": [
+    {
+     "name": "str",
+     "type": "String",
+     "conv": "read",
+     "kind": "value"
+    }
+   ],
+   "ret": "String",
+   "self": "static",
+   "callees": [],
+   "callers": [
+    "IdfParser::parse_number",
+    "IdfParser::parse_integer",
+    "IdfParser::parse_string"
+   ],
+   "summary": "",
+   "tokens": 128
+  },
+  {
+   "id": "IdfParser::convertToUpper",
+   "kind": "function",
+   "name": "convertToUpper",
+   "mojo_name": "IdfParser.convertToUpper",
+   "owner": "IdfParser",
+   "cpp": "static inline std::string convertToUpper(std::string str)\n    {\n        size_t len = str.size();\n        for (size_t i = 0; i < len; ++i) {\n            char c = str[i];\n            str[i] = ('a' <= c && c <= 'z') ? c ^ 0x20 : c; // ASCII only, which is fine\n        }\n        return str;\n    }",
+   "signature": "@staticmethod\ndef convertToUpper(str: String) raises -> String:",
+   "params": [
+    {
+     "name": "str",
+     "type": "String",
+     "conv": "read",
+     "kind": "value"
+    }
+   ],
+   "ret": "String",
+   "self": "static",
+   "callees": [],
+   "callers": [
+    "IdfParser::normalizeObjectType",
+    "IdfParser::parse_idf"
+   ],
+   "summary": "",
+   "tokens": 89
+  }
+ ]
+}

@@ -1,0 +1,1 @@
+def max_of3[T: AnyType](a: T, b: T, c: T

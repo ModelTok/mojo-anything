@@ -1,0 +1,41 @@
+
+----------------------------------------
+define double @ep_Fahrenheit2Celsius(double noundef %#0) {
+#1:
+  %#2 = fadd double noundef %#0, -3.2e+01
+  %#3 = fmul double %#2, 5e+00
+  %#4 = fdiv double %#3, 9e+00
+  ret double %#4
+}
+=>
+define double @ep_Fahrenheit2Celsius(double noundef %#0) {
+#1:
+  %#2 = fadd double noundef %#0, 3.2e+01
+  %#3 = fmul double %#2, 5e+00
+  %#4 = fdiv double %#3, 9e+00
+  ret double %#4
+}
+Transformation doesn't verify!
+
+ERROR: Value mismatch
+
+Example:
+double noundef %#0 = #x0000000000000000 (+0.0)
+
+Source:
+double %#2 = #xc040000000000000 (-3.2e+01)
+double %#3 = #xc064000000000000 (-1.6e+02)
+double %#4 = #xc031c71c71c71c72 (-1.777777777777778e+01)
+
+Target:
+double %#2 = #x4040000000000000 (3.2e+01)
+double %#3 = #x4064000000000000 (1.6e+02)
+double %#4 = #x4031c71c71c71c72 (1.777777777777778e+01)
+Source value: #xc031c71c71c71c72 (-1.777777777777778e+01)
+Target value: #x4031c71c71c71c72 (1.777777777777778e+01)
+
+Summary:
+  0 correct transformations
+  1 incorrect transformations
+  0 failed-to-prove transformations
+  0 Alive2 errors

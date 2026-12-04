@@ -1,0 +1,58 @@
+#### FILE levenshtein.mojo
+def levenshtein(a: String, b: String) -> Int:
+    var n = a.byte_length()
+    var m = b.byte_length()
+    var ab = a.as_bytes()
+    var bb = b.as_bytes()
+    var prev = List[Int](length=m + 1, fill=0)
+    var cur = List[Int](length=m + 1, fill=0)
+    for j in range(m + 1):
+        prev[j] = j
+    for i in range(1, n + 1):
+        cur[0] = i
+        for j in range(1, m + 1):
+            var cost = 0 if ab[i - 1] == bb[j - 1] else 1
+            var d = prev[j] + 1
+            var ins = cur[j - 1] + 1
+            var sub = prev[j - 1] + cost
+            var mn = d
+            if ins < mn:
+                mn = ins
+            if sub < mn:
+                mn = sub
+            cur[j] = mn
+        for j in range(m + 1):
+            prev[j] = cur[j]
+    return prev[m]
+
+#### FILE Triangle.mojo
+from std.math import sqrt
+
+
+@fieldwise_init
+struct Triangle(Copyable, Movable):
+    var ax: Float64
+    var ay: Float64
+    var bx: Float64
+    var by: Float64
+    var cx: Float64
+    var cy: Float64
+
+    def area(self) -> Float64:
+        var v = (self.bx - self.ax) * (self.cy - self.ay) - (self.cx - self.ax) * (self.by - self.ay)
+        return (-v if v < 0.0 else v) * 0.5
+
+    def perimeter(self) -> Float64:
+        var d1 = sqrt((self.bx - self.ax) * (self.bx - self.ax) + (self.by - self.ay) * (self.by - self.ay))
+        var d2 = sqrt((self.cx - self.bx) * (self.cx - self.bx) + (self.cy - self.by) * (self.cy - self.by))
+        var d3 = sqrt((self.ax - self.cx) * (self.ax - self.cx) + (self.ay - self.cy) * (self.ay - self.cy))
+        return d1 + d2 + d3
+
+#### FILE parse_positive.mojo
+def parse_positive(n: Int) raises -> Int:
+    if n <= 0:
+        raise Error("must be positive")
+    var total = 0
+    for i in range(1, n + 1):
+        total += i
+    return total

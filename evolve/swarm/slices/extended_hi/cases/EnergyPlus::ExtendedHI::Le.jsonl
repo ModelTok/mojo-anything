@@ -1,0 +1,10 @@
+{"caller": null, "args": [0.0], "self": null, "args_after": [null], "self_after": null, "state": null, "state_after": null, "out": 3111805.16, "raised": null, "evals": [], "calls": []}
+{"caller": null, "args": [150.0], "self": null, "args_after": [null], "self_after": null, "state": null, "state_after": null, "out": 2775805.16, "raised": null, "evals": [], "calls": []}
+{"caller": null, "args": [200.0], "self": null, "args_after": [null], "self_after": null, "state": null, "state_after": null, "out": 2663805.16, "raised": null, "evals": [], "calls": []}
+{"caller": null, "args": [250.0], "self": null, "args_after": [null], "self_after": null, "state": null, "state_after": null, "out": 2551805.16, "raised": null, "evals": [], "calls": []}
+{"caller": null, "args": [273.16], "self": null, "args_after": [null], "self_after": null, "state": null, "state_after": null, "out": 2499926.76, "raised": null, "evals": [], "calls": []}
+{"caller": null, "args": [280.0], "self": null, "args_after": [null], "self_after": null, "state": null, "state_after": null, "out": 2484605.16, "raised": null, "evals": [], "calls": []}
+{"caller": null, "args": [300.0], "self": null, "args_after": [null], "self_after": null, "state": null, "state_after": null, "out": 2439805.16, "raised": null, "evals": [], "calls": []}
+{"caller": null, "args": [310.0], "self": null, "args_after": [null], "self_after": null, "state": null, "state_after": null, "out": 2417405.16, "raised": null, "evals": [], "calls": []}
+{"caller": null, "args": [330.0], "self": null, "args_after": [null], "self_after": null, "state": null, "state_after": null, "out": 2372605.16, "raised": null, "evals": [], "calls": []}
+{"caller": null, "args": [370.0], "self": null, "args_after": [null], "self_after": null, "state": null, "state_after": null, "out": 2283005.16, "raised": null, "evals": [], "calls": []}

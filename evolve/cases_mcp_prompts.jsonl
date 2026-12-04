@@ -1,0 +1,16 @@
+{"method": "list"}
+{"method": "get", "name": "port_unit", "arguments": {"path": "/repo"}}
+{"method": "get", "name": "port_unit", "arguments": {"path": "/repo", "unit": "src/a.ts"}}
+{"method": "get", "name": "port_unit", "arguments": {"path": "/repo", "unit": "   "}}
+{"method": "get", "name": "port_unit", "arguments": {"path": "/repo", "unit": 5}}
+{"method": "get", "name": "port_unit", "arguments": {"path": "zażółć 😀 \"q\"\n"}}
+{"method": "get", "name": "port_unit", "arguments": {}}
+{"method": "get", "name": "port_unit", "arguments": {"path": " \t"}}
+{"method": "get", "name": "port_unit", "arguments": {"path": null}}
+{"method": "get", "name": "port_whole_app", "arguments": {"path": "/repo"}}
+{"method": "get", "name": "port_whole_app", "arguments": {"path": "/repo", "unit": "x"}}
+{"method": "get", "name": "nope", "arguments": {"path": "/repo"}}
+{"method": "get", "name": "nope", "arguments": {}}
+{"method": "get", "name": "", "arguments": {"path": "p"}}
+{"method": "get", "name": "port_unit", "arguments": [1, 2]}
+{"method": "get", "name": "port_unit", "arguments": "str"}

@@ -1,0 +1,3 @@
+{"caller": null, "args": [5, 4], "self": null, "args_after": [4, 3], "self_after": null, "state": null, "state_after": null, "out": null, "raised": null, "evals": [], "calls": []}
+{"caller": null, "args": [4, 3], "self": null, "args_after": [3, 2], "self_after": null, "state": null, "state_after": null, "out": null, "raised": null, "evals": [], "calls": []}
+{"caller": null, "args": [3, 2], "self": null, "args_after": [2, 1], "self_after": null, "state": null, "state_after": null, "out": null, "raised": null, "evals": [], "calls": []}

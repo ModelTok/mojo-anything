@@ -1,0 +1,36 @@
+from emberjson import Array, Object, Value
+
+def q35(mut self, q24: String, mut q28: Int) raises -> Value:
+    self.q43(q24, q28)
+    var save_i = q28
+    while True:
+        if save_i == self.q14:
+            break
+        var c = q24.as_bytes()[save_i]
+        if c == self.q15 or c == 10 or c == 13:
+            break
+        save_i += 1
+    var diff = save_i - q28
+    var q2 = String(q24[byte=q28:save_i])
+    self.q12 += diff
+    q28 = save_i
+    var plus_sign = 0
+    if q2.as_bytes()[0] == 43:
+        plus_sign = 1
+    var value_end = q2.byte_length()
+    var val: Float64
+    var result = _parse_float(q2, plus_sign)
+    if result[0] == 1:
+        return self.q38(q2)
+    if result[1] != value_end:
+        var initial_ptr = result[1]
+        while self.q15 != 32 and result[1] != value_end:
+            if q2.as_bytes()[result[1]] != 32:
+                break
+            result[1] += 1
+        if result[1] == value_end:
+            q28 -= value_end - initial_ptr
+            self.q12 -= value_end - initial_ptr
+            return val
+        return self.q38(q2)
+    return val
