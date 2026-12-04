@@ -1,0 +1,72 @@
+{
+  "version": 2,
+  "dgSpecHash": "a6r7y3plQn0=",
+  "success": false,
+  "projectFilePath": "C:\\Github\\ModelTok\\mojo-anything\\tests\\fixtures\\csharp\\tests\\Acme.Textkit.Tests\\Acme.Textkit.Tests.csproj",
+  "expectedPackageFiles": [],
+  "logs": [
+    {
+      "code": "NU1101",
+      "level": "Error",
+      "message": "Unable to find package Microsoft.NET.Test.Sdk. No packages exist with this id in source(s): C:\\Users\\bart\\.codeql\\results\\2026-11-22\\.db-Tokarzewski__rust-anything__csharp\\working\\empty",
+      "libraryId": "Microsoft.NET.Test.Sdk",
+      "targetGraphs": [
+        "net8.0"
+      ]
+    },
+    {
+      "code": "NU1101",
+      "level": "Error",
+      "message": "Unable to find package xunit. No packages exist with this id in source(s): C:\\Users\\bart\\.codeql\\results\\2026-11-22\\.db-Tokarzewski__rust-anything__csharp\\working\\empty",
+      "libraryId": "xunit",
+      "targetGraphs": [
+        "net8.0"
+      ]
+    },
+    {
+      "code": "NU1101",
+      "level": "Error",
+      "message": "Unable to find package xunit.runner.visualstudio. No packages exist with this id in source(s): C:\\Users\\bart\\.codeql\\results\\2026-11-22\\.db-Tokarzewski__rust-anything__csharp\\working\\empty",
+      "libraryId": "xunit.runner.visualstudio",
+      "targetGraphs": [
+        "net8.0"
+      ]
+    },
+    {
+      "code": "NU1101",
+      "level": "Error",
+      "message": "Unable to find package Newtonsoft.Json. No packages exist with this id in source(s): C:\\Users\\bart\\.codeql\\results\\2026-11-22\\.db-Tokarzewski__rust-anything__csharp\\working\\empty",
+      "libraryId": "Newtonsoft.Json",
+      "targetGraphs": [
+        "net8.0"
+      ]
+    },
+    {
+      "code": "NU1101",
+      "level": "Error",
+      "message": "Unable to find package Microsoft.NETCore.App.Ref. No packages exist with this id in source(s): C:\\Users\\bart\\.codeql\\results\\2026-11-22\\.db-Tokarzewski__rust-anything__csharp\\working\\empty",
+      "libraryId": "Microsoft.NETCore.App.Ref",
+      "targetGraphs": [
+        "net8.0"
+      ]
+    },
+    {
+      "code": "NU1101",
+      "level": "Error",
+      "message": "Unable to find package Microsoft.WindowsDesktop.App.Ref. No packages exist with this id in source(s): C:\\Users\\bart\\.codeql\\results\\2026-11-22\\.db-Tokarzewski__rust-anything__csharp\\working\\empty",
+      "libraryId": "Microsoft.WindowsDesktop.App.Ref",
+      "targetGraphs": [
+        "net8.0"
+      ]
+    },
+    {
+      "code": "NU1101",
+      "level": "Error",
+      "message": "Unable to find package Microsoft.AspNetCore.App.Ref. No packages exist with this id in source(s): C:\\Users\\bart\\.codeql\\results\\2026-11-22\\.db-Tokarzewski__rust-anything__csharp\\working\\empty",
+      "libraryId": "Microsoft.AspNetCore.App.Ref",
+      "targetGraphs": [
+        "net8.0"
+      ]
+    }
+  ]
+}

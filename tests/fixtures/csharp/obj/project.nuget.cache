@@ -1,0 +1,45 @@
+{
+  "version": 2,
+  "dgSpecHash": "5s0u1XC3suM=",
+  "success": false,
+  "projectFilePath": "C:\\Github\\ModelTok\\mojo-anything\\tests\\fixtures\\csharp\\Acme.Textkit.csproj",
+  "expectedPackageFiles": [],
+  "logs": [
+    {
+      "code": "NU1101",
+      "level": "Error",
+      "message": "Unable to find package Newtonsoft.Json. No packages exist with this id in source(s): C:\\Users\\bart\\.codeql\\results\\2026-11-22\\.db-Tokarzewski__rust-anything__csharp\\working\\empty",
+      "libraryId": "Newtonsoft.Json",
+      "targetGraphs": [
+        "net8.0"
+      ]
+    },
+    {
+      "code": "NU1101",
+      "level": "Error",
+      "message": "Unable to find package Microsoft.NETCore.App.Ref. No packages exist with this id in source(s): C:\\Users\\bart\\.codeql\\results\\2026-11-22\\.db-Tokarzewski__rust-anything__csharp\\working\\empty",
+      "libraryId": "Microsoft.NETCore.App.Ref",
+      "targetGraphs": [
+        "net8.0"
+      ]
+    },
+    {
+      "code": "NU1101",
+      "level": "Error",
+      "message": "Unable to find package Microsoft.WindowsDesktop.App.Ref. No packages exist with this id in source(s): C:\\Users\\bart\\.codeql\\results\\2026-11-22\\.db-Tokarzewski__rust-anything__csharp\\working\\empty",
+      "libraryId": "Microsoft.WindowsDesktop.App.Ref",
+      "targetGraphs": [
+        "net8.0"
+      ]
+    },
+    {
+      "code": "NU1101",
+      "level": "Error",
+      "message": "Unable to find package Microsoft.AspNetCore.App.Ref. No packages exist with this id in source(s): C:\\Users\\bart\\.codeql\\results\\2026-11-22\\.db-Tokarzewski__rust-anything__csharp\\working\\empty",
+      "libraryId": "Microsoft.AspNetCore.App.Ref",
+      "targetGraphs": [
+        "net8.0"
+      ]
+    }
+  ]
+}
