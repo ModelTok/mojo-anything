@@ -191,6 +191,17 @@ a `.mojoc` only loads under the compiler that wrote it. Take a Mojo dependency a
 pins the same Mojo (EmberJson's git tag `0.5.0`, built by pixi-build), and check that it builds
 under the pinned Mojo before using it.
 
+**A new build backend broke EmberJson overnight.** EmberJson 0.5.0 asks for `pixi-build-mojo
+>=0.2.6,<0.3`, and `pixi.lock` does not pin a backend. When 0.2.10 reached conda-forge
+(2026-12-03) `pixi install --locked` failed on `main`'s own lock with `unable to locate module
+'emberserde'`: EmberJson lists `emberserde` under build and run dependencies but not host, and
+0.2.10 puts only the host prefix on Mojo's import path. 0.2.9 builds it. `exclude-newer =
+"2026-12-02"` in `[workspace]` keeps the backend at 0.2.9 and leaves the lock unchanged; the repo's
+`pixi.toml` and every generated manifest that builds EmberJson carry it (`EMBERJSON_WORKSPACE`).
+Remove it once a fixed backend or EmberJson is out. A lock that pins every package can still change
+under you when a build backend floats: run `pixi install --locked` from an empty rattler cache
+after touching the pixi setup.
+
 **The forked child allocated.** The CLI front door's child built its error message and called
 `perror` after `fork`; neither allocation nor `perror` is safe between `fork` and `exec`.
 The child makes only async-signal-safe calls, with its failure message made before `fork`
