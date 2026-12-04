@@ -298,6 +298,12 @@ the Mojo port printed 5, and `java_cli_lifts_to_pure_mojo` failed on a correct p
 replay Java with a UTF-8 locale (`LANG=C.UTF-8`), and before you blame a port for a non-ASCII
 case, check the locale that recorded it.
 
+**Java replays failed on a line the JVM printed for itself.** With `JAVA_TOOL_OPTIONS` or
+`_JAVA_OPTIONS` set (a sandbox sets them for its proxy), every JVM prints `Picked up
+JAVA_TOOL_OPTIONS: ...` to stderr, so a Java case's stderr held a line its replay did not,
+and the proxy port in it changed from run to run. Record and replay Java with both variables
+unset, and when Java cases differ only in stderr, look for a `Picked up` line first.
+
 **Undefined behaviour was recorded from a different compiler.** `av_q2intfloat` overflows on
 `INT_MIN`; the Rust port matched clang -O3 on macOS, and the Mojo port's recording (gcc 13,
 `-O1`, which `record` uses) answered differently on 75 cases. A port follows the recording it
