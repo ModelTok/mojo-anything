@@ -1,0 +1,10 @@
+68 functions whose stored body replays
+{"setup": "idioms picked", "of": 68, "correct": 54, "compile": 57, "rounds": [57], "status": {"pass": 54, "not compiled": 11, "crash": 1, "fail": 2}, "gpu_s": 140}
+{"setup": "base", "of": 68, "correct": 57, "compile": 58, "rounds": [58], "status": {"pass": 57, "not compiled": 10, "fail": 1}, "gpu_s": 131}
+{"setup": "gate off", "of": 68, "correct": 54, "compile": 56, "rounds": [56], "status": {"pass": 54, "not compiled": 12, "crash": 1, "fail": 1}, "gpu_s": 127}
+{"setup": "idioms none", "of": 68, "correct": 59, "compile": 62, "rounds": [62], "status": {"pass": 59, "not compiled": 6, "crash": 1, "fail": 2}, "gpu_s": 130}
+{"setup": "ctx full", "of": 68, "correct": 57, "compile": 58, "rounds": [58], "status": {"pass": 57, "not compiled": 10, "fail": 1}, "gpu_s": 148}
+{"setup": "repair 2", "of": 68, "correct": 60, "compile": 61, "rounds": [58, 61, 61], "status": {"pass": 60, "not compiled": 7, "fail": 1}, "gpu_s": 208}
+{"setup": "repair 2, first error", "of": 68, "correct": 61, "compile": 62, "rounds": [58, 62, 62], "status": {"pass": 61, "not compiled": 6, "fail": 1}, "gpu_s": 192}
+{"setup": "repair 2, keep best", "of": 68, "correct": 61, "compile": 62, "rounds": [58, 61, 62], "status": {"pass": 61, "not compiled": 6, "fail": 1}, "gpu_s": 206}
+{"setup": "repair 4, first error", "of": 68, "correct": 60, "compile": 61, "rounds": [58, 61, 61, 61, 61], "status": {"pass": 60, "not compiled": 7, "fail": 1}, "gpu_s": 255}

@@ -1,0 +1,4 @@
+129 held-out functions with recorded cases
+   7 of 129 calls failed ['F4230', 'F4697', 'F4710', 'F4716', 'F4719', 'F4727', 'F6040']
+{"model": "base", "setup": "base", "correct": 12, "compile": 14, "of": 129, "gpu_s": 1503}
+   10 of 115 calls failed ['F4230', 'F4693', 'F4697', 'F4710', 'F4714', 'F4716', 'F4719', 'F4724', 'F4727', 'F6040']

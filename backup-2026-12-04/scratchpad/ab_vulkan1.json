@@ -1,0 +1,189 @@
+{
+ "kind": "openai",
+ "model": "ft",
+ "n": 30,
+ "conc": 4,
+ "wall": 80.1,
+ "calls": [
+  {
+   "id": "F1028",
+   "s": 9.92,
+   "out": 70,
+   "text": "<|channel>thought\n<channel|>def getSpecificHeatTemperatureLimits(mut self, mut p_state: EnergyPlusData, mut p_MinTempLimit: Float64, mut p_MaxTempLimit: Float64) raises:\n    p_MinTempLimit = self.CpLowTempValue\n    p_MaxTempLimit = self.CpHighTempValue"
+  },
+  {
+   "id": "F1045",
+   "s": 27.94,
+   "out": 350,
+   "text": "<|channel>thought\n<channel|>def setupOutputVars(mut self, mut p_state: EnergyPlusData) raises:\n    SetupOutputVariable(p_state, \"Cooling Tower Inlet Temperature\", Constant__Units.C, self.InletWaterTemp, OutputProcessor__TimeStepType.System, OutputProcessor__StoreType.Average, self.Name)\n    SetupOutputVariable(p_state, \"Cooling Tower Outlet Temperature\", Constant__Units.C, self.OutletWaterTemp, OutputProcessor__TimeStepType.System, OutputProcessor__StoreType.Average, self.Name)\n    SetupOutputVariable(p_state, \"Cooling Tower Mass Flow Rate\", Constant__Units.kg_s, self.WaterMassFlowRate, OutputProcessor__TimeStepType.System, OutputProcessor__StoreType.Average, self.Name)\n    SetupOutputVariable(p_state, \"Cooling Tower Heat Transfer Rate\", Constant__Units.W, self.Qactual, OutputProcessor__TimeStepType.System, OutputProcessor__StoreType.Average, self.Name)\n    SetupOutputVariable(p_state, \"Cooling Tower Fan Electricity Rate\", Constant__Units.W, self.FanPower, OutputProcessor__TimeStepType.System, OutputProcessor__StoreType.Average, self.Name)\n    SetupOutputVariable(p_state, \"Cooling Tower Fan Electricity Energy\", Constant__Units.J, self.FanEnergy, OutputProcessor__TimeStepType.System, OutputProcessor__StoreType.Sum, self.Name, Constant__eResource.Electricity, OutputProcessor__Group.Plant, OutputProcessor__EndUseCat.HeatRejection)"
+  },
+  {
+   "id": "F1108",
+   "s": 8.9,
+   "out": 59,
+   "text": "<|channel>thought\n<channel|>def clear_state(mut self) raises:\n    self.NumFuelCellGenerators = Int32(0)\n    self.getFuelCellInputFlag = True\n    self.MyEnvrnFlag = True\n    self.FuelCell.deallocate()"
+  },
+  {
+   "id": "F1109",
+   "s": 6.28,
+   "out": 25,
+   "text": "<|channel>thought\n<channel|>def init_constant_state(mut self, mut p_state: EnergyPlusData) raises:\n    pass"
+  },
+  {
+   "id": "F1123",
+   "s": 1.85,
+   "out": 25,
+   "text": "<|channel>thought\n<channel|>def init_constant_state(mut self, mut p_state: EnergyPlusData) raises:\n    pass"
+  },
+  {
+   "id": "F1134",
+   "s": 3.07,
+   "out": 33,
+   "text": "<|channel>thought\n<channel|>@staticmethod\ndef isEven(var p_val: Int32) raises -> Bool:\n    return p_val % 2 == 0"
+  },
+  {
+   "id": "F1252",
+   "s": 4.31,
+   "out": 59,
+   "text": "<|channel>thought\n<channel|>def clear_state(mut self) raises:\n    self.CheckEquipName.clear()\n    self.NumCB = 0\n    self.CoolBeam.clear()\n    self.GetInputFlag = True\n    self.ZoneEquipmentListChecked = False"
+  },
+  {
+   "id": "F1258",
+   "s": 15.97,
+   "out": 244,
+   "text": "<|channel>thought\n<channel|>def clear_state(mut self) raises:\n    self.GetInputFlag = True\n    self.NumDXHeatPumpSystems = 0\n    self.CheckEquipName.deallocate()\n    self.DXHeatPumpSystem.deallocate()\n    self.QZnReq = 0.001\n    self.QLatReq = 0.0\n    self.OnOffAirFlowRatio = 1.0\n    self.ErrorsFound = False\n    self.TotalArgs = 0\n    self.MySetPointCheckFlag = True\n    self.SpeedNum = 1\n    self.QZnReq = 0.001\n    self.QLatReq = 0.0\n    self.OnOffAirFlowRatio = 1.0\n    self.SpeedRatio = 0.0\n    self.SpeedNumber = 1\n    self.QZoneReq = 0.001\n    self.QLatentReq = 0.0\n    self.AirFlowOnOffRatio = 1.0\n    self.SpeedPartLoadRatio = 1.0"
+  },
+  {
+   "id": "F1267",
+   "s": 7.63,
+   "out": 133,
+   "text": "<|channel>thought\n<channel|>def clear_state(mut self) raises:\n    self.TotalNumHXAssistedCoils = Int32(0)\n    self.HXAssistedCoilOutletTemp.clear()\n    self.HXAssistedCoilOutletHumRat.clear()\n    self.GetCoilsInputFlag = True\n    self.CheckEquipName.clear()\n    self.HXAssistedCoil.clear()\n    self.UniqueHXAssistedCoilNames.clear()\n    self.ErrCount = Int32(0)\n    self.ErrCount2 = Int32(0)"
+  },
+  {
+   "id": "F1281",
+   "s": 1.6,
+   "out": 23,
+   "text": "<|channel>thought\n<channel|>def init_state(mut self, mut p_state: EnergyPlusData) raises:\n    pass"
+  },
+  {
+   "id": "F1350",
+   "s": 2.78,
+   "out": 55,
+   "text": "<|channel>thought\n<channel|>def UpdateMoistureBalance(mut self) raises:\n    self.TOld = self.T.copy()\n    self.RhovOld = self.Rhov.copy()\n    self.TDOld = self.TDreport.copy()"
+  },
+  {
+   "id": "F1356",
+   "s": 3.4,
+   "out": 50,
+   "text": "<|channel>thought\n<channel|>def clear_state(mut self) raises:\n    self.OneTimeFlag = True\n    self.qvpErrCount = Int32(0)\n    self.qvpErrReport = Int32(0)"
+  },
+  {
+   "id": "F1362",
+   "s": 1.11,
+   "out": 14,
+   "text": "<|channel>thought\n<channel|>def clear_state(mut self) raises:\n    pass"
+  },
+  {
+   "id": "F1364",
+   "s": 1.9,
+   "out": 23,
+   "text": "<|channel>thought\n<channel|>def init_state(mut self, mut p_state: EnergyPlusData) raises:\n    pass"
+  },
+  {
+   "id": "F1388",
+   "s": 2.52,
+   "out": 25,
+   "text": "<|channel>thought\n<channel|>def init_constant_state(mut self, mut p_state: EnergyPlusData) raises:\n    pass"
+  },
+  {
+   "id": "F1400",
+   "s": 28.96,
+   "out": 520,
+   "text": "<|channel>thought\n<channel|>def update(mut self, p_state: EnergyPlusData) raises:\n    if not self.MustRun:\n        p_state.dataLoopNodes.value()[].Node[self.SourceSideOutletNodeNum].Temp = p_state.dataLoopNodes.value()[].Node[self.SourceSideInletNodeNum].Temp\n        p_state.dataLoopNodes.value()[].Node[self.LoadSideOutletNodeNum].Temp = p_state.dataLoopNodes.value()[].Node[self.LoadSideInletNodeNum].Temp\n        self.Power = 0.0\n        self.Energy = 0.0\n        self.QSource = 0.0\n        self.QLoad = 0.0\n        self.QSourceEnergy = 0.0\n        self.QLoadEnergy = 0.0\n        self.SourceSideWaterInletTemp = p_state.dataLoopNodes.value()[].Node[self.SourceSideInletNodeNum].Temp\n        self.SourceSideWaterOutletTemp = p_state.dataLoopNodes.value()[].Node[self.SourceSideOutletNodeNum].Temp\n        self.LoadSideWaterInletTemp = p_state.dataLoopNodes.value()[].Node[self.LoadSideInletNodeNum].Temp\n        self.LoadSideWaterOutletTemp = p_state.dataLoopNodes.value()[].Node[self.LoadSideOutletNodeNum].Temp\n    else:\n        p_state.dataLoopNodes.value()[].Node[self.LoadSideOutletNodeNum].Temp = self.LoadSideWaterOutletTemp\n        p_state.dataLoopNodes.value()[].Node[self.SourceSideOutletNodeNum].Temp = self.SourceSideWaterOutletTemp\n        var ReportingConstant = p_state.dataHVACGlobal.value()[].TimeStepSysSec\n        self.Energy = self.Power * ReportingConstant\n        self.QSourceEnergy = self.QSource * ReportingConstant\n        self.QLoadEnergy = self.QLoad * ReportingConstant\n        self.SourceSideWaterInletTemp = p_state.dataLoopNodes.value()[].Node[self.SourceSideInletNodeNum].Temp\n        self.LoadSideWaterInletTemp = p_state.dataLoopNodes.value()[].Node[self.LoadSideInletNodeNum].Temp"
+  },
+  {
+   "id": "F1412",
+   "s": 24.09,
+   "out": 452,
+   "text": "<|channel>thought\n<channel|>def update(mut self, p_state: EnergyPlusData) raises:\n    if not self.MustRun:\n        p_state.dataLoopNodes.value()[].Node[self.SourceSideOutletNodeNum].Temp = p_state.dataLoopNodes.value()[].Node[self.SourceSideInletNodeNum].Temp\n        p_state.dataLoopNodes.value()[].Node[self.LoadSideOutletNodeNum].Temp = p_state.dataLoopNodes.value()[].Node[self.LoadSideInletNodeNum].Temp\n        self.Power = 0.0\n        self.Energy = 0.0\n        self.QSource = 0.0\n        self.QLoad = 0.0\n        self.QSourceEnergy = 0.0\n        self.QLoadEnergy = 0.0\n        self.SourceSideWaterInletTemp = p_state.dataLoopNodes.value()[].Node[self.SourceSideInletNodeNum].Temp\n        self.SourceSideWaterOutletTemp = p_state.dataLoopNodes.value()[].Node[self.SourceSideOutletNodeNum].Temp\n        self.LoadSideWaterInletTemp = p_state.dataLoopNodes.value()[].Node[self.LoadSideInletNodeNum].Temp\n        self.LoadSideWaterOutletTemp = p_state.dataLoopNodes.value()[].Node[self.LoadSideOutletNodeNum].Temp\n    else:\n        p_state.dataLoopNodes.value()[].Node[self.LoadSideOutletNodeNum].Temp = self.LoadSideWaterOutletTemp\n        p_state.dataLoopNodes.value()[].Node[self.SourceSideOutletNodeNum].Temp = self.SourceSideWaterOutletTemp\n        var ReportingConstant = p_state.dataHVACGlobal.value()[].TimeStepSysSec\n        self.Energy = self.Power * ReportingConstant\n        self.QSourceEnergy = self.QSource * ReportingConstant\n        self.QLoadEnergy = self.QLoad * ReportingConstant"
+  },
+  {
+   "id": "F1485",
+   "s": 15.69,
+   "out": 304,
+   "text": "<|channel>thought\n<channel|>def UpdateReportWaterSystem(mut self, mut p_state: EnergyPlusData) raises:\n    var TimeStepSysSec: Float64 = p_state.dataHVACGlobal.value().TimeStepSysSec\n    var AvailTankVdot: Float64\n    var StarvedVdot: Float64\n    if self.SuppliedByWaterSystem:\n        p_state.dataWaterData.value().WaterStorage[self.WaterTankID].VdotRequestDemand[self.WaterTankDemandARRID] = self.WaterConsRate\n        AvailTankVdot = p_state.dataWaterData.value().WaterStorage[self.WaterTankID].VdotAvailDemand[self.WaterTankDemandARRID]\n        StarvedVdot = 0.0\n        self.TankSupplyVdot = self.WaterConsRate\n        if (AvailTankVdot < self.WaterConsRate) and (not p_state.dataGlobal.value().BeginTimeStepFlag):\n            StarvedVdot = self.WaterConsRate - AvailTankVdot\n            self.TankSupplyVdot = AvailTankVdot\n        self.TankSupplyVol = self.TankSupplyVdot * TimeStepSysSec\n        self.StarvedSupplyVdot = StarvedVdot\n        self.StarvedSupplyVol = StarvedVdot * TimeStepSysSec"
+  },
+  {
+   "id": "F1493",
+   "s": 3.56,
+   "out": 68,
+   "text": "<|channel>thought\n<channel|>def InitializeOutdoorAirRelativeHumidityConstraints(mut self, var p_min_: Float64, var p_max_: Float64) raises:\n    self.Minimum_Outdoor_Air_Relative_Humidity = p_min_\n    self.Maximum_Outdoor_Air_Relative_Humidity = p_max_"
+  },
+  {
+   "id": "F1494",
+   "s": 5.21,
+   "out": 115,
+   "text": "<|channel>thought\n<channel|>def InitializeReturnAirTemperatureConstraints(mut self, var p_min_: Float64, var p_max_: Float64, var p_minBlank: Bool, var p_maxBlank: Bool) raises:\n    self.Minimum_Return_Air_Temperature = p_min_\n    self.Maximum_Return_Air_Temperature = p_max_\n    self.Minimum_Return_Air_Temperature_Blank = p_minBlank\n    self.Maximum_Return_Air_Temperature_Blank = p_maxBlank"
+  },
+  {
+   "id": "F1499",
+   "s": 2.23,
+   "out": 43,
+   "text": "<|channel>thought\n<channel|>def ValidPointer(mut self, var p_curve_pointer: Int32) raises -> Bool:\n    if p_curve_pointer >= 0:\n        return True\n    return False"
+  },
+  {
+   "id": "F1515",
+   "s": 33.64,
+   "out": 605,
+   "text": "<|channel>thought\n<channel|>def CalculatePartRuntimeFraction(mut self, p_t_MinOA_Msa: Float64, p_Mvent: Float64, p_RequestedCoolingLoad: Float64, p_RequestedHeatingLoad: Float64, p_SensibleRoomORZone: Float64, p_RequestedDehumidificationLoad: Float64, p_RequestedMoistureLoad: Float64, p_LatentRoomORZone: Float64) raises -> Float64:\n    var PLHumidRatio: Float64 = 0.0\n    var PLDehumidRatio: Float64 = 0.0\n    var PLVentRatio: Float64 = 0.0\n    var PLSensibleCoolingRatio: Float64 = 0.0\n    var PLSensibleHeatingRatio: Float64 = 0.0\n    var PartRuntimeFraction: Float64 = 0.0\n    if self.VentilationRequested and p_Mvent > 0.0:\n        PLVentRatio = p_t_MinOA_Msa / p_Mvent\n    PartRuntimeFraction = PLVentRatio\n    if self.CoolingRequested and p_SensibleRoomORZone > 0.0:\n        PLSensibleCoolingRatio = libm_abs(p_RequestedCoolingLoad) / libm_abs(p_SensibleRoomORZone)\n    if PLSensibleCoolingRatio > PartRuntimeFraction:\n        PartRuntimeFraction = PLSensibleCoolingRatio\n    if self.HeatingRequested and p_SensibleRoomORZone < 0.0:\n        PLSensibleHeatingRatio = libm_abs(p_RequestedHeatingLoad) / libm_abs(p_SensibleRoomORZone)\n    if PLSensibleHeatingRatio > PartRuntimeFraction:\n        PartRuntimeFraction = PLSensibleHeatingRatio\n    if p_RequestedDehumidificationLoad > 0.0:\n        PLDehumidRatio = libm_abs(p_RequestedDehumidificationLoad) / libm_abs(p_LatentRoomORZone)\n    if PLDehumidRatio > PartRuntimeFraction:\n        PartRuntimeFraction = PLDehumidRatio\n    if p_RequestedMoistureLoad > 0.0:\n        PLHumidRatio = libm_abs(p_RequestedMoistureLoad) / libm_abs(p_LatentRoomORZone)\n    if PLHumidRatio > PartRuntimeFraction:\n        PartRuntimeFraction = PLHumidRatio\n    if PartRuntimeFraction < 0.0:\n        PartRuntimeFraction = 0.0\n    if PartRuntimeFraction > 1.0:\n        PartRuntimeFraction = 1.0\n    return PartRuntimeFraction"
+  },
+  {
+   "id": "F1517",
+   "s": 2.72,
+   "out": 49,
+   "text": "<|channel>thought\n<channel|>def CurrentPrimaryMode(mut self) raises -> Int32:\n    if not self.CurrentOperatingSettings.empty():\n        return Int32(self.CurrentOperatingSettings[0].Mode)\n    return -1"
+  },
+  {
+   "id": "F1541",
+   "s": 2.26,
+   "out": 43,
+   "text": "<|channel>thought\n<channel|>def clear_state(mut self) raises:\n    self.getICEInput = True\n    self.NumICEngineGenerators = 0\n    self.ICEngineGenerator.deallocate()"
+  },
+  {
+   "id": "F1573",
+   "s": 8.27,
+   "out": 137,
+   "text": "<|channel>thought\n<channel|>def CalcQiceChargeMaxByChiller(mut self, mut p_state: EnergyPlusData, mut p_QiceMaxByChiler: Float64) raises:\n    var TchillerOut: Float64 = p_state.dataLoopNodes.value()[].Node[Int(self.PltInletNodeNum)].Temp\n    p_QiceMaxByChiler = self.UAIceCh * (273.15 - TchillerOut)\n    if p_QiceMaxByChiler <= 0.0:\n        p_QiceMaxByChiler = 0.0"
+  },
+  {
+   "id": "F1578",
+   "s": 1.73,
+   "out": 25,
+   "text": "<|channel>thought\n<channel|>def init_constant_state(mut self, mut p_state: EnergyPlusData) raises:\n    pass"
+  },
+  {
+   "id": "F1661",
+   "s": 8.69,
+   "out": 148,
+   "text": "<|channel>thought\n<channel|>def calculateCurrentDailyAverageODB(mut self, mut p_state: EnergyPlusData) raises -> Float64:\n    var sum: Float64 = 0.0\n    var timeSteps: Int32 = p_state.dataGlobal.value().TimeStepsInHour\n    for hourNumber in range(1, 25):\n        for timeStepNumber in range(1, timeSteps + 1):\n            sum += p_state.dataWeather.value().wvarsHrTsToday[timeStepNumber - 1, hourNumber - 1].OutDryBulbTemp\n    return sum / (24.0 * Float64(timeSteps))"
+  },
+  {
+   "id": "F1722",
+   "s": 10.76,
+   "out": 186,
+   "text": "<|channel>thought\n<channel|>def CalcUpdateHeatRecovery(self, mut p_state: EnergyPlusData) raises:\n    PlantUtilities__SafeCopyPlantNode(p_state, Int32(self.PlantInletNodeID), Int32(self.PlantOutletNodeID), Int32(0), None)\n    p_state.dataLoopNodes.value()[].Node[Int32(self.PlantOutletNodeID)].Temp = self.A42Model.TcwOut\n    var Cp = self.CWPlantLoc.loop.glycol.getSpecificHeat(p_state, self.A42Model.TcwIn, \"CalcUpdateHeatRecovery\")\n    p_state.dataLoopNodes.value()[].Node[Int32(self.PlantOutletNodeID)].Enthalpy = self.A42Model.TcwOut * Cp"
+  },
+  {
+   "id": "F1747",
+   "s": 25.22,
+   "out": 639,
+   "text": "<|channel>thought\n<channel|>def UpdateOAMixer(mut self, p_state: EnergyPlusData) raises:\n    var mixNode = Int32(self.MixNode)\n    var relNode = Int32(self.RelNode)\n    var retNode = Int32(self.RetNode)\n    var nodeMix = p_state.dataLoopNodes.value()[].Node[mixNode]\n    var nodeRel = p_state.dataLoopNodes.value()[].Node[relNode]\n    var nodeRet = p_state.dataLoopNodes.value()[].Node[retNode]\n    nodeMix.MassFlowRate = self.MixMassFlowRate\n    nodeMix.Temp = self.MixTemp\n    nodeMix.HumRat = self.MixHumRat\n    nodeMix.Enthalpy = self.MixEnthalpy\n    nodeMix.Press = self.MixPressure\n    nodeMix.MassFlowRateMaxAvail = self.MixMassFlowRate\n    nodeMix.MassFlowRateMinAvail = min(nodeMix.MassFlowRateMinAvail, nodeMix.MassFlowRateMaxAvail)\n    nodeRel.MassFlowRate = self.RelMassFlowRate\n    nodeRel.Temp = self.RelTemp\n    nodeRel.HumRat = self.RelHumRat\n    nodeRel.Enthalpy = self.RelEnthalpy\n    nodeRel.Press = self.RelPressure\n    nodeRel.MassFlowRateMaxAvail = self.RelMassFlowRate\n    nodeRel.MassFlowRateMinAvail = min(nodeRel.MassFlowRateMinAvail, nodeRel.MassFlowRateMaxAvail)\n    if p_state.dataContaminantBalance.value().Contaminant.CO2Simulation:\n        nodeRel.CO2 = nodeRet.CO2\n        if self.MixMassFlowRate <= 0.000001:\n            nodeMix.CO2 = nodeRet.CO2\n        else:\n            nodeMix.CO2 = ((nodeRet.MassFlowRate - nodeRel.MassFlowRate) * nodeRet.CO2 + p_state.dataContaminantBalance.value().OutdoorCO2 * self.OAMassFlowRate) / self.MixMassFlowRate\n    if p_state.dataContaminantBalance.value().Contaminant.GenericContamSimulation:\n        nodeRel.GenContam = nodeRet.GenContam\n        if self.MixMassFlowRate <= 0.000001:\n            nodeMix.GenContam = nodeRet.GenContam\n        else:\n            nodeMix.GenContam = ((nodeRet.MassFlowRate - nodeRel.MassFlowRate) * nodeRet.GenContam + p_state.dataContaminantBalance.value().OutdoorGC * self.OAMassFlowRate) / self.MixMassFlowRate"
+  },
+  {
+   "id": "F1760",
+   "s": 1.57,
+   "out": 24,
+   "text": "<|channel>thought\n<channel|>def clear_state(mut self) raises:\n    self.__assign__(MoistureBalanceEMPDData())"
+  }
+ ]
+}

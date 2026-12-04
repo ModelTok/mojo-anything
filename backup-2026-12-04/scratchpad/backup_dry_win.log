@@ -1,0 +1,134 @@
+== C:/Github\ARKIN\Suzuki-Pulawska
+  remote origin https://Tokarzewski@github.com/ArkinPL/Suzuki-Pulawska.git
+== C:/Github\ARKIN\standardy
+  remote origin https://github.com/ArkinPL/standardy.git
+== C:/Github\ARKIN\wikipedia
+  remote origin https://github.com/ArkinPL/wikipedia.git
+  snapshot C:/Github/ARKIN/wikipedia: 6 files, 0 kept out
+  would push ed976d4f9d27 -> backup/20261204/wip/main
+== C:/Github\ModelTok\EnergyPlusMojo
+  remote origin https://github.com/ModelTok/EnergyPlusMojo.git
+  would push 5788f2146a53 -> backup/20261204/stash-0-dev
+  would push 124eeb23df25 -> backup/20261204/stash-1-dev
+  would push d9bec7433262 -> backup/20261204/stash-2-dev
+  would push 911497b77d7e -> backup/20261204/stash-3-dev
+  would push 7c7680ec7718 -> backup/20261204/stash-4-dev
+  would push 8c2e7dbfa936 -> backup/20261204/stash-5-dev
+  would push f6329aa0e75a -> backup/20261204/stash-6-dev
+== C:/Github\ModelTok\IS-Tokarzewski-2
+  remote origin https://github.com/ModelTok/IS-Tokarzewski-2.git
+== C:/Github\ModelTok\NormLoop
+  remote origin https://github.com/ModelTok/NormLoop.git
+== C:/Github\ModelTok\ThermX
+  remote origin https://github.com/ModelTok/ThermX.git
+  snapshot C:/Github/ModelTok/ThermX: 36 files, 0 kept out
+  would push ea0bb787fbb4 -> backup/20261204/wip/wip/backup-2026-12-04-tauri-2.12-untracked
+== C:/Github\ModelTok\autocraft
+  remote origin https://github.com/ModelTok/autocraft.git
+  would push app-checks-p -> backup/20261204/app-checks-permission
+  would push fix-stage-sm -> backup/20261204/fix-stage-small-changes
+  would push local-app-ma -> backup/20261204/local-app-manifest
+  would push repo-level-i -> backup/20261204/repo-level-inbox-row
+  would push repo-level-q -> backup/20261204/repo-level-question-answers
+  would push repo-level-q -> backup/20261204/repo-level-question-page
+  would push team-items-s -> backup/20261204/team-items-skip-scope
+== C:/Github\ModelTok\desktop-plus-private
+  remote origin https://Tokarzewski@github.com/ModelTok/desktop-plus-private.git
+== C:/Github\ModelTok\dev-setup
+  remote origin https://github.com/ModelTok/dev-setup.git
+  would push f2cbc040e6cf -> backup/20261204/stash-0-main
+  snapshot C:/Users/bart/AppData/Local/Temp/claude/785ab9ee8b91d657/66b738d5-c3e0-4b94-a6a3-01b68f562924/scratchpad/rv: 0 files, 0 kept out
+  would push 8bb8cacb81c9 -> backup/20261204/wip/detached-rv
+== C:/Github\ModelTok\digital_standards
+  remote origin https://github.com/ModelTok/digital_standards.git
+== C:/Github\ModelTok\kalkulator
+  remote origin https://Tokarzewski@github.com/ModelTok/kalkulator.git
+== C:/Github\ModelTok\kuznia
+  remote origin https://github.com/ModelTok/kuznia.git
+== C:/Github\ModelTok\modeltok
+  remote origin https://github.com/Tokarzewski/modeltok.git
+== C:/Github\ModelTok\mojo-anything
+  remote modeltok https://github.com/ModelTok/mojo-anything.git
+  snapshot C:/Github/ModelTok/mojo-anything: 25 files, 0 kept out
+  would push 5f3a31c2a5cc -> backup/20261204/wip/wip/backup-2026-12-04-main
+== C:/Github\ModelTok\org
+  remote origin https://github.com/ModelTok/org.git
+== C:/Github\ModelTok\topokernel
+  remote origin https://github.com/Tokarzewski/topokernel.git
+== C:/Github\ModelTok\topologicpy
+  remote origin https://github.com/Tokarzewski/topologicpy.git
+  would push backup/pre-r -> backup/20261204/backup/pre-reset-2026-11-09
+  would push mojo-cutover -> backup/20261204/mojo-cutover
+  would push wip/backup-2 -> backup/20261204/wip/backup-2026-12-04-mojo-cutover
+  snapshot C:/Github/ModelTok/topologicpy: 3 files, 0 kept out
+  would push 46fc09850b90 -> backup/20261204/wip/wip/backup-2026-12-04-mojo-cutover
+== C:/Github\ModelTok\transpilers
+  remote origin https://github.com/ModelTok/transpilers.git
+== C:/Github\ModelTok\wenta
+  remote origin https://github.com/ModelTok/wenta.git
+== C:/Github\POKA\poka
+  remote origin https://github.com/ModelTok/poka.git
+  would push backup/maste -> backup/20261204/backup/master-before-reset-2026-10-23
+  would push housework/bu -> backup/20261204/housework/business-no-gitea
+  would push housework/ci -> backup/20261204/housework/ci-wasm-cache-url
+  would push housework/co -> backup/20261204/housework/conflict-free-hot-files
+  would push housework/de -> backup/20261204/housework/deny-chrono-unmaintained
+  would push housework/de -> backup/20261204/housework/deps-desktop
+  would push housework/de -> backup/20261204/housework/deps-latest
+  would push housework/de -> backup/20261204/housework/deps-majors
+  would push housework/de -> backup/20261204/housework/deps-npm
+  would push housework/de -> backup/20261204/housework/deps-quick-xml
+  would push housework/fo -> backup/20261204/housework/formats-json-lf
+  would push housework/is -> backup/20261204/housework/isobmff-midi-sweep
+  would push housework/re -> backup/20261204/housework/regen-2026-12-02
+  would push housework/re -> backup/20261204/housework/regen-2026-12-03
+  would push housework/re -> backup/20261204/housework/remove-dead-root-folders
+  would push housework/sc -> backup/20261204/housework/scripts-cleanup
+  would push perf/playwri -> backup/20261204/perf/playwright-scope
+  would push perf/sweep-t -> backup/20261204/perf/sweep-timings
+  would push refactor/133 -> backup/20261204/refactor/1335-dynamo-presenter
+  would push refactor/133 -> backup/20261204/refactor/1335-gomod-presenter
+  would push refactor/133 -> backup/20261204/refactor/1335-pts-presenter
+  would push refactor/133 -> backup/20261204/refactor/1335-vrml-presenter
+  would push refactor/cfb -> backup/20261204/refactor/cfb-jumplist-mst
+  would push refactor/par -> backup/20261204/refactor/parser-edges-pcap
+  would push refactor/par -> backup/20261204/refactor/parsers-into-layers
+  would push refactor/rem -> backup/20261204/refactor/remove-memory-cap
+  would push refactor/sql -> backup/20261204/refactor/sqlite-presenter
+  would push unit/poka-dw -> backup/20261204/unit/poka-dwg-reader
+  would push wip/backup-2 -> backup/20261204/wip/backup-2026-12-04-stab-1507-fix
+  would push wip/marathon -> backup/20261204/wip/marathon1
+  would push wip/pi-timin -> backup/20261204/wip/pi-timing-inventory
+  would push wip/rescued- -> backup/20261204/wip/rescued-docs-remove-twice-refactorer-only-2026-11-17
+  would push wip/rescued- -> backup/20261204/wip/rescued-e2e-agentic-tests-2026-11-13
+  would push wip/rescued- -> backup/20261204/wip/rescued-fix-857-fmu-bochs-bounded-reads-2026-11-24
+  would push wip/rescued- -> backup/20261204/wip/rescued-fix-865-parser-unit-tests-10-2026-11-23
+  would push wip/rescued- -> backup/20261204/wip/rescued-housework-post-release-followups-2026-11-17
+  would push wip/rescued- -> backup/20261204/wip/rescued-refactor-unpark-parsers-viewers-2026-11-14
+  snapshot C:/Github/POKA/poka: 12 files, 0 kept out
+  would push 371a467b796b -> backup/20261204/wip/main
+  snapshot C:/Github/POKA/wt/poka-interfaces/fix-1417-image-move-parity: 1 files, 0 kept out
+  would push f4ac1359bd17 -> backup/20261204/wip/fix/1417-image-move-parity
+  snapshot C:/Github/POKA/wt/poka-interfaces/refactor-1335-dynamo-presenter: 1 files, 0 kept out
+  would push b10f23acb4f2 -> backup/20261204/wip/refactor/1335-dynamo-presenter
+== C:/Github\POKA\poka-samples
+  remote origin https://github.com/ModelTok/poka-samples.git
+== C:/Github\Tokarzewski\EnergyPlus
+  remote origin https://github.com/Tokarzewski/EnergyPlus.git
+== C:/Github\Tokarzewski\EngHarness
+  remote origin https://github.com/ModelTok/EngHarness.git
+== C:/Github\Tokarzewski\fast-anything
+  remote origin https://github.com/Tokarzewski/fast-anything.git
+== C:/Github\Tokarzewski\obsidian
+  remote origin https://github.com/Tokarzewski/obsidian.git
+== C:/Github\Tokarzewski\rust-anything
+  remote origin https://github.com/Tokarzewski/rust-anything.git
+== C:/Github\Tokarzewski\skills_and_artifacts
+  remote origin https://github.com/Tokarzewski/skills_and_artifacts.git
+
+no origin:
+['C:/Github\\DesignBuilder\\db-eplusout-reader (origin=https://github.com/DesignBuilderSoftware/db-eplusout-reader.git)', 'C:/Github\\DesignBuilder\\db-knowledge (origin=https://github.com/DesignBuilderSoftware/db-knowledge.git)', 'C:/Github\\DesignBuilder\\db-testing (origin=https://github.com/DesignBuilderSoftware/db-testing.git)', 'C:/Github\\DesignBuilder\\db-vm (origin=https://github.com/DesignBuilderSoftware/db-vm.git)', 'C:/Github\\ModelTok\\Jeveration (origin=https://github.com/Carol-lyh/Jeveration)', 'C:/Github\\POKA\\.registry\\index (no remote)']
+
+kept out:
+
+errors:
