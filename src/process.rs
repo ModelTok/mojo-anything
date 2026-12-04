@@ -33,8 +33,17 @@ pub fn limit(default: Duration) -> Duration {
     std::env::var("MOJO_ANYTHING_COMMAND_TIMEOUT")
         .ok()
         .and_then(|v| v.parse::<f64>().ok())
-        .filter(|s| s.is_finite() && *s > 0.0)
-        .map_or(default, Duration::from_secs_f64)
+        .and_then(seconds)
+        .unwrap_or(default)
+}
+
+/// A duration of `v` seconds; `None` when it cannot be one: not finite, not positive, or too
+/// large for `Duration` (`Duration::from_secs_f64(1e300)` panics).
+pub fn seconds(v: f64) -> Option<Duration> {
+    if !v.is_finite() || v <= 0.0 {
+        return None;
+    }
+    Duration::try_from_secs_f64(v).ok()
 }
 
 pub const TESTS: Duration = Duration::from_secs(30 * 60);
@@ -140,6 +149,18 @@ fn shown(cmd: &Command) -> String {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn a_timeout_too_large_for_a_duration_is_ignored_not_a_panic() {
+        // `Duration::from_secs_f64(1e300)` panics; such a value is ignored like a bad one.
+        assert_eq!(seconds(1e300), None);
+        assert_eq!(seconds(1e20), None);
+        assert_eq!(seconds(f64::INFINITY), None);
+        assert_eq!(seconds(f64::NAN), None);
+        assert_eq!(seconds(-1.0), None);
+        assert_eq!(seconds(0.0), None);
+        assert_eq!(seconds(2.5), Some(Duration::from_millis(2500)));
+    }
 
     #[cfg(unix)]
     #[test]

@@ -1687,6 +1687,10 @@ fn lift_strips_bridge_bindings_in_every_language() {
         ("java", "src/main/java/com/example/text/", "java"),
     ];
     for (fixture, unit, lang) in units {
+        // `bridge` refuses a Java unit below Java 22; the other languages still run.
+        if lang == "java" && !common::have_java() {
+            continue;
+        }
         let dir = base.join(lang);
         mojo_anything::bridge::bridge(&mojo_anything::bridge::Options {
             root: &fixtures.join(fixture),

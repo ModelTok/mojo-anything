@@ -191,6 +191,17 @@ a `.mojoc` only loads under the compiler that wrote it. Take a Mojo dependency a
 pins the same Mojo (EmberJson's git tag `0.5.0`, built by pixi-build), and check that it builds
 under the pinned Mojo before using it.
 
+**A new build backend broke EmberJson overnight.** EmberJson 0.5.0 asks for `pixi-build-mojo
+>=0.2.6,<0.3`, and `pixi.lock` does not pin a backend. When 0.2.10 reached conda-forge
+(2026-12-03) `pixi install --locked` failed on `main`'s own lock with `unable to locate module
+'emberserde'`: EmberJson lists `emberserde` under build and run dependencies but not host, and
+0.2.10 puts only the host prefix on Mojo's import path. 0.2.9 builds it. `exclude-newer =
+"2026-12-02"` in `[workspace]` keeps the backend at 0.2.9 and leaves the lock unchanged; the repo's
+`pixi.toml` and every generated manifest that builds EmberJson carry it (`EMBERJSON_WORKSPACE`).
+Remove it once a fixed backend or EmberJson is out. A lock that pins every package can still change
+under you when a build backend floats: run `pixi install --locked` from an empty rattler cache
+after touching the pixi setup.
+
 **The forked child allocated.** The CLI front door's child built its error message and called
 `perror` after `fork`; neither allocation nor `perror` is safe between `fork` and `exec`.
 The child makes only async-signal-safe calls, with its failure message made before `fork`
@@ -215,6 +226,14 @@ reported a failed build as `build_failed` only for `cargo build`. When a file or
 renamed for Mojo, search the code for the old name, not only the generators.
 
 ## Recording
+
+**A recording held a secret from the environment.** A recorded function that returns an
+environment variable (`os.environ.get("API_TOKEN")`) put its value into `cases.jsonl`, the file
+the workflow says to commit. `record` now fails and removes the file, and `fuzz --keep` appends
+nothing, when the cases hold the value of a variable whose name says secret (token, password,
+secret, credential, API key, private key; 8 characters or more), decoded from JSON so any
+driver's escaping is seen; record with `env -u NAME`, or change the inputs. Name the variable in
+the error, never its value.
 
 **A copied Mojo unit would not build.** `cp -r` of a unit took its `.pixi/` environment along,
 whose paths name the original folder, and `mojo build` in the copy failed. Copy a unit without
@@ -273,6 +292,27 @@ recording against the number of input lines.
 to stdout, so the replay's stdout differed. Java test apps run with `-XX:-UsePerfData`; an app
 recorded on a busy machine needs it too.
 
+**A Java original counted `héllo` as six characters.** In a container with no `LANG` or
+`LC_ALL`, the JVM decoded its arguments as ASCII, so the original's `len héllo` printed 6 where
+the Mojo port printed 5, and `java_cli_lifts_to_pure_mojo` failed on a correct port. Record and
+replay Java with a UTF-8 locale (`LANG=C.UTF-8`), and before you blame a port for a non-ASCII
+case, check the locale that recorded it.
+
+**Java replays failed on a line the JVM printed for itself.** With `JAVA_TOOL_OPTIONS` or
+`_JAVA_OPTIONS` set (a sandbox sets them for its proxy), every JVM prints `Picked up
+JAVA_TOOL_OPTIONS: ...` to stderr, so a Java case's stderr held a line its replay did not,
+and the proxy port in it changed from run to run. Record and replay Java with both variables
+unset, and when Java cases differ only in stderr, look for a `Picked up` line first.
+
+**A test failed on Java 21 instead of skipping.** Java and Kotlin units need Java 22 or newer
+(the Foreign Function & Memory API), and `bridge` refuses an older JDK. On a machine with
+Java 21, `lift_strips_bridge_bindings_in_every_language` failed with "Java 22 or newer is
+needed": it bridged a Java unit without asking `common::have_java()` first, and
+`common::have("java")` passes any version. A test that bridges a Java or Kotlin unit checks
+`common::have_java()`, which skips or, with `MOJO_ANYTHING_REQUIRE=java`, fails with the version
+it found; a test over several languages skips only its Java entry. A test that only runs a Java
+program (the Java CLI tests) needs no more than `have("java")`.
+
 **Undefined behaviour was recorded from a different compiler.** `av_q2intfloat` overflows on
 `INT_MIN`; the Rust port matched clang -O3 on macOS, and the Mojo port's recording (gcc 13,
 `-O1`, which `record` uses) answered differently on 75 cases. A port follows the recording it
@@ -288,6 +328,11 @@ refused errors starting with napi-rs's `Rust panic:`, so once TS/JS units moved 
 raising `not ported: <name>` agreed with all 33 thrown cases of `fs.ts`. The driver now refuses
 `not ported: ` and `panic in <name>: ` answers; when a bridge changes how it reports stubs or
 panics, run `unported_stubs_never_match_*` on that kind.
+
+**A number of seconds from the user panicked.** `Duration::from_secs_f64` panics on a value too
+large for a `Duration` (`1e300`), and the timeout variables and `fuzz --time` checked only that
+the value was finite and positive. Convert seconds with `process::seconds`, which answers `None`
+for anything a `Duration` cannot hold.
 
 ## Numbers and claims
 

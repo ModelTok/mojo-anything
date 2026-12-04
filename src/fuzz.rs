@@ -243,15 +243,38 @@ pub fn fuzz(opts: &FuzzOptions) -> Result<FuzzOutcome> {
         }
     }
     let _ = std::fs::remove_dir_all(crate_dir.join(WORK_DIR).join("coverage"));
-    if !keep.is_empty() {
-        let mut text = original;
-        if !text.is_empty() && !text.ends_with('\n') {
-            text.push('\n');
-        }
-        text.push_str(&keep);
-        std::fs::write(&recording, text)?;
-    }
+    append_kept(&recording, original, &keep, harness::unicode_env())?;
     Ok(outcome)
+}
+
+/// Appends kept cases to `recording`, refusing before writing anything when one holds the value
+/// of a secret-looking variable in `environment`: `cases.jsonl` is meant to be committed. The
+/// cases already recorded stay as they were.
+fn append_kept(
+    recording: &Path,
+    original: String,
+    keep: &str,
+    environment: impl IntoIterator<Item = (String, String)>,
+) -> Result<()> {
+    if keep.is_empty() {
+        return Ok(());
+    }
+    let found = harness::recorded_secrets(keep, environment);
+    if !found.is_empty() {
+        bail!(
+            "the kept cases held the value of {}, and {CASES} is meant to be committed: nothing \
+             was appended. Run `fuzz` without those variables (`env -u NAME mojo-anything fuzz \
+             ...`), or change the functions or inputs that return them",
+            harness::secrets_listed(&found),
+        );
+    }
+    let mut text = original;
+    if !text.is_empty() && !text.ends_with('\n') {
+        text.push('\n');
+    }
+    text.push_str(keep);
+    std::fs::write(recording, text)?;
+    Ok(())
 }
 
 #[cfg(test)]
@@ -287,6 +310,41 @@ mod tests {
         }
         assert_eq!(std::fs::read_to_string(&kept).unwrap(), "old");
         assert!(!fresh.exists());
+        std::fs::remove_dir_all(&dir).unwrap();
+    }
+
+    #[test]
+    fn kept_cases_holding_a_secret_are_not_appended() {
+        let dir =
+            std::env::temp_dir().join(format!("mojo-anything-fuzz-secret-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&dir);
+        std::fs::create_dir_all(&dir).unwrap();
+        let recording = dir.join(CASES);
+        let original = "{\"fn\":\"ok\",\"args\":[1],\"ok\":2}\n";
+        std::fs::write(&recording, original).unwrap();
+        let canary = "example-secret-canary";
+        let env = || vec![("MY_API_TOKEN".to_string(), canary.to_string())];
+
+        let kept = format!(
+            "{{\"fn\":\"leak\",\"args\":[],\"ok\":\"{canary}\"}}\n\
+             {{\"class\":\"Vault\",\"ctor\":[],\"calls\":[],\"results\":[\"{canary}\"]}}\n"
+        );
+        let err = append_kept(&recording, original.to_string(), &kept, env())
+            .unwrap_err()
+            .to_string();
+        assert!(err.contains("MY_API_TOKEN (in leak, Vault)"), "{err}");
+        assert!(
+            !err.contains(canary),
+            "the value must never be shown: {err}"
+        );
+        assert_eq!(std::fs::read_to_string(&recording).unwrap(), original);
+
+        let clean = "{\"fn\":\"add\",\"args\":[1,2],\"ok\":3}\n";
+        append_kept(&recording, original.trim_end().to_string(), clean, env()).unwrap();
+        assert_eq!(
+            std::fs::read_to_string(&recording).unwrap(),
+            format!("{original}{clean}")
+        );
         std::fs::remove_dir_all(&dir).unwrap();
     }
 }

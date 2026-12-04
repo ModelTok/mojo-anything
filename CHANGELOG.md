@@ -1,5 +1,20 @@
 # Changelog
 
+## Unreleased
+
+Fixes ported from rust-anything:
+
+- `record` fails, and removes `cases.jsonl`, when the recording holds the value of an
+  environment variable whose name says secret (token, password, secret, credential, API key,
+  private key; 8 characters or more); the error names the variable and the functions, never the
+  value. `fuzz --keep` appends nothing in the same case.
+- A query or path escape is `%` and two hex digits only: `%+f` stays `%+f` instead of becoming
+  byte 15.
+- `MOJO_ANYTHING_COMMAND_TIMEOUT` and `MOJO_ANYTHING_CASE_TIMEOUT` values too large for a
+  duration (`1e300`) are ignored like other bad values, and a `fuzz` `--time` (or the MCP tool's
+  `time`) that large is an error; all of them panicked.
+- Coverage of the original is floored: 999 of 1000 lines prints `99%`, not `100%`.
+
 ## 0.1.0 (2026-11-23)
 
 The first version of mojo-anything, a fork of rust-anything that ports to Mojo instead of Rust.

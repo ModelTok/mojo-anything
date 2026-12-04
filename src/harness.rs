@@ -275,6 +275,130 @@ pub(crate) fn generate_cases_salted(
     Ok((cases, traps, regex_functions))
 }
 
+/// Parts of an environment variable's name that say its value is a secret.
+const SECRET_NAME_PARTS: [&str; 8] = [
+    "SECRET",
+    "TOKEN",
+    "PASSWORD",
+    "PASSWD",
+    "PASSPHRASE",
+    "CREDENTIAL",
+    "API_KEY",
+    "PRIVATE_KEY",
+];
+/// A shorter value is too likely to be an ordinary word to say it was recorded by accident.
+const MIN_SECRET_CHARS: usize = 8;
+
+/// Whether `line` of a recording holds `value`: in one of its decoded strings or keys (drivers
+/// escape differently: Go writes `<` as `\u003c`), or, for a line that is not JSON, as written.
+fn line_holds(line: &str, value: &str) -> bool {
+    fn in_strings(json: &Value, value: &str) -> bool {
+        match json {
+            Value::String(text) => text.contains(value),
+            Value::Array(items) => items.iter().any(|item| in_strings(item, value)),
+            Value::Object(fields) => fields
+                .iter()
+                .any(|(key, item)| key.contains(value) || in_strings(item, value)),
+            _ => false,
+        }
+    }
+    match parse_deep(line) {
+        Ok(json) => in_strings(&json, value),
+        Err(_) => line.contains(value),
+    }
+}
+
+/// The environment variables with a secret-looking name whose value appears in the recorded
+/// `cases`, each with the functions (or classes) whose cases hold it. Only names come back,
+/// never values.
+pub(crate) fn recorded_secrets(
+    cases: &str,
+    environment: impl IntoIterator<Item = (String, String)>,
+) -> Vec<(String, Vec<String>)> {
+    let mut found = Vec::new();
+    for (name, value) in environment {
+        let upper = name.to_uppercase();
+        if value.chars().count() < MIN_SECRET_CHARS
+            || !SECRET_NAME_PARTS.iter().any(|part| upper.contains(part))
+        {
+            continue;
+        }
+        let mut functions: Vec<String> = Vec::new();
+        for line in cases.lines().filter(|line| line_holds(line, &value)) {
+            let function = parse_deep(line)
+                .ok()
+                .and_then(|case| {
+                    case["fn"]
+                        .as_str()
+                        .or_else(|| case["class"].as_str())
+                        .map(str::to_string)
+                })
+                .unwrap_or_else(|| "?".to_string());
+            if !functions.contains(&function) {
+                functions.push(function);
+            }
+        }
+        if !functions.is_empty() {
+            found.push((name, functions));
+        }
+    }
+    found.sort();
+    found
+}
+
+/// `NAME (in f, g); OTHER (in h)` for an error message: names only.
+pub(crate) fn secrets_listed(found: &[(String, Vec<String>)]) -> String {
+    found
+        .iter()
+        .map(|(name, functions)| format!("{name} (in {})", functions.join(", ")))
+        .collect::<Vec<_>>()
+        .join("; ")
+}
+
+/// Environment variables whose name and value are valid Unicode: the others cannot be searched
+/// for as text.
+pub(crate) fn unicode_env() -> impl Iterator<Item = (String, String)> {
+    std::env::vars_os()
+        .filter_map(|(name, value)| Some((name.into_string().ok()?, value.into_string().ok()?)))
+}
+
+/// Takes the recording away: removed, or, when the folder does not let it be removed, emptied.
+/// Returns what was done.
+fn discard_recording(path: &Path) -> std::io::Result<&'static str> {
+    match std::fs::remove_file(path) {
+        Ok(()) => Ok("removed"),
+        Err(_) => std::fs::write(path, b"").map(|()| "emptied"),
+    }
+}
+
+/// Fails, after taking the recording away, when `cases.jsonl` holds the value of a
+/// secret-looking environment variable in `environment`: the file is meant to be committed.
+fn refuse_recorded_secrets(
+    cases_path: &Path,
+    environment: impl IntoIterator<Item = (String, String)>,
+) -> Result<()> {
+    let Ok(cases) = std::fs::read_to_string(cases_path) else {
+        return Ok(());
+    };
+    let found = recorded_secrets(&cases, environment);
+    if found.is_empty() {
+        return Ok(());
+    }
+    let done = discard_recording(cases_path).with_context(|| {
+        format!(
+            "the recording holds an environment secret and {} could be neither removed nor \
+             emptied: delete it by hand",
+            cases_path.display()
+        )
+    })?;
+    bail!(
+        "the recording held the value of {}, and {CASES} is meant to be committed: it was {done}. \
+         Record without those variables (`env -u NAME mojo-anything record ...`), or change the \
+         functions or inputs that return them",
+        secrets_listed(&found),
+    )
+}
+
 pub fn record(opts: &RecordOptions) -> Result<RecordOutcome> {
     let crate_dir = std::path::absolute(opts.crate_dir)?;
     let opts = &RecordOptions {
@@ -292,6 +416,7 @@ pub fn record(opts: &RecordOptions) -> Result<RecordOutcome> {
     let coverage_dir = opts.crate_dir.join(WORK_DIR).join(COVERAGE_DIR);
     let _ = std::fs::remove_dir_all(&coverage_dir);
     let out = record_with(opts, &manifest, &cases)?;
+    refuse_recorded_secrets(&out, unicode_env())?;
     let coverage = crate::recording::node_coverage(&coverage_dir, &manifest);
     crate::recording::save_fingerprint(opts.crate_dir, &manifest, coverage.as_ref())?;
     let mut outcome = summarize(opts, &out, traps, regex_functions, coverage)?;
@@ -1431,12 +1556,16 @@ impl Rng {
 /// How long one recorded case may run before the original is stopped on it:
 /// `MOJO_ANYTHING_CASE_TIMEOUT` seconds, 10 by default.
 fn case_timeout() -> std::time::Duration {
-    let secs = std::env::var("MOJO_ANYTHING_CASE_TIMEOUT")
-        .ok()
+    case_timeout_from(std::env::var("MOJO_ANYTHING_CASE_TIMEOUT").ok().as_deref())
+}
+
+/// `case_timeout` for the variable's value: one that is no positive number a `Duration` can
+/// hold (`1e300` included) is ignored, and the default stands.
+fn case_timeout_from(value: Option<&str>) -> std::time::Duration {
+    value
         .and_then(|v| v.parse::<f64>().ok())
-        .filter(|s| s.is_finite() && *s > 0.0)
-        .unwrap_or(10.0);
-    std::time::Duration::from_secs_f64(secs)
+        .and_then(crate::process::seconds)
+        .unwrap_or(std::time::Duration::from_secs(10))
 }
 
 /// Runs a record driver over `cases` with a watchdog. The driver appends the index of each case
@@ -2060,6 +2189,131 @@ writeFileSync(outPath, JSON.stringify(summary, null, 2))
 mod tests {
     use super::*;
     use crate::ts::exports::{ExportedFn, Param};
+
+    fn vars(pairs: &[(&str, &str)]) -> Vec<(String, String)> {
+        pairs
+            .iter()
+            .map(|(k, v)| ((*k).to_string(), (*v).to_string()))
+            .collect()
+    }
+
+    #[test]
+    fn a_recorded_secret_is_found_by_the_variable_that_holds_it() {
+        let canary = ["EXAMPLE", "0000", "fake"].join("-");
+        let cases = format!(
+            "{{\"fn\": \"setting\", \"args\": [\"A\"], \"ok\": \"{canary}\"}}\n\
+             {{\"fn\": \"other\", \"args\": [], \"ok\": \"fine\"}}\n\
+             {{\"fn\": \"quoted\", \"args\": [], \"ok\": \"has \\\"quote\\\" and tab\\t\"}}\n\
+             {{\"class\": \"Vault\", \"ctor\": [], \"calls\": [], \"results\": [\"{canary}\"]}}\n"
+        );
+        let found = recorded_secrets(&cases, vars(&[("MY_API_TOKEN", &canary)]));
+        assert_eq!(
+            found,
+            [(
+                "MY_API_TOKEN".to_string(),
+                vec!["setting".to_string(), "Vault".to_string()]
+            )]
+        );
+        // The value is found where JSON escaped it.
+        let found = recorded_secrets(&cases, vars(&[("DB_PASSWORD", "has \"quote\" and tab\t")]));
+        assert_eq!(
+            found,
+            [("DB_PASSWORD".to_string(), vec!["quoted".to_string()])]
+        );
+        // Not reported: a name that is not secret-looking, a short value, an absent value.
+        let quiet = vars(&[
+            ("EDITOR_NAME", &canary),
+            ("API_TOKEN", "fine"),
+            ("GITHUB_TOKEN", "not-in-the-cases"),
+        ]);
+        assert!(recorded_secrets(&cases, quiet).is_empty());
+    }
+
+    #[test]
+    fn a_secret_is_found_whichever_way_the_driver_escaped_it() {
+        // Go's `json.Marshal` writes `<` as `\u003c`; the value is the same once decoded, and a
+        // line deeper than serde_json's default 128 levels is still read.
+        let deep = format!(
+            "{{\"fn\": \"deep\", \"args\": [], \"ok\": {}\"pre\\u003cfix-example\"{}}}",
+            "[".repeat(200),
+            "]".repeat(200)
+        );
+        let cases = format!(
+            "{{\"fn\": \"setting\", \"args\": [], \"ok\": \"pre\\u003cfix-example\"}}\n\
+             {deep}\n\
+             not json pre<fix-example\n"
+        );
+        let found = recorded_secrets(&cases, vars(&[("MY_SECRET", "pre<fix-example")]));
+        assert_eq!(
+            found,
+            [(
+                "MY_SECRET".to_string(),
+                vec!["setting".to_string(), "deep".to_string(), "?".to_string()]
+            )]
+        );
+    }
+
+    #[test]
+    fn record_takes_away_a_recording_that_holds_a_secret() {
+        let dir = std::env::temp_dir().join(format!("mojo-anything-secret-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&dir);
+        std::fs::create_dir_all(&dir).unwrap();
+        let file = dir.join(CASES);
+        let canary = "example-secret-canary";
+        std::fs::write(
+            &file,
+            format!("{{\"fn\": \"leak\", \"args\": [], \"ok\": \"{canary}\"}}\n"),
+        )
+        .unwrap();
+        let err = refuse_recorded_secrets(&file, vars(&[("MY_API_TOKEN", canary)]))
+            .unwrap_err()
+            .to_string();
+        assert!(err.contains("MY_API_TOKEN (in leak)"), "{err}");
+        assert!(
+            !err.contains(canary),
+            "the value must never be shown: {err}"
+        );
+        assert!(!file.exists() || std::fs::read_to_string(&file).unwrap().is_empty());
+
+        std::fs::write(&file, "{\"fn\": \"add\", \"args\": [1, 2], \"ok\": 3}\n").unwrap();
+        refuse_recorded_secrets(&file, vars(&[("MY_API_TOKEN", canary)])).unwrap();
+        assert!(file.exists());
+        std::fs::remove_dir_all(&dir).unwrap();
+    }
+
+    #[cfg(unix)]
+    #[test]
+    fn a_recording_that_cannot_be_removed_is_emptied() {
+        use std::os::unix::fs::PermissionsExt;
+        let dir =
+            std::env::temp_dir().join(format!("mojo-anything-discard-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&dir);
+        std::fs::create_dir_all(&dir).unwrap();
+        let file = dir.join(CASES);
+        std::fs::write(&file, "secret\n").unwrap();
+        // A folder that does not allow removing files, with a file that can be written.
+        std::fs::set_permissions(&dir, std::fs::Permissions::from_mode(0o555)).unwrap();
+        let done = discard_recording(&file);
+        std::fs::set_permissions(&dir, std::fs::Permissions::from_mode(0o755)).unwrap();
+        // Running as root removes it anyway; either way nothing readable is left.
+        assert!(matches!(done, Ok("emptied" | "removed")), "{done:?}");
+        assert!(std::fs::read_to_string(&file).map_or(true, |text| text.is_empty()));
+        std::fs::remove_dir_all(&dir).unwrap();
+    }
+
+    #[test]
+    fn a_case_timeout_too_large_for_a_duration_falls_back_to_the_default() {
+        let ten = std::time::Duration::from_secs(10);
+        assert_eq!(case_timeout_from(Some("1e300")), ten);
+        assert_eq!(case_timeout_from(Some("inf")), ten);
+        assert_eq!(case_timeout_from(Some("0")), ten);
+        assert_eq!(case_timeout_from(Some("x")), ten);
+        assert_eq!(case_timeout_from(None), ten);
+        assert_eq!(
+            case_timeout_from(Some("2.5")),
+            std::time::Duration::from_millis(2500)
+        );
+    }
 
     #[test]
     fn the_js_codec_keeps_marker_shaped_data_and_typed_arrays() {

@@ -35,6 +35,13 @@ pub fn pixi_toml(m: &Manifest) -> String {
 pub const EMBERJSON: &str =
     "emberjson = { git = \"https://github.com/bgreni/EmberJson.git\", tag = \"0.5.0\" }";
 
+/// The `[workspace]` lines a manifest needs to build EmberJson: pixi-build, and a date after which
+/// no build backend is taken. `pixi-build-mojo` 0.2.10 (2026-12-03) leaves `emberserde` off the
+/// import path and EmberJson 0.5.0 fails to build, and the backend's version is not in the lock.
+/// Remove the date once a fixed backend or EmberJson is out (see `docs/pitfalls.md`).
+pub const EMBERJSON_WORKSPACE: &str =
+    "preview = [\"pixi-build\"]\nexclude-newer = \"2026-12-02\"\n";
+
 /// A unit's `pixi.toml`: the pinned Mojo, and EmberJson when the unit emits `json.mojo`.
 pub fn unit_pixi_toml(m: &Manifest, json: bool) -> String {
     let quote = |items: &[&str]| {
@@ -45,7 +52,7 @@ pub fn unit_pixi_toml(m: &Manifest, json: bool) -> String {
             .join(", ")
     };
     let (preview, dep) = if json {
-        ("preview = [\"pixi-build\"]\n", format!("{EMBERJSON}\n"))
+        (EMBERJSON_WORKSPACE, format!("{EMBERJSON}\n"))
     } else {
         ("", String::new())
     };
@@ -474,7 +481,11 @@ mod tests {
         let t = unit_pixi_toml(&manifest("x-mojo", "number"), true);
         let repo =
             std::fs::read_to_string(concat!(env!("CARGO_MANIFEST_DIR"), "/pixi.toml")).unwrap();
-        for line in [EMBERJSON, "preview = [\"pixi-build\"]"] {
+        for line in [
+            EMBERJSON,
+            "preview = [\"pixi-build\"]",
+            "exclude-newer = \"2026-12-02\"",
+        ] {
             assert!(t.contains(line), "{t}");
             assert!(repo.contains(line), "the repo's pixi.toml lacks {line}");
         }

@@ -771,7 +771,11 @@ fn call(name: &str, args: &Value) -> Result<Value> {
                 Some(other) => anyhow::bail!("unknown `keep` `{other}`: use mismatches or all"),
             };
             let time = match args["time"].as_f64() {
-                Some(t) if t.is_finite() && t >= 0.0 => Some(std::time::Duration::from_secs_f64(t)),
+                Some(0.0) => Some(std::time::Duration::ZERO),
+                // `from_secs_f64` panicked on a value `Duration` cannot hold, such as 1e300.
+                Some(t) if t.is_finite() && t > 0.0 => {
+                    Some(crate::process::seconds(t).context("`time` is too large")?)
+                }
                 Some(_) => anyhow::bail!("`time` takes seconds"),
                 None => None,
             };
@@ -883,6 +887,15 @@ fn call(name: &str, args: &Value) -> Result<Value> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn a_fuzz_time_too_large_for_a_duration_is_an_error_not_a_panic() {
+        // `Duration::from_secs_f64` panics above about 1.8e19 seconds.
+        let err = call("fuzz", &json!({ "crate": ".", "time": 1e300 }))
+            .unwrap_err()
+            .to_string();
+        assert!(err.contains("too large"), "{err}");
+    }
 
     #[test]
     fn bridge_kind_wasm_writes_a_mojo_wasm_unit() {
