@@ -1,0 +1,22 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "evolve-dashboard",
+      "runtimeExecutable": "uv",
+      "runtimeArgs": ["run", "--no-project", "--with", "streamlit", "--with", "plotly", "streamlit", "run",
+                      "\\\\wsl.localhost\\Ubuntu-24.04\\home\\bart\\github\\mojo-anything\\evolve\\dashboard.py",
+                      "--server.port", "8501", "--server.address", "127.0.0.1", "--server.headless", "true",
+                      "--browser.gatherUsageStats", "false"],
+      "port": 8501,
+      "autoPort": false
+    },
+    {
+      "name": "evolve-view",
+      "runtimeExecutable": "python",
+      "runtimeArgs": ["-m", "http.server", "8777","--bind", "127.0.0.1", "--directory", "C:\\Users\\bart\\AppData\\Local\\Temp\\claude\\60b3682e8950a686\\685f2cd0-d081-442b-abbd-4aa6543edaf3\\scratchpad\\evolve-3d"],
+      "port": 8777,
+      "autoPort": false
+    }
+  ]
+}
