@@ -292,6 +292,12 @@ recording against the number of input lines.
 to stdout, so the replay's stdout differed. Java test apps run with `-XX:-UsePerfData`; an app
 recorded on a busy machine needs it too.
 
+**A Java original counted `héllo` as six characters.** In a container with no `LANG` or
+`LC_ALL`, the JVM decoded its arguments as ASCII, so the original's `len héllo` printed 6 where
+the Mojo port printed 5, and `java_cli_lifts_to_pure_mojo` failed on a correct port. Record and
+replay Java with a UTF-8 locale (`LANG=C.UTF-8`), and before you blame a port for a non-ASCII
+case, check the locale that recorded it.
+
 **Undefined behaviour was recorded from a different compiler.** `av_q2intfloat` overflows on
 `INT_MIN`; the Rust port matched clang -O3 on macOS, and the Mojo port's recording (gcc 13,
 `-O1`, which `record` uses) answered differently on 75 cases. A port follows the recording it
