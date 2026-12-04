@@ -529,10 +529,12 @@ fn percent_decode(text: &str) -> String {
     let mut i = 0;
     while i < bytes.len() {
         if bytes[i] == b'%'
-            && let Some(hex) = text.get(i + 1..i + 3)
-            && let Ok(b) = u8::from_str_radix(hex, 16)
+            && let [hi, lo] = bytes[i + 1..bytes.len().min(i + 3)]
+            // Two hex digits only: `u8::from_str_radix` also takes a leading sign, which turned
+            // `%+f` into byte 15.
+            && let (Some(hi), Some(lo)) = (hex_digit(hi), hex_digit(lo))
         {
-            out.push(b);
+            out.push(hi << 4 | lo);
             i += 3;
             continue;
         }
@@ -540,6 +542,12 @@ fn percent_decode(text: &str) -> String {
         i += 1;
     }
     String::from_utf8_lossy(&out).into_owned()
+}
+
+fn hex_digit(b: u8) -> Option<u8> {
+    char::from(b)
+        .to_digit(16)
+        .and_then(|d| u8::try_from(d).ok())
 }
 
 fn percent_encode(text: &str) -> String {
@@ -1391,5 +1399,11 @@ mod tests {
                 .any(|r| r.body.as_deref() == Some(app::JSON_TRAPS[0]))
         );
         assert_eq!(percent_decode("a%20b%zz"), "a b%zz");
+        // `from_str_radix` accepts a sign, so `%+f` used to decode as byte 15.
+        assert_eq!(percent_decode("%+f"), "%+f");
+        assert_eq!(percent_decode("%-1"), "%-1");
+        assert_eq!(percent_decode("%2b%2B"), "++");
+        assert_eq!(percent_decode("%4"), "%4");
+        assert_eq!(percent_decode("%é"), "%é");
     }
 }

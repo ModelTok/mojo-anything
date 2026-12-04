@@ -216,6 +216,14 @@ renamed for Mojo, search the code for the old name, not only the generators.
 
 ## Recording
 
+**A recording held a secret from the environment.** A recorded function that returns an
+environment variable (`os.environ.get("API_TOKEN")`) put its value into `cases.jsonl`, the file
+the workflow says to commit. `record` now fails and removes the file, and `fuzz --keep` appends
+nothing, when the cases hold the value of a variable whose name says secret (token, password,
+secret, credential, API key, private key; 8 characters or more), decoded from JSON so any
+driver's escaping is seen; record with `env -u NAME`, or change the inputs. Name the variable in
+the error, never its value.
+
 **A copied Mojo unit would not build.** `cp -r` of a unit took its `.pixi/` environment along,
 whose paths name the original folder, and `mojo build` in the copy failed. Copy a unit without
 `.pixi/` (pixi recreates it), as with `target/` for a Rust crate.
@@ -288,6 +296,11 @@ refused errors starting with napi-rs's `Rust panic:`, so once TS/JS units moved 
 raising `not ported: <name>` agreed with all 33 thrown cases of `fs.ts`. The driver now refuses
 `not ported: ` and `panic in <name>: ` answers; when a bridge changes how it reports stubs or
 panics, run `unported_stubs_never_match_*` on that kind.
+
+**A number of seconds from the user panicked.** `Duration::from_secs_f64` panics on a value too
+large for a `Duration` (`1e300`), and the timeout variables and `fuzz --time` checked only that
+the value was finite and positive. Convert seconds with `process::seconds`, which answers `None`
+for anything a `Duration` cannot hold.
 
 ## Numbers and claims
 

@@ -114,8 +114,8 @@ pub fn coverage_line(c: &Value) -> Option<String> {
         ));
     }
     let mut line = format!(
-        "the recorded cases ran {reached} of the original's {lines} lines ({:.0}%)",
-        reached as f64 * 100.0 / lines as f64
+        "the recorded cases ran {reached} of the original's {lines} lines ({})",
+        percent(reached, lines)
     );
     if !missed.is_empty() {
         line.push_str(&format!(
@@ -124,6 +124,16 @@ pub fn coverage_line(c: &Value) -> Option<String> {
         ));
     }
     Some(line)
+}
+
+/// A whole-number share, floored: `{:.0}` rounded 999 of 1000 up to `100%`, which reads as full
+/// coverage while a line never ran. Only equal counts print `100%`.
+fn percent(reached: u64, lines: u64) -> String {
+    if reached >= lines {
+        return "100%".into();
+    }
+    // u128: `reached * 100` can overflow u64 on a hand-edited record.
+    format!("{}%", u128::from(reached) * 100 / u128::from(lines))
 }
 
 /// Line coverage of the unit's files from the V8 coverage Node writes to `dir`
@@ -432,6 +442,18 @@ pub fn apply_known(mut outcome: DiffOutcome, entries: &[Value]) -> DiffOutcome {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn a_share_just_under_full_never_reads_as_100_percent() {
+        assert_eq!(percent(1000, 1000), "100%");
+        assert_eq!(percent(999, 1000), "99%");
+        assert_eq!(percent(1999, 2000), "99%");
+        assert_eq!(percent(1, 3), "33%");
+        assert_eq!(percent(0, 10), "0%");
+        assert_eq!(percent(u64::MAX - 1, u64::MAX), "99%");
+        let line = coverage_line(&json!({ "lines": 1000, "reached": 999, "files": [] })).unwrap();
+        assert!(line.contains("(99%)"), "{line}");
+    }
 
     fn outcome() -> DiffOutcome {
         DiffOutcome {

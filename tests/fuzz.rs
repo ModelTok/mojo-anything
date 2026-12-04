@@ -75,6 +75,19 @@ fn behavior(dir: &Path) -> bool {
 }
 
 #[test]
+fn a_fuzz_time_too_large_for_a_duration_is_an_error_not_a_panic() {
+    // `--time` is read before anything runs, so this needs no toolchain.
+    let out = Command::new(CLI)
+        .args(["fuzz", "--time", "1e300", "no-such-unit"])
+        .output()
+        .unwrap();
+    let stderr = String::from_utf8_lossy(&out.stderr);
+    assert_eq!(out.status.code(), Some(2), "{stderr}");
+    assert!(stderr.contains("`--time` is too large"), "{stderr}");
+    assert!(!stderr.contains("panicked"), "{stderr}");
+}
+
+#[test]
 fn fuzz_finds_a_mismatch_the_recording_missed_and_keep_makes_gate_fail() {
     if !(common::have("node") && common::have("cc") && common::have_mojo()) {
         return;

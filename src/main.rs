@@ -813,7 +813,12 @@ fn run() -> Result<ExitCode> {
             let time = time
                 .map(|t| {
                     anyhow::ensure!(t.is_finite() && t >= 0.0, "`--time` takes seconds");
-                    Ok(std::time::Duration::from_secs_f64(t))
+                    // `--time 0` is one round; a value `Duration` cannot hold is an error, where
+                    // `from_secs_f64` panicked.
+                    if t == 0.0 {
+                        return Ok(std::time::Duration::ZERO);
+                    }
+                    mojo_anything::process::seconds(t).context("`--time` is too large")
                 })
                 .transpose()?;
             let f = mojo_anything::fuzz::fuzz(&mojo_anything::fuzz::FuzzOptions {
