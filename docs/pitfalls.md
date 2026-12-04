@@ -307,10 +307,11 @@ unset, and when Java cases differ only in stderr, look for a `Picked up` line fi
 **A test failed on Java 21 instead of skipping.** Java and Kotlin units need Java 22 or newer
 (the Foreign Function & Memory API), and `bridge` refuses an older JDK. On a machine with
 Java 21, `lift_strips_bridge_bindings_in_every_language` failed with "Java 22 or newer is
-needed": it bridges a Java unit without asking `common::have_java()` first, and the Java CLI
-tests ask only `common::have("java")`, which any version passes. A test that bridges a Java or
-Kotlin unit checks `common::have_java()`, which skips or, with `MOJO_ANYTHING_REQUIRE=java`,
-fails with the version it found.
+needed": it bridged a Java unit without asking `common::have_java()` first, and
+`common::have("java")` passes any version. A test that bridges a Java or Kotlin unit checks
+`common::have_java()`, which skips or, with `MOJO_ANYTHING_REQUIRE=java`, fails with the version
+it found; a test over several languages skips only its Java entry. A test that only runs a Java
+program (the Java CLI tests) needs no more than `have("java")`.
 
 **Undefined behaviour was recorded from a different compiler.** `av_q2intfloat` overflows on
 `INT_MIN`; the Rust port matched clang -O3 on macOS, and the Mojo port's recording (gcc 13,
