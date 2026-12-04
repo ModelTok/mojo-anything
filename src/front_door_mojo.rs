@@ -416,7 +416,7 @@ pub fn pixi_toml_app(name: &str, json: bool) -> String {
     };
     let (preview, dep) = if json {
         (
-            "preview = [\"pixi-build\"]\n",
+            crate::codegen_mojo_py::EMBERJSON_WORKSPACE,
             format!("{}\n", crate::codegen_mojo_py::EMBERJSON),
         )
     } else {
@@ -454,6 +454,9 @@ pub(crate) fn add_json_dependency(app_dir: &Path) -> Result<()> {
         let mut preview = toml_edit::Array::new();
         preview.push("pixi-build");
         doc["workspace"]["preview"] = value(preview);
+    }
+    if doc["workspace"].get("exclude-newer").is_none() {
+        doc["workspace"]["exclude-newer"] = value("2026-12-02");
     }
     std::fs::write(&path, doc.to_string()).with_context(|| format!("writing {}", path.display()))
 }
